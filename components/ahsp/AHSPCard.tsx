@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronDown, ChevronRight, Trash2, Layers, AlertTriangle } from 'lucide-react';
+import { ChevronDown, ChevronRight, Trash2, Layers, AlertTriangle, ShieldAlert } from 'lucide-react';
 import { deleteAHSP } from '@/app/actions/ahsp';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { AHSPComponentsManager } from './AHSPComponentsManager';
 import type { AHSPWithComponents } from '@/lib/ahsp/types';
@@ -45,9 +46,13 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
 
   const overheadOver = (ahsp.overhead_pct || 0) > MAX_OVERHEAD_PCT;
   const smkkOver = (ahsp.smkk_pct || 0) > MAX_SMKK_PCT;
+  const notCompliant = overheadOver || smkkOver;
 
   return (
-    <div className="bg-white border rounded-lg shadow-sm overflow-hidden">
+    <div className={cn(
+      'bg-white border rounded-lg shadow-sm overflow-hidden',
+      notCompliant && 'border-red-300 ring-1 ring-red-200'
+    )}>
       {/* Header */}
       <div
         className="flex items-center gap-3 p-4 cursor-pointer hover:bg-gray-50"
@@ -69,6 +74,12 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
                 {ahsp.sda_category}
               </span>
             )}
+            {notCompliant && (
+              <Badge variant="destructive" className="text-[10px] px-1.5 py-0 h-5 gap-1">
+                <ShieldAlert className="h-3 w-3" />
+                Tidak Patuh
+              </Badge>
+            )}
           </div>
           <div className="flex items-center gap-4 mt-1.5 text-xs text-gray-500">
             <span><Layers className="inline h-3 w-3 mr-1" />{ahsp.components?.length || 0} komponen</span>
@@ -79,6 +90,7 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
             {ahsp.smkk_pct && Number(ahsp.smkk_pct) > 0 && (
               <span className={cn(smkkOver && 'text-red-600 font-semibold')}>
                 SMKK: {ahsp.smkk_pct}%
+                {smkkOver && <AlertTriangle className="inline h-3 w-3 ml-1" />}
               </span>
             )}
           </div>
