@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle2, BarChart3, Calculator, Calendar, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, BarChart3, Calculator, Calendar, ShieldCheck, Users } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -18,12 +18,12 @@ export default function LandingPage() {
             </div>
             <div className="hidden md:flex items-center gap-8">
               <Link href="#features" className="text-sm font-medium text-gray-600 hover:text-gray-900">Fitur</Link>
-              <Link href="#pricing" className="text-sm font-medium text-gray-600 hover:text-gray-900">Harga</Link>
+              <Link href="#about" className="text-sm font-medium text-gray-600 hover:text-gray-900">Tentang</Link>
               <Link href="/login">
                 <Button variant="outline" size="sm">Masuk</Button>
               </Link>
               <Link href="/login">
-                <Button size="sm">Mulai Gratis</Button>
+                <Button size="sm">Mulai Sekarang</Button>
               </Link>
             </div>
           </div>
@@ -33,16 +33,19 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="py-20 md:py-32 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-1 rounded-full text-sm font-medium mb-6">
+            <CheckCircle2 className="h-4 w-4" /> 100% Gratis untuk Selamanya
+          </div>
           <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-6">
             Kelola Proyek Konstruksi <br className="hidden md:block" />
             <span className="text-blue-600">Lebih Cerdas & Terukur</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10">
-            Platform terintegrasi untuk penjadwalan (CPM), Gantt Chart, Kurva S, EVM, dan perhitungan AHSP sesuai standar SE DJBK 68/2024.
+            Platform terintegrasi untuk penjadwalan (CPM), Gantt Chart, Kurva S, EVM, dan perhitungan AHSP sesuai standar SE DJBK 68/2024. Tanpa biaya, tanpa batasan.
           </p>
           <div className="flex justify-center gap-4">
             <Link href="/login">
-              <Button size="lg" className="h-12 px-8 text-lg">Coba Gratis Sekarang</Button>
+              <Button size="lg" className="h-12 px-8 text-lg">Mulai Sekarang - Gratis</Button>
             </Link>
             <Link href="#features">
               <Button variant="outline" size="lg" className="h-12 px-8 text-lg">Lihat Fitur</Button>
@@ -107,70 +110,50 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section id="pricing" className="py-20 bg-gray-50">
+      {/* About / Multi-User Section */}
+      <section id="about" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Harga Terjangkau</h2>
-            <p className="text-lg text-gray-600">Pilih paket yang sesuai dengan kebutuhan tim Anda.</p>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Multi-User Tanpa Batas</h2>
+              <p className="text-lg text-gray-600 mb-6">
+                ProManage dirancang untuk kolaborasi tim. Setiap anggota tim bisa mendaftar dengan akun Google mereka sendiri, dan langsung terhubung ke organisasi Anda.
+              </p>
+              <ul className="space-y-4">
+                {[
+                  'Login cepat dengan Google OAuth',
+                  'Setiap user punya data terisolasi (aman)',
+                  'Kolaborasi real-time antar anggota tim',
+                  'Tidak ada batasan jumlah user',
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0" />
+                    <span className="text-gray-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex justify-center">
+              <div className="w-32 h-32 bg-blue-100 rounded-full flex items-center justify-center">
+                <Users className="h-16 w-16 text-blue-600" />
+              </div>
+            </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {/* Starter */}
-            <Card className="border shadow-md">
-              <CardHeader>
-                <CardTitle className="text-2xl">Starter</CardTitle>
-                <p className="text-gray-600">Untuk individu & freelancer</p>
-                <div className="text-4xl font-bold mt-4">Rp 0<span className="text-lg font-normal text-gray-500">/bulan</span></div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <ul className="space-y-2">
-                  {['1 Proyek Aktif', 'Task Management', 'Gantt Chart Dasar', 'Export PDF/Excel'].map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-gray-600">
-                      <CheckCircle2 className="h-4 w-4 text-green-500" /> {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/login" className="block"><Button className="w-full" variant="outline">Mulai Gratis</Button></Link>
-              </CardContent>
-            </Card>
-            {/* Professional */}
-            <Card className="border-2 border-blue-600 shadow-xl relative">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-medium">Paling Populer</div>
-              <CardHeader>
-                <CardTitle className="text-2xl">Professional</CardTitle>
-                <p className="text-gray-600">Untuk kontraktor & konsultan</p>
-                <div className="text-4xl font-bold mt-4">Rp 499K<span className="text-lg font-normal text-gray-500">/bulan</span></div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <ul className="space-y-2">
-                  {['Unlimited Proyek', 'CPM Scheduler', 'S-Curve & EVM', 'AHSP & HSD Compliance', 'Priority Support'].map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-gray-600">
-                      <CheckCircle2 className="h-4 w-4 text-green-500" /> {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/login" className="block"><Button className="w-full">Pilih Professional</Button></Link>
-              </CardContent>
-            </Card>
-            {/* Enterprise */}
-            <Card className="border shadow-md">
-              <CardHeader>
-                <CardTitle className="text-2xl">Enterprise</CardTitle>
-                <p className="text-gray-600">Untuk perusahaan besar</p>
-                <div className="text-4xl font-bold mt-4">Custom</div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <ul className="space-y-2">
-                  {['Semua Fitur Professional', 'Multi-User & Role', 'API Access', 'Custom Integration', 'Dedicated Support'].map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-gray-600">
-                      <CheckCircle2 className="h-4 w-4 text-green-500" /> {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/login" className="block"><Button className="w-full" variant="outline">Hubungi Sales</Button></Link>
-              </CardContent>
-            </Card>
-          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-blue-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Siap Memulai?</h2>
+          <p className="text-lg text-blue-100 mb-8">
+            Daftar sekarang dan rasakan kemudahan mengelola proyek konstruksi Anda.
+          </p>
+          <Link href="/login">
+            <Button size="lg" variant="secondary" className="h-12 px-8 text-lg">
+              Masuk dengan Google
+            </Button>
+          </Link>
         </div>
       </section>
 
@@ -183,7 +166,7 @@ export default function LandingPage() {
             </div>
             <span className="font-bold text-xl">ProManage</span>
           </div>
-          <p className="text-gray-400 text-sm">© 2026 ProManage. All rights reserved.</p>
+          <p className="text-gray-400 text-sm">© 2026 ProManage. Free for everyone.</p>
         </div>
       </footer>
     </div>
