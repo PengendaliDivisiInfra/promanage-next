@@ -36,7 +36,7 @@ export function Sidebar({ isCollapsed = false, onToggle, onNavigate }: SidebarPr
         )}
       >
         {!isCollapsed ? (
-          <Link href="/dashboard" className="flex items-center gap-2">
+          <Link href="/dashboard" prefetch={false} className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <FolderKanban className="h-5 w-5" />
             </div>
@@ -66,6 +66,7 @@ export function Sidebar({ isCollapsed = false, onToggle, onNavigate }: SidebarPr
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={false}
                       onClick={onNavigate}
                       title={isCollapsed ? item.title : undefined}
                       className={cn(
