@@ -128,7 +128,7 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
             components={ahsp.components || []}
             hsdList={hsdList}
             overheadPct={ahsp.overhead_pct || 10}
-            isNormative={ahsp.is_normative}
+            isNormative={(ahsp as any).is_normative}
             onUpdate={() => router.refresh()}
           />
 
