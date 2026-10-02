@@ -1,26 +1,30 @@
+import { redirect } from 'next/navigation';
 import { ListTodo } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
-import { EmptyState } from '@/components/shared/empty-state';
-import { Button } from '@/components/ui/button';
+import { TaskSheet } from '@/components/tasks/TaskSheet';
+import { getCurrentProject } from '@/lib/supabase/project';
+import { getTasksByProject } from '@/lib/supabase/tasks';
 
-export default function TaskSheetPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function TasksPage() {
+  const project = await getCurrentProject();
+
+  if (!project) {
+    redirect('/onboarding');
+  }
+
+  const tasks = await getTasksByProject(project.id);
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Task Sheet"
-        description="Kelola semua task, WBS hierarchy, dan progress."
+        description={`${project.name} · ${tasks.length} task`}
         icon={ListTodo}
       />
-      <EmptyState
-        icon={ListTodo}
-        title="Fitur dalam Pengembangan"
-        description="Halaman ini akan tersedia pada Fase berikutnya. Fitur akan diporting dari aplikasi ProManage v27 (Google Apps Script)."
-        action={
-          <Button variant="outline" disabled>
-            Coming Soon
-          </Button>
-        }
-      />
+
+      <TaskSheet tasks={tasks} />
     </div>
   );
 }
