@@ -1,0 +1,112 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight, FolderKanban } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { navigation } from '@/lib/config/navigation';
+import { Button } from '@/components/ui/button';
+
+interface SidebarProps {
+  isCollapsed?: boolean;
+  onToggle?: () => void;
+  onNavigate?: () => void;
+}
+
+export function Sidebar({ isCollapsed = false, onToggle, onNavigate }: SidebarProps) {
+  const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  return (
+    <aside
+      className={cn(
+        'flex h-full flex-col border-r bg-background transition-all duration-300',
+        isCollapsed ? 'w-16' : 'w-64'
+      )}
+    >
+      <div
+        className={cn(
+          'flex h-16 items-center border-b px-4',
+          isCollapsed ? 'justify-center' : 'justify-between'
+        )}
+      >
+        {!isCollapsed ? (
+          <Link href="/dashboard" className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+              <FolderKanban className="h-5 w-5" />
+            </div>
+            <span className="text-lg font-semibold">ProManage</span>
+          </Link>
+        ) : (
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <FolderKanban className="h-5 w-5" />
+          </div>
+        )}
+      </div>
+
+      <nav className="flex-1 overflow-y-auto px-2 py-4">
+        {navigation.map((group) => (
+          <div key={group.title} className="mb-6">
+            {!isCollapsed && (
+              <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {group.title}
+              </h3>
+            )}
+            <ul className="space-y-1">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = mounted && pathname === item.href;
+
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      title={isCollapsed ? item.title : undefined}
+                      className={cn(
+                        'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                        'hover:bg-accent hover:text-accent-foreground',
+                        isActive
+                          ? 'bg-accent text-accent-foreground'
+                          : 'text-muted-foreground',
+                        isCollapsed && 'justify-center px-2'
+                      )}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      {!isCollapsed && <span className="truncate">{item.title}</span>}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      {onToggle && (
+        <div className="hidden border-t p-2 md:block">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onToggle}
+            className={cn('w-full justify-center', !isCollapsed && 'justify-end')}
+          >
+            {isCollapsed ? (
+              <ChevronRight className="h-4 w-4" />
+            ) : (
+              <>
+                <span className="mr-2 text-xs">Collapse</span>
+                <ChevronLeft className="h-4 w-4" />
+              </>
+            )}
+          </Button>
+        </div>
+      )}
+    </aside>
+  );
+}
