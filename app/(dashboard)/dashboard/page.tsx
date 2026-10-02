@@ -1,78 +1,62 @@
 import { createClient } from '@/lib/supabase/server';
-import { redirect } from 'next/navigation';
+import { getDashboardMetrics } from '@/app/actions/dashboard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { FolderKanban, CheckSquare, AlertTriangle, DollarSign } from 'lucide-react';
 
 export default async function DashboardPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
+  const metrics = await getDashboardMetrics();
 
-  if (!user) {
-    redirect('/login');
-  }
+  const formatCurrency = (val: number) => 
+    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
 
   return (
-    <div className="space-y-6">
+    <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">
-          Selamat datang kembali, {user.email}
-        </p>
+        <h1 className="text-3xl font-bold">Dashboard</h1>
+        <p className="text-gray-500 mt-1">Selamat datang kembali, {user?.email}</p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Proyek
-            </CardTitle>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Proyek</CardTitle>
+            <FolderKanban className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Belum ada proyek
-            </p>
+            <div className="text-2xl font-bold">{metrics.totalProjects}</div>
+            <p className="text-xs text-muted-foreground">Proyek aktif</p>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Task
-            </CardTitle>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Task</CardTitle>
+            <CheckSquare className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Belum ada task
-            </p>
+            <div className="text-2xl font-bold">{metrics.totalTasks}</div>
+            <p className="text-xs text-muted-foreground">Task terdaftar</p>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Task Kritis
-            </CardTitle>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Task Kritis</CardTitle>
+            <AlertTriangle className="h-4 w-4 text-red-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Semua aman
-            </p>
+            <div className="text-2xl font-bold">{metrics.criticalTasks}</div>
+            <p className="text-xs text-muted-foreground">Memerlukan perhatian</p>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Biaya
-            </CardTitle>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Biaya</CardTitle>
+            <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">Rp 0</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Belum ada data
-            </p>
+            <div className="text-2xl font-bold">{formatCurrency(metrics.totalCost)}</div>
+            <p className="text-xs text-muted-foreground">Rencana anggaran</p>
           </CardContent>
         </Card>
       </div>
@@ -81,23 +65,18 @@ export default async function DashboardPage() {
         <CardHeader>
           <CardTitle>User Info</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm">
-          <div className="grid grid-cols-[120px_1fr] gap-2">
-            <span className="text-muted-foreground">User ID:</span>
-            <span className="font-mono text-xs">{user.id}</span>
-
-            <span className="text-muted-foreground">Email:</span>
-            <span>{user.email}</span>
-
-            <span className="text-muted-foreground">Provider:</span>
-            <span>{user.app_metadata?.provider || 'unknown'}</span>
-
-            <span className="text-muted-foreground">Last Sign In:</span>
-            <span>
-              {user.last_sign_in_at
-                ? new Date(user.last_sign_in_at).toLocaleString('id-ID')
-                : '-'}
-            </span>
+        <CardContent className="space-y-2">
+          <div className="flex justify-between border-b pb-2">
+            <span className="text-sm text-gray-500">User ID:</span>
+            <span className="text-sm font-mono">{user?.id}</span>
+          </div>
+          <div className="flex justify-between border-b pb-2">
+            <span className="text-sm text-gray-500">Email:</span>
+            <span className="text-sm font-medium">{user?.email}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-sm text-gray-500">Provider:</span>
+            <span className="text-sm">Google</span>
           </div>
         </CardContent>
       </Card>
