@@ -1,26 +1,5 @@
-import { Settings } from 'lucide-react';
-import { PageHeader } from '@/components/shared/page-header';
-import { EmptyState } from '@/components/shared/empty-state';
-import { Button } from '@/components/ui/button';
+import { redirect } from 'next/navigation';
 
 export default function SettingsPage() {
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Settings"
-        description="Konfigurasi proyek, kalender, dan preferensi pengguna."
-        icon={Settings}
-      />
-      <EmptyState
-        icon={Settings}
-        title="Fitur dalam Pengembangan"
-        description="Halaman ini akan tersedia pada Fase berikutnya. Fitur akan diporting dari aplikasi ProManage v27 (Google Apps Script)."
-        action={
-          <Button variant="outline" disabled>
-            Coming Soon
-          </Button>
-        }
-      />
-    </div>
-  );
+  redirect('/settings/profile');
 }
