@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   useReactTable,
@@ -11,16 +11,30 @@ import {
   type ColumnDef,
   type SortingState,
 } from '@tanstack/react-table';
-import { ArrowUpDown, ArrowUp, ArrowDown, Plus, Pencil, Trash2 } from 'lucide-react';
+import {
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
+  Plus,
+  Pencil,
+  Trash2,
+  ChevronRight,
+  ChevronDown,
+  ChevronsDownUp,
+  ChevronsUpDown,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { TaskFormDialog } from './TaskFormDialog';
 import { DeleteConfirmDialog } from './DeleteConfirmDialog';
+import { getVisibleTasks, hasChildren } from '@/lib/tasks-hierarchy';
 import type { Task } from '@/lib/supabase/tasks';
 
 interface TaskSheetProps {
   tasks: Task[];
   projectId: string;
 }
+
+const LS_KEY = 'promanage.tasks.collapsed.v1';
 
 function fmtDate(v: string | null) {
   if (!v) return '—';
@@ -44,18 +58,133 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deletingTask, setDeletingTask] = useState<Task | null>(null);
 
-  const handleAdd = () => { setEditingTask(null); setFormOpen(true); };
-  const handleEdit = (task: Task) => { setEditingTask(task); setFormOpen(true); };
-  const handleDelete = (task: Task) => { setDeletingTask(task); setDeleteOpen(true); };
-  const handleSuccess = () => { router.refresh(); };
+  // ── Collapse state ────────────────────────────────────────────
+  const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
+
+  // Load dari localStorage
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) setCollapsedIds(new Set(arr));
+      }
+    } catch (e) {
+      // ignore
+    }
+  }, []);
+
+  // Persist
+  useEffect(() => {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(Array.from(collapsedIds)));
+    } catch (e) {
+      // ignore
+    }
+  }, [collapsedIds]);
+
+  const toggleCollapse = (taskId: string) => {
+    setCollapsedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(taskId)) next.delete(taskId);
+      else next.add(taskId);
+      return next;
+    });
+  };
+
+  const collapseAll = () => {
+    const summaryIds = tasks.filter((t) => t.is_summary).map((t) => t.id);
+    setCollapsedIds(new Set(summaryIds));
+  };
+
+  const expandAll = () => {
+    setCollapsedIds(new Set());
+  };
+
+  // ── Filter tasks berdasarkan collapse state ──────────────────
+  const visibleTasks = useMemo(
+    () => getVisibleTasks(tasks, collapsedIds),
+    [tasks, collapsedIds]
+  );
+
+  // ── Summary IDs untuk display ────────────────────────────────
+  const summaryIds = useMemo(
+    () => new Set(tasks.filter((t) => t.is_summary).map((t) => t.id)),
+    [tasks]
+  );
+
+  const handleAdd = () => {
+    setEditingTask(null);
+    setFormOpen(true);
+  };
+
+  const handleEdit = (task: Task) => {
+    setEditingTask(task);
+    setFormOpen(true);
+  };
+
+  const handleDelete = (task: Task) => {
+    setDeletingTask(task);
+    setDeleteOpen(true);
+  };
+
+  const handleSuccess = () => {
+    router.refresh();
+  };
 
   const columns = useMemo<ColumnDef<Task>[]>(
     () => [
-      { accessorKey: 'task_code', header: 'ID', size: 60,
-        cell: (info) => (<span className="font-mono text-xs font-semibold text-primary">{info.getValue() as string}</span>) },
-      { accessorKey: 'wbs', header: 'WBS', size: 90,
-        cell: (info) => (<span className="font-mono text-xs text-cyan-700">{(info.getValue() as string) || '—'}</span>) },
-      { accessorKey: 'name', header: 'TASK NAME', size: 300,
+      {
+        accessorKey: 'task_code',
+        header: 'ID',
+        size: 80,
+        cell: (info) => {
+          const task = info.row.original;
+          const hasKids = hasChildren(tasks, task);
+          const isCollapsed = collapsedIds.has(task.id);
+
+          return (
+            <div className="flex items-center gap-1">
+              {hasKids ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleCollapse(task.id);
+                  }}
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-gray-500 hover:bg-gray-200"
+                  title={isCollapsed ? 'Expand' : 'Collapse'}
+                >
+                  {isCollapsed ? (
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              ) : (
+                <span className="h-5 w-5 shrink-0"></span>
+              )}
+              <span className="font-mono text-xs font-semibold text-primary">
+                {task.task_code}
+              </span>
+            </div>
+          );
+        },
+      },
+      {
+        accessorKey: 'wbs',
+        header: 'WBS',
+        size: 90,
+        cell: (info) => (
+          <span className="font-mono text-xs text-cyan-700">
+            {(info.getValue() as string) || '—'}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'name',
+        header: 'TASK NAME',
+        size: 300,
         cell: (info) => {
           const task = info.row.original;
           const indent = ((task.outline_level || 1) - 1) * 16;
@@ -63,21 +192,55 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
           const isMS = task.is_milestone;
           const isCrit = task.is_critical && !isSum;
           return (
-            <div className={cn('flex items-center gap-1.5 truncate', isSum && 'font-semibold', isCrit && 'text-red-700')} style={{ paddingLeft: `${indent}px` }} title={task.name}>
+            <div
+              className={cn(
+                'flex items-center gap-1.5 truncate',
+                isSum && 'font-semibold',
+                isCrit && 'text-red-700'
+              )}
+              style={{ paddingLeft: `${indent}px` }}
+              title={task.name}
+            >
               {isSum && <span>📁</span>}
               {isMS && <span>💎</span>}
               <span className="truncate">{task.name}</span>
-              {isCrit && (<span className="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700">KRITIS</span>)}
+              {isCrit && (
+                <span className="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700">
+                  KRITIS
+                </span>
+              )}
             </div>
           );
-        } },
-      { accessorKey: 'duration_days', header: 'DUR', size: 60,
-        cell: (info) => (<span className="text-center block">{Number(info.getValue()) || 0}d</span>) },
-      { accessorKey: 'start_date', header: 'START', size: 100,
-        cell: (info) => (<span className="font-mono text-[11px]">{fmtDate(info.getValue() as string)}</span>) },
-      { accessorKey: 'finish_date', header: 'FINISH', size: 100,
-        cell: (info) => (<span className="font-mono text-[11px]">{fmtDate(info.getValue() as string)}</span>) },
-      { accessorKey: 'progress_pct', header: '%', size: 70,
+        },
+      },
+      {
+        accessorKey: 'duration_days',
+        header: 'DUR',
+        size: 60,
+        cell: (info) => (
+          <span className="text-center block">{Number(info.getValue()) || 0}d</span>
+        ),
+      },
+      {
+        accessorKey: 'start_date',
+        header: 'START',
+        size: 100,
+        cell: (info) => (
+          <span className="font-mono text-[11px]">{fmtDate(info.getValue() as string)}</span>
+        ),
+      },
+      {
+        accessorKey: 'finish_date',
+        header: 'FINISH',
+        size: 100,
+        cell: (info) => (
+          <span className="font-mono text-[11px]">{fmtDate(info.getValue() as string)}</span>
+        ),
+      },
+      {
+        accessorKey: 'progress_pct',
+        header: '%',
+        size: 70,
         cell: (info) => {
           const pct = Math.min(100, Math.max(0, Number(info.getValue()) || 0));
           return (
@@ -88,41 +251,93 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
               <span className="text-[10px] font-mono w-8 text-right">{pct.toFixed(0)}%</span>
             </div>
           );
-        } },
-      { accessorKey: 'priority', header: 'PRI', size: 70,
+        },
+      },
+      {
+        accessorKey: 'priority',
+        header: 'PRI',
+        size: 70,
         cell: (info) => {
           const p = String(info.getValue() || 'medium');
           const colors: Record<string, string> = {
-            urgent: 'bg-red-100 text-red-700', high: 'bg-orange-100 text-orange-700',
-            medium: 'bg-yellow-100 text-yellow-700', low: 'bg-green-100 text-green-700',
+            urgent: 'bg-red-100 text-red-700',
+            high: 'bg-orange-100 text-orange-700',
+            medium: 'bg-yellow-100 text-yellow-700',
+            low: 'bg-green-100 text-green-700',
             none: 'bg-gray-100 text-gray-600',
           };
-          return (<span className={cn('rounded px-1.5 py-0.5 text-[10px] font-semibold capitalize', colors[p] || colors.medium)}>{p}</span>);
-        } },
-      { accessorKey: 'assignee', header: 'ASSIGNEE', size: 120,
-        cell: (info) => { const v = info.getValue() as string; if (!v) return <span className="text-gray-300 text-xs">—</span>; return <span className="text-xs truncate">{v}</span>; } },
-      { accessorKey: 'cost', header: 'COST', size: 130,
-        cell: (info) => (<span className="block text-right font-mono text-[11px]">{fmtCurrency(info.getValue() as number)}</span>) },
-      { id: 'actions', header: 'AKSI', size: 80,
+          return (
+            <span
+              className={cn(
+                'rounded px-1.5 py-0.5 text-[10px] font-semibold capitalize',
+                colors[p] || colors.medium
+              )}
+            >
+              {p}
+            </span>
+          );
+        },
+      },
+      {
+        accessorKey: 'assignee',
+        header: 'ASSIGNEE',
+        size: 120,
+        cell: (info) => {
+          const v = info.getValue() as string;
+          if (!v) return <span className="text-gray-300 text-xs">—</span>;
+          return <span className="text-xs truncate">{v}</span>;
+        },
+      },
+      {
+        accessorKey: 'cost',
+        header: 'COST',
+        size: 130,
+        cell: (info) => (
+          <span className="block text-right font-mono text-[11px]">
+            {fmtCurrency(info.getValue() as number)}
+          </span>
+        ),
+      },
+      {
+        id: 'actions',
+        header: 'AKSI',
+        size: 80,
         cell: (info) => {
           const task = info.row.original;
           return (
             <div className="flex items-center justify-center gap-1">
-              <button type="button" onClick={(e) => { e.stopPropagation(); handleEdit(task); }} className="inline-flex h-6 w-6 items-center justify-center rounded text-blue-600 hover:bg-blue-50" title="Edit">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEdit(task);
+                }}
+                className="inline-flex h-6 w-6 items-center justify-center rounded text-blue-600 hover:bg-blue-50"
+                title="Edit"
+              >
                 <Pencil className="h-3.5 w-3.5" />
               </button>
-              <button type="button" onClick={(e) => { e.stopPropagation(); handleDelete(task); }} className="inline-flex h-6 w-6 items-center justify-center rounded text-red-600 hover:bg-red-50" title="Hapus">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleDelete(task);
+                }}
+                className="inline-flex h-6 w-6 items-center justify-center rounded text-red-600 hover:bg-red-50"
+                title="Hapus"
+              >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
             </div>
           );
-        } },
+        },
+      },
     ],
-    []
+    [tasks, collapsedIds]
   );
 
   const table = useReactTable({
-    data: tasks,
+    data: visibleTasks,
     columns,
     state: { sorting, globalFilter },
     onSortingChange: setSorting,
@@ -132,19 +347,64 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
     getFilteredRowModel: getFilteredRowModel(),
   });
 
+  const totalSummaries = summaryIds.size;
+  const collapsedCount = collapsedIds.size;
+  const hiddenCount = tasks.length - visibleTasks.length;
+
   return (
     <div className="space-y-4">
+      {/* Toolbar */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <input type="text" value={globalFilter} onChange={(e) => setGlobalFilter(e.target.value)} placeholder="🔍 Cari ID, WBS, atau nama task..." className="flex-1 max-w-md px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30" />
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">{table.getFilteredRowModel().rows.length} / {tasks.length}</span>
-          <button type="button" onClick={handleAdd} className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+        <input
+          type="text"
+          value={globalFilter}
+          onChange={(e) => setGlobalFilter(e.target.value)}
+          placeholder="🔍 Cari ID, WBS, atau nama task..."
+          className="flex-1 max-w-md px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30"
+        />
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-xs text-muted-foreground">
+            {visibleTasks.length} / {tasks.length} task
+            {hiddenCount > 0 && ` (${hiddenCount} tersembunyi)`}
+          </span>
+
+          {/* Collapse/Expand buttons */}
+          <div className="flex items-center rounded-md border">
+            <button
+              type="button"
+              onClick={collapseAll}
+              disabled={collapsedCount === totalSummaries && totalSummaries > 0}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-l-md hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Collapse semua summary"
+            >
+              <ChevronsDownUp className="h-3.5 w-3.5" />
+              Collapse
+            </button>
+            <div className="w-px h-5 bg-border" />
+            <button
+              type="button"
+              onClick={expandAll}
+              disabled={collapsedCount === 0}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-r-md hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Expand semua"
+            >
+              <ChevronsUpDown className="h-3.5 w-3.5" />
+              Expand
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleAdd}
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          >
             <Plus className="h-4 w-4" />
             Tambah Task
           </button>
         </div>
       </div>
 
+      {/* Table */}
       <div className="border rounded-lg overflow-hidden bg-white">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-[12px]">
@@ -153,12 +413,36 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
                 <tr key={hg.id}>
                   {hg.headers.map((header) => {
                     const sorted = header.column.getIsSorted();
-                    const canSort = header.column.getCanSort() && header.id !== 'actions';
+                    const canSort =
+                      header.column.getCanSort() && header.id !== 'actions';
                     return (
-                      <th key={header.id} style={{ width: header.getSize() }} className={cn('px-2 py-2.5 text-left font-semibold text-[10px] uppercase tracking-wider text-muted-foreground', canSort && 'cursor-pointer select-none hover:bg-gray-100')} onClick={canSort ? header.column.getToggleSortingHandler() : undefined}>
+                      <th
+                        key={header.id}
+                        style={{ width: header.getSize() }}
+                        className={cn(
+                          'px-2 py-2.5 text-left font-semibold text-[10px] uppercase tracking-wider text-muted-foreground',
+                          canSort && 'cursor-pointer select-none hover:bg-gray-100'
+                        )}
+                        onClick={
+                          canSort ? header.column.getToggleSortingHandler() : undefined
+                        }
+                      >
                         <div className="flex items-center gap-1">
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          {canSort && (<span className="text-gray-400">{sorted === 'asc' ? <ArrowUp className="h-3 w-3" /> : sorted === 'desc' ? <ArrowDown className="h-3 w-3" /> : <ArrowUpDown className="h-3 w-3 opacity-40" />}</span>)}
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                          {canSort && (
+                            <span className="text-gray-400">
+                              {sorted === 'asc' ? (
+                                <ArrowUp className="h-3 w-3" />
+                              ) : sorted === 'desc' ? (
+                                <ArrowDown className="h-3 w-3" />
+                              ) : (
+                                <ArrowUpDown className="h-3 w-3 opacity-40" />
+                              )}
+                            </span>
+                          )}
                         </div>
                       </th>
                     );
@@ -171,10 +455,23 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
                 const task = row.original;
                 const isSum = task.is_summary;
                 const isCrit = task.is_critical && !isSum;
+                const isCollapsed = collapsedIds.has(task.id);
+
                 return (
-                  <tr key={row.id} className={cn('border-b transition-colors hover:bg-blue-50', idx % 2 === 1 && 'bg-gray-50/50', isSum && 'bg-blue-50/60', isCrit && 'bg-red-50/40')}>
+                  <tr
+                    key={row.id}
+                    className={cn(
+                      'border-b transition-colors hover:bg-blue-50',
+                      idx % 2 === 1 && 'bg-gray-50/50',
+                      isSum && 'bg-blue-50/60',
+                      isCrit && 'bg-red-50/40',
+                      isCollapsed && isSum && 'border-b-2 border-blue-200'
+                    )}
+                  >
                     {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-2 py-1.5 align-middle">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                      <td key={cell.id} className="px-2 py-1.5 align-middle">
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
                     ))}
                   </tr>
                 );
@@ -182,11 +479,45 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
             </tbody>
           </table>
         </div>
-        {table.getRowModel().rows.length === 0 && (<div className="py-12 text-center text-sm text-muted-foreground">Tidak ada task yang cocok.</div>)}
+
+        {table.getRowModel().rows.length === 0 && (
+          <div className="py-12 text-center text-sm text-muted-foreground">
+            Tidak ada task yang cocok.
+          </div>
+        )}
       </div>
 
-      <TaskFormDialog open={formOpen} onOpenChange={setFormOpen} projectId={projectId} task={editingTask} onSuccess={handleSuccess} />
-      <DeleteConfirmDialog open={deleteOpen} onOpenChange={setDeleteOpen} task={deletingTask} onSuccess={handleSuccess} />
+      {/* Info bar */}
+      {collapsedCount > 0 && (
+        <div className="text-xs text-muted-foreground flex items-center gap-2">
+          <span>
+            🔽 {collapsedCount} section collapsed · {hiddenCount} task tersembunyi
+          </span>
+          <button
+            type="button"
+            onClick={expandAll}
+            className="text-primary hover:underline"
+          >
+            Tampilkan semua
+          </button>
+        </div>
+      )}
+
+      {/* Dialogs */}
+      <TaskFormDialog
+        open={formOpen}
+        onOpenChange={setFormOpen}
+        projectId={projectId}
+        task={editingTask}
+        onSuccess={handleSuccess}
+      />
+
+      <DeleteConfirmDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        task={deletingTask}
+        onSuccess={handleSuccess}
+      />
     </div>
   );
 }
