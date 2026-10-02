@@ -2,11 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { type NextRequest, NextResponse } from 'next/server';
 import type { Database } from '@/lib/supabase/types';
 
-// Public routes (no auth required)
-const PUBLIC_ROUTES = ['/', '/login', '/auth', '/api/health'];
-
-// Auth routes (redirect ke dashboard kalau sudah login)
-const AUTH_ROUTES = ['/login'];
+const PUBLIC_ROUTES = ['/', '/login', '/auth', '/api/health', '/onboarding'];
 
 function isPublicRoute(pathname: string): boolean {
   return PUBLIC_ROUTES.some(
@@ -14,13 +10,7 @@ function isPublicRoute(pathname: string): boolean {
   );
 }
 
-function isAuthRoute(pathname: string): boolean {
-  return AUTH_ROUTES.some(
-    (route) => pathname === route || pathname.startsWith(route + '/')
-  );
-}
-
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(
@@ -48,10 +38,9 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Redirect logged-in user away from /login
-  if (user && isAuthRoute(pathname)) {
+  if (user && pathname === '/login') {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard';
-    url.search = '';
     return NextResponse.redirect(url);
   }
 
