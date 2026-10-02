@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { addAHSPComponent, removeAHSPComponent } from '@/app/actions/ahsp';
+import { addAHSPComponent, removeAHSPComponent, updateAHSPComponent } from '@/app/actions/ahsp';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Loader2, Plus, Trash2 } from 'lucide-react';
+import { Loader2, Plus, Trash2, Pencil, Check, X, Lock } from 'lucide-react';
 import type { AHSPComponentWithHSD } from '@/lib/ahsp/types';
 
 interface HSDOption {
@@ -22,6 +22,7 @@ interface AHSPComponentsManagerProps {
   components: AHSPComponentWithHSD[];
   hsdList: HSDOption[];
   overheadPct: number;
+  isNormative?: boolean;
   onUpdate?: () => void;
 }
 
@@ -30,18 +31,24 @@ export function AHSPComponentsManager({
   components,
   hsdList,
   overheadPct,
+  isNormative = false,
   onUpdate,
 }: AHSPComponentsManagerProps) {
   const [isPending, startTransition] = useTransition();
   const [selectedHsd, setSelectedHsd] = useState('');
   const [coefficient, setCoefficient] = useState('');
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editValue, setEditValue] = useState('');
 
   const handleAdd = () => {
+    if (isNormative) {
+      toast.error('AHSP Normatif tidak boleh diubah');
+      return;
+    }
     if (!selectedHsd || !coefficient) {
       toast.error('Pilih HSD dan masukkan koefisien');
       return;
     }
-
     startTransition(async () => {
       const result = await addAHSPComponent(ahspId, selectedHsd, Number(coefficient));
       if (result.ok) {
@@ -56,6 +63,10 @@ export function AHSPComponentsManager({
   };
 
   const handleRemove = (componentId: string) => {
+    if (isNormative) {
+      toast.error('AHSP Normatif tidak boleh diubah');
+      return;
+    }
     if (!confirm('Hapus komponen ini?')) return;
     startTransition(async () => {
       const result = await removeAHSPComponent(componentId);
@@ -68,10 +79,40 @@ export function AHSPComponentsManager({
     });
   };
 
-  // Group components by type
-  const grouped: Record<string, AHSPComponentWithHSD[]> = {
-    Bahan: [], Upah: [], Alat: [],
+  const beginEdit = (c: AHSPComponentWithHSD) => {
+    if (isNormative) {
+      toast.error('AHSP Normatif tidak boleh diubah');
+      return;
+    }
+    setEditingId(c.id);
+    setEditValue(String(c.coefficient));
   };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditValue('');
+  };
+
+  const commitEdit = (componentId: string) => {
+    const newCoef = Number(editValue);
+    if (!isFinite(newCoef) || newCoef <= 0) {
+      toast.error('Koefisien harus angka > 0');
+      return;
+    }
+    startTransition(async () => {
+      const result = await updateAHSPComponent(componentId, newCoef);
+      if (result.ok) {
+        toast.success('Koefisien diupdate');
+        setEditingId(null);
+        setEditValue('');
+        onUpdate?.();
+      } else {
+        toast.error(result.error || 'Gagal update koefisien');
+      }
+    });
+  };
+
+  const grouped: Record<string, AHSPComponentWithHSD[]> = { Bahan: [], Upah: [], Alat: [] };
   components.forEach(c => {
     const type = c.component_type || 'Bahan';
     if (!grouped[type]) grouped[type] = [];
@@ -83,49 +124,61 @@ export function AHSPComponentsManager({
 
   return (
     <div className="space-y-4">
-      {/* Add Form */}
-      <div className="flex gap-2 items-end bg-gray-50 p-3 rounded-md border">
-        <div className="flex-1">
-          <label className="block text-xs font-medium mb-1">HSD</label>
-          <select
-            value={selectedHsd}
-            onChange={e => setSelectedHsd(e.target.value)}
-            className="w-full flex h-8 rounded-md border border-input bg-white px-2 text-xs"
-          >
-            <option value="">— Pilih HSD —</option>
-            {['Bahan', 'Upah', 'Alat'].map(cat => (
-              <optgroup key={cat} label={cat}>
-                {hsdList.filter(h => h.category === cat).map(h => (
-                  <option key={h.id} value={h.id}>
-                    [{h.code}] {h.name} ({h.unit}) — {formatCurrency(h.base_price)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
+      {/* Notifikasi Normatif */}
+      {isNormative && (
+        <div className="flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <Lock className="h-3.5 w-3.5 shrink-0" />
+          <span>
+            AHSP ini bersifat <strong>Normatif</strong> (SE 47/2026) — koefisien tidak boleh diubah. Duplikat dulu
+            sebagai AHSP baru kalau perlu modifikasi.
+          </span>
         </div>
-        <div className="w-32">
-          <label className="block text-xs font-medium mb-1">Koefisien</label>
-          <input
-            type="number"
-            step="0.000001"
-            value={coefficient}
-            onChange={e => setCoefficient(e.target.value)}
-            placeholder="0.5"
-            className="w-full flex h-8 rounded-md border border-input bg-white px-2 text-xs"
-          />
-        </div>
-        <Button type="button" size="sm" onClick={handleAdd} disabled={isPending}>
-          {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
-        </Button>
-      </div>
+      )}
 
-      {/* Component List Grouped */}
+      {/* Add Form */}
+      {!isNormative && (
+        <div className="flex gap-2 items-end bg-gray-50 p-3 rounded-md border">
+          <div className="flex-1">
+            <label className="block text-xs font-medium mb-1">HSD</label>
+            <select
+              value={selectedHsd}
+              onChange={e => setSelectedHsd(e.target.value)}
+              className="w-full flex h-8 rounded-md border border-input bg-white px-2 text-xs"
+            >
+              <option value="">— Pilih HSD —</option>
+              {['Bahan', 'Upah', 'Alat'].map(cat => (
+                <optgroup key={cat} label={cat}>
+                  {hsdList.filter(h => h.category === cat).map(h => (
+                    <option key={h.id} value={h.id}>
+                      [{h.code}] {h.name} ({h.unit}) — {formatCurrency(h.base_price)}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+          <div className="w-32">
+            <label className="block text-xs font-medium mb-1">Koefisien</label>
+            <input
+              type="number"
+              step="0.000001"
+              value={coefficient}
+              onChange={e => setCoefficient(e.target.value)}
+              placeholder="0.5"
+              className="w-full flex h-8 rounded-md border border-input bg-white px-2 text-xs"
+            />
+          </div>
+          <Button type="button" size="sm" onClick={handleAdd} disabled={isPending}>
+            {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
+          </Button>
+        </div>
+      )}
+
+      {/* Component List */}
       {(['Bahan', 'Upah', 'Alat'] as const).map(type => {
         const items = grouped[type] || [];
         if (items.length === 0) return null;
         const subtotalBase = items.reduce((s, c) => s + c.coefficient * Number(c.hsd.base_price || 0), 0);
-        const subtotalActual = items.reduce((s, c) => s + c.coefficient * Number(c.hsd.actual_price || 0), 0);
 
         return (
           <div key={type} className="border rounded-md overflow-hidden">
@@ -135,28 +188,80 @@ export function AHSPComponentsManager({
             </div>
             <table className="w-full text-xs">
               <tbody>
-                {items.map(c => (
-                  <tr key={c.id} className="border-t hover:bg-gray-50">
-                    <td className="px-3 py-1.5 font-mono text-[10px] text-gray-500 w-16">{c.hsd.code}</td>
-                    <td className="px-3 py-1.5">{c.hsd.name}</td>
-                    <td className="px-3 py-1.5 text-center w-16">{c.hsd.unit}</td>
-                    <td className="px-3 py-1.5 text-right font-mono w-20">{Number(c.coefficient).toFixed(4)}</td>
-                    <td className="px-3 py-1.5 text-right font-mono w-32">{formatCurrency(Number(c.hsd.base_price))}</td>
-                    <td className="px-3 py-1.5 text-right font-mono w-32 text-blue-600 font-semibold">
-                      {formatCurrency(c.coefficient * Number(c.hsd.base_price))}
-                    </td>
-                    <td className="px-3 py-1.5 text-center w-10">
-                      <button
-                        type="button"
-                        onClick={() => handleRemove(c.id)}
-                        className="text-red-500 hover:text-red-700"
-                        title="Hapus"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {items.map(c => {
+                  const isEditing = editingId === c.id;
+                  return (
+                    <tr key={c.id} className="border-t hover:bg-gray-50">
+                      <td className="px-3 py-1.5 font-mono text-[10px] text-gray-500 w-16">{c.hsd.code}</td>
+                      <td className="px-3 py-1.5">{c.hsd.name}</td>
+                      <td className="px-3 py-1.5 text-center w-16">{c.hsd.unit}</td>
+                      <td className="px-3 py-1.5 text-right font-mono w-24">
+                        {isEditing ? (
+                          <input
+                            type="number"
+                            step="0.000001"
+                            value={editValue}
+                            onChange={e => setEditValue(e.target.value)}
+                            className="w-full h-6 rounded border border-input bg-white px-1 text-right text-xs"
+                            autoFocus
+                          />
+                        ) : (
+                          Number(c.coefficient).toFixed(4)
+                        )}
+                      </td>
+                      <td className="px-3 py-1.5 text-right font-mono w-32">{formatCurrency(Number(c.hsd.base_price))}</td>
+                      <td className="px-3 py-1.5 text-right font-mono w-32 text-blue-600 font-semibold">
+                        {formatCurrency(c.coefficient * Number(c.hsd.base_price))}
+                      </td>
+                      <td className="px-3 py-1.5 text-center w-20">
+                        {isEditing ? (
+                          <div className="flex gap-1 justify-center">
+                            <button
+                              type="button"
+                              onClick={() => commitEdit(c.id)}
+                              disabled={isPending}
+                              className="text-green-600 hover:text-green-800"
+                              title="Simpan"
+                            >
+                              {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={cancelEdit}
+                              className="text-gray-500 hover:text-gray-700"
+                              title="Batal"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="flex gap-1 justify-center">
+                            {!isNormative && (
+                              <button
+                                type="button"
+                                onClick={() => beginEdit(c)}
+                                className="text-blue-500 hover:text-blue-700"
+                                title="Edit koefisien"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                            {!isNormative && (
+                              <button
+                                type="button"
+                                onClick={() => handleRemove(c.id)}
+                                className="text-red-500 hover:text-red-700"
+                                title="Hapus"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -165,7 +270,7 @@ export function AHSPComponentsManager({
 
       {components.length === 0 && (
         <div className="text-center text-gray-500 text-xs py-4 border border-dashed rounded">
-          Belum ada komponen. Tambahkan HSD di atas.
+          Belum ada komponen.{!isNormative && ' Tambahkan HSD di atas.'}
         </div>
       )}
     </div>
