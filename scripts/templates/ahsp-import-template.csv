@@ -1,6 +1,22 @@
 ahsp_code,description,unit,sda_category,overhead_pct,smkk_pct,component_type,hsd_code,coefficient
-A.2.02.1,Galian Tanah Biasa,m3,Irigasi,10,2,Upah,U01,0.75
-A.2.02.1,Galian Tanah Biasa,m3,Irigasi,10,2,Alat,A01,0.05
-A.2.02.2,Urugan Tanah,m3,Irigasi,10,2,Upah,U01,0.5
-A.2.02.2,Urugan Tanah,m3,Irigasi,10,2,Alat,A01,0.02
-A.2.02.2,Urugan Tanah,m3,Irigasi,10,2,Bahan,B01,1.2
+A.1.01.a.1,"1 m2 Pembersihan dan pengupasan permukaan tanah (striping) s.d. tanaman Ø 2 cm",m2,SDA-01,15,0,Upah,L.01,0.050
+A.1.01.a.1,"1 m2 Pembersihan dan pengupasan permukaan tanah (striping) s.d. tanaman Ø 2 cm",m2,SDA-01,15,0,Upah,L.04,0.005
+A.1.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, manual",m3,SDA-01,15,0,Upah,L.01,3.378
+A.1.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, manual",m3,SDA-01,15,0,Upah,L.04,0.3378
+A.1.01.b1.2,"Penggalian 1 m3 batu sedalam > 1 m s.d. 2 m, manual",m3,SDA-01,15,0,Upah,L.01,3.750
+A.1.01.b1.2,"Penggalian 1 m3 batu sedalam > 1 m s.d. 2 m, manual",m3,SDA-01,15,0,Upah,L.04,0.375
+A.2.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, Semi-Mekanis",m3,SDA-01,15,0,Upah,L.01,0.5310
+A.2.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, Semi-Mekanis",m3,SDA-01,15,0,Upah,L.04,0.0531
+A.2.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, Semi-Mekanis",m3,SDA-01,15,0,Alat,E.19.c,0.1062
+A.1.01.c1.1,"1 m3 Pencampuran Tanah dan Semen PC",m3,SDA-01,15,0,Upah,L.01,0.360
+A.1.01.c1.1,"1 m3 Pencampuran Tanah dan Semen PC",m3,SDA-01,15,0,Upah,L.02,0.120
+A.1.01.c1.1,"1 m3 Pencampuran Tanah dan Semen PC",m3,SDA-01,15,0,Upah,L.04,0.036
+A.1.01.c1.1,"1 m3 Pencampuran Tanah dan Semen PC",m3,SDA-01,15,0,Bahan,M.08.b.3,1.400
+A.1.01.c1.1,"1 m3 Pencampuran Tanah dan Semen PC",m3,SDA-01,15,0,Bahan,M.23,55.000
+A.1.01.b2.1,"Pembabadan rumput 1 m2 (umum)",m2,SDA-01,15,0,Upah,L.01,0.0125
+A.1.01.b2.1,"Pembabadan rumput 1 m2 (umum)",m2,SDA-01,15,0,Upah,L.04,0.00125
+A.1.02.3c,"1 m2 Pekerjaan Acian",m2,SDA-01,15,0,Upah,L.01,0.100
+A.1.02.3c,"1 m2 Pekerjaan Acian",m2,SDA-01,15,0,Upah,L.02,0.100
+A.1.02.3c,"1 m2 Pekerjaan Acian",m2,SDA-01,15,0,Upah,L.03,0.010
+A.1.02.3c,"1 m2 Pekerjaan Acian",m2,SDA-01,15,0,Upah,L.04,0.010
+A.1.02.3c,"1 m2 Pekerjaan Acian",m2,SDA-01,15,0,Bahan,M.23,3.250
