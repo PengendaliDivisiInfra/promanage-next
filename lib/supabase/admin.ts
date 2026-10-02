@@ -4,9 +4,13 @@ export function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  // Validasi eksplisit: Jika kunci tidak ada, berikan error yang jelas
+  // LOG UNTUK DEBUGGING DI CLOUDFLARE
+  console.log("=== ADMIN CLIENT CHECK ===");
+  console.log("URL:", url ? "OK" : "MISSING");
+  console.log("Service Role Key:", key ? `OK (length: ${key.length})` : "MISSING");
+
   if (!url || !key) {
-    throw new Error('Supabase Admin Client: Missing URL or Service Role Key. Pastikan variabel environment sudah di-set di Cloudflare.');
+    throw new Error(`Supabase Admin Client: Missing variables. URL: ${!!url}, Key: ${!!key}`);
   }
 
   return createClient(url, key, {
