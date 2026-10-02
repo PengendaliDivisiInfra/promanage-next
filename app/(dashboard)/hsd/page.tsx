@@ -1,8 +1,11 @@
 import { getHSDList } from '@/app/actions/hsd';
 import { PageHeader } from '@/components/shared/page-header';
 import { HSDFormDialog } from '@/components/hsd/HSDFormDialog';
+import { HSDAlatDetailDialog } from '@/components/hsd/HSDAlatDetailDialog';
 import { EmptyState } from '@/components/shared/empty-state';
 import { FileSpreadsheet } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
 
 export default async function HSDPage() {
   const hsdList = await getHSDList();
@@ -36,6 +39,7 @@ export default async function HSDPage() {
                 <th className="px-4 py-3 font-medium">Satuan</th>
                 <th className="px-4 py-3 font-medium text-right">Harga Dasar</th>
                 <th className="px-4 py-3 font-medium text-right">Harga Aktual</th>
+                <th className="px-4 py-3 font-medium text-center">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -58,6 +62,14 @@ export default async function HSDPage() {
                   </td>
                   <td className="px-4 py-3 text-right font-mono text-gray-500">
                     {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(item.actual_price)}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    {item.category === 'Alat' && (
+                      <HSDAlatDetailDialog
+                        hsdId={item.id}
+                        hsdName={`${item.code} — ${item.name}`}
+                      />
+                    )}
                   </td>
                 </tr>
               ))}

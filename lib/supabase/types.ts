@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      ahsp_components: {
+        Row: {
+          ahsp_id: string
+          coefficient: number
+          component_type: string
+          created_at: string | null
+          hsd_id: string
+          id: string
+        }
+        Insert: {
+          ahsp_id: string
+          coefficient?: number
+          component_type: string
+          created_at?: string | null
+          hsd_id: string
+          id?: string
+        }
+        Update: {
+          ahsp_id?: string
+          coefficient?: number
+          component_type?: string
+          created_at?: string | null
+          hsd_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ahsp_components_ahsp_id_fkey"
+            columns: ["ahsp_id"]
+            isOneToOne: false
+            referencedRelation: "master_ahsp"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ahsp_components_hsd_id_fkey"
+            columns: ["hsd_id"]
+            isOneToOne: false
+            referencedRelation: "master_hsd"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       assignments: {
         Row: {
           effort_driven: boolean | null
@@ -115,126 +157,67 @@ export type Database = {
       }
       calculator_rows: {
         Row: {
-          actual_alat: number | null
-          actual_bahan: number | null
-          actual_total: number | null
-          actual_upah: number | null
-          biaya_umum_pct: number | null
-          calc_code: string
-          cost_status: string | null
+          ahsp_code: string | null
+          ahsp_id: string | null
           created_at: string | null
-          daily_target: number | null
-          deviation: number | null
-          deviation_pct: number | null
-          duration_days: number | null
-          finish_date: string | null
-          hsp_alat: number | null
-          hsp_bahan: number | null
-          hsp_final: number | null
-          hsp_total: number | null
-          hsp_upah: number | null
+          description: string
+          hsp: number | null
           id: string
-          is_imported: boolean | null
-          item_name: string
-          kode_ahsp: string | null
-          overhead_total: number | null
-          owner_rate: number | null
-          physical_progress_pct: number | null
-          predecessor: string | null
-          project_id: string
-          rab_ahsp: number | null
-          rab_final: number | null
-          start_date: string | null
-          subcon_rate: number | null
-          subcon_type: string | null
-          task_id: string | null
-          unit: string | null
+          org_id: string
+          overhead_amount: number | null
+          project_id: string | null
+          total_hsp: number | null
+          total_price: number
+          unit: string
+          unit_price: number
           updated_at: string | null
-          volume: number | null
-          volume_sda: number | null
+          volume: number
           wbs: string | null
         }
         Insert: {
-          actual_alat?: number | null
-          actual_bahan?: number | null
-          actual_total?: number | null
-          actual_upah?: number | null
-          biaya_umum_pct?: number | null
-          calc_code: string
-          cost_status?: string | null
+          ahsp_code?: string | null
+          ahsp_id?: string | null
           created_at?: string | null
-          daily_target?: number | null
-          deviation?: number | null
-          deviation_pct?: number | null
-          duration_days?: number | null
-          finish_date?: string | null
-          hsp_alat?: number | null
-          hsp_bahan?: number | null
-          hsp_final?: number | null
-          hsp_total?: number | null
-          hsp_upah?: number | null
+          description: string
+          hsp?: number | null
           id?: string
-          is_imported?: boolean | null
-          item_name: string
-          kode_ahsp?: string | null
-          overhead_total?: number | null
-          owner_rate?: number | null
-          physical_progress_pct?: number | null
-          predecessor?: string | null
-          project_id: string
-          rab_ahsp?: number | null
-          rab_final?: number | null
-          start_date?: string | null
-          subcon_rate?: number | null
-          subcon_type?: string | null
-          task_id?: string | null
-          unit?: string | null
+          org_id: string
+          overhead_amount?: number | null
+          project_id?: string | null
+          total_hsp?: number | null
+          total_price?: number
+          unit: string
+          unit_price?: number
           updated_at?: string | null
-          volume?: number | null
-          volume_sda?: number | null
+          volume?: number
           wbs?: string | null
         }
         Update: {
-          actual_alat?: number | null
-          actual_bahan?: number | null
-          actual_total?: number | null
-          actual_upah?: number | null
-          biaya_umum_pct?: number | null
-          calc_code?: string
-          cost_status?: string | null
+          ahsp_code?: string | null
+          ahsp_id?: string | null
           created_at?: string | null
-          daily_target?: number | null
-          deviation?: number | null
-          deviation_pct?: number | null
-          duration_days?: number | null
-          finish_date?: string | null
-          hsp_alat?: number | null
-          hsp_bahan?: number | null
-          hsp_final?: number | null
-          hsp_total?: number | null
-          hsp_upah?: number | null
+          description?: string
+          hsp?: number | null
           id?: string
-          is_imported?: boolean | null
-          item_name?: string
-          kode_ahsp?: string | null
-          overhead_total?: number | null
-          owner_rate?: number | null
-          physical_progress_pct?: number | null
-          predecessor?: string | null
-          project_id?: string
-          rab_ahsp?: number | null
-          rab_final?: number | null
-          start_date?: string | null
-          subcon_rate?: number | null
-          subcon_type?: string | null
-          task_id?: string | null
-          unit?: string | null
+          org_id?: string
+          overhead_amount?: number | null
+          project_id?: string | null
+          total_hsp?: number | null
+          total_price?: number
+          unit?: string
+          unit_price?: number
           updated_at?: string | null
-          volume?: number | null
-          volume_sda?: number | null
+          volume?: number
           wbs?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "calculator_rows_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "calculator_rows_project_id_fkey"
             columns: ["project_id"]
@@ -242,88 +225,66 @@ export type Database = {
             referencedRelation: "projects"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "calculator_rows_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: false
-            referencedRelation: "tasks"
-            referencedColumns: ["id"]
-          },
         ]
       }
       hsd_alat_detail: {
         Row: {
-          asuransi_pct: number | null
-          biaya_bbm: number | null
-          biaya_maintenance: number | null
-          biaya_oli: number | null
-          biaya_operasi: number | null
-          biaya_pasti: number | null
-          component: string
-          faktor_angsuran: number | null
-          faktor_efisiensi: number | null
-          harga_pokok: number | null
-          hsd_akhir: number | null
+          created_at: string | null
+          depreciation: number | null
+          efficiency_factor: number | null
+          fuel: number | null
+          helper_wage: number | null
+          hours_per_year: number | null
+          hsd_id: string
           id: string
-          jam_per_tahun: number | null
-          nilai_sisa_pct: number | null
-          pajak_pct: number | null
-          project_id: string
-          umur_ekonomis: number | null
-          upah_operator: number | null
-          upah_pembantu: number | null
+          insurance: number | null
+          maintenance: number | null
+          notes: string | null
+          oil: number | null
+          operator_wage: number | null
+          tax: number | null
           updated_at: string | null
         }
         Insert: {
-          asuransi_pct?: number | null
-          biaya_bbm?: number | null
-          biaya_maintenance?: number | null
-          biaya_oli?: number | null
-          biaya_operasi?: number | null
-          biaya_pasti?: number | null
-          component: string
-          faktor_angsuran?: number | null
-          faktor_efisiensi?: number | null
-          harga_pokok?: number | null
-          hsd_akhir?: number | null
+          created_at?: string | null
+          depreciation?: number | null
+          efficiency_factor?: number | null
+          fuel?: number | null
+          helper_wage?: number | null
+          hours_per_year?: number | null
+          hsd_id: string
           id?: string
-          jam_per_tahun?: number | null
-          nilai_sisa_pct?: number | null
-          pajak_pct?: number | null
-          project_id: string
-          umur_ekonomis?: number | null
-          upah_operator?: number | null
-          upah_pembantu?: number | null
+          insurance?: number | null
+          maintenance?: number | null
+          notes?: string | null
+          oil?: number | null
+          operator_wage?: number | null
+          tax?: number | null
           updated_at?: string | null
         }
         Update: {
-          asuransi_pct?: number | null
-          biaya_bbm?: number | null
-          biaya_maintenance?: number | null
-          biaya_oli?: number | null
-          biaya_operasi?: number | null
-          biaya_pasti?: number | null
-          component?: string
-          faktor_angsuran?: number | null
-          faktor_efisiensi?: number | null
-          harga_pokok?: number | null
-          hsd_akhir?: number | null
+          created_at?: string | null
+          depreciation?: number | null
+          efficiency_factor?: number | null
+          fuel?: number | null
+          helper_wage?: number | null
+          hours_per_year?: number | null
+          hsd_id?: string
           id?: string
-          jam_per_tahun?: number | null
-          nilai_sisa_pct?: number | null
-          pajak_pct?: number | null
-          project_id?: string
-          umur_ekonomis?: number | null
-          upah_operator?: number | null
-          upah_pembantu?: number | null
+          insurance?: number | null
+          maintenance?: number | null
+          notes?: string | null
+          oil?: number | null
+          operator_wage?: number | null
+          tax?: number | null
           updated_at?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "hsd_alat_detail_project_id_fkey"
-            columns: ["project_id"]
-            isOneToOne: false
-            referencedRelation: "projects"
+            foreignKeyName: "hsd_alat_detail_hsd_id_fkey"
+            columns: ["hsd_id"]
+            isOneToOne: true
+            referencedRelation: "master_hsd"
             referencedColumns: ["id"]
           },
         ]
@@ -419,116 +380,86 @@ export type Database = {
       }
       master_ahsp: {
         Row: {
-          category: string
-          coefficient: number | null
-          component: string
+          ahsp_code: string
           created_at: string | null
-          faktor_efisiensi: number | null
+          description: string
           id: string
-          kode_ahsp: string | null
-          project_id: string | null
-          unit: string | null
-          unit_price: number | null
-          wbs: string
+          notes: string | null
+          org_id: string
+          overhead_pct: number | null
+          sda_category: string | null
+          unit: string
+          updated_at: string | null
         }
         Insert: {
-          category: string
-          coefficient?: number | null
-          component: string
+          ahsp_code: string
           created_at?: string | null
-          faktor_efisiensi?: number | null
+          description: string
           id?: string
-          kode_ahsp?: string | null
-          project_id?: string | null
-          unit?: string | null
-          unit_price?: number | null
-          wbs: string
+          notes?: string | null
+          org_id: string
+          overhead_pct?: number | null
+          sda_category?: string | null
+          unit: string
+          updated_at?: string | null
         }
         Update: {
-          category?: string
-          coefficient?: number | null
-          component?: string
+          ahsp_code?: string
           created_at?: string | null
-          faktor_efisiensi?: number | null
+          description?: string
           id?: string
-          kode_ahsp?: string | null
-          project_id?: string | null
-          unit?: string | null
-          unit_price?: number | null
-          wbs?: string
+          notes?: string | null
+          org_id?: string
+          overhead_pct?: number | null
+          sda_category?: string | null
+          unit?: string
+          updated_at?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "master_ahsp_project_id_fkey"
-            columns: ["project_id"]
-            isOneToOne: false
-            referencedRelation: "projects"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       master_hsd: {
         Row: {
+          actual_price: number
+          base_price: number
           category: string
-          component: string
-          deviation: number | null
-          deviation_pct: number | null
-          harga_ahsp: number | null
-          harga_aktual: number | null
-          hsd_code: string
+          code: string
+          created_at: string | null
           id: string
-          project_id: string
-          status: string | null
-          unit: string | null
+          name: string
+          org_id: string
+          unit: string
           updated_at: string | null
-          updated_by: string | null
-          usage_count: number | null
         }
         Insert: {
+          actual_price?: number
+          base_price?: number
           category: string
-          component: string
-          deviation?: number | null
-          deviation_pct?: number | null
-          harga_ahsp?: number | null
-          harga_aktual?: number | null
-          hsd_code: string
+          code: string
+          created_at?: string | null
           id?: string
-          project_id: string
-          status?: string | null
-          unit?: string | null
+          name: string
+          org_id: string
+          unit: string
           updated_at?: string | null
-          updated_by?: string | null
-          usage_count?: number | null
         }
         Update: {
+          actual_price?: number
+          base_price?: number
           category?: string
-          component?: string
-          deviation?: number | null
-          deviation_pct?: number | null
-          harga_ahsp?: number | null
-          harga_aktual?: number | null
-          hsd_code?: string
+          code?: string
+          created_at?: string | null
           id?: string
-          project_id?: string
-          status?: string | null
-          unit?: string | null
+          name?: string
+          org_id?: string
+          unit?: string
           updated_at?: string | null
-          updated_by?: string | null
-          usage_count?: number | null
         }
         Relationships: [
           {
-            foreignKeyName: "master_hsd_project_id_fkey"
-            columns: ["project_id"]
+            foreignKeyName: "master_hsd_org_id_fkey"
+            columns: ["org_id"]
             isOneToOne: false
-            referencedRelation: "projects"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "master_hsd_updated_by_fkey"
-            columns: ["updated_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
