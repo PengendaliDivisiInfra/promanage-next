@@ -24,7 +24,7 @@ export default async function TasksPage() {
         icon={ListTodo}
       />
 
-      <TaskSheet tasks={tasks} />
+      <TaskSheet tasks={tasks} projectId={project.id} />
     </div>
   );
 }
