@@ -30,9 +30,9 @@ export async function getDashboardMetrics() {
       criticalTasks,
       totalCost,
     };
-  } catch (error) {
-    console.error("Gagal mengambil metrik dashboard:", error);
-    // Mengembalikan angka 0 agar halaman tidak crash (React error #441)
+  } catch (error: any) {
+    // Tampilkan pesan error asli agar bisa dibaca di Cloudflare Logs
+    console.error("Gagal mengambil metrik dashboard:", error.message || error);
     return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
   }
 }
