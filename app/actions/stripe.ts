@@ -4,9 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import Stripe from 'stripe';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2025-01-27.acacia',
-});
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function createCheckoutSession() {
   try {
@@ -50,10 +48,9 @@ export async function createCheckoutSession() {
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       mode: 'subscription',
-      payment_method_types: ['card'],
       line_items: [
         {
-          price: 'price_1UM9VCEqkc2NNDaTp0G7VSoj', // GANTI DENGAN PRICE ID DARI STRIPE (IDR)
+          price: 'price_1...', // GANTI DENGAN PRICE ID DARI STRIPE (IDR)
           quantity: 1,
         },
       ],
