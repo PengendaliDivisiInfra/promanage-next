@@ -41,8 +41,10 @@ export default function DashboardLayout({
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.push('/login'); return; }
-      const { data: profile } = await supabase.from('profiles').select('org_id').eq('id', user.id).single();
-      if (!profile?.org_id) { router.push('/onboarding'); return; }
+      
+      // TIDAK ADA redirect paksa ke /onboarding di sini.
+      // Halaman spesifik (seperti /scurve) yang akan menangani jika org_id kosong.
+      
       setUser(user);
       setLoading(false);
     })();
