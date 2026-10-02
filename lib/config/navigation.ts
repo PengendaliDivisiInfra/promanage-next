@@ -10,6 +10,7 @@ import {
   BarChart3,
   GitBranch,
   Settings,
+  FolderKanban,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -65,6 +66,7 @@ export const navigation: NavGroup[] = [
   {
     title: 'Configuration',
     items: [
+      { title: 'Projects', href: '/settings/projects', icon: FolderKanban },
       { title: 'Settings', href: '/settings', icon: Settings },
     ],
   },
