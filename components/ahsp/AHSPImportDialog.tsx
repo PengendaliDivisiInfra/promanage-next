@@ -201,10 +201,12 @@ export function AHSPImportDialog() {
   }
 
   const handleImport = async () => {
+    console.log("[AHSPImport] handleImport START, rows:", rows.length)
     if (rows.length === 0) return
     setImporting(true)
     try {
       const result = await importAHSPFromRows(rows)
+      console.log("[AHSPImport] result:", result)
 
       if (!result.ok) {
         const first = result.errors[0]?.message ?? "Import gagal."
@@ -230,6 +232,7 @@ export function AHSPImportDialog() {
       router.refresh()
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Import gagal."
+      console.error("[AHSPImport] error:", e)
       toast.error("Import gagal", { description: msg })
     } finally {
       setImporting(false)
@@ -248,8 +251,8 @@ export function AHSPImportDialog() {
       </Button>
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className="sm:max-w-2xl">
-          <DialogHeader>
+        <DialogContent className="sm:max-w-2xl flex max-h-[90vh] flex-col gap-4">
+          <DialogHeader className="shrink-0">
             <DialogTitle>Import AHSP dari CSV</DialogTitle>
             <DialogDescription>
               Unggah file CSV dengan header: ahsp_code, description, unit,
@@ -258,7 +261,7 @@ export function AHSPImportDialog() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4">
+          <div className="flex-1 min-h-0 space-y-4 overflow-y-auto pr-1">
             <div>
               <Input
                 ref={fileInputRef}
@@ -324,8 +327,9 @@ export function AHSPImportDialog() {
             ) : null}
           </div>
 
-          <DialogFooter>
+          <DialogFooter className="shrink-0">
             <Button
+              type="button"
               variant="ghost"
               onClick={() => setOpen(false)}
               disabled={importing}
@@ -333,6 +337,7 @@ export function AHSPImportDialog() {
               Batal
             </Button>
             <Button
+              type="button"
               onClick={handleImport}
               disabled={rows.length === 0 || importing}
             >
