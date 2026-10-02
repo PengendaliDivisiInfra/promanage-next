@@ -1,4 +1,4 @@
-﻿'use server';
+'use server';
 
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
@@ -24,6 +24,29 @@ export interface TaskFormData {
   is_milestone?: boolean;
 }
 
+// ============================================================
+// HELPER: Auto-trigger CPM recalculation
+// Selalu dibungkus try/catch agar operasi utama tidak gagal
+// ============================================================
+async function triggerCPM(projectId: string): Promise<void> {
+  if (!projectId) return;
+  try {
+    const { recalculateSchedule } = await import('./cpm');
+    const cpmResult = await recalculateSchedule(projectId);
+    if (cpmResult.ok) {
+      console.log(`✅ CPM auto-recalculated. Duration: ${cpmResult.project_duration} days, Critical: ${cpmResult.critical_path_count}`);
+    } else {
+      console.warn(`⚠️ CPM auto-recalc failed: ${cpmResult.error}`);
+    }
+  } catch (err) {
+    // Jangan gagalkan operasi utama hanya karena CPM gagal
+    console.error('[triggerCPM] Auto CPM recalculation failed:', err);
+  }
+}
+
+// ============================================================
+// CREATE TASK
+// ============================================================
 export async function createTask(projectId: string, data: TaskFormData) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -58,21 +81,37 @@ export async function createTask(projectId: string, data: TaskFormData) {
 
   if (error) {
     console.error('[createTask]', error.message);
-    // Friendly message untuk duplicate key
     if (error.code === '23505' || error.message.includes('duplicate key')) {
       return { ok: false, error: `ID "${data.task_code}" sudah dipakai. Gunakan ID lain.` };
     }
     return { ok: false, error: error.message };
   }
 
+  // Auto-trigger CPM setelah create berhasil
+  await triggerCPM(projectId);
+
   revalidatePath('/tasks');
+  revalidatePath('/gantt');
+  revalidatePath('/dashboard');
   return { ok: true, task };
 }
 
+// ============================================================
+// UPDATE TASK
+// ============================================================
 export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
+
+  // Ambil project_id dulu agar bisa trigger CPM
+  const { data: existing } = await supabase
+    .from('tasks')
+    .select('project_id')
+    .eq('id', taskId)
+    .single();
+
+  const projectId = existing?.project_id;
 
   const updates: TaskUpdate = {};
   if (data.task_code !== undefined) updates.task_code = data.task_code.trim();
@@ -105,14 +144,31 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
     return { ok: false, error: error.message };
   }
 
+  // Auto-trigger CPM setelah update berhasil
+  if (projectId) await triggerCPM(projectId);
+
   revalidatePath('/tasks');
+  revalidatePath('/gantt');
+  revalidatePath('/dashboard');
   return { ok: true };
 }
 
+// ============================================================
+// DELETE TASK
+// ============================================================
 export async function deleteTask(taskId: string) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
+
+  // Ambil project_id dulu sebelum delete
+  const { data: existing } = await supabase
+    .from('tasks')
+    .select('project_id')
+    .eq('id', taskId)
+    .single();
+
+  const projectId = existing?.project_id;
 
   const { error } = await supabase
     .from('tasks')
@@ -124,10 +180,18 @@ export async function deleteTask(taskId: string) {
     return { ok: false, error: error.message };
   }
 
+  // Auto-trigger CPM setelah delete berhasil
+  if (projectId) await triggerCPM(projectId);
+
   revalidatePath('/tasks');
+  revalidatePath('/gantt');
+  revalidatePath('/dashboard');
   return { ok: true };
 }
 
+// ============================================================
+// UPDATE TASK PROGRESS
+// ============================================================
 export async function updateTaskProgress(taskId: string, progress: number) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -139,6 +203,8 @@ export async function updateTaskProgress(taskId: string, progress: number) {
     .eq('id', taskId);
 
   if (error) return { ok: false, error: error.message };
+
   revalidatePath('/tasks');
+  revalidatePath('/dashboard');
   return { ok: true };
 }
