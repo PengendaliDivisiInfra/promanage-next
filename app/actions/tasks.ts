@@ -58,6 +58,10 @@ export async function createTask(projectId: string, data: TaskFormData) {
 
   if (error) {
     console.error('[createTask]', error.message);
+    // Friendly message untuk duplicate key
+    if (error.code === '23505' || error.message.includes('duplicate key')) {
+      return { ok: false, error: `ID "${data.task_code}" sudah dipakai. Gunakan ID lain.` };
+    }
     return { ok: false, error: error.message };
   }
 
