@@ -24,8 +24,7 @@ export async function proxy(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
 
   const isAuthRoute = request.nextUrl.pathname.startsWith('/login') || request.nextUrl.pathname.startsWith('/auth');
-  // TAMBAHKAN /api/debug DI SINI
-  const isPublicRoute = request.nextUrl.pathname === '/' || request.nextUrl.pathname === '/api/health' || request.nextUrl.pathname === '/api/debug';
+  const isPublicRoute = request.nextUrl.pathname === '/' || request.nextUrl.pathname === '/api/health';
 
   if (!user && !isAuthRoute && !isPublicRoute) {
     return NextResponse.redirect(new URL('/login', request.url));
