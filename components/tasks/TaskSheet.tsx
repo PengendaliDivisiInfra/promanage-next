@@ -46,9 +46,9 @@ interface TaskSheetProps {
 const LS_KEY = 'promanage.tasks.collapsed.v1';
 
 function fmtDate(v: string | null) {
-  if (!v) return 'â€”';
+  if (!v) return '-';
   const d = new Date(v);
-  if (isNaN(d.getTime())) return 'â€”';
+  if (isNaN(d.getTime())) return '-';
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
@@ -81,7 +81,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
     }
   };
 
-  // â”€â”€ Collapse state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // Collapse state
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
@@ -120,7 +120,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
 
   const expandAll = () => setCollapsedIds(new Set());
 
-  // â”€â”€ Realtime sync â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // Realtime sync
   const refreshTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const skipToastRef = useRef(false);
 
@@ -139,19 +139,18 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
 
   const { connected } = useRealtimeTasks({
     projectId,
-    onInsert: () => debouncedRefresh('ðŸ“¥ Task baru ditambahkan'),
-    onUpdate: () => debouncedRefresh('âœï¸ Task diperbarui'),
-    onDelete: () => debouncedRefresh('ðŸ—‘ Task dihapus'),
+    onInsert: () => debouncedRefresh('Task baru ditambahkan'),
+    onUpdate: () => debouncedRefresh('Task diperbarui'),
+    onDelete: () => debouncedRefresh('Task dihapus'),
   });
 
-  // Cleanup timeout on unmount
   useEffect(() => {
     return () => {
       if (refreshTimeoutRef.current) clearTimeout(refreshTimeoutRef.current);
     };
   }, []);
 
-  // â”€â”€ Visible tasks â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // Visible tasks
   const visibleTasks = useMemo(
     () => getVisibleTasks(tasks, collapsedIds),
     [tasks, collapsedIds]
@@ -178,7 +177,6 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
   };
 
   const handleSuccess = () => {
-    // Suppress realtime toast untuk 1s karena kita yang trigger
     skipToastRef.current = true;
     router.refresh();
     setTimeout(() => {
@@ -231,7 +229,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
         size: 90,
         cell: (info) => (
           <span className="font-mono text-xs text-cyan-700">
-            {(info.getValue() as string) || 'â€”'}
+            {(info.getValue() as string) || '-'}
           </span>
         ),
       },
@@ -255,8 +253,8 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
               style={{ paddingLeft: `${indent}px` }}
               title={task.name}
             >
-              {isSum && <span>ðŸ“</span>}
-              {isMS && <span>ðŸ’Ž</span>}
+              {isSum && <span>📁</span>}
+              {isMS && <span>💎</span>}
               <span className="truncate">{task.name}</span>
               {isCrit && (
                 <span className="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700">
@@ -338,7 +336,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
         size: 120,
         cell: (info) => {
           const v = info.getValue() as string;
-          if (!v) return <span className="text-gray-300 text-xs">â€”</span>;
+          if (!v) return <span className="text-gray-300 text-xs">-</span>;
           return <span className="text-xs truncate">{v}</span>;
         },
       },
@@ -414,7 +412,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
             type="text"
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
-            placeholder="ðŸ” Cari ID, WBS, atau nama task..."
+            placeholder="Cari ID, WBS, atau nama task..."
             className="flex-1 max-w-md px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30"
           />
 
@@ -581,7 +579,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
       {collapsedCount > 0 && (
         <div className="text-xs text-muted-foreground flex items-center gap-2">
           <span>
-            ðŸ”½ {collapsedCount} section collapsed Â· {hiddenCount} task tersembunyi
+            {collapsedCount} section collapsed · {hiddenCount} task tersembunyi
           </span>
           <button
             type="button"
