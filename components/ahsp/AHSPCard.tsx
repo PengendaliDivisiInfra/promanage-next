@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronDown, ChevronRight, Trash2, Layers } from 'lucide-react';
+import { ChevronDown, ChevronRight, Trash2, Layers, AlertTriangle } from 'lucide-react';
 import { deleteAHSP } from '@/app/actions/ahsp';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { AHSPComponentsManager } from './AHSPComponentsManager';
 import type { AHSPWithComponents } from '@/lib/ahsp/types';
+import { MAX_OVERHEAD_PCT, MAX_SMKK_PCT } from '@/lib/ahsp/types';
 
 interface AHSPCardProps {
   ahsp: AHSPWithComponents;
@@ -21,7 +22,7 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const formatCurrency = (n: number) =>
-    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n || 0);
 
   const handleDelete = async () => {
     if (!confirm(`Hapus AHSP "${ahsp.ahsp_code}"? Komponennya juga akan terhapus.`)) return;
@@ -36,11 +37,14 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
     }
   };
 
-  const deviationColor = ahsp.deviation_pct > 0 
-    ? 'text-red-600 bg-red-50' 
-    : ahsp.deviation_pct < 0 
-    ? 'text-green-600 bg-green-50' 
+  const deviationColor = (ahsp.deviation_pct || 0) > 0
+    ? 'text-red-600 bg-red-50'
+    : (ahsp.deviation_pct || 0) < 0
+    ? 'text-green-600 bg-green-50'
     : 'text-gray-600 bg-gray-50';
+
+  const overheadOver = (ahsp.overhead_pct || 0) > MAX_OVERHEAD_PCT;
+  const smkkOver = (ahsp.smkk_pct || 0) > MAX_SMKK_PCT;
 
   return (
     <div className="bg-white border rounded-lg shadow-sm overflow-hidden">
@@ -68,21 +72,29 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
           </div>
           <div className="flex items-center gap-4 mt-1.5 text-xs text-gray-500">
             <span><Layers className="inline h-3 w-3 mr-1" />{ahsp.components?.length || 0} komponen</span>
-            <span>Overhead: {ahsp.overhead_pct}%</span>
+            <span className={cn(overheadOver && 'text-red-600 font-semibold')}>
+              Overhead: {ahsp.overhead_pct}%
+              {overheadOver && <AlertTriangle className="inline h-3 w-3 ml-1" />}
+            </span>
+            {ahsp.smkk_pct && Number(ahsp.smkk_pct) > 0 && (
+              <span className={cn(smkkOver && 'text-red-600 font-semibold')}>
+                SMKK: {ahsp.smkk_pct}%
+              </span>
+            )}
           </div>
         </div>
 
         <div className="flex items-center gap-4 text-right">
           <div>
             <div className="text-[10px] text-gray-500 uppercase">HSP Base</div>
-            <div className="font-mono text-sm font-semibold">{formatCurrency(ahsp.total_hsp_base)}</div>
+            <div className="font-mono text-sm font-semibold">{formatCurrency(ahsp.grand_total_base)}</div>
           </div>
           <div>
             <div className="text-[10px] text-gray-500 uppercase">HSP Aktual</div>
-            <div className="font-mono text-sm font-semibold text-blue-700">{formatCurrency(ahsp.total_hsp_actual)}</div>
+            <div className="font-mono text-sm font-semibold text-blue-700">{formatCurrency(ahsp.grand_total_actual)}</div>
           </div>
           <div className={cn('rounded px-2 py-1 text-xs font-semibold min-w-[70px] text-center', deviationColor)}>
-            {ahsp.deviation_pct > 0 ? '+' : ''}{ahsp.deviation_pct.toFixed(1)}%
+            {(ahsp.deviation_pct || 0) > 0 ? '+' : ''}{(ahsp.deviation_pct || 0).toFixed(1)}%
           </div>
           <Button
             variant="ghost"
@@ -112,20 +124,24 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
             <div className="mt-4 bg-white border rounded-md p-3 text-xs">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div>
-                  <div className="text-gray-500">HSP Base</div>
+                  <div className="text-gray-500">Biaya Langsung (D)</div>
                   <div className="font-mono font-semibold">{formatCurrency(ahsp.base_hsp)}</div>
                 </div>
                 <div>
                   <div className="text-gray-500">Overhead ({ahsp.overhead_pct}%)</div>
                   <div className="font-mono font-semibold">{formatCurrency(ahsp.overhead_base)}</div>
                 </div>
-                <div className="border-l pl-3">
-                  <div className="text-blue-600">Total HSP Base</div>
-                  <div className="font-mono font-bold text-blue-700">{formatCurrency(ahsp.total_hsp_base)}</div>
+                <div>
+                  <div className="text-gray-500">SMKK ({ahsp.smkk_pct || 0}%)</div>
+                  <div className="font-mono font-semibold">{formatCurrency(ahsp.smkk_base)}</div>
                 </div>
                 <div className="border-l pl-3">
-                  <div className="text-blue-600">Total HSP Aktual</div>
-                  <div className="font-mono font-bold text-blue-700">{formatCurrency(ahsp.total_hsp_actual)}</div>
+                  <div className="text-blue-600">Grand Total Base</div>
+                  <div className="font-mono font-bold text-blue-700">{formatCurrency(ahsp.grand_total_base)}</div>
+                </div>
+                <div className="border-l pl-3">
+                  <div className="text-blue-600">Grand Total Aktual</div>
+                  <div className="font-mono font-bold text-blue-700">{formatCurrency(ahsp.grand_total_actual)}</div>
                 </div>
               </div>
             </div>

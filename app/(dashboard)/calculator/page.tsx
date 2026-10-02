@@ -19,28 +19,35 @@ export default async function CalculatorPage() {
 
   const ahspList = await getAHSPList();
 
-  // Fetch HSD list untuk dropdown di AHSPCard
+  // Fetch HSD list
   const { data: hsdList } = await (adminClient.from('master_hsd') as any)
     .select('id, code, name, unit, base_price, actual_price, category')
     .eq('org_id', profile?.org_id || '')
     .order('category', { ascending: true })
     .order('code', { ascending: true });
 
+  // Fetch kategori SDA (dari database)
+  const { data: kategoriList } = await (adminClient.from('master_kategori_sda') as any)
+    .select('id, code, name')
+    .eq('org_id', profile?.org_id || '')
+    .eq('is_active', true)
+    .order('sort_order', { ascending: true });
+
   return (
     <div className="p-6 space-y-6">
       <div className="flex justify-between items-center">
         <PageHeader 
           title="Calculator AHSP" 
-          description="Analisis Harga Satuan Pekerjaan sesuai SE DJBK 68/2024"
+          description="Analisis Harga Satuan Pekerjaan sesuai SE DJBK No. 47/SE/Dk/2026"
         />
-        <AHSPFormDialog />
+        <AHSPFormDialog kategoriList={kategoriList || []} />
       </div>
 
       {ahspList.length === 0 ? (
         <div className="bg-white rounded-lg shadow-sm p-8 border">
           <EmptyState 
             title="Belum Ada AHSP" 
-            description="Klik 'Tambah AHSP' untuk mulai membuat analisa harga satuan pekerjaan."
+            description="Klik 'Tambah AHSP' untuk mulai membuat analisa harga satuan pekerjaan sesuai standar SE DJBK."
             icon={Calculator}
           />
         </div>

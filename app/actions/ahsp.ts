@@ -3,7 +3,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
-import { calculateHSP } from '@/lib/ahsp/types';
+import { calculateHSP, MAX_OVERHEAD_PCT, MAX_SMKK_PCT } from '@/lib/ahsp/types';
 
 export async function getAHSPList() {
   const supabase = await createClient();
@@ -39,7 +39,8 @@ export async function getAHSPList() {
         base_price: Number(c.hsd?.base_price) || 0,
         actual_price: Number(c.hsd?.actual_price) || 0,
       })),
-      Number(ahsp.overhead_pct) || 10
+      Number(ahsp.overhead_pct) || 10,
+      Number(ahsp.smkk_pct) || 0
     );
     return { ...ahsp, components: comps, ...calc };
   });
@@ -55,13 +56,18 @@ export async function createAHSP(formData: FormData) {
     const { data: profile } = await (adminClient.from('profiles') as any).select('org_id').eq('id', user.id).single();
     if (!profile?.org_id) return { ok: false, error: 'No organization' };
 
+    const overheadRaw = Number(formData.get('overhead_pct')) || 10;
+    const smkkRaw = Number(formData.get('smkk_pct')) || 0;
+
     const payload = {
       org_id: profile.org_id,
       ahsp_code: String(formData.get('ahsp_code') || '').trim(),
       description: String(formData.get('description') || '').trim(),
       unit: String(formData.get('unit') || '').trim(),
       sda_category: (formData.get('sda_category') as string) || null,
-      overhead_pct: Number(formData.get('overhead_pct')) || 10,
+      overhead_pct: Math.min(overheadRaw, MAX_OVERHEAD_PCT),
+      smkk_pct: Math.min(smkkRaw, MAX_SMKK_PCT),
+      regulation_ref: 'SE DJBK No. 47/SE/Dk/2026',
       notes: (formData.get('notes') as string) || null,
     };
 
