@@ -1,0 +1,71 @@
+import {
+  LayoutDashboard,
+  GanttChart,
+  ListTodo,
+  Users,
+  Calculator,
+  TrendingUp,
+  CalendarRange,
+  DollarSign,
+  BarChart3,
+  GitBranch,
+  Settings,
+  type LucideIcon,
+} from 'lucide-react';
+
+export interface NavItem {
+  title: string;
+  href: string;
+  icon: LucideIcon;
+  badge?: string;
+}
+
+export interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
+
+export const navigation: NavGroup[] = [
+  {
+    title: 'Overview',
+    items: [
+      { title: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+    ],
+  },
+  {
+    title: 'Scheduling',
+    items: [
+      { title: 'Gantt Chart', href: '/gantt', icon: GanttChart },
+      { title: 'Task Sheet', href: '/tasks', icon: ListTodo },
+      { title: 'Tracking', href: '/tracking', icon: BarChart3 },
+      { title: 'Baseline', href: '/baseline', icon: GitBranch },
+    ],
+  },
+  {
+    title: 'Resources',
+    items: [
+      { title: 'Resource Sheet', href: '/resources', icon: Users },
+    ],
+  },
+  {
+    title: 'Cost & Estimation',
+    items: [
+      { title: 'Calculator AHSP', href: '/calculator', icon: Calculator },
+      { title: 'Daftar HSD', href: '/hsd', icon: DollarSign },
+    ],
+  },
+  {
+    title: 'Reports',
+    items: [
+      { title: 'S-Curve', href: '/scurve', icon: TrendingUp },
+      { title: 'Lookahead', href: '/lookahead', icon: CalendarRange },
+      { title: 'EVM Dashboard', href: '/evm', icon: BarChart3 },
+    ],
+  },
+  {
+    title: 'Configuration',
+    items: [
+      { title: 'Settings', href: '/settings', icon: Settings },
+    ],
+  },
+];

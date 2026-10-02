@@ -2,8 +2,25 @@ import { createServerClient } from '@supabase/ssr';
 import { type NextRequest, NextResponse } from 'next/server';
 import type { Database } from '@/lib/supabase/types';
 
+// Public routes (no auth required)
+const PUBLIC_ROUTES = ['/', '/login', '/auth', '/api/health'];
+
+// Auth routes (redirect ke dashboard kalau sudah login)
+const AUTH_ROUTES = ['/login'];
+
+function isPublicRoute(pathname: string): boolean {
+  return PUBLIC_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(route + '/')
+  );
+}
+
+function isAuthRoute(pathname: string): boolean {
+  return AUTH_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(route + '/')
+  );
+}
+
 export async function middleware(request: NextRequest) {
-  // Create response & supabase client
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(
@@ -27,33 +44,22 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  // Get user (real check via Supabase, not just cookie presence)
   const { data: { user } } = await supabase.auth.getUser();
-
   const { pathname } = request.nextUrl;
 
-  // Public routes (no auth needed)
-  const isPublicRoute =
-    pathname === '/' ||
-    pathname === '/login' ||
-    pathname.startsWith('/auth') ||
-    pathname.startsWith('/api/health');
-
-  // If NOT logged in and trying to access protected route → go to login
-  if (!user && !isPublicRoute) {
+  // Redirect logged-in user away from /login
+  if (user && isAuthRoute(pathname)) {
     const url = request.nextUrl.clone();
-    url.pathname = '/login';
-    // Don't add error param kalau bukan dari auth callback
-    if (pathname !== '/login') {
-      url.searchParams.set('next', pathname);
-    }
+    url.pathname = '/dashboard';
+    url.search = '';
     return NextResponse.redirect(url);
   }
 
-  // If logged in and trying to access /login → go to dashboard
-  if (user && pathname === '/login') {
+  // Redirect unauthenticated user to /login
+  if (!user && !isPublicRoute(pathname)) {
     const url = request.nextUrl.clone();
-    url.pathname = '/dashboard';
+    url.pathname = '/login';
+    url.searchParams.set('next', pathname);
     return NextResponse.redirect(url);
   }
 
@@ -62,10 +68,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except:
-     * - _next/static, _next/image, favicon, images
-     */
     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };
