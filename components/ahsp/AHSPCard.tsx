@@ -2,25 +2,34 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronDown, ChevronRight, Trash2, Layers, AlertTriangle, ShieldAlert } from 'lucide-react';
-import { deleteAHSP } from '@/app/actions/ahsp';
+import { ChevronDown, ChevronRight, Trash2, Layers, AlertTriangle, ShieldAlert, Lock, Briefcase, Sparkles } from 'lucide-react';
+import { deleteAHSP, deleteWorkingAHSP } from '@/app/actions/ahsp';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { AHSPComponentsManager } from './AHSPComponentsManager';
+import { DuplicateAHSPDialog } from './DuplicateAHSPDialog';
 import type { AHSPWithComponents } from '@/lib/ahsp/types';
 import { MAX_OVERHEAD_PCT, MAX_SMKK_PCT } from '@/lib/ahsp/types';
+
+interface ProjectOpt { id: string; code: string; name: string; }
 
 interface AHSPCardProps {
   ahsp: AHSPWithComponents;
   hsdList: any[];
+  projects?: ProjectOpt[];
+  mode?: 'master' | 'working';
 }
 
-export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
+export function AHSPCard({ ahsp, hsdList, projects = [], mode = 'master' }: AHSPCardProps) {
   const router = useRouter();
   const [expanded, setExpanded] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const isMaster = (ahsp as any).is_master === true || mode === 'master';
+  const isNormative = (ahsp as any).is_normative === true;
+  const isWorking = !isMaster;
 
   const formatCurrency = (n: number) =>
     new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n || 0);
@@ -28,7 +37,7 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
   const handleDelete = async () => {
     if (!confirm(`Hapus AHSP "${ahsp.ahsp_code}"? Komponennya juga akan terhapus.`)) return;
     setIsDeleting(true);
-    const result = await deleteAHSP(ahsp.id);
+    const result = isWorking ? await deleteWorkingAHSP(ahsp.id) : await deleteAHSP(ahsp.id);
     setIsDeleting(false);
     if (result.ok) {
       toast.success('AHSP dihapus');
@@ -51,14 +60,15 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
   return (
     <div className={cn(
       'bg-white border rounded-lg shadow-sm overflow-hidden',
-      notCompliant && 'border-red-300 ring-1 ring-red-200'
+      notCompliant && 'border-red-300 ring-1 ring-red-200',
+      isWorking && 'border-l-4 border-l-emerald-500'
     )}>
       {/* Header */}
       <div
         className="flex items-center gap-3 p-4 cursor-pointer hover:bg-gray-50"
         onClick={() => setExpanded(!expanded)}
       >
-        <button className="text-gray-500 hover:text-gray-700">
+        <button type="button" className="text-gray-500 hover:text-gray-700">
           {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
         </button>
 
@@ -74,10 +84,27 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
                 {ahsp.sda_category}
               </span>
             )}
+            {isMaster ? (
+              isNormative ? (
+                <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5 gap-1 border-blue-300 text-blue-700">
+                  <Lock className="h-3 w-3" /> MASTER · Normatif
+                </Badge>
+              ) : (
+                <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5 gap-1 border-blue-300 text-blue-700">
+                  <Layers className="h-3 w-3" /> MASTER
+                </Badge>
+              )
+            ) : (
+              <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5 gap-1 border-emerald-300 text-emerald-700">
+                <Sparkles className="h-3 w-3" /> WORKING
+                {(ahsp as any).project_label && (
+                  <span className="ml-1">· {(ahsp as any).project_label}</span>
+                )}
+              </Badge>
+            )}
             {notCompliant && (
               <Badge variant="destructive" className="text-[10px] px-1.5 py-0 h-5 gap-1">
-                <ShieldAlert className="h-3 w-3" />
-                Tidak Patuh
+                <ShieldAlert className="h-3 w-3" /> Tidak Patuh
               </Badge>
             )}
           </div>
@@ -96,7 +123,7 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 text-right">
+        <div className="flex items-center gap-3 text-right">
           <div>
             <div className="text-[10px] text-gray-500 uppercase">HSP Base</div>
             <div className="font-mono text-sm font-semibold">{formatCurrency(ahsp.grand_total_base)}</div>
@@ -108,15 +135,29 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
           <div className={cn('rounded px-2 py-1 text-xs font-semibold min-w-[70px] text-center', deviationColor)}>
             {(ahsp.deviation_pct || 0) > 0 ? '+' : ''}{(ahsp.deviation_pct || 0).toFixed(1)}%
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={(e) => { e.stopPropagation(); handleDelete(); }}
-            disabled={isDeleting}
-            className="text-red-500 hover:text-red-700 hover:bg-red-50"
-          >
-            <Trash2 className="h-4 w-4" />
-          </Button>
+
+          {/* Action buttons */}
+          <div className="flex items-center gap-1">
+            {isMaster && projects.length > 0 && (
+              <DuplicateAHSPDialog
+                sourceAhspId={ahsp.id}
+                sourceCode={ahsp.ahsp_code}
+                projects={projects}
+              />
+            )}
+            {isWorking && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={(e) => { e.stopPropagation(); handleDelete(); }}
+                disabled={isDeleting}
+                className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                title="Hapus working copy"
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -128,11 +169,10 @@ export function AHSPCard({ ahsp, hsdList }: AHSPCardProps) {
             components={ahsp.components || []}
             hsdList={hsdList}
             overheadPct={ahsp.overhead_pct || 10}
-            isNormative={ahsp.is_normative}
+            isNormative={isMaster && isNormative}
             onUpdate={() => router.refresh()}
           />
 
-          {/* Summary Footer */}
           {ahsp.components && ahsp.components.length > 0 && (
             <div className="mt-4 bg-white border rounded-md p-3 text-xs">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
