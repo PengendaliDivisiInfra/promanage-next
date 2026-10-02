@@ -1,10 +1,19 @@
+export type ConstraintType = 
+  | 'ASAP'  // As Soon As Possible (default)
+  | 'MSO'   // Must Start On
+  | 'MFO'   // Must Finish On
+  | 'SNET'  // Start No Earlier Than
+  | 'SNLT'  // Start No Later Than
+  | 'FNET'  // Finish No Earlier Than
+  | 'FNLT'; // Finish No Later Than
+
 export interface CPMInputTask {
   id: string;
   task_code: string;
   duration_days: number;
-  dependencies: string[] | null; // Allow null dari DB
-  constraint_type?: string | null; // Allow null dari DB
-  constraint_date?: string | null; // Allow null dari DB
+  dependencies: string[] | null;
+  constraint_type?: string | null;
+  constraint_date?: string | null;
 }
 
 export interface CPMOutputTask extends CPMInputTask {
