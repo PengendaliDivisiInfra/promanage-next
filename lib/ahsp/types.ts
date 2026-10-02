@@ -38,6 +38,7 @@ export interface MasterAHSP {
   regulation_ref: string | null;
   version: number | null;
   is_template: boolean | null;
+  is_normative: boolean;
   notes: string | null;
   created_at: string;
   updated_at: string;
