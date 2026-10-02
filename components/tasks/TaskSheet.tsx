@@ -1,7 +1,11 @@
 'use client';
 
-import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
+import { Loader2, Calculator } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { recalculateSchedule } from '@/app/actions/cpm';
 import {
   useReactTable,
   getCoreRowModel,
@@ -23,11 +27,13 @@ import {
   ChevronsDownUp,
   ChevronsUpDown,
   Radio,
+  Upload,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { TaskFormDialog } from './TaskFormDialog';
 import { DeleteConfirmDialog } from './DeleteConfirmDialog';
+import { ExportMenu } from './ExportMenu';
+import { ImportDialog } from './ImportDialog';
 import { getVisibleTasks, hasChildren } from '@/lib/tasks-hierarchy';
 import { useRealtimeTasks } from '@/hooks/useRealtimeTasks';
 import type { Task } from '@/lib/supabase/tasks';
@@ -40,9 +46,9 @@ interface TaskSheetProps {
 const LS_KEY = 'promanage.tasks.collapsed.v1';
 
 function fmtDate(v: string | null) {
-  if (!v) return '—';
+  if (!v) return 'â€”';
   const d = new Date(v);
-  if (isNaN(d.getTime())) return '—';
+  if (isNaN(d.getTime())) return 'â€”';
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
@@ -59,9 +65,23 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
   const [formOpen, setFormOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [deletingTask, setDeletingTask] = useState<Task | null>(null);
+  const [isCalculating, setIsCalculating] = useState(false);
 
-  // ── Collapse state ────────────────────────────────────────────
+  const handleRecalculate = async () => {
+    setIsCalculating(true);
+    const result = await recalculateSchedule(projectId);
+    setIsCalculating(false);
+    
+    if (result.ok) {
+      toast.success(`Jadwal berhasil dihitung! Durasi proyek: ${result.project_duration} hari.`);
+    } else {
+      toast.error(result.error || 'Gagal menghitung jadwal.');
+    }
+  };
+
+  // â”€â”€ Collapse state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
@@ -94,13 +114,13 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
   };
 
   const collapseAll = () => {
-    const summaryIds = tasks.filter((t) => t.is_summary).map((t) => t.id);
+    const summaryIds = tasks.filter((t) => t.is_summary).map((t: any) => t.id);
     setCollapsedIds(new Set(summaryIds));
   };
 
   const expandAll = () => setCollapsedIds(new Set());
 
-  // ── Realtime sync ─────────────────────────────────────────────
+  // â”€â”€ Realtime sync â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const refreshTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const skipToastRef = useRef(false);
 
@@ -119,9 +139,9 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
 
   const { connected } = useRealtimeTasks({
     projectId,
-    onInsert: () => debouncedRefresh('📥 Task baru ditambahkan'),
-    onUpdate: () => debouncedRefresh('✏️ Task diperbarui'),
-    onDelete: () => debouncedRefresh('🗑 Task dihapus'),
+    onInsert: () => debouncedRefresh('ðŸ“¥ Task baru ditambahkan'),
+    onUpdate: () => debouncedRefresh('âœï¸ Task diperbarui'),
+    onDelete: () => debouncedRefresh('ðŸ—‘ Task dihapus'),
   });
 
   // Cleanup timeout on unmount
@@ -131,14 +151,14 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
     };
   }, []);
 
-  // ── Visible tasks ────────────────────────────────────────────
+  // â”€â”€ Visible tasks â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const visibleTasks = useMemo(
     () => getVisibleTasks(tasks, collapsedIds),
     [tasks, collapsedIds]
   );
 
   const summaryIds = useMemo(
-    () => new Set(tasks.filter((t) => t.is_summary).map((t) => t.id)),
+    () => new Set(tasks.filter((t) => t.is_summary).map((t: any) => t.id)),
     [tasks]
   );
 
@@ -211,7 +231,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
         size: 90,
         cell: (info) => (
           <span className="font-mono text-xs text-cyan-700">
-            {(info.getValue() as string) || '—'}
+            {(info.getValue() as string) || 'â€”'}
           </span>
         ),
       },
@@ -235,8 +255,8 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
               style={{ paddingLeft: `${indent}px` }}
               title={task.name}
             >
-              {isSum && <span>📁</span>}
-              {isMS && <span>💎</span>}
+              {isSum && <span>ðŸ“</span>}
+              {isMS && <span>ðŸ’Ž</span>}
               <span className="truncate">{task.name}</span>
               {isCrit && (
                 <span className="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700">
@@ -318,7 +338,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
         size: 120,
         cell: (info) => {
           const v = info.getValue() as string;
-          if (!v) return <span className="text-gray-300 text-xs">—</span>;
+          if (!v) return <span className="text-gray-300 text-xs">â€”</span>;
           return <span className="text-xs truncate">{v}</span>;
         },
       },
@@ -394,7 +414,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
             type="text"
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
-            placeholder="🔍 Cari ID, WBS, atau nama task..."
+            placeholder="ðŸ” Cari ID, WBS, atau nama task..."
             className="flex-1 max-w-md px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30"
           />
 
@@ -445,6 +465,25 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
             </button>
           </div>
 
+          <button
+            type="button"
+            onClick={() => setImportOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-md border bg-white px-3 py-2 text-sm font-medium hover:bg-gray-50"
+          >
+            <Upload className="h-4 w-4" />
+            Import
+          </button>
+          <ExportMenu tasks={tasks} projectName="ProManage" />
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={handleRecalculate}
+            disabled={isCalculating}
+          >
+            {isCalculating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Calculator className="mr-2 h-4 w-4" />}
+            Hitung CPM
+          </Button>
+          
           <button
             type="button"
             onClick={handleAdd}
@@ -542,7 +581,7 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
       {collapsedCount > 0 && (
         <div className="text-xs text-muted-foreground flex items-center gap-2">
           <span>
-            🔽 {collapsedCount} section collapsed · {hiddenCount} task tersembunyi
+            ðŸ”½ {collapsedCount} section collapsed Â· {hiddenCount} task tersembunyi
           </span>
           <button
             type="button"
@@ -559,6 +598,13 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
         onOpenChange={setFormOpen}
         projectId={projectId}
         task={editingTask}
+        onSuccess={handleSuccess}
+      />
+
+      <ImportDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        projectId={projectId}
         onSuccess={handleSuccess}
       />
 

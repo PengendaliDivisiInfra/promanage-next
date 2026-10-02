@@ -1,26 +1,58 @@
-import { TrendingUp } from 'lucide-react';
+import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { getSCurveData } from '@/app/actions/analytics';
 import { PageHeader } from '@/components/shared/page-header';
-import { EmptyState } from '@/components/shared/empty-state';
-import { Button } from '@/components/ui/button';
+import { SCurveChart } from '@/components/reports/SCurveChart';
+import { redirect } from 'next/navigation';
 
-export default function SCurvePage() {
+export default async function SCurvePage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/login');
+
+  // Gunakan Admin Client agar bypass RLS dan pasti mendapat org_id
+  const adminClient = createAdminClient();
+  const { data: profile } = await (adminClient
+    .from('profiles') as any)
+    .select('org_id')
+    .eq('id', user.id)
+    .single();
+
+  if (!profile?.org_id) {
+    return (
+      <div className="p-6">
+        <PageHeader title="S-Curve" description="Anda belum memiliki organisasi." />
+      </div>
+    );
+  }
+
+  const { data: project } = await (adminClient
+    .from('projects') as any)
+    .select('id, name')
+    .eq('org_id', profile.org_id)
+    .limit(1)
+    .single();
+
+  if (!project) {
+    return (
+      <div className="p-6">
+        <PageHeader title="S-Curve" description="Belum ada proyek aktif." />
+      </div>
+    );
+  }
+
+  const data = await getSCurveData(project.id);
+
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="S-Curve"
-        description="Kurva-S PV, EV, dan AC kumulatif per periode."
-        icon={TrendingUp}
+    <div className="p-6 space-y-6">
+      <PageHeader 
+        title="S-Curve" 
+        description={`Analisis Progress & Biaya Proyek: ${project.name}`} 
       />
-      <EmptyState
-        icon={TrendingUp}
-        title="Fitur dalam Pengembangan"
-        description="Halaman ini akan tersedia pada Fase berikutnya. Fitur akan diporting dari aplikasi ProManage v27 (Google Apps Script)."
-        action={
-          <Button variant="outline" disabled>
-            Coming Soon
-          </Button>
-        }
-      />
+      
+      <div className="bg-white rounded-lg shadow-sm p-6 border">
+        <SCurveChart data={data} />
+      </div>
     </div>
   );
 }
