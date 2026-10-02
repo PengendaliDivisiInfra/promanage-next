@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
 import { calculateHSP, MAX_OVERHEAD_PCT, MAX_SMKK_PCT } from '@/lib/ahsp/types';
+import { assertProjectAccess, listUserProjectIds } from '@/lib/auth/project-access';
 
 // ============================================================
 // HELPERS
@@ -41,7 +42,7 @@ function attachCalculations(ahspList: any[], components: any[]) {
 }
 
 // ============================================================
-// READ — MASTER ONLY
+// LIST MASTER — semua AHSP is_master=true di org
 // ============================================================
 export async function listMasterAHSP() {
   const ctx = await getOrgAndUser();
@@ -49,57 +50,51 @@ export async function listMasterAHSP() {
   const { orgId, adminClient } = ctx;
 
   const { data: ahspList } = await (adminClient.from('master_ahsp') as any)
-    .select('*')
-    .eq('org_id', orgId)
-    .eq('is_master', true)
+    .select('*').eq('org_id', orgId).eq('is_master', true)
     .order('ahsp_code', { ascending: true });
-
   if (!ahspList || ahspList.length === 0) return [];
 
   const ahspIds = ahspList.map((a: any) => a.id);
   const { data: components } = await (adminClient.from('ahsp_components') as any)
     .select('id, ahsp_id, hsd_id, component_type, coefficient, hsd:master_hsd(id, code, name, unit, base_price, actual_price, category)')
     .in('ahsp_id', ahspIds);
-
   return attachCalculations(ahspList, components || []);
 }
 
 // ============================================================
-// READ — WORKING COPIES (opsional filter project)
+// LIST WORKING — HANYA project yang user akses
 // ============================================================
 export async function listWorkingAHSP(projectId?: string) {
   const ctx = await getOrgAndUser();
   if ('error' in ctx) return [];
-  const { orgId, adminClient } = ctx;
+  const { orgId, user, adminClient } = ctx;
 
-  let query = (adminClient.from('master_ahsp') as any)
-    .select('*')
-    .eq('org_id', orgId)
-    .eq('is_master', false)
+  const accessibleIds = await listUserProjectIds(user.id);
+  if (accessibleIds.length === 0) return [];
+
+  let targetIds = accessibleIds;
+  if (projectId) {
+    if (!accessibleIds.includes(projectId)) return [];
+    targetIds = [projectId];
+  }
+
+  const { data: ahspList } = await (adminClient.from('master_ahsp') as any)
+    .select('*').eq('org_id', orgId).eq('is_master', false)
+    .in('project_id', targetIds)
     .order('ahsp_code', { ascending: true });
-
-  if (projectId) query = query.eq('project_id', projectId);
-
-  const { data: ahspList } = await query;
   if (!ahspList || ahspList.length === 0) return [];
 
   const ahspIds = ahspList.map((a: any) => a.id);
   const { data: components } = await (adminClient.from('ahsp_components') as any)
     .select('id, ahsp_id, hsd_id, component_type, coefficient, hsd:master_hsd(id, code, name, unit, base_price, actual_price, category)')
     .in('ahsp_id', ahspIds);
-
   return attachCalculations(ahspList, components || []);
 }
 
-// ============================================================
-// BACKWARD COMPAT — getAHSPList() = master saja
-// ============================================================
-export async function getAHSPList() {
-  return listMasterAHSP();
-}
+export async function getAHSPList() { return listMasterAHSP(); }
 
 // ============================================================
-// CREATE — Duplikat master jadi working copy untuk proyek
+// DUPLICATE — guard akses ke project tujuan
 // ============================================================
 export async function duplicateAHSP(sourceId: string, projectId: string) {
   try {
@@ -107,21 +102,20 @@ export async function duplicateAHSP(sourceId: string, projectId: string) {
     if ('error' in ctx) return { ok: false, error: ctx.error };
     const { orgId, user, adminClient } = ctx;
 
-    // 1. Fetch source (harus master)
+    const access = await assertProjectAccess(user.id, projectId, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
+
     const { data: src } = await (adminClient.from('master_ahsp') as any)
       .select('*').eq('id', sourceId).eq('org_id', orgId).single();
     if (!src) return { ok: false, error: 'Master AHSP tidak ditemukan' };
     if (!src.is_master) return { ok: false, error: 'Hanya master yang bisa diduplikat' };
 
-    // 2. Fetch project
     const { data: proj } = await (adminClient.from('projects') as any)
       .select('id, code, name').eq('id', projectId).eq('org_id', orgId).single();
     if (!proj) return { ok: false, error: 'Proyek tidak ditemukan' };
 
-    // 3. Generate unique code: <master_code>-<project_code>[-NN]
     const baseCode = `${src.ahsp_code}-${proj.code}`;
-    let newCode = baseCode;
-    let suffix = 1;
+    let newCode = baseCode; let suffix = 1;
     while (true) {
       const { data: existing } = await (adminClient.from('master_ahsp') as any)
         .select('id').eq('org_id', orgId).eq('ahsp_code', newCode).maybeSingle();
@@ -131,41 +125,26 @@ export async function duplicateAHSP(sourceId: string, projectId: string) {
       if (suffix > 99) return { ok: false, error: 'Terlalu banyak duplikat' };
     }
 
-    // 4. Insert new working AHSP
     const { data: inserted, error: insErr } = await (adminClient.from('master_ahsp') as any)
       .insert([{
-        org_id: orgId,
-        ahsp_code: newCode,
-        description: src.description,
-        unit: src.unit,
-        sda_category: src.sda_category,
-        overhead_pct: src.overhead_pct,
-        smkk_pct: src.smkk_pct,
-        regulation_ref: src.regulation_ref,
-        regulation_version: src.regulation_version,
-        version: 1,
-        is_template: false,
-        is_normative: false,
-        is_master: false,
-        parent_ahsp_id: sourceId,
-        working_owner_id: user.id,
-        project_id: projectId,
-        project_label: proj.name,
+        org_id: orgId, ahsp_code: newCode,
+        description: src.description, unit: src.unit, sda_category: src.sda_category,
+        overhead_pct: src.overhead_pct, smkk_pct: src.smkk_pct,
+        regulation_ref: src.regulation_ref, regulation_version: src.regulation_version,
+        version: 1, is_template: false, is_normative: false, is_master: false,
+        parent_ahsp_id: sourceId, working_owner_id: user.id,
+        project_id: projectId, project_label: proj.name,
       }])
       .select('id').single();
 
     if (insErr || !inserted) return { ok: false, error: insErr?.message || 'Insert gagal' };
 
-    // 5. Copy components
     const { data: srcComps } = await (adminClient.from('ahsp_components') as any)
       .select('hsd_id, component_type, coefficient').eq('ahsp_id', sourceId);
-
     if (srcComps && srcComps.length > 0) {
       const newComps = srcComps.map((c: any) => ({
-        ahsp_id: inserted.id,
-        hsd_id: c.hsd_id,
-        component_type: c.component_type,
-        coefficient: c.coefficient,
+        ahsp_id: inserted.id, hsd_id: c.hsd_id,
+        component_type: c.component_type, coefficient: c.coefficient,
       }));
       const { error: compErr } = await (adminClient.from('ahsp_components') as any).insert(newComps);
       if (compErr) return { ok: false, error: `Copy komponen gagal: ${compErr.message}` };
@@ -179,18 +158,21 @@ export async function duplicateAHSP(sourceId: string, projectId: string) {
 }
 
 // ============================================================
-// DELETE WORKING COPY (guard: hanya is_master = false)
+// DELETE WORKING — cek akses ke project dari AHSP
 // ============================================================
 export async function deleteWorkingAHSP(id: string) {
   try {
     const ctx = await getOrgAndUser();
     if ('error' in ctx) return { ok: false, error: ctx.error };
-    const { orgId, adminClient } = ctx;
+    const { orgId, user, adminClient } = ctx;
 
     const { data: target } = await (adminClient.from('master_ahsp') as any)
-      .select('id, is_master').eq('id', id).eq('org_id', orgId).single();
+      .select('id, is_master, project_id').eq('id', id).eq('org_id', orgId).single();
     if (!target) return { ok: false, error: 'AHSP tidak ditemukan' };
     if (target.is_master) return { ok: false, error: 'Master AHSP tidak bisa dihapus dari sini' };
+
+    const access = await assertProjectAccess(user.id, target.project_id, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
 
     const { error } = await (adminClient.from('master_ahsp') as any).delete().eq('id', id);
     if (error) return { ok: false, error: error.message };
@@ -203,7 +185,107 @@ export async function deleteWorkingAHSP(id: string) {
 }
 
 // ============================================================
-// EXISTING FUNCTIONS — TETAP ADA (untuk backward compat)
+// COMPONENT GUARDS — cek akses via AHSP → project
+// ============================================================
+async function assertComponentEdit(userId: string, componentId: string) {
+  const admin = createAdminClient();
+  const { data: comp } = await (admin.from('ahsp_components') as any)
+    .select('id, master_ahsp:ahsp_id (id, ahsp_code, is_master, is_normative, project_id)')
+    .eq('id', componentId).single();
+  if (!comp) return { ok: false as const, error: 'Komponen tidak ditemukan' };
+
+  const parent = (comp as any).master_ahsp;
+  if (!parent) return { ok: false as const, error: 'AHSP induk tidak ditemukan' };
+
+  if (parent.is_master) {
+    if (parent.is_normative) {
+      return { ok: false as const, error: `AHSP "${parent.ahsp_code}" bersifat Normatif — duplikat dulu untuk proyek` };
+    }
+    return { ok: true as const, parent };
+  }
+
+  const access = await assertProjectAccess(userId, parent.project_id, 'member');
+  if (!access.ok) return { ok: false as const, error: access.error };
+  return { ok: true as const, parent };
+}
+
+export async function addAHSPComponent(ahspId: string, hsdId: string, coefficient: number) {
+  try {
+    const ctx = await getOrgAndUser();
+    if ('error' in ctx) return { ok: false, error: ctx.error };
+    const { orgId, user, adminClient } = ctx;
+
+    const { data: ahsp } = await (adminClient.from('master_ahsp') as any)
+      .select('id, is_master, is_normative, project_id').eq('id', ahspId).eq('org_id', orgId).single();
+    if (!ahsp) return { ok: false, error: 'AHSP tidak ditemukan' };
+    if (ahsp.is_master && ahsp.is_normative) return { ok: false, error: 'AHSP master Normatif — duplikat dulu' };
+    if (!ahsp.is_master) {
+      const access = await assertProjectAccess(user.id, ahsp.project_id, 'member');
+      if (!access.ok) return { ok: false, error: access.error };
+    }
+
+    const { data: hsd } = await (adminClient.from('master_hsd') as any).select('category').eq('id', hsdId).single();
+    if (!hsd) return { ok: false, error: 'HSD tidak ditemukan' };
+
+    const { error } = await (adminClient.from('ahsp_components') as any).insert([{
+      ahsp_id: ahspId, hsd_id: hsdId,
+      component_type: hsd.category, coefficient: Number(coefficient) || 0,
+    }]);
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePath('/calculator');
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+export async function removeAHSPComponent(componentId: string) {
+  try {
+    const ctx = await getOrgAndUser();
+    if ('error' in ctx) return { ok: false, error: ctx.error };
+    const { user } = ctx;
+
+    const check = await assertComponentEdit(user.id, componentId);
+    if (!check.ok) return { ok: false, error: check.error };
+
+    const admin = createAdminClient();
+    const { error } = await (admin.from('ahsp_components') as any).delete().eq('id', componentId);
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePath('/calculator');
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+export async function updateAHSPComponent(componentId: string, newCoefficient: number) {
+  try {
+    const ctx = await getOrgAndUser();
+    if ('error' in ctx) return { ok: false, error: ctx.error };
+    const { user } = ctx;
+
+    const check = await assertComponentEdit(user.id, componentId);
+    if (!check.ok) return { ok: false, error: check.error };
+
+    const coef = Number(newCoefficient);
+    if (!isFinite(coef) || coef < 0) return { ok: false, error: 'Koefisien harus angka >= 0' };
+
+    const admin = createAdminClient();
+    const { error } = await (admin.from('ahsp_components') as any)
+      .update({ coefficient: coef }).eq('id', componentId);
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePath('/calculator');
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+// ============================================================
+// LEGACY — createAHSP & deleteAHSP (master only)
 // ============================================================
 export async function createAHSP(formData: FormData) {
   try {
@@ -224,8 +306,7 @@ export async function createAHSP(formData: FormData) {
       smkk_pct: Math.min(smkkRaw, MAX_SMKK_PCT),
       regulation_ref: 'SE DJBK No. 47/SE/Dk/2026',
       notes: (formData.get('notes') as string) || null,
-      is_master: true,
-      is_normative: false,
+      is_master: true, is_normative: false,
     };
 
     if (!payload.ahsp_code || !payload.description || !payload.unit) {
@@ -234,12 +315,10 @@ export async function createAHSP(formData: FormData) {
 
     const { data, error } = await (adminClient.from('master_ahsp') as any)
       .insert([payload]).select('id').single();
-
     if (error) {
       if (error.code === '23505') return { ok: false, error: `Kode AHSP "${payload.ahsp_code}" sudah dipakai.` };
       return { ok: false, error: error.message };
     }
-
     revalidatePath('/calculator');
     return { ok: true, id: data.id };
   } catch (err: any) {
@@ -254,83 +333,6 @@ export async function deleteAHSP(id: string) {
     const { adminClient } = ctx;
     const { error } = await (adminClient.from('master_ahsp') as any).delete().eq('id', id);
     if (error) return { ok: false, error: error.message };
-    revalidatePath('/calculator');
-    return { ok: true };
-  } catch (err: any) {
-    return { ok: false, error: err.message };
-  }
-}
-
-export async function addAHSPComponent(ahspId: string, hsdId: string, coefficient: number) {
-  try {
-    const ctx = await getOrgAndUser();
-    if ('error' in ctx) return { ok: false, error: ctx.error };
-    const { orgId, adminClient } = ctx;
-
-    const { data: ahsp } = await (adminClient.from('master_ahsp') as any)
-      .select('id, is_master, is_normative').eq('id', ahspId).eq('org_id', orgId).single();
-    if (!ahsp) return { ok: false, error: 'AHSP tidak ditemukan' };
-    if (ahsp.is_master && ahsp.is_normative) {
-      return { ok: false, error: 'AHSP master Normatif — duplikat dulu untuk proyek' };
-    }
-
-    const { data: hsd } = await (adminClient.from('master_hsd') as any).select('category').eq('id', hsdId).single();
-    if (!hsd) return { ok: false, error: 'HSD tidak ditemukan' };
-
-    const { error } = await (adminClient.from('ahsp_components') as any).insert([{
-      ahsp_id: ahspId,
-      hsd_id: hsdId,
-      component_type: hsd.category,
-      coefficient: Number(coefficient) || 0,
-    }]);
-
-    if (error) return { ok: false, error: error.message };
-    revalidatePath('/calculator');
-    return { ok: true };
-  } catch (err: any) {
-    return { ok: false, error: err.message };
-  }
-}
-
-export async function removeAHSPComponent(componentId: string) {
-  try {
-    const ctx = await getOrgAndUser();
-    if ('error' in ctx) return { ok: false, error: ctx.error };
-    const { adminClient } = ctx;
-    const { error } = await (adminClient.from('ahsp_components') as any).delete().eq('id', componentId);
-    if (error) return { ok: false, error: error.message };
-    revalidatePath('/calculator');
-    return { ok: true };
-  } catch (err: any) {
-    return { ok: false, error: err.message };
-  }
-}
-
-export async function updateAHSPComponent(componentId: string, newCoefficient: number) {
-  try {
-    const ctx = await getOrgAndUser();
-    if ('error' in ctx) return { ok: false, error: ctx.error };
-    const { adminClient } = ctx;
-
-    const { data: comp } = await (adminClient.from('ahsp_components') as any)
-      .select('id, master_ahsp:ahsp_id (id, ahsp_code, is_normative, is_master)')
-      .eq('id', componentId).single();
-    if (!comp) return { ok: false, error: 'Komponen tidak ditemukan' };
-
-    const parent = (comp as any).master_ahsp;
-    if (!parent) return { ok: false, error: 'AHSP induk tidak ditemukan' };
-
-    if (parent.is_master && parent.is_normative) {
-      return { ok: false, error: `AHSP "${parent.ahsp_code}" bersifat Normatif — duplikat dulu untuk proyek` };
-    }
-
-    const coef = Number(newCoefficient);
-    if (!isFinite(coef) || coef < 0) return { ok: false, error: 'Koefisien harus angka >= 0' };
-
-    const { error } = await (adminClient.from('ahsp_components') as any)
-      .update({ coefficient: coef }).eq('id', componentId);
-    if (error) return { ok: false, error: error.message };
-
     revalidatePath('/calculator');
     return { ok: true };
   } catch (err: any) {

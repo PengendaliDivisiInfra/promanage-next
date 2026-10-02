@@ -3,35 +3,38 @@
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
+import { assertProjectAccess, listUserProjectIds } from '@/lib/auth/project-access';
 
 // ============================================================
-// LIST — semua project di org user
+// LIST — hanya project yang user jadi member
 // ============================================================
 export async function listProjects() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return [];
 
-  const admin = createAdminClient();
-  const { data: profile } = await (admin.from('profiles') as any)
-    .select('org_id, role').eq('id', user.id).single();
-  if (!profile?.org_id) return [];
+  const projectIds = await listUserProjectIds(user.id);
+  if (projectIds.length === 0) return [];
 
+  const admin = createAdminClient();
   const { data } = await (admin.from('projects') as any)
     .select('*')
-    .eq('org_id', profile.org_id)
+    .in('id', projectIds)
     .order('created_at', { ascending: false });
 
   return data || [];
 }
 
 // ============================================================
-// GET ONE — detail
+// GET ONE — cek akses
 // ============================================================
 export async function getProjectById(id: string) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
+
+  const access = await assertProjectAccess(user.id, id, 'viewer');
+  if (!access.ok) return null;
 
   const admin = createAdminClient();
   const { data } = await (admin.from('projects') as any)
@@ -40,29 +43,9 @@ export async function getProjectById(id: string) {
 }
 
 // ============================================================
-// CREATE
+// CREATE — creator otomatis jadi owner (via trigger)
 // ============================================================
-export async function createProject(input: {
-  code: string;
-  name: string;
-  description?: string;
-  location?: string;
-  project_start?: string;
-  project_finish?: string;
-  contract_number?: string;
-  contract_date?: string;
-  sppmk_date?: string;
-  contract_value?: number;
-  owner_name?: string;
-  owner_address?: string;
-  owner_contact?: string;
-  company_name?: string;
-  company_address?: string;
-  company_phone?: string;
-  company_email?: string;
-  company_logo_url?: string;
-  notes?: string;
-}) {
+export async function createProject(input: any) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -85,8 +68,7 @@ export async function createProject(input: {
       .insert([{
         org_id: profile.org_id,
         created_by: user.id,
-        code,
-        name,
+        code, name,
         description: input.description?.trim() || null,
         location: input.location?.trim() || null,
         project_start: input.project_start || null,
@@ -94,7 +76,7 @@ export async function createProject(input: {
         contract_number: input.contract_number?.trim() || null,
         contract_date: input.contract_date || null,
         sppmk_date: input.sppmk_date || null,
-        contract_value: input.contract_value || null,
+        contract_value: input.contract_value ? Number(input.contract_value) : null,
         owner_name: input.owner_name?.trim() || null,
         owner_address: input.owner_address?.trim() || null,
         owner_contact: input.owner_contact?.trim() || null,
@@ -120,7 +102,7 @@ export async function createProject(input: {
 }
 
 // ============================================================
-// UPDATE — semua field
+// UPDATE — butuh role minimal 'owner'
 // ============================================================
 export async function updateProject(id: string, input: any) {
   try {
@@ -128,34 +110,28 @@ export async function updateProject(id: string, input: any) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: 'Not authenticated' };
 
-    const admin = createAdminClient();
-    const payload: any = {
-      updated_at: new Date().toISOString(),
-    };
+    const access = await assertProjectAccess(user.id, id, 'owner');
+    if (!access.ok) return { ok: false, error: access.error };
 
-    const textFields = [
-      'name', 'description', 'location', 'contract_number',
-      'owner_name', 'owner_address', 'owner_contact',
-      'company_name', 'company_address', 'company_phone',
-      'company_email', 'company_logo_url', 'notes', 'status',
-    ];
+    const admin = createAdminClient();
+    const payload: any = { updated_at: new Date().toISOString() };
+
+    const textFields = ['name','description','location','contract_number','owner_name','owner_address','owner_contact','company_name','company_address','company_phone','company_email','company_logo_url','notes','status'];
     for (const f of textFields) {
       if (input[f] !== undefined) payload[f] = input[f]?.trim?.() || null;
     }
 
-    const dateFields = ['project_start', 'project_finish', 'contract_date', 'sppmk_date', 'status_date'];
+    const dateFields = ['project_start','project_finish','contract_date','sppmk_date','status_date'];
     for (const f of dateFields) {
       if (input[f] !== undefined) payload[f] = input[f] || null;
     }
 
     if (input.contract_value !== undefined) {
       payload.contract_value = input.contract_value === '' || input.contract_value === null
-        ? null
-        : Number(input.contract_value);
+        ? null : Number(input.contract_value);
     }
 
-    const { error } = await (admin.from('projects') as any)
-      .update(payload).eq('id', id);
+    const { error } = await (admin.from('projects') as any).update(payload).eq('id', id);
     if (error) return { ok: false, error: error.message };
 
     revalidatePath('/settings/projects');
@@ -168,13 +144,16 @@ export async function updateProject(id: string, input: any) {
 }
 
 // ============================================================
-// DELETE
+// DELETE — butuh role 'owner'
 // ============================================================
 export async function deleteProject(id: string) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const access = await assertProjectAccess(user.id, id, 'owner');
+    if (!access.ok) return { ok: false, error: access.error };
 
     const admin = createAdminClient();
     const { error } = await (admin.from('projects') as any).delete().eq('id', id);
@@ -186,4 +165,22 @@ export async function deleteProject(id: string) {
   } catch (err: any) {
     return { ok: false, error: err.message };
   }
+}
+
+// ============================================================
+// LIST MEMBERS — untuk display
+// ============================================================
+export async function listProjectMembers(projectId: string) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
+  const access = await assertProjectAccess(user.id, projectId, 'viewer');
+  if (!access.ok) return [];
+
+  const admin = createAdminClient();
+  const { data } = await (admin.from('project_members') as any)
+    .select('id, user_id, role, joined_at, profile:user_id(id, email, full_name, avatar_url)')
+    .eq('project_id', projectId);
+  return data || [];
 }
