@@ -50,7 +50,7 @@ export async function createCheckoutSession() {
       mode: 'subscription',
       line_items: [
         {
-          price: 'price_1...', // GANTI DENGAN PRICE ID DARI STRIPE (IDR)
+          price: 'price_1UM9VCEqkc2NNDaTp0G7VSoj', // GANTI DENGAN PRICE ID DARI STRIPE (IDR)
           quantity: 1,
         },
       ],
