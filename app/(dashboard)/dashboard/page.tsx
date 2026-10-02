@@ -1,3 +1,7 @@
+// Paksa halaman ini untuk selalu dirender ulang setiap kali diakses (bypass cache)
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 import { createClient } from '@/lib/supabase/server';
 import { getDashboardMetrics } from '@/app/actions/dashboard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
