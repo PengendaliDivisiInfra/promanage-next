@@ -1,20 +1,31 @@
 // ============================================================================
-// AHSP TYPES
+// AHSP TYPES (Enhanced — SE DJBK No. 47/SE/Dk/2026 Compliant)
 // ============================================================================
 
 export type ComponentType = 'Bahan' | 'Upah' | 'Alat';
 
-export type SDACategory =
-  | 'Komponen Dasar' | 'Bendung' | 'Irigasi' | 'Air Baku'
-  | 'Pengendalian Banjir' | 'Pantai' | 'Drainase' | 'Embung'
-  | 'Bangunan Air Lainnya' | 'Lain-lain';
+export const MAX_OVERHEAD_PCT = 15; // Batas maksimum SE DJBK
+export const MAX_SMKK_PCT = 5;      // Biaya SMKK maksimum
+export const REGULATION_REF = 'SE DJBK No. 47/SE/Dk/2026';
 
-export const SDA_CATEGORIES: SDACategory[] = [
-  'Komponen Dasar', 'Bendung', 'Irigasi', 'Air Baku',
-  'Pengendalian Banjir', 'Pantai', 'Drainase', 'Embung',
-  'Bangunan Air Lainnya', 'Lain-lain',
-];
+// ============================================================================
+// KATEGORI SDA (Dinamis, dari database)
+// ============================================================================
+export interface KategoriSDA {
+  id: string;
+  org_id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  is_active: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
 
+// ============================================================================
+// MASTER AHSP
+// ============================================================================
 export interface MasterAHSP {
   id: string;
   org_id: string;
@@ -23,6 +34,10 @@ export interface MasterAHSP {
   unit: string;
   sda_category: string | null;
   overhead_pct: number | null;
+  smkk_pct: number | null;
+  regulation_ref: string | null;
+  version: number | null;
+  is_template: boolean | null;
   notes: string | null;
   created_at: string;
   updated_at: string;
@@ -51,15 +66,23 @@ export interface AHSPComponentWithHSD extends AHSPComponent {
 
 export interface AHSPWithComponents extends MasterAHSP {
   components: AHSPComponentWithHSD[];
-  base_hsp: number;
+  // Base (dari master_hsd.base_price)
+  base_hsp: number;              // Total biaya langsung (D)
+  overhead_base: number;         // Biaya umum & keuntungan (E)
+  smkk_base: number;             // Biaya SMKK (F)
+  grand_total_base: number;      // D + E + F
+  // Actual (dari master_hsd.actual_price)
   actual_hsp: number;
-  overhead_base: number;
   overhead_actual: number;
-  total_hsp_base: number;
-  total_hsp_actual: number;
+  smkk_actual: number;
+  grand_total_actual: number;
+  // Deviation
   deviation_pct: number;
 }
 
+// ============================================================================
+// HSD ALAT DETAIL (Pasal 9)
+// ============================================================================
 export interface HSDAlatDetail {
   id: string;
   hsd_id: string;
@@ -90,16 +113,46 @@ export interface HSDAlatCalculated extends HSDAlatDetail {
 // ============================================================================
 export function calculateHSP(
   components: { coefficient: number; base_price: number; actual_price: number }[],
-  overheadPct: number
+  overheadPct: number,
+  smkkPct: number = 0
 ) {
+  // Validasi batas regulasi
+  const overhead_used = Math.min(overheadPct, MAX_OVERHEAD_PCT);
+  const smkk_used = Math.min(smkkPct, MAX_SMKK_PCT);
+
+  // Base calculation
   const base_hsp = components.reduce((sum, c) => sum + c.coefficient * c.base_price, 0);
   const actual_hsp = components.reduce((sum, c) => sum + c.coefficient * c.actual_price, 0);
-  const overhead_base = base_hsp * (overheadPct / 100);
-  const overhead_actual = actual_hsp * (overheadPct / 100);
-  const total_hsp_base = base_hsp + overhead_base;
-  const total_hsp_actual = actual_hsp + overhead_actual;
+
+  // Overhead & profit
+  const overhead_base = base_hsp * (overhead_used / 100);
+  const overhead_actual = actual_hsp * (overhead_used / 100);
+
+  // SMKK (terpisah, sesuai SE DJBK)
+  const smkk_base = base_hsp * (smkk_used / 100);
+  const smkk_actual = actual_hsp * (smkk_used / 100);
+
+  // Grand Total (D + E + F)
+  const grand_total_base = base_hsp + overhead_base + smkk_base;
+  const grand_total_actual = actual_hsp + overhead_actual + smkk_actual;
+
+  // Deviation antara aktual vs base
   const deviation_pct = base_hsp > 0 ? ((actual_hsp - base_hsp) / base_hsp) * 100 : 0;
-  return { base_hsp, actual_hsp, overhead_base, overhead_actual, total_hsp_base, total_hsp_actual, deviation_pct };
+
+  return {
+    base_hsp,
+    actual_hsp,
+    overhead_base,
+    overhead_actual,
+    smkk_base,
+    smkk_actual,
+    grand_total_base,
+    grand_total_actual,
+    deviation_pct,
+    // Warnings
+    overhead_capped: overheadPct > MAX_OVERHEAD_PCT,
+    smkk_capped: smkkPct > MAX_SMKK_PCT,
+  };
 }
 
 export function calculateHSDAlat(detail: Partial<HSDAlatDetail>): HSDAlatCalculated {
@@ -115,9 +168,33 @@ export function calculateHSDAlat(detail: Partial<HSDAlatDetail>): HSDAlatCalcula
     helper_wage: detail.helper_wage || 0,
     efficiency_factor: detail.efficiency_factor || 1.0,
   };
-  const fixed_cost_per_hour = d.hours_per_year > 0 ? (d.depreciation + d.insurance + d.tax) / d.hours_per_year : 0;
+
+  const fixed_cost_per_hour = d.hours_per_year > 0
+    ? (d.depreciation + d.insurance + d.tax) / d.hours_per_year : 0;
   const variable_cost_per_hour = d.fuel + d.oil + d.maintenance + d.operator_wage + d.helper_wage;
   const total_per_hour = fixed_cost_per_hour + variable_cost_per_hour;
   const hsd_final = d.efficiency_factor > 0 ? total_per_hour / d.efficiency_factor : total_per_hour;
-  return { ...(detail as HSDAlatDetail), fixed_cost_per_hour, variable_cost_per_hour, total_per_hour, hsd_final };
+
+  return {
+    ...(detail as HSDAlatDetail),
+    fixed_cost_per_hour,
+    variable_cost_per_hour,
+    total_per_hour,
+    hsd_final,
+  };
+}
+
+// ============================================================================
+// CSV IMPORT TYPES
+// ============================================================================
+export interface AHSPImportRow {
+  ahsp_code: string;
+  description: string;
+  unit: string;
+  sda_category?: string;
+  overhead_pct?: number;
+  smkk_pct?: number;
+  component_type: 'Bahan' | 'Upah' | 'Alat';
+  hsd_code: string;
+  coefficient: number;
 }

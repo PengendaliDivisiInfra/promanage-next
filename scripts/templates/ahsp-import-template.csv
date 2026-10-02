@@ -1,0 +1,6 @@
+ahsp_code,description,unit,sda_category,overhead_pct,smkk_pct,component_type,hsd_code,coefficient
+A.2.02.1,Galian Tanah Biasa,m3,Irigasi,10,2,Upah,U01,0.75
+A.2.02.1,Galian Tanah Biasa,m3,Irigasi,10,2,Alat,A01,0.05
+A.2.02.2,Urugan Tanah,m3,Irigasi,10,2,Upah,U01,0.5
+A.2.02.2,Urugan Tanah,m3,Irigasi,10,2,Alat,A01,0.02
+A.2.02.2,Urugan Tanah,m3,Irigasi,10,2,Bahan,B01,1.2

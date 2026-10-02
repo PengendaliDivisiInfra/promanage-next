@@ -14,6 +14,44 @@ export type Database = {
   }
   public: {
     Tables: {
+      ahsp_audit_log: {
+        Row: {
+          action: string
+          ahsp_id: string
+          changed_by: string | null
+          created_at: string | null
+          id: string
+          new_value: Json | null
+          old_value: Json | null
+        }
+        Insert: {
+          action: string
+          ahsp_id: string
+          changed_by?: string | null
+          created_at?: string | null
+          id?: string
+          new_value?: Json | null
+          old_value?: Json | null
+        }
+        Update: {
+          action?: string
+          ahsp_id?: string
+          changed_by?: string | null
+          created_at?: string | null
+          id?: string
+          new_value?: Json | null
+          old_value?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ahsp_audit_log_ahsp_id_fkey"
+            columns: ["ahsp_id"]
+            isOneToOne: false
+            referencedRelation: "master_ahsp"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ahsp_components: {
         Row: {
           ahsp_id: string
@@ -161,11 +199,13 @@ export type Database = {
           ahsp_id: string | null
           created_at: string | null
           description: string
+          grand_total: number | null
           hsp: number | null
           id: string
           org_id: string
           overhead_amount: number | null
           project_id: string | null
+          smkk_amount: number | null
           total_hsp: number | null
           total_price: number
           unit: string
@@ -179,11 +219,13 @@ export type Database = {
           ahsp_id?: string | null
           created_at?: string | null
           description: string
+          grand_total?: number | null
           hsp?: number | null
           id?: string
           org_id: string
           overhead_amount?: number | null
           project_id?: string | null
+          smkk_amount?: number | null
           total_hsp?: number | null
           total_price?: number
           unit: string
@@ -197,11 +239,13 @@ export type Database = {
           ahsp_id?: string | null
           created_at?: string | null
           description?: string
+          grand_total?: number | null
           hsp?: number | null
           id?: string
           org_id?: string
           overhead_amount?: number | null
           project_id?: string | null
+          smkk_amount?: number | null
           total_hsp?: number | null
           total_price?: number
           unit?: string
@@ -384,36 +428,48 @@ export type Database = {
           created_at: string | null
           description: string
           id: string
+          is_template: boolean | null
           notes: string | null
           org_id: string
           overhead_pct: number | null
+          regulation_ref: string | null
           sda_category: string | null
+          smkk_pct: number | null
           unit: string
           updated_at: string | null
+          version: number | null
         }
         Insert: {
           ahsp_code: string
           created_at?: string | null
           description: string
           id?: string
+          is_template?: boolean | null
           notes?: string | null
           org_id: string
           overhead_pct?: number | null
+          regulation_ref?: string | null
           sda_category?: string | null
+          smkk_pct?: number | null
           unit: string
           updated_at?: string | null
+          version?: number | null
         }
         Update: {
           ahsp_code?: string
           created_at?: string | null
           description?: string
           id?: string
+          is_template?: boolean | null
           notes?: string | null
           org_id?: string
           overhead_pct?: number | null
+          regulation_ref?: string | null
           sda_category?: string | null
+          smkk_pct?: number | null
           unit?: string
           updated_at?: string | null
+          version?: number | null
         }
         Relationships: []
       }
@@ -463,6 +519,42 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      master_kategori_sda: {
+        Row: {
+          code: string
+          created_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          org_id: string
+          sort_order: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          org_id: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          org_id?: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
       }
       organizations: {
         Row: {

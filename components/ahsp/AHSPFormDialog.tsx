@@ -4,16 +4,25 @@ import { useState, useTransition } from 'react';
 import { createAHSP } from '@/app/actions/ahsp';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Loader2, Plus } from 'lucide-react';
-import { SDA_CATEGORIES } from '@/lib/ahsp/types';
+import { Loader2, Plus, AlertTriangle } from 'lucide-react';
+import { MAX_OVERHEAD_PCT, MAX_SMKK_PCT } from '@/lib/ahsp/types';
+
+interface KategoriOption {
+  id: string;
+  code: string;
+  name: string;
+}
 
 interface AHSPFormDialogProps {
+  kategoriList?: KategoriOption[];
   onSuccess?: () => void;
 }
 
-export function AHSPFormDialog({ onSuccess }: AHSPFormDialogProps) {
+export function AHSPFormDialog({ kategoriList = [], onSuccess }: AHSPFormDialogProps) {
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const [overheadPct, setOverheadPct] = useState(10);
+  const [smkkPct, setSmkkPct] = useState(2);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -30,6 +39,9 @@ export function AHSPFormDialog({ onSuccess }: AHSPFormDialogProps) {
       }
     });
   };
+
+  const overheadWarning = overheadPct > MAX_OVERHEAD_PCT;
+  const smkkWarning = smkkPct > MAX_SMKK_PCT;
 
   return (
     <>
@@ -67,19 +79,62 @@ export function AHSPFormDialog({ onSuccess }: AHSPFormDialogProps) {
                       className="w-full flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1">Overhead %</label>
-                    <input name="overhead_pct" type="number" step="0.01" defaultValue={10}
-                      className="w-full flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm" />
+                    <label className="block text-sm font-medium mb-1">Kategori SDA</label>
+                    <select name="sda_category" defaultValue=""
+                      className="w-full flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm">
+                      <option value="">— Pilih Kategori —</option>
+                      {kategoriList.map(c => (
+                        <option key={c.id} value={c.name}>{c.name}</option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-1">Kategori SDA (SE DJBK 68/2024)</label>
-                  <select name="sda_category" defaultValue=""
-                    className="w-full flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm">
-                    <option value="">— Pilih Kategori —</option>
-                    {SDA_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-                  </select>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">
+                      Overhead & Profit (%) 
+                      <span className="text-xs text-gray-400 ml-1">max {MAX_OVERHEAD_PCT}%</span>
+                    </label>
+                    <input
+                      name="overhead_pct"
+                      type="number"
+                      step="0.01"
+                      value={overheadPct}
+                      onChange={(e) => setOverheadPct(Number(e.target.value))}
+                      className={`w-full flex h-9 rounded-md border bg-transparent px-3 py-1 text-sm shadow-sm ${
+                        overheadWarning ? 'border-red-500 bg-red-50' : 'border-input'
+                      }`}
+                    />
+                    {overheadWarning && (
+                      <p className="text-[10px] text-red-600 mt-1 flex items-center gap-1">
+                        <AlertTriangle className="h-3 w-3" />
+                        Akan dibatasi ke {MAX_OVERHEAD_PCT}% sesuai SE DJBK
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">
+                      Biaya SMKK (%) 
+                      <span className="text-xs text-gray-400 ml-1">max {MAX_SMKK_PCT}%</span>
+                    </label>
+                    <input
+                      name="smkk_pct"
+                      type="number"
+                      step="0.01"
+                      value={smkkPct}
+                      onChange={(e) => setSmkkPct(Number(e.target.value))}
+                      className={`w-full flex h-9 rounded-md border bg-transparent px-3 py-1 text-sm shadow-sm ${
+                        smkkWarning ? 'border-red-500 bg-red-50' : 'border-input'
+                      }`}
+                    />
+                    {smkkWarning && (
+                      <p className="text-[10px] text-red-600 mt-1 flex items-center gap-1">
+                        <AlertTriangle className="h-3 w-3" />
+                        Akan dibatasi ke {MAX_SMKK_PCT}%
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <div>
