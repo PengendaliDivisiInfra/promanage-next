@@ -4,6 +4,7 @@ import { getAHSPList } from '@/app/actions/ahsp';
 import { PageHeader } from '@/components/shared/page-header';
 import { EmptyState } from '@/components/shared/empty-state';
 import { AHSPFormDialog } from '@/components/ahsp/AHSPFormDialog';
+import { AHSPImportDialog } from '@/components/ahsp/AHSPImportDialog';
 import { AHSPCard } from '@/components/ahsp/AHSPCard';
 import { Calculator } from 'lucide-react';
 
@@ -40,7 +41,10 @@ export default async function CalculatorPage() {
           title="Calculator AHSP" 
           description="Analisis Harga Satuan Pekerjaan sesuai SE DJBK No. 47/SE/Dk/2026"
         />
-        <AHSPFormDialog kategoriList={kategoriList || []} />
+        <div className="flex items-center gap-2">
+          <AHSPImportDialog />
+          <AHSPFormDialog kategoriList={kategoriList || []} />
+        </div>
       </div>
 
       {ahspList.length === 0 ? (
