@@ -1,5 +1,15 @@
+packages:
+  - '.'
+
 allowBuilds:
-  esbuild: true
-  sharp: false
-  unrs-resolver: false
-  workerd: true
+  esbuild: set this to true or false
+  unrs-resolver: set this to true or false
+  workerd: set this to true or false
+
+onlyBuiltDependencies:
+  - '@cloudflare/workerd-windows-64'
+  - '@tailwindcss/oxide'
+  - esbuild
+  - sharp
+  - unrs-resolver
+  - workerd

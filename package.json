@@ -55,10 +55,10 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "esbuild",
-      "workerd",
       "@cloudflare/workerd-windows-64",
-      "sharp"
+      "esbuild",
+      "sharp",
+      "workerd"
     ]
   }
 }
