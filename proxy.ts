@@ -24,20 +24,17 @@ export async function proxy(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
 
   const isAuthRoute = request.nextUrl.pathname.startsWith('/login') || request.nextUrl.pathname.startsWith('/auth');
-  const isPublicRoute = request.nextUrl.pathname === '/' || request.nextUrl.pathname === '/api/health';
+  // TAMBAHKAN /api/debug DI SINI
+  const isPublicRoute = request.nextUrl.pathname === '/' || request.nextUrl.pathname === '/api/health' || request.nextUrl.pathname === '/api/debug';
 
-  // 1. Jika belum login dan mengakses halaman terproteksi -> Redirect ke /login
   if (!user && !isAuthRoute && !isPublicRoute) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  // 2. Jika sudah login dan mengakses /login -> Redirect ke /dashboard
   if (user && request.nextUrl.pathname === '/login') {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
-  // 3. JANGAN paksa redirect ke /onboarding di sini. 
-  // Biarkan halaman yang menanganinya secara mandiri.
   return response;
 }
 
