@@ -1,23 +1,28 @@
 import { createClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
 import { redirect } from 'next/navigation';
 import { OnboardingForm } from '@/components/onboarding/OnboardingForm';
 
 export default async function OnboardingPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/login');
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) redirect('/login');
 
-  const adminClient = createAdminClient();
-  const { data: profile } = await (adminClient
-    .from('profiles') as any)
-    .select('org_id')
-    .eq('id', user.id)
-    .single();
+    // Cek apakah user sudah punya organisasi (menggunakan RLS biasa, bukan admin)
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('org_id')
+      .eq('id', user.id)
+      .single();
 
-  // JIKA SUDAH PUNYA ORGANISASI -> LANGSUNG KE DASHBOARD
-  if (profile?.org_id) {
-    redirect('/dashboard');
+    // JIKA SUDAH PUNYA ORGANISASI -> LANGSUNG KE DASHBOARD
+    if (profile?.org_id) {
+      redirect('/dashboard');
+    }
+  } catch (error) {
+    // Jika terjadi error tak terduga (seperti koneksi), kita biarkan halaman ini ditampilkan
+    // alih-alih membuat seluruh aplikasi crash (React error #441)
+    console.error("Error checking onboarding status:", error);
   }
 
   return (
