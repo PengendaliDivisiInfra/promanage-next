@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   useReactTable,
@@ -22,11 +22,14 @@ import {
   ChevronDown,
   ChevronsDownUp,
   ChevronsUpDown,
+  Radio,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { TaskFormDialog } from './TaskFormDialog';
 import { DeleteConfirmDialog } from './DeleteConfirmDialog';
 import { getVisibleTasks, hasChildren } from '@/lib/tasks-hierarchy';
+import { useRealtimeTasks } from '@/hooks/useRealtimeTasks';
 import type { Task } from '@/lib/supabase/tasks';
 
 interface TaskSheetProps {
@@ -61,7 +64,6 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
   // ── Collapse state ────────────────────────────────────────────
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
 
-  // Load dari localStorage
   useEffect(() => {
     try {
       const raw = localStorage.getItem(LS_KEY);
@@ -74,7 +76,6 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
     }
   }, []);
 
-  // Persist
   useEffect(() => {
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(Array.from(collapsedIds)));
@@ -97,17 +98,45 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
     setCollapsedIds(new Set(summaryIds));
   };
 
-  const expandAll = () => {
-    setCollapsedIds(new Set());
-  };
+  const expandAll = () => setCollapsedIds(new Set());
 
-  // ── Filter tasks berdasarkan collapse state ──────────────────
+  // ── Realtime sync ─────────────────────────────────────────────
+  const refreshTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const skipToastRef = useRef(false);
+
+  const debouncedRefresh = useCallback(
+    (message: string) => {
+      if (refreshTimeoutRef.current) clearTimeout(refreshTimeoutRef.current);
+      refreshTimeoutRef.current = setTimeout(() => {
+        if (!skipToastRef.current) {
+          toast.info(message, { id: 'realtime-update', duration: 2000 });
+        }
+        router.refresh();
+      }, 300);
+    },
+    [router]
+  );
+
+  const { connected } = useRealtimeTasks({
+    projectId,
+    onInsert: () => debouncedRefresh('📥 Task baru ditambahkan'),
+    onUpdate: () => debouncedRefresh('✏️ Task diperbarui'),
+    onDelete: () => debouncedRefresh('🗑 Task dihapus'),
+  });
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (refreshTimeoutRef.current) clearTimeout(refreshTimeoutRef.current);
+    };
+  }, []);
+
+  // ── Visible tasks ────────────────────────────────────────────
   const visibleTasks = useMemo(
     () => getVisibleTasks(tasks, collapsedIds),
     [tasks, collapsedIds]
   );
 
-  // ── Summary IDs untuk display ────────────────────────────────
   const summaryIds = useMemo(
     () => new Set(tasks.filter((t) => t.is_summary).map((t) => t.id)),
     [tasks]
@@ -129,7 +158,12 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
   };
 
   const handleSuccess = () => {
+    // Suppress realtime toast untuk 1s karena kita yang trigger
+    skipToastRef.current = true;
     router.refresh();
+    setTimeout(() => {
+      skipToastRef.current = false;
+    }, 1500);
   };
 
   const columns = useMemo<ColumnDef<Task>[]>(
@@ -355,20 +389,38 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
     <div className="space-y-4">
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <input
-          type="text"
-          value={globalFilter}
-          onChange={(e) => setGlobalFilter(e.target.value)}
-          placeholder="🔍 Cari ID, WBS, atau nama task..."
-          className="flex-1 max-w-md px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30"
-        />
+        <div className="flex items-center gap-3 flex-1 min-w-[300px]">
+          <input
+            type="text"
+            value={globalFilter}
+            onChange={(e) => setGlobalFilter(e.target.value)}
+            placeholder="🔍 Cari ID, WBS, atau nama task..."
+            className="flex-1 max-w-md px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30"
+          />
+
+          {/* Live indicator */}
+          <div
+            className={cn(
+              'flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors',
+              connected
+                ? 'bg-green-100 text-green-700'
+                : 'bg-gray-100 text-gray-500'
+            )}
+            title={connected ? 'Realtime sync aktif' : 'Reconnecting...'}
+          >
+            <Radio
+              className={cn('h-3 w-3', connected && 'animate-pulse')}
+            />
+            {connected ? 'LIVE' : 'OFFLINE'}
+          </div>
+        </div>
+
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs text-muted-foreground">
             {visibleTasks.length} / {tasks.length} task
             {hiddenCount > 0 && ` (${hiddenCount} tersembunyi)`}
           </span>
 
-          {/* Collapse/Expand buttons */}
           <div className="flex items-center rounded-md border">
             <button
               type="button"
@@ -487,7 +539,6 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
         )}
       </div>
 
-      {/* Info bar */}
       {collapsedCount > 0 && (
         <div className="text-xs text-muted-foreground flex items-center gap-2">
           <span>
@@ -503,7 +554,6 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
         </div>
       )}
 
-      {/* Dialogs */}
       <TaskFormDialog
         open={formOpen}
         onOpenChange={setFormOpen}
