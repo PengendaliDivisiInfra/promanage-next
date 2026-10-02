@@ -134,87 +134,29 @@ export async function removeAHSPComponent(componentId: string) {
     return { ok: false, error: err.message };
   }
 }
-// ============================================================================
-// P0-1: Guard is_normative — tolak edit koefisien kalau AHSP bersifat Normatif.
-// SE DJBK No. 47/SE/Dk/2026: koefisien AHSP Normatif (A.1.*, A.2.*) tidak boleh
-// diubah. Hanya AHSP Informatif (A.3.*) yang boleh diedit.
-// ============================================================================
-export async function updateAHSPComponent(componentId: string, newCoefficient: number) {
-  try {
-    const adminClient = createAdminClient();
-
-    // Fetch component + parent AHSP untuk cek is_normative
-    const { data: comp, error: compErr } = await (adminClient.from('ahsp_components') as any)
-      .select('id, ahsp_id, master_ahsp:ahsp_id (id, ahsp_code, is_normative)')
-      .eq('id', componentId)
-      .single();
-
-    if (compErr || !comp) {
-      return { ok: false, error: 'Komponen tidak ditemukan' };
-    }
-
-    const parent = (comp as any).master_ahsp;
-    if (!parent) {
-      return { ok: false, error: 'AHSP induk tidak ditemukan' };
-    }
-
-    if (parent.is_normative === true) {
-      return {
-        ok: false,
-        error: `AHSP "${parent.ahsp_code}" bersifat Normatif (SE 47/2026). Koefisien tidak boleh diubah.`,
-      };
-    }
-
-    const coef = Number(newCoefficient);
-    if (!isFinite(coef) || coef < 0) {
-      return { ok: false, error: 'Koefisien harus angka >= 0' };
-    }
-
-    const { error: updErr } = await (adminClient.from('ahsp_components') as any)
-      .update({ coefficient: coef })
-      .eq('id', componentId);
-
-    if (updErr) return { ok: false, error: updErr.message };
-
-    revalidatePath('/calculator');
-    return { ok: true };
-  } catch (err: any) {
-    return { ok: false, error: err.message };
-  }
-}
-
 
 // ============================================================================
-// P0-1: Guard is_normative — tolak edit koefisien kalau AHSP bersifat Normatif.
+// P0-1: Guard is_normative — tolak edit koefisien kalau AHSP Normatif (SE 47/2026).
 // ============================================================================
 export async function updateAHSPComponent(componentId: string, newCoefficient: number) {
   try {
     const adminClient = createAdminClient();
-
     const { data: comp, error: compErr } = await (adminClient.from('ahsp_components') as any)
       .select('id, ahsp_id, master_ahsp:ahsp_id (id, ahsp_code, is_normative)')
       .eq('id', componentId)
       .single();
 
     if (compErr || !comp) return { ok: false, error: 'Komponen tidak ditemukan' };
-
     const parent = (comp as any).master_ahsp;
     if (!parent) return { ok: false, error: 'AHSP induk tidak ditemukan' };
-
     if (parent.is_normative === true) {
-      return {
-        ok: false,
-        error: `AHSP "${parent.ahsp_code}" bersifat Normatif (SE 47/2026). Koefisien tidak boleh diubah.`,
-      };
+      return { ok: false, error: `AHSP "${parent.ahsp_code}" bersifat Normatif (SE 47/2026). Koefisien tidak boleh diubah.` };
     }
-
     const coef = Number(newCoefficient);
     if (!isFinite(coef) || coef < 0) return { ok: false, error: 'Koefisien harus angka >= 0' };
 
     const { error: updErr } = await (adminClient.from('ahsp_components') as any)
-      .update({ coefficient: coef })
-      .eq('id', componentId);
-
+      .update({ coefficient: coef }).eq('id', componentId);
     if (updErr) return { ok: false, error: updErr.message };
 
     revalidatePath('/calculator');
