@@ -1,7 +1,21 @@
-﻿* text=auto eol=lf
+﻿# Auto-detect text, normalize to LF
+* text=auto eol=lf
+
+# Windows-specific scripts use CRLF
 *.ps1 text eol=crlf
 *.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files (no text conversion)
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.gif binary
 *.pdf binary
 *.xlsx binary
+*.xls binary
+*.zip binary
+
+# Large generated data - already handled by .gitignore if needed
+*.csv text eol=lf
+*.tsv text eol=lf
