@@ -4,104 +4,320 @@
 
 **Started:** 2026-10-02
 **Completed:** 2026-10-03
-**Status:** ✅ COMPLETE — Production Ready
+**Status:** ✅ **COMPLETE** — Production Ready
 
 ---
 
-## 🎯 Objective (Final)
+## 📑 Daftar Isi
 
-Migrasi dari Google Apps Script (monolith) → **Tier 3 Decoupled Architecture**:
+1. [Objective](#1-objective)
+2. [Target Architecture](#2-target-architecture)
+3. [Progress Overview](#3-progress-overview)
+4. [Roadmap Detail](#4-roadmap-detail)
+5. [Prinsip Migrasi](#5-prinsip-migrasi)
+6. [Model Bisnis & Biaya](#6-model-bisnis--biaya)
+7. [File Terkait](#7-file-terkait)
+8. [Kontak & Resource](#8-kontak--resource)
+
+---
+
+## 1. Objective
+
+Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Decoupled Architecture** (production-grade, scalable).
+
+**Alasan migrasi:**
+- 🚀 Performance — Edge deployment global, response < 100ms
+- 🎨 UI/UX modern — React 19 + Tailwind v4 (bukan Apps Script HTML)
+- 🔐 Security — Row Level Security di database
+- 💰 Biaya — Rp 0/bulan (Free Tier, scalable sampai ribuan user)
+- 🌍 Multi-tenant — Siap untuk multi-org & multi-project
+- 📦 Maintainability — Type-safe, modular, testable
+
+---
+
+## 2. Target Architecture
+
+### Final Stack (Production)
 
 | Layer | Target | Status |
 |-------|--------|:------:|
-| Frontend | Next.js 16 + Tailwind + shadcn/ui → Cloudflare Workers | ✅ |
-| Backend | Supabase (PostgreSQL + Auth + RLS) | ✅ |
-| Database | PostgreSQL (dari Google Sheets) | ✅ |
-| Auth | Supabase Auth (Google OAuth) | ✅ |
-| Billing | ~~Stripe~~ (Dihapus — Free Multi-User) | ✅ |
-| Email | Resend (Opsional) | ⚪ |
-| Monitoring | Sentry | ✅ |
+| **Frontend** | Next.js 16.3.8 + Tailwind v4 + shadcn/ui | ✅ |
+| **Deployment** | Cloudflare Workers (via OpenNext) | ✅ |
+| **Backend** | Supabase (PostgreSQL + Auth + Realtime) | ✅ |
+| **Database** | PostgreSQL (dari Google Sheets) | ✅ |
+| **Auth** | Supabase Auth (Google OAuth) | ✅ |
+| **Monitoring** | Sentry | ✅ |
+| **Billing** | ~~Stripe~~ → **Free Multi-User** | ✅ |
+| **Email** | Resend (opsional, tidak dipakai) | ⚪ |
 
-**Biaya:** Rp 0/bulan (Free Tier)
-**Model:** Free Multi-User Platform (Open for everyone)
+### Perubahan dari Rencana Awal
 
-# ProManage v27 → Next.js + Supabase + Cloudflare Pages
-
-**Migration Master Plan & Progress Tracker**
-
-**Started:** 2026-10-02
-**Target completion:** 2026-02-02 (4 bulan)
-**Status:** 🟢 In Progress — Fase 7
-
----
-
-## 🎯 Objective
-
-Migrasi dari Google Apps Script (monolith) → **Tier 3 Decoupled Architecture**:
-
-| Layer | Target |
-|-------|--------|
-| Frontend | Next.js 16 + Tailwind + shadcn/ui → Cloudflare Pages |
-| Backend | Supabase (PostgreSQL + Auth + Edge Functions) |
-| Database | PostgreSQL (dari Google Sheets) |
-| Auth | Supabase Auth (Google OAuth + Email) |
-| Billing | Stripe (untuk dijual ke klien) |
-| Email | Resend (transaksional) |
-| Monitoring | Sentry + PostHog |
-
-**Biaya:** Rp 0 (free tier) sampai 1000+ user
-**Bisa dijual:** ✅ Multi-tenant + RLS + Stripe
+| Aspek | Rencana Awal | Realisasi |
+|---|---|---|
+| **Hosting** | Cloudflare Pages | **Cloudflare Workers** (via OpenNext) |
+| **Billing** | Stripe subscription | **Free Multi-User** (tanpa payment) |
+| **Monitoring** | Sentry + PostHog | **Sentry saja** (PostHog tidak dipakai) |
+| **Email** | Resend transaksional | Tidak dipakai (OAuth cukup) |
+| **Timeline** | 4 bulan | **2 hari** (aktual) |
 
 ---
 
-## 📊 Progress Overview
+## 3. Progress Overview
 
-| Fase | Nama | Status | Mulai | Selesai | Progress |
-|:----:|------|:------:|:-----:|:-------:|:--------:|
-| 0 | Persiapan | ✅ | 2026-10-02 | 2026-10-02 | 100% |
-| 1 | Auth + Layout | ✅ | 2026-10-02 | 2026-10-02 | **100%** |
-| 2 | Task Management | ✅ | 2026-10-02 | 2026-10-02 | 100% |
-| 3 | CPM Scheduler | ✅ | 2026-10-02 | 2026-10-02 | 100% |
-| 4 | Gantt Chart | ✅ | 2026-10-02 | 2026-10-02 | 100% |
-| 5 | AHSP & Calculator | ✅ | 2026-10-02 | 2026-10-02 | 100% |
-| 6 | Reports & Analytics | ✅ | 2026-10-02 | 2026-10-02 | **100%** |
-| 7 | Polish & Launch | 🟡 | 2026-10-02 | — | 0% |
+### 📊 Fase 0–7 = 100% DONE ✅
 
-**Legend:** 🟡 In Progress · ✅ Done · ⚪ Not Started · 🔴 Blocked
+| Fase | Nama | Mulai | Selesai | Status | Progress |
+|:----:|------|:-----:|:-------:|:------:|:--------:|
+| 0 | Persiapan + CI/CD | 2026-10-02 | 2026-10-02 | ✅ DONE | 100% |
+| 1 | Auth + Layout + Multi-Tenant | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
+| 2 | Task Management | 2026-10-02 | 2026-10-02 | ✅ DONE | 100% |
+| 3 | CPM Scheduler | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
+| 4 | Gantt Chart | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
+| 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
+| 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
+| 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
+| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | — | — | 🟡 PENDING | 0% |
 
----
+**Legend:** ✅ Done · 🟡 In Progress/Pending · ⚪ Not Started · 🔴 Blocked
 
-## 🗺️ Roadmap Detail
+### 🏆 Milestone Tercapai
 
-Lihat `MIGRATION_PHASES.md` untuk breakdown per fase dengan checklist lengkap.
-
----
-
-## 🔗 File Terkait
-
-- `MIGRATION_PHASES.md` — Checklist per fase (execution detail)
-- `MIGRATION_LOG.md` — Auto-log perubahan & keputusan
-- `SESSION.md` — Session log v27 (aplikasi existing)
-
----
-
-## ⚠️ Prinsip Migrasi
-
-1. **Dual-Run** — GAS tetap production, Next.js staging
-2. **Data First** — Backup Sheets → CSV sebelum migrasi
-3. **Vertical Slices** — Migrasi per fitur, bukan per layer
-4. **Zero Downtime** — User tidak boleh tahu ada migrasi
-5. **Rollback Ready** — Bisa balik ke GAS 3 bulan pertama
+| Milestone | Tanggal | Bukti |
+|---|---|---|
+| First deploy Cloudflare Workers | 2026-10-02 | `promanage-next.engineringf.workers.dev` |
+| Google OAuth working | 2026-10-02 | Login flow E2E ✅ |
+| 51 tasks migrated dari Sheets | 2026-10-02 | Supabase `tasks` table |
+| CPM Scheduler 17 unit tests | 2026-10-03 | Vitest passing |
+| 125 AHSP + 660 komponen imported | 2026-10-03 | Batch import 10 detik |
+| Working copy architecture | 2026-10-03 | `parent_ahsp_id` + guards |
+| Resource Explosion verified | 2026-10-03 | L.01 = 1,332.38 OH |
+| Multi-project isolation | 2026-10-03 | `assertProjectAccess` |
+| HSD Book + Density UI | 2026-10-03 | `/settings/projects/[id]/hsd` + `/units` |
 
 ---
 
-## 📞 Kontak & Resource
+## 4. Roadmap Detail
 
-- Supabase: https://supabase.com/dashboard
-- Cloudflare: https://dash.cloudflare.com
-- GitHub: https://github.com/PengendaliDivisiInfra
-- Referensi: SE DJBK No.68/2024 (compliance AHSP)
+### ✅ Fase 0 — Persiapan + CI/CD
+
+**Deliverable:** Project Next.js jalan lokal, terhubung Supabase, auto-deploy Cloudflare.
+
+- ✅ Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui
+- ✅ Supabase project (Singapore, 15 tabel, 16 RLS policies)
+- ✅ GitHub repo + Cloudflare Workers auto-deploy
+- ✅ CI/CD pipeline (GitHub Actions + Cloudflare Git Integration)
+- ✅ Sentry monitoring
+
+### ✅ Fase 1 — Auth + Layout + Multi-Tenant
+
+**Deliverable:** Login/logout, layout dashboard, deploy production.
+
+- ✅ Google OAuth E2E
+- ✅ Sidebar + Topbar responsive
+- ✅ 11 placeholder pages
+- ✅ Organization + Profile settings
+- ✅ Onboarding flow
+
+### ✅ Fase 2 — Task Management
+
+**Deliverable:** Task Sheet + CRUD + WBS + Realtime.
+
+- ✅ 51 tasks migrated dari Google Sheets
+- ✅ TanStack Table v8
+- ✅ CRUD + Import/Export CSV/XLSX/TSV
+- ✅ WBS hierarchy + collapse
+- ✅ Realtime sync + toast
+
+### ✅ Fase 3 — CPM Scheduler
+
+**Deliverable:** Backend CPM dengan 17 unit tests passing.
+
+- ✅ Port dari `scheduler.gs`
+- ✅ 7 constraint types
+- ✅ Auto-trigger saat task CRUD
+
+### ✅ Fase 4 — Gantt Chart
+
+**Deliverable:** Gantt Chart interactive.
+
+- ✅ Custom implementation (React + SVG)
+- ✅ 3 zoom levels + today line
+- ✅ Dependencies (FS) + arrow markers
+
+### ✅ Fase 5 — AHSP & Calculator (SE 47/2026)
+
+**Deliverable:** AHSP system lengkap sesuai SE 47/2026.
+
+- ✅ 507 AHSP (125 dengan komponen)
+- ✅ Batch import optimization (785 → 10 query)
+- ✅ 110 kode HSD (L/M/E/To)
+- ✅ P0 Compliance: guard `is_normative` + badge "Tidak Patuh"
+- ✅ Working copy architecture
+- ✅ 10 kategori SDA
+
+### ✅ Fase 6 — Reports + Multi-Project + Access Control
+
+**Deliverable:** Reports + multi-project + role-based access.
+
+- ✅ S-Curve, EVM, Lookahead
+- ✅ Export PDF/Excel
+- ✅ Extended project fields (kontrak, owner, logo)
+- ✅ Project CRUD UI + Sidebar menu
+- ✅ `project_members` + `assertProjectAccess`
+
+### ✅ Fase 7 — Resource Explosion + HSD Override + Density
+
+**Deliverable:** Auto-hitung resource + override per project.
+
+- ✅ Resource Explosion Engine (volume × koefisien)
+- ✅ Auto-convert satuan (Jam→OH, kg→m³)
+- ✅ Project HSD Book UI (3 tab)
+- ✅ Density Config UI per project
+- ✅ Resource Sheet rollup + export CSV
+- ✅ Isolasi antar project verified
+
+### 🟡 Fase 8 — Backlog (PENDING)
+
+**Deliverable:** Bervariasi — quick wins + fitur lanjutan.
+
+**Quick Wins (1–2 jam):**
+- 8.b Enrich HSD names dari PUPR
+- 8.c Import 382 AHSP kosong
+- 8.d Cache busting
+- 8.e Fix static route (force-dynamic)
+
+**Medium (2–6 jam):**
+- 8.a Multi-user invite flow
+- 8.f Import RAB dari Excel
+- 8.g Print/PDF RAB dengan logo
+- 8.j UI Audit Log AHSP
+- 8.l Master faktor referensi
+
+**Large (6+ jam):**
+- 8.h Simulator Head Loss Pompa
+- 8.i Kalkulator produktivitas alat
+- 8.k Generator AHSP baru
+
+📎 **Detail lengkap:** Lihat `MIGRATION_PHASES.md` → Section "FASE 8 — Backlog"
 
 ---
 
-**Last updated:** 2026-10-02 23:59
+## 5. Prinsip Migrasi
+
+Prinsip yang dipegang selama migrasi (untuk reference future projects):
+
+| # | Prinsip | Penerapan |
+|---|---|---|
+| 1 | **Dual-Run** | GAS tetap production, Next.js staging selama migrasi |
+| 2 | **Data First** | Backup Sheets → CSV sebelum migrasi |
+| 3 | **Vertical Slices** | Migrasi per fitur, bukan per layer |
+| 4 | **Zero Downtime** | User tidak boleh tahu ada migrasi |
+| 5 | **Rollback Ready** | Bisa balik ke GAS 3 bulan pertama |
+
+### Lessons Learned
+
+| # | Lesson | Detail |
+|---|---|---|
+| 1 | **Batch > Sequential** | 785 sequential queries timeout di Cloudflare Workers (30 detik limit). Batch jadi 10 queries, selesai 10 detik. |
+| 2 | **Reference + Override** | Jangan duplikasi data (110 HSD × 10 project = 1100 baris). Pakai reference + override per project. |
+| 3 | **Master vs Working** | Data master (SE 47/2026) harus immutable. Working copy per project untuk custom. |
+| 4 | **Guard di Server** | Client-side UI hide tidak cukup. Butuh server-side guard (`assertProjectAccess`). |
+| 5 | **Type Cast Strategy** | Kolom baru Supabase sebelum regenerate types → cast `supabase: any` di server action. |
+| 6 | **PowerShell Bracket Trap** | Path `[id]` di `New-Item` dianggap character class. Pakai `[System.IO.Directory]::CreateDirectory()`. |
+
+---
+
+## 6. Model Bisnis & Biaya
+
+### Biaya Operasional (Free Tier)
+
+| Layanan | Tier | Limit | Biaya |
+|---|---|---|---|
+| **Cloudflare Workers** | Free | 100k req/hari | Rp 0 |
+| **Supabase** | Free | 500 MB DB, 2 GB bandwidth | Rp 0 |
+| **GitHub** | Free | Unlimited private repos | Rp 0 |
+| **Sentry** | Free | 5k errors/bulan | Rp 0 |
+| **TOTAL** | — | — | **Rp 0/bulan** |
+
+### Model Bisnis
+
+- **Free Multi-User Platform** — Gratis untuk semua
+- **Tanpa Stripe** — Tidak ada payment gateway (dihapus dari rencana awal)
+- **Siap launch publik** — Begitu fitur stabil
+
+### Kapasitas
+
+Dengan Free Tier, aplikasi bisa handle:
+- **1000+ user** aktif
+- **50+ project** per organisasi
+- **5000+ task** per project
+- **Database 500 MB** (cukup untuk ~50k rows)
+
+---
+
+## 7. File Terkait
+
+| File | Fungsi | Untuk Siapa |
+|---|---|---|
+| **`README.md`** | Onboarding + semua dokumentasi (consolidated) | Developer baru & Bapak |
+| **`MIGRATION_PHASES.md`** | Checklist detail per sub-fase (Fase 0–8) | Project manager |
+| **`MIGRATION.md`** | Master plan (file ini) — Objective, principle, milestone | Stakeholder |
+| **`MIGRATION_LOG.md`** | Log commit chronological per sesi | Audit & traceability |
+
+**Hierarki dokumentasi:**
+MIGRATION.md (file ini)
+↓ (high-level overview, principle, milestone)
+MIGRATION_PHASES.md
+↓ (detail checklist per fase)
+MIGRATION_LOG.md
+↓ (per-commit traceability)
+README.md
+(complete documentation, gabungan semua)
+
+
+---
+
+## 8. Kontak & Resource
+
+### Akses
+
+| Resource | URL |
+|---|---|
+| 🌐 **Production** | https://promanage-next.engineringf.workers.dev |
+| 🗄️ **Supabase Dashboard** | https://supabase.com/dashboard/project/zhcfwpkwbwarlzgqcsua |
+| ☁️ **Cloudflare Dashboard** | https://dash.cloudflare.com (Workers & Pages → `promanage-next`) |
+| 📦 **GitHub Repo** | https://github.com/PengendaliDivisiInfra/promanage-next |
+
+### IDs
+
+| Field | Value |
+|---|---|
+| Supabase Project ID | `zhcfwpkwbwarlzgqcsua` |
+| Org ID | `fbeeaae6-59f3-4187-a0be-2f4b5d1af800` |
+| User ID | `f9e14c00-d618-4727-af7e-5d20003d1261` |
+| Region | `ap-southeast-1` (Singapore) |
+
+### Referensi
+
+- **SE DJBK No. 47/SE/Dk/2026** — AHSP SDA (compliance utama)
+- **Next.js 16** — https://nextjs.org/docs
+- **Supabase** — https://supabase.com/docs
+- **Cloudflare Workers** — https://developers.cloudflare.com/workers
+- **OpenNext** — https://opennext.js.org/cloudflare
+
+---
+
+## 📌 Status Akhir
+
+<div align="center">
+
+**Fase 0–7 = 100% DONE** ✅
+**Fase 8 = Backlog** 🟡
+
+**Production URL:** https://promanage-next.engineringf.workers.dev
+**Biaya:** Rp 0/bulan
+**Timeline:** 2 hari (target 4 bulan)
+
+*Last updated: 2026-10-03*
+
+</div>

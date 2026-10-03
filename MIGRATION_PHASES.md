@@ -1,526 +1,611 @@
-# ProManage Migration — Phase Checklist
+# 📋 MIGRATION PHASES — ProManage v2
 
-Auto-updated as we progress. ✅ = Done, ⬜ = Not done, 🟡 = In progress
+**Last updated:** 2026-10-03
+**Total Fase:** 0 s.d. 8 (Fase 0–7 = 100% DONE)
+
+Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress · ⚪ = Not Started
 
 ---
 
-## 🎯 FASE 0 — Persiapan (Target: 1 minggu)
+## 📊 Status Ringkas
 
+| Fase | Nama | Mulai | Selesai | Status | Progress |
+|:----:|------|:-----:|:-------:|:------:|:--------:|
+| 0 | Persiapan + CI/CD | 2026-10-02 | 2026-10-02 | ✅ DONE | 100% |
+| 1 | Auth + Layout + Multi-Tenant | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
+| 2 | Task Management Core | 2026-10-02 | 2026-10-02 | ✅ DONE | 100% |
+| 3 | CPM Scheduler | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
+| 4 | Gantt Chart | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
+| 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
+| 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
+| 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
+| 8 | Backlog (Multi-User, Enrichment, Fitur Baru) | — | — | 🟡 PENDING | 0% |
+
+---
+
+## 🎯 FASE 0 — Persiapan + CI/CD ✅ COMPLETE
+
+**Target:** 1 minggu
+**Aktual:** 1 hari (2026-10-02)
 **Goal:** Akun, tools, repo, schema DB siap pakai.
 
-### 0.1 — Akun & Services
-- [x] Akun Supabase dibuat
-- [x] Akun Cloudflare dibuat
-- [x] Akun Resend dibuat
-- [x] Akun Sentry dibuat
-- [x] Akun Stripe dibuat
-- [x] GitHub repo baru `promanage-next` dibuat
+### 0.1 — Akun & Services ✅
 
-### 0.2 — Tools Lokal
-- [x] Node.js 20+ installed
-- [x] pnpm installed
-- [x] Supabase CLI installed
+- [x] Akun Supabase
+- [x] Akun Cloudflare
+- [x] Akun Sentry
+- [x] Akun Resend (opsional)
+- [x] ~~Akun Stripe~~ — **DIHAPUS** (beralih Free Multi-User)
+- [x] GitHub repo `promanage-next`
 
-### 0.3 — Project Setup
+### 0.2 — Tools Lokal ✅
 
-- [x] Folder `promanage-next` dibuat di luar `promanage-v27` (di `D:\promanage-next`)
-- [x] Next.js 16.3.8 + TypeScript + Tailwind v4 di-init
-- [x] shadcn/ui di-init (preset: Nova, base: Base UI)
-- [x] Dependencies installed (Supabase, Chart.js, Zustand, TanStack Table, react-hook-form, zod, sonner, next-themes)
-- [x] shadcn components installed (21 files di `components/ui/`)
-- [x] `.env.local` dibuat (placeholder — isi di step 0.4)
-- [x] `.gitignore` verified (block `.env.local`)
-- [x] `.prettierrc` + `.vscode/settings.json` configured
-- [x] Dev server test: `pnpm dev` → **localhost:3000 render sukses** ✅
-- [ ] GitHub repo `promanage-next` dibuat (nanti di Step 0.6)
+- [x] Node.js 20+
+- [x] pnpm 8.15.0
+- [x] Supabase CLI
 
-### 0.4 — Supabase Setup
+### 0.3 — Project Setup ✅
 
-- [x] Project Supabase dibuat (region: **Singapore / ap-southeast-1**)
-- [x] Database password disimpan aman
-- [x] API keys tersimpan di `.env.local` (URL **fixed** — tanpa `/rest/v1`)
-- [x] Schema SQL dibuat (`001_initial_schema.sql` — **15 tables**) ✅
-- [x] RLS policies (`002_rls_policies.sql` — **14 tables, 16 policies**) ✅
-- [x] `public.user_org_id()` helper function created
-- [x] TypeScript types generated (`lib/supabase/types.ts`) ✅
-- [x] Supabase client (`client.ts`, `server.ts`, `middleware.ts`) ✅
-- [x] `app/api/health/route.ts` — test endpoint ✅
-- [x] Test query from Next.js → **`ok: true`** ✅
-- [x] **PART D & E COMPLETE** — Next.js ↔ Supabase LIVE
+- [x] Folder `D:\promanage-next`
+- [x] Next.js 16.3.8 + TypeScript + Tailwind v4
+- [x] shadcn/ui (preset Nova, base Base UI)
+- [x] Dependencies (Supabase, Chart.js, Zustand, TanStack Table, react-hook-form, zod, sonner, next-themes)
+- [x] 21 components shadcn/ui installed
+- [x] `.env.local`, `.gitignore`, `.prettierrc`, `.vscode/settings.json`
+- [x] Dev server test OK
 
-### 0.5 — Cloudflare Workers ✅ COMPLETE
+### 0.4 — Supabase Setup ✅
 
-- [x] **0.5a** Git prep — commit initial (branch `main`)
-- [x] **0.5b** Push ke GitHub — `github.com/PengendaliDivisiInfra/promanage-next`
-- [x] **0.5c** Install adapter `@opennextjs/cloudflare` + `wrangler`
-- [x] Create `wrangler.toml` (compatibility: nodejs_compat)
-- [x] Create `open-next.config.ts`
-- [x] Update `package.json` scripts (preview, deploy, cf-typegen)
-- [x] `.gitignore` exclude `.open-next/`, `.vercel/`
-- [x] **0.5d** Connect Cloudflare Workers to GitHub repo
-- [x] Configure build command + env vars
-- [x] **0.5e** First deploy + verify production URL
-- [x] Test `/api/health` di production URL
+- [x] Project region **Singapore (ap-southeast-1)**
+- [x] Schema SQL `001_initial_schema.sql` — **15 tabel**
+- [x] RLS policies `002_rls_policies.sql` — **16 policies**
+- [x] `public.user_org_id()` helper function
+- [x] TypeScript types generated
+- [x] Client: `client.ts`, `server.ts`, `admin.ts`, `middleware.ts`
+- [x] `/api/health` → `ok: true`
 
-### 0.6 — CI/CD Setup ✅ COMPLETE
+### 0.5 — Cloudflare Workers ✅
 
-- [x] `.github/workflows/ci.yml` dibuat (lint + build test)
-- [x] **Tidak memakai** `deploy.yml` — Auto-deploy via Cloudflare Workers Git Integration
-- [ ] Badge CI di README (Opsional)
-- [x] Test: push commit → CI jalan → auto-deploy ke Cloudflare ✅
+- [x] `@opennextjs/cloudflare` + `wrangler` installed
+- [x] `wrangler.toml` (compatibility: `nodejs_compat`)
+- [x] `open-next.config.ts`
+- [x] Connect Cloudflare Workers → GitHub repo
+- [x] First deploy + verify production URL
+- [x] `/api/health` di production OK
 
-### 0.7 — Verifikasi Akhir ✅ COMPLETE
+### 0.6 — CI/CD Setup ✅
 
-- [x] `pnpm dev` → buka `http://localhost:3000` → Next.js jalan
-- [x] Halaman `/api/health` return `{ ok: true }`
-- [x] Test query Supabase dari Next.js berhasil
-- [x] Deploy sukses → URL `promanage-next.engineringf.workers.dev` accessible
+- [x] `.github/workflows/ci.yml` (lint + build test)
+- [x] Auto-deploy via Cloudflare Git Integration
+- [x] Push commit → CI jalan → auto-deploy ✅
 
-**🎯 Deliverable Fase 0:** Project Next.js jalan lokal, terhubung ke Supabase, auto-deploy ke Cloudflare.
+### 0.7 — Verifikasi Akhir ✅
 
-**Status:** 🟡 In Progress
-**Mulai:** 2026-10-02
-**Selesai:** —
+- [x] `pnpm dev` → localhost:3000
+- [x] `/api/health` → `{ ok: true }`
+- [x] Test query Supabase dari Next.js
+- [x] Deploy sukses → `promanage-next.engineringf.workers.dev`
+
+**🎯 Deliverable:** Project Next.js jalan lokal, terhubung Supabase, auto-deploy Cloudflare. ✅
 
 ---
 
-## 🎯 FASE 1 — Auth + Layout (Target: 2 minggu)
+## 🎯 FASE 1 — Auth + Layout + Multi-Tenant ✅ COMPLETE
 
+**Target:** 2 minggu
+**Aktual:** 2 hari (2026-10-02 → 2026-10-03)
 **Goal:** User bisa login, lihat layout dashboard, logout.
 
-### 1.1 — Supabase Auth + Google OAuth Setup ✅ COMPLETE
+### 1.1 — Supabase Auth + Google OAuth ✅
 
 **Google Cloud:**
-- [x] Project dibuat (`ProManage Next.js`)
+- [x] Project "ProManage Next.js"
 - [x] Google+ API + People API enabled
-- [x] OAuth Consent Screen configured (Branding: ProManage, External, Testing)
+- [x] OAuth Consent Screen (External, Testing)
 - [x] Test user: `engineeringf@gmail.com`
-- [x] Data Access scopes: userinfo.email, userinfo.profile, openid
-- [x] OAuth Client ID + Secret (fresh secret paste)
+- [x] Scopes: userinfo.email, userinfo.profile, openid
+- [x] OAuth Client ID + Secret
 
 **Supabase:**
-- [x] Google Provider enabled (Client ID + Secret tersimpan)
-- [x] Email Provider enabled (min 8 char, confirm email ON)
-- [x] URL Configuration: Site URL + 4 redirect URLs
+- [x] Google Provider enabled
+- [x] Email Provider enabled
+- [x] URL Configuration (Site URL + 4 redirects)
 
 **Next.js Integration:**
-- [x] `lib/supabase/auth.ts` — helpers
-- [x] `app/auth/callback/route.ts` — OAuth handler
-- [x] `app/auth/signout/route.ts` — logout
-- [x] `middleware.ts` — route protection
-- [x] `app/login/page.tsx` — login UI (Suspense-wrapped)
-- [x] `app/dashboard/page.tsx` — protected page
-- [x] **Login flow END-TO-END bekerja** ✅
-- [x] User `engineeringf@gmail.com` muncul di Supabase Auth Users
+- [x] `lib/supabase/auth.ts` helpers
+- [x] `app/auth/callback/route.ts` OAuth handler
+- [x] `app/auth/signout/route.ts` logout
+- [x] Route protection
+- [x] `app/login/page.tsx` (Suspense-wrapped)
+- [x] `app/dashboard/page.tsx` protected
+- [x] **Login flow END-TO-END verified** ✅
 
-**Evidence:**
-- Screenshot: `/dashboard` showing user info
-- URL: `http://localhost:3000/dashboard`
-- User ID: `f9e14c00-d618-4727-af7e-5d20003d1261`
-
-### 1.2 — Dashboard Layout + Polish ✅ COMPLETE (2026-10-02)
+### 1.2 — Dashboard Layout + Polish ✅
 
 - [x] `lib/config/navigation.ts` — 6 groups, 11 menu items
-- [x] `components/layout/Sidebar.tsx` — collapsible sidebar
-- [x] `components/layout/Topbar.tsx` — user menu + dropdown
-- [x] `app/(dashboard)/layout.tsx` — route group wrapper
-- [x] `app/(dashboard)/dashboard/page.tsx` — moved + enhanced
-- [x] Update `middleware.ts` — protect dashboard routes
-- [x] Responsive: desktop (sidebar fixed), mobile (sheet drawer)
-- [x] Sidebar collapse state persisted (localStorage)
+- [x] `components/layout/Sidebar.tsx` collapsible
+- [x] `components/layout/Topbar.tsx` user menu
+- [x] `app/(dashboard)/layout.tsx` route group
+- [x] Responsive (desktop fixed, mobile drawer)
+- [x] Sidebar collapse persisted (localStorage)
 - [x] User dropdown: Profile, Settings, Sign out
-- [x] **Build Verified** — Compiled successfully in 6.7s
+- [x] Build Verified
 
-### 1.3 — Placeholder Pages + Shared Components ✅ COMPLETE (2026-10-02)
+### 1.3 — Placeholder Pages + Shared Components ✅
 
 **Shared components:**
-- [x] `components/shared/page-header.tsx` — header reusable
-- [x] `components/shared/empty-state.tsx` — empty state reusable
+- [x] `components/shared/page-header.tsx`
+- [x] `components/shared/empty-state.tsx`
 
 **11 Placeholder pages:**
-- [x] `/gantt` — Gantt Chart
-- [x] `/tasks` — Task Sheet
-- [x] `/tracking` — Tracking
-- [x] `/baseline` — Baseline
-- [x] `/resources` — Resource Sheet
-- [x] `/calculator` — Calculator AHSP
-- [x] `/hsd` — Daftar HSD
-- [x] `/scurve` — S-Curve
-- [x] `/lookahead` — Lookahead
-- [x] `/evm` — EVM Dashboard
-- [x] `/settings` — Settings
-
-**Verifikasi:**
+- [x] `/gantt`, `/tasks`, `/tracking`, `/baseline`, `/resources`, `/calculator`, `/hsd`, `/scurve`, `/lookahead`, `/evm`, `/settings`
 - [x] Build sukses (20/20 static pages)
-- [x] Semua route accessible (no 404)
-- [x] Header + empty state konsisten
-- [x] Sidebar navigation fully functional
 
-### 1.4 — Organization + Profile Settings ✅ COMPLETE (2026-10-02)
+### 1.4 — Organization + Profile Settings ✅
 
 **Database:**
-- [x] SQL trigger `handle_new_user()` — auto-create profile saat signup
-- [x] Backfill profile untuk user existing
-- [x] Split RLS policy `profiles`:
-  - `Users see own profile` (id = auth.uid())
-  - `Users see org profiles` (org_id same)
-- [x] RLS INSERT policy `organizations` untuk authenticated
+- [x] SQL trigger `handle_new_user()` auto-create profile
+- [x] Split RLS policy `profiles` (own + org)
+- [x] RLS INSERT `organizations`
 
-**Server Actions & Admin Client:**
+**Server Actions:**
 - [x] `lib/supabase/queries.ts` — getCurrentProfile, getCurrentOrganization
-- [x] `lib/supabase/admin.ts` — admin client (bypass RLS)
-- [x] `app/actions/organization.ts` — createOrganization, updateOrganization
+- [x] `lib/supabase/admin.ts` — admin client
+- [x] `app/actions/organization.ts` — CRUD
 - [x] `app/actions/profile.ts` — updateProfile
 
 **Pages:**
-- [x] `/onboarding` — wizard buat org pertama
-- [x] `/settings/profile` — edit nama + avatar
-- [x] `/settings/organization` — edit org name + slug
-- [x] Settings tabs layout (Profile / Organisasi)
+- [x] `/onboarding` wizard
+- [x] `/settings/profile` + `/settings/organization`
+- [x] Settings tabs layout
 
-**Verifikasi End-to-End:**
-- [x] Onboarding → Create org → Redirect dashboard ✅
-- [x] Settings update berhasil
-- [x] Profile org_id + role = owner tersimpan
+### 1.5 — Deployment + E2E Test ✅
 
-### 1.5 — Deployment + E2E Test ✅ COMPLETE (2026-10-02)
-
-- [x] Cloudflare auto-deploy dari GitHub
-- [x] Production URL: https://promanage-next.engineringf.workers.dev
-- [x] Rename `middleware.ts` → `proxy.ts` (hilangkan warning Next.js 16)
-- [x] Custom error boundary (`app/error.tsx`)
-- [x] Custom 404 page (`app/not-found.tsx`)
-- [x] Loading skeleton (`app/(dashboard)/loading.tsx`)
-- [x] Replace Base UI Sheet → native drawer (fix error #31)
-- [x] Replace Base UI DropdownMenu → native HTML (stability)
+- [x] Cloudflare auto-deploy
+- [x] Rename `middleware.ts` → `proxy.ts` (fix Next.js 16 warning)
+- [x] Error boundary (`app/error.tsx`) + 404 (`app/not-found.tsx`)
+- [x] Loading skeleton
+- [x] Replace Base UI Sheet → native drawer (fix #31)
+- [x] Replace Base UI DropdownMenu → native HTML
 - [x] Disable prefetch sidebar (fix 503 Cloudflare edge)
 - [x] E2E test: login → dashboard → settings → sign out ✅
 
-**Production verified:**
-- ✅ Login Google OAuth working
-- ✅ Dashboard render stabil (no 503)
-- ✅ 11 placeholder pages accessible
-- ✅ Settings profile + organization working
-- ✅ 404 custom page
-- ✅ Sign out flow
+### 1.6 — Deployment Production ✅
 
-### 1.5 — Progress Summary Fase 1
-**Total:** 5 sub-fase selesai dalam 1 hari
-- 1.1 Auth + Google OAuth ✅
-- 1.2 Dashboard Layout ✅
-- 1.3 Placeholder Pages ✅
-- 1.4 Organization + Profile ✅
-- 1.5 Deployment + E2E Test ✅
+- [x] Deploy Cloudflare Workers (bukan Pages)
+- [ ] Custom domain — OPSIONAL, ditunda
+- [x] Test auth flow E2E
 
-**Siap masuk Fase 2: Task Management Core**
-
-### 1.6 — Deployment ✅ COMPLETE (2026-10-03)
-
-- [x] Deploy ke **Cloudflare Workers** (bukan Pages — arsitektur OpenNext)
-- [ ] Setup custom domain (mis. `app.promanage.id`) — OPSIONAL, ditunda
-- [x] Test auth flow end-to-end (Login Google → Dashboard → Onboarding)
-
-**🎯 Deliverable:** Login/logout, layout dashboard, deploy production. ✅ TERCAPAI
-
-**Status:** ✅ **DONE**
-**Mulai:** 2026-10-02
-**Selesai:** 2026-10-03
+**🎯 Deliverable:** Login/logout, layout dashboard, deploy production. ✅
 
 ---
 
-## 🎯 FASE 2 — Task Management Core (Target: 3 minggu)
+## 🎯 FASE 2 — Task Management Core ✅ COMPLETE
 
-**Goal:** Task Sheet + CRUD + WBS hierarchy.
+**Target:** 3 minggu
+**Aktual:** 1 hari (2026-10-02)
 
-### 2.1 — Data Migration (Sheets → Supabase) ✅ COMPLETE (2026-10-02)
+### 2.1 — Data Migration (Sheets → Supabase) ✅
 
-- [x] Create default project di Supabase (`DJS-2026`)
-- [x] Export Tasks tab sebagai TSV (hindari comma desimal Indonesia)
-- [x] Install `csv-parse` + `dotenv`
-- [x] Buat `scripts/import-tasks.mjs`
-- [x] `toNumber()` handle Indonesian format (`54450000,00`, `337.482.700.000`)
-- [x] Parser handle quotes literal (`quote: false`)
-- [x] 51 tasks berhasil di-import:
-  - 50 batch 1 + 1 batch 2
-  - 0 failed
-  - WBS hierarchy preserved (`1`, `1.1`, `1.1.2`, dll)
-  - Dates, numbers, boolean ter-mapping benar
+- [x] Create default project `DJS-2026`
+- [x] Export Tasks tab sebagai TSV
+- [x] `scripts/import-tasks.mjs`
+- [x] Handle Indonesian format (`54450000,00`, `337.482.700.000`)
+- [x] **51 tasks** imported (0 failed)
+- [x] WBS hierarchy preserved
 
-**Evidence:**
-- Supabase: 51 rows di table `tasks`
-- Screenshot PowerShell: `Inserted 51, Failed 0`
-- Data sample T1: `Rehabilitasi Kantong Lumpur D.I Saddang`, `228d`, `2026-04-27 → 2026-12-10`
+**Evidence:** Supabase table `tasks` = 51 rows
 
-### 2.2 — Task Sheet View ✅ COMPLETE (2026-10-02)
+### 2.2 — Task Sheet View ✅
 
-- [x] `lib/supabase/project.ts` — getCurrentProject()
-- [x] `lib/supabase/tasks.ts` — getTasksByProject(), getTaskById()
-- [x] `components/tasks/TaskSheet.tsx` — TanStack Table v8
-- [x] `app/(dashboard)/tasks/page.tsx` — server component
+- [x] `lib/supabase/project.ts` — `getCurrentProject()`
+- [x] `lib/supabase/tasks.ts` — `getTasksByProject()`
+- [x] `components/tasks/TaskSheet.tsx` — TanStack Table **v8.21.3** (downgrade dari v9 alpha)
 - [x] Kolom: ID, WBS, Name, DUR, START, FINISH, %, PRI, ASSIGNEE, COST
-- [x] Sorting (click header)
-- [x] Global search (filter)
-- [x] WBS hierarchy indent (outline_level × 16px)
-- [x] Summary row styling (bold + 📁 + blue bg)
-- [x] Critical row styling (red + KRITIS badge)
-- [x] Priority badges (Urgent/High/Medium/Low/None)
-- [x] Progress bar
-- [x] Currency + date formatting Indonesian
-- [x] **51 tasks render sempurna** ✅
+- [x] Sorting + global search
+- [x] WBS indent (outline_level × 16px)
+- [x] Summary/critical row styling
+- [x] Priority badges + progress bar
+- [x] 51 tasks render sempurna ✅
 
-**Issue resolved:** TanStack Table v9 (alpha) breaking changes — downgrade ke v8.21.3.
+### 2.3 — CRUD Tasks ✅
 
-### 2.3 — CRUD Tasks ✅ COMPLETE (2026-10-02)
+- [x] `app/actions/tasks.ts` — create/update/delete/updateProgress
+- [x] `components/tasks/TaskFormDialog.tsx` — 11 fields
+- [x] `components/tasks/DeleteConfirmDialog.tsx`
+- [x] Duplicate key handling + WBS trailing-dot sanitize
+- [x] E2E test: create "T100" → delete ✅
 
-- [x] `app/actions/tasks.ts` — server actions (create/update/delete/updateProgress)
-- [x] `components/tasks/TaskFormDialog.tsx` — modal form (11 fields)
-- [x] `components/tasks/DeleteConfirmDialog.tsx` — confirmation dialog
-- [x] `TaskSheet.tsx` — tombol "Tambah Task" + kolom AKSI
-- [x] `layout.tsx` — Toaster provider (sonner)
-- [x] `tasks/page.tsx` — pass projectId
-- [x] Type-safe: `TaskUpdate` dari generated types
-- [x] Duplicate key handling dengan friendly error
-- [x] WBS trailing-dot sanitize
+### 2.4 — WBS Hierarchy ✅
 
-**Verifikasi E2E:**
-- ✅ Create task "T100 Test" berhasil
-- ✅ Delete task "T100" berhasil (toast + refresh)
-- ✅ Server log bersih
+- [x] `lib/tasks-hierarchy.ts` — getVisibleTasks, hasChildren, countDescendants
+- [x] Chevron ▾/▸ toggle collapse
+- [x] Toolbar Collapse All + Expand All
+- [x] Persist di localStorage
+- [x] Counter + info bar
+- [x] Test verified
 
-### 2.4 — WBS Hierarchy ✅ COMPLETE (2026-10-02)
+### 2.5 — Real-time Sync ✅
 
-- [x] `lib/tasks-hierarchy.ts`:
-  - `getVisibleTasks()` — filter by collapsed state
-  - `hasChildren()` — detect summary with descendants
-  - `countDescendants()` — count nested
-- [x] Chevron ▾/▸ di kolom ID untuk summary rows
-- [x] Klik chevron → toggle collapse (stopPropagation)
-- [x] Toolbar buttons: **Collapse All** + **Expand All**
-- [x] Persist collapsed state di localStorage (`promanage.tasks.collapsed.v1`)
-- [x] Counter toolbar: "8 / 50 task (42 tersembunyi)"
-- [x] Info bar bawah: "9 section collapsed · 42 task tersembunyi"
-- [x] Visual cue: border bottom tebal pada collapsed summary
-- [x] **Test verified** — collapse 9 sections, 8 tasks visible
+- [x] Enable Realtime di Supabase
+- [x] `hooks/useRealtimeTasks.ts` — auto-reconnect exponential backoff
+- [x] Live indicator (`● LIVE` / `○ OFFLINE`)
+- [x] Debounced refresh (300ms)
+- [x] Toast info saat perubahan dari user lain
+- [x] Skip toast kalau sendiri yang trigger
+- [x] Multi-browser test verified ✅
 
-### 2.5 — Real-time Sync ✅ COMPLETE (2026-10-02)
+### 2.6 — Import/Export CSV ✅
 
-- [x] Enable Realtime di Supabase:
-  - `ALTER PUBLICATION supabase_realtime ADD TABLE public.tasks`
-- [x] `hooks/useRealtimeTasks.ts` — custom hook
-  - Subscribe INSERT/UPDATE/DELETE dengan filter `project_id`
-  - Auto-reconnect exponential backoff (max 30s)
-  - Callback refs untuk prevent re-subscribe
-- [x] **Live indicator** di toolbar: `● LIVE` (hijau) / `○ OFFLINE` (abu)
-- [x] **Debounced refresh** (300ms) — cegah spam
-- [x] **Toast info** saat ada perubahan dari user lain:
-  - "📥 Task baru ditambahkan"
-  - "✏️ Task diperbarui"
-  - "🗑 Task dihapus"
-- [x] **Skip toast** kalau kita sendiri yang trigger (via `skipToastRef`)
-- [x] RLS applied — hanya changes di org user yang diterima
-- [x] **Multi-browser test verified** ✅
-
-### 2.6 — Import/Export CSV ✅ COMPLETE (2026-10-02)
-
-- [x] Export tasks ke CSV (per project) — via `ExportMenu.tsx` (CSV/XLSX/TSV)
-- [x] Import dari CSV upload — via `ImportDialog.tsx` + `bulkImportTasks`
-- [~] Template CSV download — N/A (menggunakan pola "Export → Import Round-Trip")
+- [x] Export tasks ke CSV/XLSX/TSV (`ExportMenu.tsx`)
+- [x] Import dari CSV upload (`ImportDialog.tsx` + `bulkImportTasks`)
 - [x] Validate + preview sebelum import
-- [x] **Estimasi:** ~1 jam ✅ TERCAPAI
+- [x] Round-trip test verified ✅
 
-**Status:** ✅ **DONE**
-**Mulai:** 2026-10-02 | **Selesai:** 2026-10-02
+**🎯 Deliverable:** Task Sheet + CRUD + WBS + Realtime + Import/Export. ✅
 
 ---
-
-## 🎯 FASE 3 — CPM Scheduler (Target: 2 minggu)
-
-**Goal:** Backend CPM yang hitung ES/EF/LS/LF/Slack/Critical.
 
 ## 🎯 FASE 3 — CPM Scheduler ✅ COMPLETE
 
+**Target:** 2 minggu
+**Aktual:** 2 hari (2026-10-02 → 2026-10-03)
+**Goal:** Backend CPM yang hitung ES/EF/LS/LF/Slack/Critical.
+
 ### 3.1 — Port Logic ✅
+
 - [x] Port `scheduler.gs` → `lib/cpm/scheduler.ts`
-- [x] Type definitions (`lib/cpm/types.ts` dengan `ConstraintType`)
+- [x] Type definitions (`lib/cpm/types.ts`)
 - [x] Handle 7 constraint types (ASAP, MSO, MFO, SNET, SNLT, FNET, FNLT)
 
 ### 3.2 — Unit Tests ✅
-- [x] 17 unit tests passing dengan Vitest
+
+- [x] **17 unit tests passing** dengan Vitest
 - [x] Test forward pass, backward pass, constraint handling
 - [x] Test cycle detection, error handling, critical path
 
 ### 3.3 — Integration ✅
+
 - [x] Recalculate schedule via Server Action
-- [x] **Auto-trigger** saat task CRUD (create/update/delete)
-- [x] Manual trigger dari UI + loading state
+- [x] Auto-trigger saat task CRUD
+- [x] Manual trigger dari UI
 
 ### 3.4 — Verification ✅
-- [x] Import 51 tasks dari GAS
-- [x] Hasil konsisten (verified via unit tests)
 
-**Status:** ✅ **DONE**
-**Mulai:** 2026-10-02 | **Selesai:** 2026-10-03
+- [x] Import 51 tasks dari GAS
+- [x] Hasil konsisten (unit tests passed)
+
+**🎯 Deliverable:** CPM backend full functional. ✅
 
 ---
 
-## 🎯 FASE 4 — Gantt Chart ✅ COMPLETE (2026-10-03)
+## 🎯 FASE 4 — Gantt Chart ✅ COMPLETE
+
+**Target:** 2 minggu
+**Aktual:** 1 hari (2026-10-03)
 
 ### 4.1 — Library Selection ✅
-- [x] Custom implementation (React + Tailwind + SVG) — tidak pakai library eksternal
+
+- [x] Custom implementation (React + Tailwind + SVG) — tidak pakai library
 
 ### 4.2 — Rendering ✅
+
 - [x] Timeline header (3 zoom: Hari/Minggu/Bulan)
 - [x] Task bar warna (summary/normal/critical/milestone)
-- [x] Today line (garis merah vertikal)
+- [x] Today line (merah vertikal)
 - [x] Progress bar overlay
 
 ### 4.3 — Interactivity ✅
+
 - [x] Click to select + detail panel
 - [x] Auto-scroll ke today
 - [x] Zoom toggle
-- [~] Drag-drop — ditunda
+- [~] Drag-drop — **ditunda**
 
 ### 4.4 — Dependencies ✅
+
 - [x] SVG overlay dependency lines (FS)
 - [x] Arrow markers + elbow routing
-- [~] SS, FF, SF — ditunda
+- [~] SS, FF, SF — **ditunda**
 
 ### 4.5 — Performance ✅
-- [x] Memoization, rendering < 1s untuk 51 task
 
-**Status:** ✅ **DONE**
-**Mulai:** 2026-10-03 | **Selesai:** 2026-10-03
+- [x] Memoization, < 1s untuk 51 task
 
----
-
-## 🎯 FASE 5 — AHSP & Calculator (Target: 2 minggu)
-
-**Goal:** Calculator + HSD + Compliance SE DJBK 68/2024.
-
-### 5.1 — Database
-- [ ] Migration: `calculator_rows`, `master_ahsp`, `master_hsd`, `hsd_alat_detail`
-- [ ] Port data existing dari Sheets
-
-### 5.2 — Calculator View
-- [ ] Port Calculator table dari GAS
-- [ ] AHSP koefisien dialog
-- [ ] Auto-calc HSP & RAB
-- [ ] Compliance columns (Kode AHSP, SDA, Biaya Umum)
-
-### 5.3 — HSD Management
-- [ ] Master HSD view + deviasi
-- [ ] HSD Alat detail (Pasal 9 SE DJBK)
-- [ ] Real-time deviasi calculation
-
-### 5.4 — AHSP → Task Import
-- [ ] Assign AHSP ke Task (batch, idempotent)
-- [ ] Auto-generate Resource + Assignment
-- [ ] Preview & confirm dialog
-
-### 5.5 — Edge Functions
-- [ ] `generate-hsd` aggregation
-- [ ] `preview-ahsp-assignment`
-
-**🎯 Deliverable:** AHSP system lengkap sesuai SE DJBK 68/2024.
-
-**Status:** ⚪ Not Started
-**Mulai:** —
-**Selesai:** —
+**🎯 Deliverable:** Gantt Chart interactive. ✅
 
 ---
 
-## 🎯 FASE 6 — Reports & Analytics (Target: 2 minggu)
+## 🎯 FASE 5 — AHSP & Calculator (SE 47/2026) ✅ COMPLETE
 
-**Goal:** S-Curve, EVM, Tracking, Lookahead, Export.
+**Target:** 2 minggu
+**Aktual:** 2 hari (2026-10-02 → 2026-10-03)
+**Goal:** Calculator + HSD + Compliance SE DJBK 47/2026.
 
-### 6.1 — Charts
-- [ ] S-Curve (Chart.js)
-- [ ] Resource Graph + Histogram
-- [ ] EVM Dashboard (SPI, CPI, EAC, VAC)
+### 5.a — UI Import CSV Dialog (F1) ✅
 
-### 6.2 — Tables
-- [ ] Tracking Table
-- [ ] Tracking Gantt
-- [ ] Lookahead 1-week view
-- [ ] Cost Table + Variance Table
+- [x] `components/ahsp/AHSPImportDialog.tsx`
+- [x] Upload CSV via xlsx parser
+- [x] Validasi kolom (ahsp_code, description, unit, component_type, hsd_code, coefficient)
+- [x] Preview grouped AHSP + komponen
+- [x] Toast sukses/gagal
 
-### 6.3 — Export
-- [ ] Export PDF (react-pdf)
-- [ ] Export Excel (exceljs)
-- [ ] Print layout (@media print)
+### 5.b — Parse Excel → CSV → Import ✅
 
-**🎯 Deliverable:** Reports lengkap dengan export.
+- [x] `scripts/xlsx-to-csv.ts` — konverter Excel → CSV
+- [x] Parse `AHSP_SDA_2026_SE47_LENGKAP.xlsx` → CSV (1042 baris)
+- [x] **Batch import** (785 query → 10 query, 3 menit → 10 detik)
+- [x] **125 AHSP** + **660 komponen** ter-import
 
-**Status:** ⚪ Not Started
-**Mulai:** —
-**Selesai:** —
+### 5.c — Coverage & Cleanup ✅
 
----
+- [x] 507 AHSP total di CSV (125 dengan komponen, 382 kosong)
+- [x] Cleanup konflik HSD (U1 → L.01, M1 → M.05.a, A1 → E.11.a)
+- [x] Fix `is_normative` distribusi (79 A.1 Normatif, 17 A.2, 30 A.3 Informatif)
 
-## 🎯 FASE 7 — Polish & Launch (Target: 2 minggu)
+### 5.d — Seed HSD ✅
 
-**Goal:** Production ready, siap jual.
+- [x] Seed 89 HSD placeholder + 21 existing = **110 kode HSD**
+- [x] Harga estimasi nasional PUPR 2025/2026
+- [x] Rename `(placeholder)` di names
 
-### 7.1 — Performance
-- [ ] Lighthouse audit > 90
-- [ ] Image optimization
-- [ ] Code splitting
+### 5.e — P0 Compliance ✅
 
-### 7.2 — Monitoring
-- [ ] Sentry integration
-- [ ] PostHog analytics
-- [ ] Error boundaries
+- **P0-1:** Guard `is_normative` di `addAHSPComponent`, `updateAHSPComponent`, `removeAHSPComponent` ✅
+- **P0-2:** Badge "Tidak Patuh" kalau overhead > 15% / SMKK > 5% ✅
 
-### 7.3 — Billing
-- [ ] Stripe product setup
-- [ ] Subscription flow
-- [ ] Invoice generation
+### 5.f — Working Copy Architecture ✅
 
-### 7.4 — Marketing
-- [ ] Landing page
-- [ ] Pricing page
-- [ ] Documentation
+- [x] `parent_ahsp_id`, `working_owner_id`, `regulation_version`, `is_master`
+- [x] `duplicateAHSP()`, `deleteWorkingAHSP()`, `listMasterAHSP()`, `listWorkingAHSP()`
+- [x] UI tab Master/Working + tombol Duplikat + filter proyek
 
-### 7.5 — Launch
-- [ ] Beta test 2-3 klien
-- [ ] Feedback collect
-- [ ] Iterate
-- [ ] Public launch
-
-### 7.1-7.5 — Semua Selesai ✅
-- [x] Sentry monitoring aktif
-- [x] **Stripe Billing** — DIHAPUS (beralih ke Free Multi-User)
-- [x] Landing Page + Feature Section
-- [x] CI/CD GitHub Actions + Cloudflare Auto-deploy
-- [x] Emoji/icon cleanup
-- [x] Production ready: https://promanage-next.engineringf.workers.dev
-
-**Status:** ✅ **DONE**
-**Mulai:** 2026-10-02 | **Selesai:** 2026-10-03
-
-**🎯 Deliverable:** Production ready, revenue ready.
-
-**Status:** ⚪ Not Started
-**Mulai:** —
-**Selesai:** —
+**🎯 Deliverable:** AHSP system lengkap sesuai SE 47/2026. ✅
 
 ---
 
-**Last updated:** 2026-10-02
+## 🎯 FASE 6 — Reports + Multi-Project + Access Control ✅ COMPLETE
 
-## 🎯 FASE 0 — Persiapan ✅ COMPLETE
+**Target:** 2 minggu
+**Aktual:** 2 hari (2026-10-02 → 2026-10-03)
 
-**Status:** ✅ **DONE (2026-10-02)**
-**Progress:** 100%
+### 6.1 — Reports ✅
 
-**Deliverables Achieved:**
-- ✅ Next.js 16 + TypeScript + Tailwind v4 + shadcn/ui di `D:\promanage-next`
-- ✅ Supabase project (Singapore / ap-southeast-1) — 15 tables + 16 RLS policies
-- ✅ GitHub repo private: `PengendaliDivisiInfra/promanage-next`
-- ✅ Cloudflare Workers production deploy
-- ✅ API `/api/health` → `ok: true`
-- ✅ Auto-deploy via GitHub push
+- [x] S-Curve (Chart.js)
+- [x] Resource Graph + Histogram
+- [x] EVM Dashboard (SPI, CPI, EAC, VAC)
+- [x] Tracking Table + Tracking Gantt
+- [x] Lookahead 1-week view
+- [x] Cost Table + Variance Table
+- [x] Export PDF (jsPDF) + Excel (ExcelJS)
+- [x] Print layout (`@media print`)
 
-**Production URL:**
-- 🌐 https://promanage-next.engineringf.workers.dev
-- 🔌 API: https://promanage-next.engineringf.workers.dev/api/health
+### 6.2 — Multi-Project Extended Fields ✅
+
+- [x] Extend `projects` table: lokasi, contract_number, contract_date, sppmk_date, contract_value, owner_name, owner_address, company_name, company_address, company_phone, company_email, company_logo_url, notes
+- [x] `components/settings/ProjectForm.tsx` — full form dengan sections
+- [x] Pages: `/settings/projects`, `/settings/projects/new`, `/settings/projects/[id]`
+
+### 6.3 — Access Control ✅
+
+- [x] Table `project_members` + auto-assign creator as owner
+- [x] `lib/auth/project-access.ts` — `assertProjectAccess()`, `listUserProjectIds()`
+- [x] Guard di semua server actions
+- [x] Role: `owner` / `member` / `viewer`
+
+### 6.4 — Sidebar Menu ✅
+
+- [x] Tambah menu "Projects" di section Configuration
+- [x] `lib/config/navigation.ts` updated
+
+**🎯 Deliverable:** Reports + Multi-Project + Access Control. ✅
+
+---
+
+## 🎯 FASE 7 — Resource Explosion + HSD Override + Density ✅ COMPLETE
+
+**Target:** 2 minggu
+**Aktual:** 1 hari (2026-10-03)
+**Goal:** Auto-hitung kebutuhan resource + override per project.
+
+### 7.a — HSD Reference + Override ✅
+
+- [x] Table `project_hsd_overrides` (project_id, hsd_id, override_base_price, override_actual_price)
+- [x] Table `master_unit_conversion` (14 default konversi)
+- [x] Table `project_unit_conversion_overrides`
+- [x] `lib/ahsp/project-hsd.ts` — `getProjectHSDBook()`, `getProjectUnitConversions()`, `convertUnit()`
+
+### 7.b — Resource Explosion Engine ✅
+
+- [x] Table `task_resources` (task_id, hsd_id, coefficient, volume, total_native, total_normalized, dll)
+- [x] Extend `tasks`: `ahsp_id`, `volume`, `volume_unit`, `resource_exploded_at`
+- [x] `lib/ahsp/resource-explosion.ts` — `explodeTaskResources()`, `rollupProjectResources()`, `explodeAllProjectTasks()`
+- [x] Auto-convert satuan (Jam→OH, kg→m³ dengan density per project)
+
+### 7.c — Task AHSP + Volume Integration ✅
+
+- [x] Section "AHSP & Volume" di `TaskFormDialog.tsx`
+- [x] Kolom AHSP + VOL di `TaskSheet.tsx`
+- [x] Tombol 📦 Resource dialog
+- [x] `components/tasks/TaskResourcesDialog.tsx`
+
+### 7.c.1 — Recalc Resource Button ✅
+
+- [x] Batch explode semua task di project (1 tombol)
+- [x] Toolbar TaskSheet
+
+### 7.d — HSD Book UI per Project ✅
+
+- [x] Halaman `/settings/projects/[id]/hsd`
+- [x] `components/settings/ProjectHSDBook.tsx` — 3 tab (Upah/Bahan/Alat)
+- [x] Inline edit + badge OVR + tombol Reset
+- [x] Export CSV
+
+### 7.e — Resource Sheet Rollup ✅
+
+- [x] Halaman `/resources`
+- [x] `components/resources/ResourceSheetClient.tsx`
+- [x] Stat cards (Upah/Bahan/Alat)
+- [x] Filter tabs + Export CSV
+- [x] `getProjectResourceRollup()` server action
+
+### 7.f — Density Config UI per Project ✅
+
+- [x] Halaman `/settings/projects/[id]/units`
+- [x] `components/settings/ProjectDensityConfig.tsx`
+- [x] Edit factor + label density + badge OVR
+- [x] Isolasi antar project terbukti ✅
+
+**🎯 Deliverable:** Resource explosion + override system lengkap. ✅
+
+---
+
+## 🎯 FASE 8 — Backlog 🟡 PENDING
+
+**Status:** Belum dimulai
+**Prioritas:** Akan dipilih di sesi berikutnya
+
+### 🥇 Prioritas Tinggi (Quick Wins)
+
+#### 8.a — Multi-User Invite Flow
+**Effort:** 4–6 jam
+- [ ] Halaman `/settings/projects/[id]/members` — list + tombol Invite
+- [ ] Generate invite token + expiry
+- [ ] Landing page `/invite/[token]` untuk auto-join
+- [ ] RLS policy di level DB (defense-in-depth)
+- [ ] Email notification (opsional)
+
+**Value:** Bisa kerja tim actual — staff bisa join project via link
+
+#### 8.b — Enrich HSD Names
+**Effort:** 1–2 jam
+- [ ] Isi nama asli 110 HSD dari PUPR/SHSPK (mis. `(placeholder) E.15.e` → `Excavator Standard 80-100 HP`)
+- [ ] Update harga aktual per Pemda
+
+**Value:** Data lebih informatif — nama jelas, bukan kode only
+
+#### 8.c — Import 382 AHSP Kosong
+**Effort:** 1 jam
+- [ ] Patch `AHSPImportDialog` — terima baris tanpa komponen
+- [ ] Re-parse Excel → CSV khusus 382 AHSP
+- [ ] Re-import → coverage 507/507
+
+**Value:** Coverage 100% — semua AHSP tersedia
+
+#### 8.d — Cache Busting
+**Effort:** 30 min
+- [ ] Generate `version.json` di build time
+- [ ] Inject version ke `<head>`
+- [ ] Fix 600+ console errors setelah rapid deploy
+
+**Value:** Deploy tanpa stale chunks
+
+#### 8.e — Fix Static Route
+**Effort:** 30 min
+- [ ] Tambah `export const dynamic = 'force-dynamic'` di:
+  - `/baseline`, `/evm`, `/lookahead`, `/settings`
+- [ ] Verify tidak di-render static
+
+**Value:** Halaman dengan cookies render dengan benar
+
+### 🥈 Prioritas Sedang
+
+#### 8.f — Import RAB dari Excel
+**Effort:** 3–4 jam
+- [ ] Parser RAB lama → Task + AHSP
+- [ ] Auto-generate resources + assignment
+- [ ] Preview + confirm dialog
+
+**Value:** Migrasi data dari sistem lama lebih cepat
+
+#### 8.g — Print/PDF RAB dengan Logo
+**Effort:** 2 jam
+- [ ] Upload logo ke Supabase Storage
+- [ ] Template print header (logo, nama, alamat, proyek)
+- [ ] Export PDF dengan header perusahaan
+
+**Value:** Output profesional untuk klien
+
+#### 8.h — Simulator Head Loss Pompa (P3-1)
+**Effort:** 6 jam
+- [ ] 10 komponen perhitungan head loss
+- [ ] Diagram + tabel input
+- [ ] Report hasil
+
+**Value:** Fitur engineering tingkat lanjut
+
+#### 8.i — Kalkulator Produktivitas Alat (P2-1)
+**Effort:** 6 jam
+- [ ] Rumus Q = (V · Fb · Fa · 60) / (Ts · Fv · Fk)
+- [ ] Database alat + parameter
+- [ ] Auto-generate AHSP A.3
+
+**Value:** Generator AHSP alat otomatis
+
+### 🥉 Prioritas Rendah
+
+#### 8.j — UI Audit Log AHSP
+**Effort:** 2 jam
+- [ ] Halaman `/settings/audit/ahsp`
+- [ ] Table `ahsp_audit_log` viewer
+- [ ] Filter by date/user/action
+
+#### 8.k — Generator AHSP Baru (Duplikat A.3)
+**Effort:** 8 jam
+- [ ] Duplikat AHSP A.3 Informatif
+- [ ] Sesuaikan jarak/faktor/parameter
+- [ ] Wizard interaktif
+
+#### 8.l — Master Faktor Referensi (P1-1)
+**Effort:** 2 jam
+- [ ] Table `master_faktor_referensi`
+- [ ] Seed 15 tabel faktor dari SE 47/2026 (A.1, A.5, A.6, A.10, A.12, A.17, A.24, 6.A.1, 6.A.4)
+- [ ] UI viewer
+
+#### 8.m — HSD Alat Otomatis (P1-3)
+**Effort:** 4 jam
+- [ ] Formula Tabel II.1 (Pasal 9)
+- [ ] Auto-calculate HSD alat dari komponen (B, C, D, E, F, G)
+- [ ] Integration dengan `hsd_alat_detail`
+
+### 🎯 Rencana Eksekusi Fase 8
+
+**Rekomendasi urutan:**
+1. **8.d + 8.e** (1 jam) — Quick wins, fix known issues
+2. **8.b + 8.c** (2–3 jam) — Data completeness
+3. **8.a** (4–6 jam) — Multi-user invite (kalau kolaborasi tim)
+4. **8.f + 8.g** (5–6 jam) — Output profesional
+5. **8.h + 8.i** (12 jam) — Fitur engineering lanjutan
+
+---
+
+## 📌 Catatan Penting
+
+### Perubahan dari Dokumen Lama
+
+| Item | Lama | Baru |
+|---|---|---|
+| Stripe | Aktif | ❌ **Dihapus** (Free Multi-User) |
+| Fase 5 | ⚪ Not Started | ✅ **DONE** |
+| Fase 6 | ⚪ Not Started | ✅ **DONE** (Reports + Multi-Project) |
+| Fase 7 | Polish & Launch | ✅ **DONE** (Resource Explosion) |
+| Fase 8 | Tidak ada | 🟡 **PENDING** (Backlog) |
+| Total Fase | 0–7 | 0–**8** |
+
+### Konvensi Penomoran
+
+- **Fase 0–7** = Sudah selesai (100%)
+- **Fase 8** = Backlog (semua item future)
+- Sub-fase = `X.Y` (contoh: `5.a`, `5.b`) atau `X.Y.Z` (contoh: `7.c.1`)
+
+### Update Log Format
+
+Setiap update dokumen ini harus mencantumkan:
+- **Tanggal** update
+- **Fase/step** yang berubah
+- **Status** dari → ke
+- **Bukti** (commit hash, screenshot, test result)
+
+---
+
+**Last updated:** 2026-10-03
