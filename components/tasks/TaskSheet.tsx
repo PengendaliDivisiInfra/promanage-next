@@ -3,9 +3,10 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Loader2, Calculator, Package } from 'lucide-react';
+import { Loader2, Calculator, Package, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { recalculateSchedule } from '@/app/actions/cpm';
+import { recalculateProjectResources } from '@/app/actions/task-resources';
 import {
   useReactTable, getCoreRowModel, getSortedRowModel, getFilteredRowModel,
   flexRender, type ColumnDef, type SortingState,
@@ -64,6 +65,19 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
       toast.success(`Jadwal berhasil dihitung! Durasi proyek: ${result.project_duration} hari.`);
     } else {
       toast.error(result.error || 'Gagal menghitung jadwal.');
+    }
+  };
+
+  const [isRecalcResource, setIsRecalcResource] = useState(false);
+  const handleRecalcResource = async () => {
+    setIsRecalcResource(true);
+    const result = await recalculateProjectResources(projectId);
+    setIsRecalcResource(false);
+    if (result.ok) {
+      toast.success(`Resource recalculated: ${(result as any).processed} task ok, ${(result as any).failed} gagal`);
+      router.refresh();
+    } else {
+      toast.error(result.error || 'Gagal recalculate resources');
     }
   };
 
@@ -310,6 +324,10 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
           <Button variant="outline" size="sm" onClick={handleRecalculate} disabled={isCalculating}>
             {isCalculating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Calculator className="mr-2 h-4 w-4" />}
             Hitung CPM
+          </Button>
+          <Button variant="outline" size="sm" onClick={handleRecalcResource} disabled={isRecalcResource} title="Hitung ulang semua resource dari AHSP + Volume task">
+            {isRecalcResource ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
+            Recalc Resource
           </Button>
           <button type="button" onClick={handleAdd} className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
             <Plus className="h-4 w-4" /> Tambah Task
