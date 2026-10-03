@@ -1,31 +1,64 @@
-// Paksa halaman ini untuk selalu dirender ulang setiap kali diakses (bypass cache)
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { getDashboardMetrics } from '@/app/actions/dashboard';
+import { getVisibleProjects, getUserRole } from '@/lib/projects/queries';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FolderKanban, CheckSquare, AlertTriangle, DollarSign } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { RoleBanner } from '@/components/dashboard/role-banner';
+import { ProjectGrid } from '@/components/dashboard/project-grid';
+import { FolderKanban, CheckSquare, AlertTriangle, DollarSign, Plus } from 'lucide-react';
 
 export default async function DashboardPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const metrics = await getDashboardMetrics();
 
-  const formatCurrency = (val: number) => 
+  const [metrics, projects, role] = await Promise.all([
+    getDashboardMetrics(),
+    getVisibleProjects(),
+    getUserRole(),
+  ]);
+
+  const formatCurrency = (val: number) =>
     new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
+
+  const isAdmin = role === 'admin';
+  const canCreateProject = role === 'owner' || role === 'member';
 
   return (
     <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-        <p className="text-gray-500 mt-1">Selamat datang kembali, {user?.email}</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Dashboard</h1>
+          <p className="text-gray-500 mt-1">Selamat datang kembali, {user?.email}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <RoleBanner role={role} />
+          {canCreateProject && (
+            <Link href="/settings/projects/new">
+              <Button className="gap-1"><Plus className="h-4 w-4" /> Proyek Baru</Button>
+            </Link>
+          )}
+        </div>
       </div>
+
+      {isAdmin && (
+        <div className="rounded border border-blue-200 bg-blue-50 p-3 text-sm">
+          <p className="font-medium text-blue-900">Mode Read-only (Admin)</p>
+          <p className="mt-1 text-xs text-blue-800">
+            Anda dapat melihat semua proyek, tetapi tidak dapat mengedit atau menghapus.
+          </p>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Proyek</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              {role === 'member' ? 'Proyek Saya' : 'Total Proyek'}
+            </CardTitle>
             <FolderKanban className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -65,25 +98,15 @@ export default async function DashboardPage() {
         </Card>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>User Info</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <div className="flex justify-between border-b pb-2">
-            <span className="text-sm text-gray-500">User ID:</span>
-            <span className="text-sm font-mono">{user?.id}</span>
-          </div>
-          <div className="flex justify-between border-b pb-2">
-            <span className="text-sm text-gray-500">Email:</span>
-            <span className="text-sm font-medium">{user?.email}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-sm text-gray-500">Provider:</span>
-            <span className="text-sm">Google</span>
-          </div>
-        </CardContent>
-      </Card>
+      <div>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-xl font-semibold">
+            {role === 'member' ? 'Proyek Saya' : 'Semua Proyek'}
+          </h2>
+          <span className="text-sm text-muted-foreground">{projects.length} proyek</span>
+        </div>
+        <ProjectGrid projects={projects} viewerRole={role} currentUserId={user?.id ?? ''} />
+      </div>
     </div>
   );
 }

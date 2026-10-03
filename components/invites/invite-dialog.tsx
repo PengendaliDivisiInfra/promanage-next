@@ -17,6 +17,7 @@ export function InviteDialog({ projectId }: { projectId: string }) {
   const [isPending, startTransition] = useTransition();
   const [role, setRole] = useState<Role>('member');
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
+  const [pendingApproval, setPendingApproval] = useState(false);
   const [copied, setCopied] = useState(false);
 
   function handleSubmit(formData: FormData) {
@@ -27,9 +28,14 @@ export function InviteDialog({ projectId }: { projectId: string }) {
         toast.error(res.error);
         return;
       }
-      const url = window.location.origin + '/invite/' + res.invite.token;
-      setInviteUrl(url);
-      toast.success('Invite berhasil dibuat');
+      if (res.pending_approval) {
+        setPendingApproval(true);
+        toast.success('Invite menunggu approval owner');
+      } else {
+        const url = window.location.origin + '/invite/' + res.invite.token;
+        setInviteUrl(url);
+        toast.success('Invite berhasil dibuat');
+      }
     });
   }
 
@@ -44,6 +50,7 @@ export function InviteDialog({ projectId }: { projectId: string }) {
   function handleClose(nextOpen: boolean) {
     if (!nextOpen) {
       setInviteUrl(null);
+      setPendingApproval(false);
       setCopied(false);
     }
     setOpen(nextOpen);
@@ -59,7 +66,16 @@ export function InviteDialog({ projectId }: { projectId: string }) {
             <DialogTitle>Undang ke Proyek</DialogTitle>
           </DialogHeader>
 
-          {inviteUrl ? (
+          {pendingApproval ? (
+            <div className="space-y-4">
+              <div className="rounded border border-yellow-200 bg-yellow-50 p-3 text-sm">
+                <p className="font-medium text-yellow-900">Menunggu Approval Owner</p>
+                <p className="mt-1 text-xs text-yellow-800">
+                  Invite sudah dibuat dan menunggu persetujuan owner sebelum link bisa digunakan.
+                </p>
+              </div>
+            </div>
+          ) : inviteUrl ? (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
                 Bagikan link ini ke anggota yang ingin diundang:

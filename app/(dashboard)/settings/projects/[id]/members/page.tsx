@@ -13,6 +13,8 @@ export default async function MembersPage({
   const { id: projectId } = await params;
 
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
   const { data: project } = await supabase
     .from('projects')
     .select('id, name, code')
@@ -20,6 +22,14 @@ export default async function MembersPage({
     .single();
 
   if (!project) notFound();
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user!.id)
+    .single();
+
+  const viewerRole = (profile?.role || 'member') as 'owner' | 'admin' | 'member';
 
   const [members, invites] = await Promise.all([
     getProjectMembers(projectId),
@@ -35,11 +45,11 @@ export default async function MembersPage({
             {project.name} {project.code ? '(' + project.code + ')' : ''}
           </p>
         </div>
-        <InviteDialog projectId={projectId} />
+        {viewerRole !== 'member' && <InviteDialog projectId={projectId} />}
       </div>
 
       <MemberList projectId={projectId} members={members} />
-      <InviteList projectId={projectId} invites={invites} />
+      <InviteList projectId={projectId} invites={invites} viewerRole={viewerRole} />
     </div>
   );
 }
