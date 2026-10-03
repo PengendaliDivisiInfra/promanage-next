@@ -1,20 +1,26 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, FolderKanban } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { navigation } from '@/lib/config/navigation';
+import { navigation, type UserRole } from '@/lib/config/navigation';
 import { Button } from '@/components/ui/button';
 
 interface SidebarProps {
   isCollapsed?: boolean;
   onToggle?: () => void;
   onNavigate?: () => void;
+  role?: UserRole;
 }
 
-export function Sidebar({ isCollapsed = false, onToggle, onNavigate }: SidebarProps) {
+export function Sidebar({
+  isCollapsed = false,
+  onToggle,
+  onNavigate,
+  role = 'member',
+}: SidebarProps) {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
 
@@ -50,43 +56,51 @@ export function Sidebar({ isCollapsed = false, onToggle, onNavigate }: SidebarPr
       </div>
 
       <nav className="flex-1 overflow-y-auto px-2 py-4">
-        {navigation.map((group) => (
-          <div key={group.title} className="mb-6">
-            {!isCollapsed && (
-              <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {group.title}
-              </h3>
-            )}
-            <ul className="space-y-1">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const isActive = mounted && pathname === item.href;
+        {navigation.map((group) => {
+          // Filter items berdasarkan role
+          const visibleItems = group.items.filter(
+            (item) => !item.roles || item.roles.includes(role)
+          );
+          if (visibleItems.length === 0) return null;
 
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      prefetch={false}
-                      onClick={onNavigate}
-                      title={isCollapsed ? item.title : undefined}
-                      className={cn(
-                        'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                        'hover:bg-accent hover:text-accent-foreground',
-                        isActive
-                          ? 'bg-accent text-accent-foreground'
-                          : 'text-muted-foreground',
-                        isCollapsed && 'justify-center px-2'
-                      )}
-                    >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      {!isCollapsed && <span className="truncate">{item.title}</span>}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+          return (
+            <div key={group.title} className="mb-6">
+              {!isCollapsed && (
+                <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {group.title}
+                </h3>
+              )}
+              <ul className="space-y-1">
+                {visibleItems.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = mounted && pathname === item.href;
+
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        prefetch={false}
+                        onClick={onNavigate}
+                        title={isCollapsed ? item.title : undefined}
+                        className={cn(
+                          'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                          'hover:bg-accent hover:text-accent-foreground',
+                          isActive
+                            ? 'bg-accent text-accent-foreground'
+                            : 'text-muted-foreground',
+                          isCollapsed && 'justify-center px-2'
+                        )}
+                      >
+                        <Icon className="h-4 w-4 shrink-0" />
+                        {!isCollapsed && <span className="truncate">{item.title}</span>}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
 
       {onToggle && (

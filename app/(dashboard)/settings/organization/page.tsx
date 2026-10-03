@@ -1,4 +1,5 @@
-﻿import { getCurrentOrganization, getCurrentProfile } from '@/lib/supabase/queries';
+﻿import { redirect } from 'next/navigation';
+import { getCurrentOrganization, getCurrentProfile } from '@/lib/supabase/queries';
 import { OrganizationForm } from '@/components/settings/organization-form';
 import { OrganizationMembers } from '@/components/settings/organization-members';
 import { getOrganizationMembers } from '@/lib/org/members';
@@ -9,6 +10,11 @@ export default async function OrganizationSettingsPage() {
     getCurrentOrganization(),
     getCurrentProfile(),
   ]);
+
+  // Server-side guard: member tidak boleh akses
+  if (profile?.role === 'member') {
+    redirect('/dashboard');
+  }
 
   if (!org) {
     return (
@@ -21,7 +27,8 @@ export default async function OrganizationSettingsPage() {
     );
   }
 
-  const canEdit = profile?.role === 'owner' || profile?.role === 'admin';
+  // Admin read-only: hanya owner yang bisa edit org profile
+  const canEdit = profile?.role === 'owner';
   const canManageMembers = profile?.role === 'owner';
   const members = await getOrganizationMembers();
 
@@ -30,7 +37,12 @@ export default async function OrganizationSettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle>Organisasi</CardTitle>
-          <CardDescription>Informasi organisasi / perusahaan Anda</CardDescription>
+          <CardDescription>
+            Informasi organisasi / perusahaan Anda
+            {profile?.role === 'admin' && (
+              <span className="ml-2 text-xs text-blue-600">(read-only)</span>
+            )}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <OrganizationForm organization={org} canEdit={canEdit} />

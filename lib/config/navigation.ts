@@ -1,4 +1,4 @@
-import {
+﻿import {
   LayoutDashboard,
   GanttChart,
   ListTodo,
@@ -11,14 +11,19 @@ import {
   GitBranch,
   Settings,
   FolderKanban,
+  Building2,
+  Tags,
   type LucideIcon,
 } from 'lucide-react';
+
+export type UserRole = 'owner' | 'admin' | 'member';
 
 export interface NavItem {
   title: string;
   href: string;
   icon: LucideIcon;
   badge?: string;
+  roles?: UserRole[]; // undefined = accessible untuk semua role
 }
 
 export interface NavGroup {
@@ -68,6 +73,9 @@ export const navigation: NavGroup[] = [
     items: [
       { title: 'Projects', href: '/settings/projects', icon: FolderKanban },
       { title: 'Settings', href: '/settings', icon: Settings },
+      // Owner + Admin only
+      { title: 'Kategori SDA', href: '/settings/kategori-sda', icon: Tags, roles: ['owner', 'admin'] },
+      { title: 'Organisasi', href: '/settings/organization', icon: Building2, roles: ['owner', 'admin'] },
     ],
   },
 ];

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -8,6 +8,7 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
 import { createClient } from '@/lib/supabase/client';
 import type { User } from '@supabase/supabase-js';
+import type { UserRole } from '@/lib/config/navigation';
 
 export default function DashboardLayout({
   children,
@@ -17,6 +18,7 @@ export default function DashboardLayout({
   const router = useRouter();
   const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
+  const [role, setRole] = useState<UserRole>('member');
   const [loading, setLoading] = useState(true);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -40,32 +42,49 @@ export default function DashboardLayout({
     const supabase = createClient();
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { router.push('/login'); return; }
-      
-      // TIDAK ADA redirect paksa ke /onboarding di sini.
-      // Halaman spesifik (seperti /scurve) yang akan menangani jika org_id kosong.
-      
+      if (!user) {
+        router.push('/login');
+        return;
+      }
+
+      // Fetch role from profile
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .single();
+
       setUser(user);
+      setRole((profile?.role as UserRole) || 'member');
       setLoading(false);
     })();
   }, [router]);
 
   if (loading) {
-    return (<div className="flex h-screen items-center justify-center"><div className="text-muted-foreground">Loading...</div></div>);
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <div className="text-muted-foreground">Loading...</div>
+      </div>
+    );
   }
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       <div className="hidden md:flex">
-        <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} />
+        <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} />
       </div>
 
       {mobileOpen && (
         <>
           <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setMobileOpen(false)} />
           <div className="fixed inset-y-0 left-0 z-50 flex md:hidden">
-            <Sidebar onNavigate={() => setMobileOpen(false)} />
-            <button type="button" className="absolute -right-10 top-4 rounded-md bg-white p-2 shadow-lg" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+            <Sidebar onNavigate={() => setMobileOpen(false)} role={role} />
+            <button
+              type="button"
+              className="absolute -right-10 top-4 rounded-md bg-white p-2 shadow-lg"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close menu"
+            >
               <X className="h-5 w-5" />
             </button>
           </div>
