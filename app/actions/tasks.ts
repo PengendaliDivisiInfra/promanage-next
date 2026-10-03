@@ -68,7 +68,7 @@ async function triggerResourceExplosion(taskId: string): Promise<void> {
 // CREATE TASK
 // ============================================================
 export async function createTask(projectId: string, data: TaskFormData) {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
 
@@ -128,7 +128,7 @@ export async function createTask(projectId: string, data: TaskFormData) {
 // UPDATE TASK
 // ============================================================
 export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
 
@@ -195,7 +195,7 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
 // DELETE TASK
 // ============================================================
 export async function deleteTask(taskId: string) {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
 
@@ -227,7 +227,7 @@ export async function deleteTask(taskId: string) {
 // UPDATE TASK PROGRESS
 // ============================================================
 export async function updateTaskProgress(taskId: string, progress: number) {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
 
@@ -247,7 +247,7 @@ export async function updateTaskProgress(taskId: string, progress: number) {
 // LIST AHSP untuk dropdown Task (master + working copy project)
 // ============================================================
 export async function listAHSPForTask(projectId: string) {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return [];
 
