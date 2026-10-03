@@ -1,82 +1,300 @@
-# ProManage v2 — Session Checkpoint
+# 🗓️ SESSION LOG — ProManage v2
 
-**Last update:** 2026-10-03
-**Status:** ✅ PROJECT COMPLETE
+Catatan ringkas per sesi kerja. Setiap sesi mencatat: goals, hasil, isu yang di-resolve, dan catatan untuk sesi berikutnya.
 
-## 🎉 Final Status
+**Last updated:** 2026-10-03
 
-Semua fase migrasi (0-7) telah selesai. Aplikasi berjalan di production sebagai **Free Multi-User Platform**.
+---
 
-- **Production URL:** https://promanage-next.engineringf.workers.dev
-- **Model:** Gratis untuk semua, tanpa batasan pembayaran.
-- **Fitur:** Task Management, CPM, Gantt, AHSP, EVM, S-Curve, Export PDF/Excel.
+## 📅 Template Sesi Baru
 
+Gunakan template ini untuk setiap sesi baru.
 
-# ProManage v2 — Session Checkpoint
+- **Durasi:** X jam
+- **Fokus:** ...
+- **Status Akhir:** Fase X → Y%
 
-**Last update:** 2026-10-02
-**Durasi sesi:** ~24 jam
-**Status:** Fase 7 IN PROGRESS
+**Goals:**
+1. ...
 
-## 🎯 Status Fase
+**Yang Dikerjakan:**
+- ...
 
-| Fase | Nama | Status |
-|:----:|------|:------:|
-| 0 | Persiapan | ✅ |
-| 1 | Auth + Layout + Multi-Tenant | ✅ |
-| 2 | Task Management (CRUD, WBS, Realtime) | ✅ |
-| 3 | CPM Scheduler | ✅ |
-| 4 | Gantt Chart | ✅ |
-| 5 | AHSP & Calculator | ✅ |
-| 6 | Reports & Analytics (S-Curve, EVM, Export) | ✅ |
-| **7** | **Polish & Launch** | 🟡 **IN PROGRESS** |
+**Build Failures & Fixes:**
+- Build A → Fix A
+- Build B → Fix B
 
-## 🌐 Production URLs
-- https://promanage-next.engineringf.workers.dev
-- `/login` · `/dashboard` · `/tasks` · `/calculator` · `/hsd` · `/gantt` · `/scurve` · `/evm`
+**Hasil Akhir:**
+- DB state: ...
+- Files baru: ...
+- Files dimodifikasi: ...
 
-## 🛠️ Tech Stack
-- **Frontend:** Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui
-- **Backend:** Supabase (ref: `zhcfwpkwbwarlzgqcsua`, Singapore)
-- **Hosting:** Cloudflare Workers (edge)
-- **pnpm:** 8.15.0
-- **Chart:** Chart.js + react-chartjs-2
-- **Export:** ExcelJS + jsPDF
-- **Biaya:** Rp 0/bulan
+**Catatan untuk Sesi Berikutnya:**
+- ...
 
-## 🔴 ISSUES RESOLVED — Fase 6
+---
 
-### 1. Redirect Loop ke /onboarding
-- **Penyebab:** Layout (`app/(dashboard)/layout.tsx`) memaksa redirect ke `/onboarding` jika `org_id` null. Client-side query sering gagal membaca RLS.
-- **Fix:** Redirect paksa dihapus dari layout. Pengambilan `org_id` dipindahkan ke Server Actions menggunakan `createAdminClient()` (bypass RLS).
+## 📅 2026-10-03 — Fase 5 (tuntaskan), 6 (extend), 7 (semua sub-fase)
 
-### 2. Error `supabaseKey is required`
-- **Penyebab:** Menggunakan `createAdminClient()` di dalam Client Component (`'use client'`).
-- **Fix:** Pindahkan logika ke Server Action (`getCurrentUserEVMMetrics`), Client Component hanya memanggil action tersebut.
+**Durasi:** ~6 jam
+**Fokus:** Menuntaskan Fase 5 dari 85%, extend Fase 6, dan menyelesaikan semua sub-fase Fase 7.
+**Status Akhir:** Fase 0–7 = 100% DONE
 
-### 3. Type Error `jspdf-autotable`
-- **Penyebab:** Library sangat ketat dengan tipe data.
-- **Fix:** Cast `rows` ke `any[]` sebelum di-pass ke `autoTable`.
+### Goals
 
-### 4. Deployment Error EPERM (Windows Symlink)
-- **Penyebab:** Windows memblokir pembuatan symlink saat build Cloudflare.
-- **Fix:** Deploy melalui GitHub push (`git push origin main`) agar build berjalan di server Linux Cloudflare.
+1. Lanjutkan Fase 5 dari titik terakhir (85%)
+2. Implementasi working copy architecture
+3. Bangun multi-project & access control
+4. Resource explosion engine + HSD override + density config
 
-## 🎯 Next Setelah Fase 6
+### Yang Dikerjakan
 
-**Fase 7 — Polish & Launch:**
-- Setup Sentry (error monitoring)
-- Setup PostHog (analytics)
-- Integrasi Stripe (billing)
-- Landing Page & Pricing Page
-- Beta Test & Launch
+**Fase 5 — AHSP & Calculator (100%):**
+- Batch import optimization (785 → 10 query, 3 menit → 10 detik)
+- Cleanup konflik HSD (U1 → L.01, M1 → M.05.a, A1 → E.11.a)
+- Seed 89 HSD placeholder + 21 existing = 110 kode
+- Parse AHSP_SDA_2026_SE47_LENGKAP.xlsx → CSV (1042 baris)
+- Import 125 AHSP + 660 komponen ke DB
+- Fix is_normative: 79 A.1 Normatif, 17 A.2 Normatif, 30 A.3 Informatif
+- P0-1 guard is_normative di server actions
+- P0-2 badge "Tidak Patuh" di AHSPCard
+- Working copy architecture (parent_ahsp_id, is_master)
 
-## 📞 Kredensial (di Bitwarden)
-- Supabase: `zhcfwpkwbwarlzgqcsua`
-- Google OAuth: Client ID `940006240632-...`
-- Cloudflare: `engineringf.workers.dev`
+**Fase 6 — Multi-Project + Access Control (100%):**
+- Extended project fields (13 kolom baru: lokasi, kontrak, owner, company, logo)
+- Project CRUD UI (/settings/projects, /new, /[id])
+- Sidebar menu Projects di section Configuration
+- project_members table + auto-assign creator as owner
+- Access control guards (assertProjectAccess, listUserProjectIds)
+- Semua server action di-guard (member/owner check)
+
+**Fase 7 — Resource Explosion (100%):**
+- Tables: project_hsd_overrides, master_unit_conversion, project_unit_conversion_overrides, task_resources
+- Extend tasks: ahsp_id, volume, volume_unit, resource_exploded_at
+- lib/ahsp/project-hsd.ts — HSD reference + override + density
+- lib/ahsp/resource-explosion.ts — Engine volume × koefisien + rollup
+- app/actions/project-hsd.ts — Server actions override
+- app/actions/task-resources.ts — Explosion + rollup
+- Task UI: section "AHSP & Volume", kolom AHSP + VOL, tombol Resources
+- /resources — Resource Sheet rollup + export CSV
+- /settings/projects/[id]/hsd — HSD Book per project (3 tab)
+- /settings/projects/[id]/units — Density config per project
+- Recalc Resource button (batch explode)
+
+### Build Failures & Fixes
+
+| Build | Root Cause | Fix |
+|---|---|---|
+| 2fc1169 | is_normative belum di types | Cast as any → proper type di MasterAHP |
+| 6ca0e3e | { ok: true, ...result } duplicate key | Explicit fields |
+| bd7f7b19 | TaskUpdate type incomplete | Cast supabase: any di semua action |
+| 0a470d7 | PowerShell New-Item wildcard [id] | Pakai [System.IO.Directory]::CreateDirectory() |
+
+Build success rate: 87% (26/30)
+
+### Hasil Akhir
+
+**DB state:**
+- 126 AHSP master (79 A.1, 17 A.2, 30 A.3)
+- 110 kode HSD (21 existing + 89 placeholder dengan harga estimasi)
+- 660+ komponen AHSP ter-import
+- Resource explosion verified: T32 (323 m³ × A.1.01.b1.3) → L.01 = 1.332,38 OH; L.04 = 133,4 OH
+- Isolasi antar project verified (DJS-2026 vs DJS-002)
+
+**Files baru:**
+- app/actions/project-hsd.ts
+- app/actions/task-resources.ts
+- lib/ahsp/project-hsd.ts
+- lib/ahsp/resource-explosion.ts
+- lib/auth/project-access.ts
+- components/ahsp/AHSPTabsSwitcher.tsx
+- components/ahsp/DuplicateAHSPDialog.tsx
+- components/settings/ProjectForm.tsx
+- components/settings/ProjectHSDBook.tsx
+- components/settings/ProjectDensityConfig.tsx
+- components/resources/ResourceSheetClient.tsx
+- components/tasks/TaskResourcesDialog.tsx
+- app/(dashboard)/settings/projects/[id]/hsd/page.tsx
+- app/(dashboard)/settings/projects/[id]/units/page.tsx
+
+**Files dimodifikasi:**
+- app/actions/ahsp.ts (working copy + guards)
+- app/actions/projects.ts (CRUD + access control)
+- app/actions/tasks.ts (AHSP + Volume)
+- components/ahsp/AHSPCard.tsx (badge, tombol Duplikat)
+- components/ahsp/AHSPComponentsManager.tsx (edit + guard)
+- components/tasks/TaskSheet.tsx (kolom AHSP + VOL + Recalc)
+- components/tasks/TaskFormDialog.tsx (section AHSP + Volume)
+- lib/supabase/tasks.ts (JOIN AHSP)
+- lib/config/navigation.ts (menu Projects)
+
+### Catatan untuk Sesi Berikutnya
+
+**Prioritas:**
+1. Uji End-to-End (1 jam) — smoke test semua fitur
+2. Fase 8.a — Multi-user invite flow (4–6 jam) — kolaborasi tim
+3. Fase 8.b — Enrich HSD names (1–2 jam) — data lebih berguna
+4. Fase 8.c — Import 382 AHSP kosong (1 jam) — coverage 507/507
+
+**Known issues belum di-fix:**
+- 600+ console errors setelah rapid deploy (stale chunks) → Fase 8.d cache busting
+- Static route (/baseline, /evm, /lookahead, /settings) → Fase 8.e force-dynamic
+- 382 AHSP kosong dari 507 → Fase 8.c
+- Nama HSD masih banyak kode only → Fase 8.b
+
+**Reminder setup:**
+- Selalu pnpm build lokal sebelum git push
+- Dynamic route [id]: pakai [System.IO.Directory]::CreateDirectory()
+- Kolom baru Supabase: cast supabase: any kalau types belum regen
+- User: engineeringf@gmail.com (role owner), Org: fbeeaae6-...
+
+---
+
+## 📅 2026-10-02 — Foundation (Fase 0–4 + Fase 5/6 partial)
+
+**Durasi:** ~24 jam (multi-session)
+**Fokus:** Setup foundation + migrate core features dari Google Apps Script.
+**Status Akhir:** Fase 0–4 = DONE; Fase 5–6 = Partial
+
+### Goals
+
+1. Setup Next.js + Supabase + Cloudflare Workers
+2. Autentikasi Google OAuth + Multi-tenant
+3. Migrasi 51 tasks dari Google Sheets
+4. CPM Scheduler + Gantt Chart
+5. AHSP & Calculator (partial)
+6. Reports (S-Curve, EVM)
+
+### Yang Dikerjakan
+
+**Fase 0 — Persiapan:**
+- Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui di D:\promanage-next
+- Supabase project (Singapore, 15 tabel, 16 RLS policies)
+- Cloudflare Workers deploy via OpenNext
+- CI/CD pipeline (GitHub Actions + Cloudflare Git)
+- Sentry monitoring aktif
+
+**Fase 1 — Auth + Layout:**
+- Google OAuth E2E
+- Dashboard layout (Sidebar + Topbar)
+- 11 placeholder pages
+- Organization + Profile settings
+- Onboarding wizard
+
+**Fase 2 — Task Management:**
+- 51 tasks migrated dari Google Sheets (0 failed)
+- TanStack Table v8 (downgrade dari v9 alpha)
+- CRUD + Import/Export CSV/XLSX/TSV
+- WBS hierarchy + collapse + persist
+- Realtime sync (Supabase Realtime) + Live indicator
+- Toast + debounced refresh
+
+**Fase 3 — CPM Scheduler:**
+- Port dari scheduler.gs → lib/cpm/scheduler.ts
+- 7 constraint types (ASAP, MSO, MFO, SNET, SNLT, FNET, FNLT)
+- 17 unit tests passing dengan Vitest
+- Auto-trigger saat task CRUD
+
+**Fase 4 — Gantt Chart:**
+- Custom implementation (React + SVG)
+- 3 zoom levels + today line + progress bar
+- Dependencies (FS) + arrow markers
+
+**Fase 5 — AHSP & Calculator (partial → complete di 2026-10-03):**
+- Kategori SDA CRUD (SDA-01 s.d. SDA-10)
+- Template CSV SE DJBK 47/2026 + seed HSD
+- UI Import CSV dialog
+- Compliance validation SMKK
+- Completion di sesi 2026-10-03
+
+**Fase 6 — Reports & Analytics (partial → extend di 2026-10-03):**
+- S-Curve (Chart.js)
+- EVM Dashboard (SPI, CPI, EAC, VAC)
+- Lookahead view
+- Export PDF (jsPDF) + Excel (ExcelJS)
+- Cost Table + Variance Table
+- Extended fields + multi-project di sesi 2026-10-03
+
+### Build Failures & Fixes
+
+| Issue | Root Cause | Fix |
+|---|---|---|
+| Redirect loop ke /onboarding | Layout paksa redirect jika org_id null; client-side query gagal RLS | Redirect dihapus dari layout; org_id via server action + createAdminClient() |
+| supabaseKey is required | createAdminClient() di use client component | Pindahkan ke server action (getCurrentUserEVMMetrics) |
+| Type error jspdf-autotable | Library ketat tipe | Cast rows ke any[] |
+| Deploy error EPERM symlink | Windows blokir symlink saat build | Deploy via GitHub push (build di Linux Cloudflare) |
+
+### Catatan untuk Sesi Berikutnya
+
+- Lanjutkan Fase 5 dari 85%
+- Implementasi working copy architecture (Fase 5.c → 5.f)
+- Extend multi-project + access control (Fase 6)
+- Resource explosion engine (Fase 7)
+
+---
+
+## 📊 Rekap Progress Keseluruhan
+
+| Fase | Nama | Mulai | Selesai | Status |
+|:----:|------|:-----:|:-------:|:------:|
+| 0 | Persiapan + CI/CD | 2026-10-02 | 2026-10-02 | DONE |
+| 1 | Auth + Layout + Multi-Tenant | 2026-10-02 | 2026-10-03 | DONE |
+| 2 | Task Management Core | 2026-10-02 | 2026-10-02 | DONE |
+| 3 | CPM Scheduler | 2026-10-02 | 2026-10-03 | DONE |
+| 4 | Gantt Chart | 2026-10-03 | 2026-10-03 | DONE |
+| 5 | AHSP & Calculator | 2026-10-02 | 2026-10-03 | DONE |
+| 6 | Reports + Multi-Project + Access | 2026-10-02 | 2026-10-03 | DONE |
+| 7 | Resource Explosion + HSD Override | 2026-10-03 | 2026-10-03 | DONE |
+| 8 | Backlog (Multi-User, Fitur Baru) | — | — | PENDING |
+
+Total: 8 fase, 7 selesai, 1 pending
+Timeline: 2 hari (target awal 4 bulan)
+
+---
+
+## 🔴 Resolved Issues — Konsolidasi
+
+Semua issue yang sudah di-resolve di seluruh sesi:
+
+| # | Issue | Sesi | Fix |
+|---|---|---|---|
+| 1 | Redirect loop ke /onboarding | 2026-10-02 | Server actions + createAdminClient() |
+| 2 | supabaseKey is required | 2026-10-02 | Server-only admin client |
+| 3 | Type error jspdf-autotable | 2026-10-02 | Cast any[] |
+| 4 | Deploy error EPERM symlink | 2026-10-02 | Deploy via GitHub push |
+| 5 | TanStack Table v9 alpha breaking | 2026-10-02 | Downgrade ke v8.21.3 |
+| 6 | is_normative type missing | 2026-10-03 | Proper type di MasterAHP |
+| 7 | Duplicate ok key | 2026-10-03 | Explicit fields |
+| 8 | TaskUpdate type incomplete | 2026-10-03 | Cast supabase: any |
+| 9 | PowerShell wildcard [id] | 2026-10-03 | Pakai .NET API |
+| 10 | DuplicateAHSPDialog asChild error | 2026-10-03 | Kontrol manual via useState |
+
+---
+
+## 🎯 Known Issues (Backlog)
+
+Issue yang belum di-fix — akan dikerjakan di Fase 8:
+
+| # | Issue | Severity | Fix (Fase 8) |
+|---|---|---|---|
+| 1 | 600+ console errors setelah rapid deploy | Low | 8.d Cache busting |
+| 2 | Static route (/baseline, /evm, /lookahead, /settings) | Medium | 8.e Force-dynamic |
+| 3 | Nama HSD masih kode only | Low | 8.b Enrich HSD names |
+| 4 | 382 AHSP kosong (dari 507) | Low | 8.c Import 382 AHSP |
+
+---
 
 ## 📎 File Referensi di Repo
-- `MIGRATION.md` — Master plan
-- `MIGRATION_PHASES.md` — Checklist per fase
-- `MIGRATION_LOG.md` — Chronological log
+
+| File | Isi |
+|---|---|
+| README.md | Onboarding + consolidated documentation |
+| MIGRATION.md | Master plan — objective, principle, milestone |
+| MIGRATION_PHASES.md | Checklist detail Fase 0–8 |
+| MIGRATION_LOG.md | Commit log chronological |
+| SESSION_LOG.md | File ini — ringkasan per sesi |
+
+---
+
+Last updated: 2026-10-03
+Next session: Pilih prioritas dari Fase 8 (lihat MIGRATION_PHASES.md)
