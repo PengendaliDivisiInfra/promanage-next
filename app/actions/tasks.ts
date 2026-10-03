@@ -1,6 +1,7 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
 import type { Database } from '@/lib/supabase/types';
 
@@ -22,11 +23,14 @@ export interface TaskFormData {
   constraint_type?: string;
   schedule_mode?: string;
   is_milestone?: boolean;
+  // Fase 7: AHSP + Volume
+  ahsp_id?: string | null;
+  volume?: number | null;
+  volume_unit?: string | null;
 }
 
 // ============================================================
-// HELPER: Auto-trigger CPM recalculation
-// Selalu dibungkus try/catch agar operasi utama tidak gagal
+// HELPER: Auto-trigger CPM
 // ============================================================
 async function triggerCPM(projectId: string): Promise<void> {
   if (!projectId) return;
@@ -34,13 +38,28 @@ async function triggerCPM(projectId: string): Promise<void> {
     const { recalculateSchedule } = await import('./cpm');
     const cpmResult = await recalculateSchedule(projectId);
     if (cpmResult.ok) {
-      console.log(`✅ CPM auto-recalculated. Duration: ${cpmResult.project_duration} days, Critical: ${cpmResult.critical_path_count}`);
-    } else {
-      console.warn(`⚠️ CPM auto-recalc failed: ${cpmResult.error}`);
+      console.log(`✅ CPM auto-recalculated. Duration: ${cpmResult.project_duration} days`);
     }
   } catch (err) {
-    // Jangan gagalkan operasi utama hanya karena CPM gagal
-    console.error('[triggerCPM] Auto CPM recalculation failed:', err);
+    console.error('[triggerCPM] failed:', err);
+  }
+}
+
+// ============================================================
+// HELPER: Auto-trigger Resource Explosion
+// ============================================================
+async function triggerResourceExplosion(taskId: string): Promise<void> {
+  if (!taskId) return;
+  try {
+    const { explodeTaskResources } = await import('@/lib/ahsp/resource-explosion');
+    const result = await explodeTaskResources(taskId);
+    if (result.ok) {
+      console.log(`✅ Resource explosion: ${result.resources_count} resources`);
+    } else {
+      console.warn(`⚠️ Resource explosion skipped: ${result.error}`);
+    }
+  } catch (err) {
+    console.error('[triggerResourceExplosion] failed:', err);
   }
 }
 
@@ -75,6 +94,10 @@ export async function createTask(projectId: string, data: TaskFormData) {
       constraint_type: data.constraint_type || 'ASAP',
       schedule_mode: data.schedule_mode || 'auto',
       is_milestone: !!data.is_milestone,
+      // Fase 7
+      ahsp_id: data.ahsp_id || null,
+      volume: data.volume ? Number(data.volume) : null,
+      volume_unit: data.volume_unit || null,
     })
     .select('id, task_code')
     .single();
@@ -82,17 +105,21 @@ export async function createTask(projectId: string, data: TaskFormData) {
   if (error) {
     console.error('[createTask]', error.message);
     if (error.code === '23505' || error.message.includes('duplicate key')) {
-      return { ok: false, error: `ID "${data.task_code}" sudah dipakai. Gunakan ID lain.` };
+      return { ok: false, error: `ID "${data.task_code}" sudah dipakai.` };
     }
     return { ok: false, error: error.message };
   }
 
-  // Auto-trigger CPM setelah create berhasil
+  // Auto-trigger CPM + Resource Explosion
   await triggerCPM(projectId);
+  if (data.ahsp_id && data.volume) {
+    await triggerResourceExplosion(task.id);
+  }
 
   revalidatePath('/tasks');
   revalidatePath('/gantt');
   revalidatePath('/dashboard');
+  revalidatePath('/resources');
   return { ok: true, task };
 }
 
@@ -104,7 +131,6 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
 
-  // Ambil project_id dulu agar bisa trigger CPM
   const { data: existing } = await supabase
     .from('tasks')
     .select('project_id')
@@ -133,6 +159,10 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
   if (data.constraint_type !== undefined) updates.constraint_type = data.constraint_type;
   if (data.schedule_mode !== undefined) updates.schedule_mode = data.schedule_mode;
   if (data.is_milestone !== undefined) updates.is_milestone = !!data.is_milestone;
+  // Fase 7
+  if (data.ahsp_id !== undefined) updates.ahsp_id = data.ahsp_id || null;
+  if (data.volume !== undefined) updates.volume = data.volume ? Number(data.volume) : null;
+  if (data.volume_unit !== undefined) updates.volume_unit = data.volume_unit || null;
 
   const { error } = await supabase
     .from('tasks')
@@ -144,12 +174,19 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
     return { ok: false, error: error.message };
   }
 
-  // Auto-trigger CPM setelah update berhasil
+  // Auto-trigger
   if (projectId) await triggerCPM(projectId);
+  // Explode kalau AHSP+volume ada, else hapus resource lama
+  const hasAHSP = data.ahsp_id !== undefined ? !!data.ahsp_id : undefined;
+  const hasVolume = data.volume !== undefined ? !!data.volume : undefined;
+  if (hasAHSP === false || hasVolume === false || (data.ahsp_id && data.volume)) {
+    await triggerResourceExplosion(taskId);
+  }
 
   revalidatePath('/tasks');
   revalidatePath('/gantt');
   revalidatePath('/dashboard');
+  revalidatePath('/resources');
   return { ok: true };
 }
 
@@ -161,7 +198,6 @@ export async function deleteTask(taskId: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
 
-  // Ambil project_id dulu sebelum delete
   const { data: existing } = await supabase
     .from('tasks')
     .select('project_id')
@@ -175,17 +211,14 @@ export async function deleteTask(taskId: string) {
     .delete()
     .eq('id', taskId);
 
-  if (error) {
-    console.error('[deleteTask]', error.message);
-    return { ok: false, error: error.message };
-  }
+  if (error) return { ok: false, error: error.message };
 
-  // Auto-trigger CPM setelah delete berhasil
   if (projectId) await triggerCPM(projectId);
 
   revalidatePath('/tasks');
   revalidatePath('/gantt');
   revalidatePath('/dashboard');
+  revalidatePath('/resources');
   return { ok: true };
 }
 
@@ -207,4 +240,27 @@ export async function updateTaskProgress(taskId: string, progress: number) {
   revalidatePath('/tasks');
   revalidatePath('/dashboard');
   return { ok: true };
+}
+
+// ============================================================
+// LIST AHSP untuk dropdown Task (master + working copy project)
+// ============================================================
+export async function listAHSPForTask(projectId: string) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
+  const admin = createAdminClient();
+  const { data: profile } = await (admin.from('profiles') as any)
+    .select('org_id').eq('id', user.id).single();
+  if (!profile?.org_id) return [];
+
+  const { data } = await (admin.from('master_ahsp') as any)
+    .select('id, ahsp_code, description, unit, is_master, project_id, project_label')
+    .eq('org_id', profile.org_id)
+    .or(`is_master.eq.true,project_id.eq.${projectId}`)
+    .order('is_master', { ascending: false })
+    .order('ahsp_code', { ascending: true });
+
+  return data || [];
 }
