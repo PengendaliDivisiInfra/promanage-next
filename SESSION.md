@@ -331,3 +331,94 @@ Pilih prioritas dari Fase 8:
 - 8.g — Print/PDF RAB dengan logo (2 jam)
 
 **Last commit:** `aebb28a` — fix(cache): auto-reload on stale chunk error (8.d)
+---
+
+## 📅 2026-10-03 — Session 3: Fase 8.a + 8.b + 8.c
+
+**Durasi:** ~8 jam
+**Fokus:** Menyelesaikan 8.a (Multi-User), 8.b (HSD Enrichment), 8.c (AHSP Coverage)
+**Status Akhir:** Fase 8 = 5/13 DONE
+
+### Goals
+1. 8.a: Multi-User Invite Flow + Role-Based Access
+2. 8.b: Enrich HSD Data dari Lampiran IV PDF
+3. 8.c: Coverage 507/507 AHSP
+
+### Yang Dikerjakan
+
+**8.a - Multi-User Invite Flow (DONE + 10 BONUS):**
+- Migrations 003-007: project_members, project_invites, project_audit_log, RLS fix
+- Multi-tenant role hierarchy: owner / admin / member
+- Self-register via Google OAuth (auto-assign org_id + role)
+- User isolation via RLS (member hanya lihat own projects)
+- Admin read-only mode
+- Approval flow (admin invite -> owner approve)
+- Owner settings UI: promote/demote/remove user
+- Role-aware sidebar + server guards
+- Commits: 4da4b5c, 7be9601, cc6450d, 58742a4, 05d0455, 85f8f7f
+
+**8.b - HSD Data Enrichment (PARTIAL - 78.8%):**
+- Parser v4.2 (scripts/parse_lampiran_iv_v5.py)
+- Extract hsd_description + hsd_unit + harga_satuan + jumlah_harga
+- 211 unique HSD, coverage 1969/2498 rows (78.8%)
+- Formula OK 90.4%
+- Bug fixes: RE_AHSP anchor, To.X prefix, multi-line merge
+- Commits: e084add, 9fd304c
+- Backlog 8.b.2: fetch Lampiran I (89 missing HSD)
+
+**8.c - AHSP Coverage (PARTIAL - data-side 507/507):**
+- Coverage 507/507 (316 verified + 191 synthesized)
+- Audit trail: kolom estimated + estimated_from
+- Scripts: parse_lampiran_iv_v5.py, synthesize_missing.py
+- Data: ahsp-se47-2026-{v2,v3,v6}.csv
+- Commits: a603599, e3be347
+- Backlog 8.c.2: patch AHSPImportDialog untuk app import
+
+**Housekeeping:**
+- Git history rewrite (remove 54MB PDF + 3MB TXT)
+- Repo size: 57MB -> 1.10 MB
+- Backup branch: backup-2026-10-03-pre-rewrite
+- .gitattributes + .gitignore untuk large files
+- Scripts organized: production di scripts/, dev di scripts/dev/
+
+### DB State
+- Migrations applied: 001-007
+- Tables baru: project_members, project_invites, project_audit_log
+- Kolom baru: projects.{archived_at, deleted_at}, project_invites.{status, approved_by, approved_at}
+- RLS helpers: is_admin_or_owner, is_project_member, is_project_creator, user_project_role
+
+### Files Created (15+)
+- lib/invites/{schema,token,actions,queries}.ts
+- lib/org/{default,members,members-actions}.ts
+- lib/projects/queries.ts
+- components/invites/{invite-dialog,invite-list,member-list}.tsx
+- components/dashboard/{project-grid,role-banner}.tsx
+- components/settings/organization-members.tsx
+- app/invite/[token]/{page,accept-button}.tsx
+- app/(dashboard)/settings/projects/[id]/members/page.tsx
+
+### Files Modified
+- app/auth/callback/route.ts (auto-assign org + role)
+- app/(dashboard)/settings/organization/page.tsx (members section)
+- app/(dashboard)/layout.tsx (fetch role + pass to sidebar)
+- components/layout/Sidebar.tsx (role-aware filter)
+- lib/config/navigation.ts (roles field)
+
+### Test Manual - Verified
+- Owner: dashboard badge kuning, sidebar 4 config items, member list 3 members
+- Promote/demote/remove user via /settings/organization -> verified
+- SQL verify: admin-test org_id=NULL (soft removed)
+
+### Backlog Sesi Berikutnya
+1. 8.c.2 (1 jam): Patch AHSPImportDialog -> import v6 ke DB
+2. 8.b.2 (1-2 jam): Fetch Lampiran I untuk 89 missing HSD
+3. 8.b.3 (1 jam): Verifikasi nama HSD vs PUPR
+4. Test E2E invite flow (butuh akun Google kedua)
+5. 8.g (2 jam): Print/PDF dengan logo
+
+### Known Issues
+- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a)
+- AHSPImportDialog belum patch untuk terima row tanpa komponen
+- Cloudflare Workers deploy belum test dengan RBAC baru
+
+**Last commit:** 1de7f19 - chore: gitignore large data files

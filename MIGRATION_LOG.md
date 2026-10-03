@@ -635,3 +635,90 @@ app/(dashboard)/evm/layout.tsx (new — force-dynamic via layout)
 
 ### Next Session
 Pilih dari Fase 8 sisa: 8.b (enrich HSD), 8.c (import 382 AHSP), atau 8.a (multi-user invite).
+---
+
+## 2026-10-03 - Session 3: Fase 8.a + 8.b + 8.c COMPLETE
+
+### 8.a: Multi-User Invite Flow + Role-Based Access DONE + BONUS
+
+**What was built:**
+- Migrations 003-007 (project_members, invites, archive, audit, RLS fix)
+- Multi-tenant role hierarchy (owner/admin/member)
+- Self-register via Google OAuth (auto-assign org_id + role='member')
+- User isolation via RLS (member hanya lihat own projects)
+- Admin read-only mode (no UPDATE/DELETE policies)
+- Approval flow (admin invite -> pending_approval -> owner approve)
+- Owner settings UI: promote/demote/remove user
+- Role-aware sidebar + server-side guards
+- Project archive (archived_at/deleted_at) + audit log
+
+**Commits:** 4da4b5c, 7be9601, cc6450d, 58742a4, 05d0455, 85f8f7f, 1de7f19
+
+**Issues resolved:**
+- RLS infinite recursion (projects <-> project_members) -> SECURITY DEFINER helpers
+- auth/callback missing profile auto-create -> patch + admin client
+- `next/headers` in Client Component -> split members.ts (queries) vs members-actions.ts
+- PowerShell wildcard `[id]` in path -> pakai -LiteralPath
+- Supabase schema cache stale -> NOTIFY pgrst + split query (no join)
+- Supabase `.eq('email', ...)` silent fail -> filter by UUID instead
+- Git push 57MB PDF timeout -> rewrite history via filter-branch + gc
+
+### 8.b: HSD Data Enrichment PARTIAL (78.8%)
+
+**What was built:**
+- Parser v4.2 (parse_lampiran_iv_v5.py) - 4903 rows dari PDF
+- Extract hsd_description + hsd_unit + harga_satuan + jumlah_harga
+- HSD master builder (build_hsd_master.py) - 211 unique HSD
+- Formula validation: koef x harga = jumlah_harga (90.4% pass)
+
+**Coverage:**
+- v6 master: 2498 rows, 507 AHSP, 1969 with harga (78.8%)
+- 89 HSD missing (top: M.77.d 93 rows, M.04.a.3 60 rows)
+
+**Commits:** e084add, 9fd304c
+
+**Bug fixes:**
+- RE_AHSP.search() -> .match() + anchor (false-positive HSD as AHSP)
+- [LMET]o? prefix (handle To.X)
+- Multi-line component merge via pending buffer
+
+### 8.c: AHSP Coverage PARTIAL (data-side 507/507)
+
+**What was built:**
+- Coverage 507/507 (316 verified + 191 synthesized)
+- Audit trail: estimated (bool) + estimated_from (proxy)
+- Scripts: synthesize_missing.py, audit_missing_ahsp.py
+
+**Commits:** a603599, e3be347
+
+**Data pipeline:**
+- ahsp-se47-2026-v2.csv (merge partial)
+- ahsp-se47-2026-v3.csv (507/507 verified + estimated)
+- ahsp-se47-2026-v6.csv (v3 + harga, 78.8%)
+
+### Housekeeping
+- Git history rewrite (remove 54MB PDF + 3MB TXT)
+- Repo: 57 MB -> 1.10 MB
+- Backup branch remote: backup-2026-10-03-pre-rewrite
+- .gitattributes, .gitignore, scripts/dev/ folder
+
+### Files Summary
+
+**Created:**
+lib/invites/*.ts (4), lib/org/*.ts (3), lib/projects/queries.ts
+components/invites/*.tsx (3), components/dashboard/*.tsx (2), components/settings/organization-members.tsx
+app/invite/[token]/{page,accept-button}.tsx
+app/(dashboard)/settings/projects/[id]/members/page.tsx
+supabase/migrations/{003,004,005,006,007}_*.sql
+
+**Modified:**
+app/auth/callback/route.ts, app/(dashboard)/layout.tsx, components/layout/Sidebar.tsx
+lib/config/navigation.ts, app/(dashboard)/settings/organization/page.tsx
+
+### Next Session Priorities
+1. 8.c.2 (1 jam) - Patch AHSPImportDialog, import v6 ke DB
+2. 8.b.2 (1-2 jam) - Fetch Lampiran I untuk 89 missing HSD
+3. 8.g (2 jam) - Print/PDF dengan logo
+4. Test E2E invite flow (butuh akun Google kedua)
+
+**Status Fase 8:** 5/13 DONE (38%)

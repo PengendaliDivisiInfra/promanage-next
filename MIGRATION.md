@@ -1,4 +1,4 @@
-# ProManage v27 → Next.js + Supabase + Cloudflare Workers
+﻿# ProManage v27 → Next.js + Supabase + Cloudflare Workers
 
 **Migration Master Plan & Progress Tracker**
 
@@ -76,7 +76,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 | 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
-| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | — | — | 🟡 PENDING | 0% |
+| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | — | 🟡 IN PROGRESS | 38% (5/13) |
 
 **Legend:** ✅ Done · 🟡 In Progress/Pending · ⚪ Not Started · 🔴 Blocked
 
