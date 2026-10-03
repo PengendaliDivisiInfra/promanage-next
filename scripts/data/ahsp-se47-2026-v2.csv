@@ -1,0 +1,1416 @@
+ahsp_code,description,unit,sda_category,overhead_pct,smkk_pct,component_type,hsd_code,coefficient
+A.1.01.a.1,1 m2 Pembersihan dan pengupasan permukaan tanah (striping) s.d. tanaman Ø 2 cm,m2,SDA-01,10,0,Upah,L.01,0.05
+A.1.01.a.1,1 m2 Pembersihan dan pengupasan permukaan tanah (striping) s.d. tanaman Ø 2 cm,m2,SDA-01,10,0,Upah,L.04,0.005
+A.1.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, manual",m3,SDA-01,10,0,Upah,L.01,3.378
+A.1.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, manual",m3,SDA-01,10,0,Upah,L.04,0.3378
+A.1.01.b1.2,"Penggalian 1 m3 batu sedalam > 1 m s.d. 2 m, manual",m3,SDA-01,10,0,Upah,L.01,3.75
+A.1.01.b1.2,"Penggalian 1 m3 batu sedalam > 1 m s.d. 2 m, manual",m3,SDA-01,10,0,Upah,L.04,0.375
+A.1.01.b1.3,"Penggalian 1 m3 batu sedalam > 2 m s.d. 3 m, manual",m3,SDA-01,10,0,Upah,L.01,4.125
+A.1.01.b1.3,"Penggalian 1 m3 batu sedalam > 2 m s.d. 3 m, manual",m3,SDA-01,10,0,Upah,L.04,0.413
+A.1.01.b1.4,"Penggalian 1 m3 batu > 3m untuk setiap penambahan kedalaman 1 m, manual",m3,SDA-01,10,0,Upah,L.01,0.375
+A.1.01.b1.4,"Penggalian 1 m3 batu > 3m untuk setiap penambahan kedalaman 1 m, manual",m3,SDA-01,10,0,Upah,L.04,0.0375
+A.2.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, Semi-Mekanis",m3,SDA-01,10,0,Upah,L.01,0.531
+A.2.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, Semi-Mekanis",m3,SDA-01,10,0,Upah,L.04,0.0531
+A.2.01.b1.1,"Penggalian 1 m3 batu sedalam > 0 s.d. 1 m, Semi-Mekanis",m3,SDA-01,10,0,Alat,E.19.c,0.1062
+A.2.01.b1.2,"Penggalian 1 m3 batu sedalam > 1 m s.d. 2 m, Semi-Mekanis",m3,SDA-01,10,0,Upah,L.01,0.6654
+A.2.01.b1.2,"Penggalian 1 m3 batu sedalam > 1 m s.d. 2 m, Semi-Mekanis",m3,SDA-01,10,0,Upah,L.04,0.0665
+A.2.01.b1.2,"Penggalian 1 m3 batu sedalam > 1 m s.d. 2 m, Semi-Mekanis",m3,SDA-01,10,0,Alat,E.19.c,0.1109
+A.2.01.b1.3,"Penggalian 1 m3 batu sedalam > 2 m s.d. 3 m, Semi-Mekanis",m3,SDA-01,10,0,Upah,L.01,0.826
+A.2.01.b1.3,"Penggalian 1 m3 batu sedalam > 2 m s.d. 3 m, Semi-Mekanis",m3,SDA-01,10,0,Upah,L.04,0.0826
+A.2.01.b1.3,"Penggalian 1 m3 batu sedalam > 2 m s.d. 3 m, Semi-Mekanis",m3,SDA-01,10,0,Alat,E.19.c,0.118
+A.2.01.b1.4,"Penggalian 1 m3 batu > 3m untuk setiap penambahan kedalaman 1 m, Semi-Mekanis",m3,SDA-01,10,0,Upah,L.01,0.375
+A.2.01.b1.4,"Penggalian 1 m3 batu > 3m untuk setiap penambahan kedalaman 1 m, Semi-Mekanis",m3,SDA-01,10,0,Upah,L.04,0.0375
+A.2.01.b1.4,"Penggalian 1 m3 batu > 3m untuk setiap penambahan kedalaman 1 m, Semi-Mekanis",m3,SDA-01,10,0,Alat,E.19.c,0.007
+A.1.01.c1.1,Contoh 1 m3 Pencampuran Tanah dan Semen PC,m3,SDA-01,10,0,Upah,L.01,0.36
+A.1.01.c1.1,Contoh 1 m3 Pencampuran Tanah dan Semen PC,m3,SDA-01,10,0,Upah,L.02,0.12
+A.1.01.c1.1,Contoh 1 m3 Pencampuran Tanah dan Semen PC,m3,SDA-01,10,0,Upah,L.04,0.036
+A.1.01.c1.1,Contoh 1 m3 Pencampuran Tanah dan Semen PC,m3,SDA-01,10,0,Bahan,M.08.b.3,1.4
+A.1.01.c1.1,Contoh 1 m3 Pencampuran Tanah dan Semen PC,m3,SDA-01,10,0,Bahan,M.23,55.0
+A.2.01.c1.1,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC + Pemadat Timbris,m3,SDA-01,10,0,Upah,L.01,0.4
+A.2.01.c1.1,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC + Pemadat Timbris,m3,SDA-01,10,0,Upah,L.02,0.2
+A.2.01.c1.1,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC + Pemadat Timbris,m3,SDA-01,10,0,Upah,L.04,0.04
+A.2.01.c1.2.a,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC dengan Pemadat Stamper VRR; Tebal 20 cm/lapis/4 lintasan,m3,SDA-01,10,0,Upah,L.01,0.4
+A.2.01.c1.2.a,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC dengan Pemadat Stamper VRR; Tebal 20 cm/lapis/4 lintasan,m3,SDA-01,10,0,Upah,L.02,0.2
+A.2.01.c1.2.a,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC dengan Pemadat Stamper VRR; Tebal 20 cm/lapis/4 lintasan,m3,SDA-01,10,0,Upah,L.04,0.04
+A.2.01.c1.2.a,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC dengan Pemadat Stamper VRR; Tebal 20 cm/lapis/4 lintasan,m3,SDA-01,10,0,Alat,E.54.c,0.0359
+A.2.01.c1.2.b,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC dengan Pemadat Stamper VRR; Tebal 30 cm/lapis/4 lintasan,m3,SDA-01,10,0,Upah,L.01,0.4
+A.2.01.c1.2.b,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC dengan Pemadat Stamper VRR; Tebal 30 cm/lapis/4 lintasan,m3,SDA-01,10,0,Upah,L.02,0.2
+A.2.01.c1.2.b,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC dengan Pemadat Stamper VRR; Tebal 30 cm/lapis/4 lintasan,m3,SDA-01,10,0,Upah,L.04,0.04
+A.2.01.c1.2.b,1 m3 Pemadatan Pasangan campuran Tanah dan Semen PC dengan Pemadat Stamper VRR; Tebal 30 cm/lapis/4 lintasan,m3,SDA-01,10,0,Alat,E.54.c,0.0239
+A.1.01.b2.1,"Pembabadan rumput 1 m2, Perhitungan secara umum",m2,SDA-01,10,0,Upah,L.01,0.0125
+A.1.01.b2.1,"Pembabadan rumput 1 m2, Perhitungan secara umum",m2,SDA-01,10,0,Upah,L.04,0.00125
+A.1.01.b2.2,"Pembabadan rumput 1 m2, Daerah datar s.d. kemiringan 1v:10h",m2,SDA-01,10,0,Upah,L.01,0.008
+A.1.01.b2.2,"Pembabadan rumput 1 m2, Daerah datar s.d. kemiringan 1v:10h",m2,SDA-01,10,0,Upah,L.04,0.0008
+A.1.01.b2.3,"Pembabadan rumput 1 m2, Kemiringan 1v:10h s.d. 1v:2,5h",m2,SDA-01,10,0,Upah,L.01,0.0125
+A.1.01.b2.3,"Pembabadan rumput 1 m2, Kemiringan 1v:10h s.d. 1v:2,5h",m2,SDA-01,10,0,Upah,L.04,0.0012
+A.1.01.b2.4,"Pembabadan rumput 1 m2, Kemiringan 1v:2,5h s.d. 1v:1h",m2,SDA-01,10,0,Upah,L.01,0.0167
+A.1.01.b2.4,"Pembabadan rumput 1 m2, Kemiringan 1v:2,5h s.d. 1v:1h",m2,SDA-01,10,0,Upah,L.04,0.0017
+A.1.01.b2.5,"Pembabadan rumput 1 m2, Kemiringan 1v:1h s.d. 1h:2,5v",m2,SDA-01,10,0,Upah,L.01,0.025
+A.1.01.b2.5,"Pembabadan rumput 1 m2, Kemiringan 1v:1h s.d. 1h:2,5v",m2,SDA-01,10,0,Upah,L.04,0.0025
+A.1.01.b2.6,"Pembabadan rumput 1 m2, Kemiringan 2,5v:1h s.d. tegak",m2,SDA-01,10,0,Upah,L.01,0.05
+A.1.01.b2.6,"Pembabadan rumput 1 m2, Kemiringan 2,5v:1h s.d. tegak",m2,SDA-01,10,0,Upah,L.04,0.005
+A.1.02.3a.1,"Pekerjaan Siaran mortar PC-PP tipe M (17,2 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Upah,L.01,0.2
+A.1.02.3a.1,"Pekerjaan Siaran mortar PC-PP tipe M (17,2 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Upah,L.02,0.2
+A.1.02.3a.1,"Pekerjaan Siaran mortar PC-PP tipe M (17,2 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Upah,L.03,0.02
+A.1.02.3a.1,"Pekerjaan Siaran mortar PC-PP tipe M (17,2 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Upah,L.04,0.02
+A.1.02.3a.1,"Pekerjaan Siaran mortar PC-PP tipe M (17,2 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Bahan,M.05.b.3,0.005
+A.1.02.3a.1,"Pekerjaan Siaran mortar PC-PP tipe M (17,2 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Bahan,M.23,2.34
+A.1.02.3a.2,"Pekerjaan Siaran mortar PC-PP tipe S (12,5 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Upah,L.01,0.2
+A.1.02.3a.2,"Pekerjaan Siaran mortar PC-PP tipe S (12,5 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Upah,L.02,0.2
+A.1.02.3a.2,"Pekerjaan Siaran mortar PC-PP tipe S (12,5 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Upah,L.03,0.02
+A.1.02.3a.2,"Pekerjaan Siaran mortar PC-PP tipe S (12,5 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Upah,L.04,0.02
+A.1.02.3a.2,"Pekerjaan Siaran mortar PC-PP tipe S (12,5 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0054
+A.1.02.3a.2,"Pekerjaan Siaran mortar PC-PP tipe S (12,5 MPa) pada 1 m2 dinding",m2,SDA-01,10,0,Bahan,M.23,1.82
+A.1.02.3b.1,"1 m2 Plesteran trasram t=1 cm, mortar 25 MPa (1 PC:1 PP)",m2,SDA-01,10,0,Upah,L.01,0.1
+A.1.02.3b.1,"1 m2 Plesteran trasram t=1 cm, mortar 25 MPa (1 PC:1 PP)",m2,SDA-01,10,0,Upah,L.02,0.1
+A.1.02.3b.1,"1 m2 Plesteran trasram t=1 cm, mortar 25 MPa (1 PC:1 PP)",m2,SDA-01,10,0,Upah,L.03,0.01
+A.1.02.3b.1,"1 m2 Plesteran trasram t=1 cm, mortar 25 MPa (1 PC:1 PP)",m2,SDA-01,10,0,Upah,L.04,0.01
+A.1.02.3b.1,"1 m2 Plesteran trasram t=1 cm, mortar 25 MPa (1 PC:1 PP)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0107
+A.1.02.3b.1,"1 m2 Plesteran trasram t=1 cm, mortar 25 MPa (1 PC:1 PP)",m2,SDA-01,10,0,Bahan,M.23,10.336
+A.1.02.3b.2,"1 m2 Plesteran trasram t=1 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.01,0.1
+A.1.02.3b.2,"1 m2 Plesteran trasram t=1 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.02,0.1
+A.1.02.3b.2,"1 m2 Plesteran trasram t=1 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.03,0.01
+A.1.02.3b.2,"1 m2 Plesteran trasram t=1 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.04,0.01
+A.1.02.3b.2,"1 m2 Plesteran trasram t=1 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0134
+A.1.02.3b.2,"1 m2 Plesteran trasram t=1 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Bahan,M.23,6.816
+A.1.02.3b.3,"1 m2 Plesteran t=1 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.01,0.1
+A.1.02.3b.3,"1 m2 Plesteran t=1 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.02,0.1
+A.1.02.3b.3,"1 m2 Plesteran t=1 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.03,0.01
+A.1.02.3b.3,"1 m2 Plesteran t=1 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.04,0.01
+A.1.02.3b.3,"1 m2 Plesteran t=1 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0154
+A.1.02.3b.3,"1 m2 Plesteran t=1 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Bahan,M.23,5.184
+A.1.02.3b.4,"1 m2 Plesteran t=1 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.01,0.1
+A.1.02.3b.4,"1 m2 Plesteran t=1 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.02,0.1
+A.1.02.3b.4,"1 m2 Plesteran t=1 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.03,0.01
+A.1.02.3b.4,"1 m2 Plesteran t=1 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.04,0.01
+A.1.02.3b.4,"1 m2 Plesteran t=1 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0167
+A.1.02.3b.4,"1 m2 Plesteran t=1 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Bahan,M.23,4.16
+A.1.02.3b.5,"1 m2 Plesteran t=1 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.01,0.1
+A.1.02.3b.5,"1 m2 Plesteran t=1 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.02,0.1
+A.1.02.3b.5,"1 m2 Plesteran t=1 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.03,0.01
+A.1.02.3b.5,"1 m2 Plesteran t=1 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.04,0.01
+A.1.02.3b.5,"1 m2 Plesteran t=1 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0174
+A.1.02.3b.5,"1 m2 Plesteran t=1 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Bahan,M.23,3.456
+A.1.02.3b.6,"1 m2 Plesteran trasram t=1,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.01,0.1
+A.1.02.3b.6,"1 m2 Plesteran trasram t=1,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.02,0.1
+A.1.02.3b.6,"1 m2 Plesteran trasram t=1,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.03,0.01
+A.1.02.3b.6,"1 m2 Plesteran trasram t=1,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.04,0.01
+A.1.02.3b.6,"1 m2 Plesteran trasram t=1,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.016
+A.1.02.3b.6,"1 m2 Plesteran trasram t=1,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Bahan,M.23,15.504
+A.1.02.3b.7,"1 m2 Plesteran trasram t=1,5 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.01,0.13
+A.1.02.3b.7,"1 m2 Plesteran trasram t=1,5 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.02,0.13
+A.1.02.3b.7,"1 m2 Plesteran trasram t=1,5 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.03,0.013
+A.1.02.3b.7,"1 m2 Plesteran trasram t=1,5 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.04,0.013
+A.1.02.3b.7,"1 m2 Plesteran trasram t=1,5 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.02
+A.1.02.3b.7,"1 m2 Plesteran trasram t=1,5 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Bahan,M.23,10.224
+A.1.02.3b.8,"1 m2 Plesteran t=1,5 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.01,0.13
+A.1.02.3b.8,"1 m2 Plesteran t=1,5 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.02,0.13
+A.1.02.3b.8,"1 m2 Plesteran t=1,5 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.03,0.013
+A.1.02.3b.8,"1 m2 Plesteran t=1,5 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.04,0.013
+A.1.02.3b.8,"1 m2 Plesteran t=1,5 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.023
+A.1.02.3b.8,"1 m2 Plesteran t=1,5 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Bahan,M.23,7.776
+A.1.02.3b.9,"1 m2 Plesteran t=1,5 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.01,0.13
+A.1.02.3b.9,"1 m2 Plesteran t=1,5 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.02,0.13
+A.1.02.3b.9,"1 m2 Plesteran t=1,5 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.03,0.013
+A.1.02.3b.9,"1 m2 Plesteran t=1,5 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.04,0.013
+A.1.02.3b.9,"1 m2 Plesteran t=1,5 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.025
+A.1.02.3b.9,"1 m2 Plesteran t=1,5 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Bahan,M.23,6.24
+A.1.02.3b.10,"1 m2 Plesteran t=1,5 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.01,0.13
+A.1.02.3b.10,"1 m2 Plesteran t=1,5 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.02,0.13
+A.1.02.3b.10,"1 m2 Plesteran t=1,5 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.03,0.013
+A.1.02.3b.10,"1 m2 Plesteran t=1,5 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.04,0.013
+A.1.02.3b.10,"1 m2 Plesteran t=1,5 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.026
+A.1.02.3b.10,"1 m2 Plesteran t=1,5 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Bahan,M.23,5.184
+A.1.02.3b.11,"1 m2 Plesteran trasram t=2,0 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.01,0.16
+A.1.02.3b.11,"1 m2 Plesteran trasram t=2,0 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.02,0.16
+A.1.02.3b.11,"1 m2 Plesteran trasram t=2,0 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.03,0.016
+A.1.02.3b.11,"1 m2 Plesteran trasram t=2,0 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.04,0.016
+A.1.02.3b.11,"1 m2 Plesteran trasram t=2,0 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0214
+A.1.02.3b.11,"1 m2 Plesteran trasram t=2,0 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Bahan,M.23,20.672
+A.1.02.3b.12,"1 m2 Plesteran trasram t=2,0 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.01,0.16
+A.1.02.3b.12,"1 m2 Plesteran trasram t=2,0 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.02,0.16
+A.1.02.3b.12,"1 m2 Plesteran trasram t=2,0 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.03,0.016
+A.1.02.3b.12,"1 m2 Plesteran trasram t=2,0 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Upah,L.04,0.016
+A.1.02.3b.12,"1 m2 Plesteran trasram t=2,0 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0268
+A.1.02.3b.12,"1 m2 Plesteran trasram t=2,0 cm, mortar tipe M (17,2 MPa)",m2,SDA-01,10,0,Bahan,M.23,13.632
+A.1.02.3b.13,"1 m2 Plesteran t=2,0 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.01,0.16
+A.1.02.3b.13,"1 m2 Plesteran t=2,0 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.02,0.16
+A.1.02.3b.13,"1 m2 Plesteran t=2,0 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.03,0.016
+A.1.02.3b.13,"1 m2 Plesteran t=2,0 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Upah,L.04,0.016
+A.1.02.3b.13,"1 m2 Plesteran t=2,0 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0308
+A.1.02.3b.13,"1 m2 Plesteran t=2,0 cm, mortar tipe S (12,5 MPa)",m2,SDA-01,10,0,Bahan,M.23,10.368
+A.1.02.3b.14,"1 m2 Plesteran t=2,0 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.01,0.16
+A.1.02.3b.14,"1 m2 Plesteran t=2,0 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.02,0.16
+A.1.02.3b.14,"1 m2 Plesteran t=2,0 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.03,0.016
+A.1.02.3b.14,"1 m2 Plesteran t=2,0 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Upah,L.04,0.016
+A.1.02.3b.14,"1 m2 Plesteran t=2,0 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0334
+A.1.02.3b.14,"1 m2 Plesteran t=2,0 cm, mortar tipe N (5,2 MPa)",m2,SDA-01,10,0,Bahan,M.23,8.32
+A.1.02.3b.15,"1 m2 Plesteran t=2,0 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.01,0.16
+A.1.02.3b.15,"1 m2 Plesteran t=2,0 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.02,0.16
+A.1.02.3b.15,"1 m2 Plesteran t=2,0 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.03,0.016
+A.1.02.3b.15,"1 m2 Plesteran t=2,0 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Upah,L.04,0.016
+A.1.02.3b.15,"1 m2 Plesteran t=2,0 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0348
+A.1.02.3b.15,"1 m2 Plesteran t=2,0 cm, mortar tipe O (2,4 MPa)",m2,SDA-01,10,0,Bahan,M.23,6.912
+A.1.02.3b.16,"1 m2 Plesteran trasram t=2,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.01,0.19
+A.1.02.3b.16,"1 m2 Plesteran trasram t=2,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.02,0.19
+A.1.02.3b.16,"1 m2 Plesteran trasram t=2,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.03,0.019
+A.1.02.3b.16,"1 m2 Plesteran trasram t=2,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Upah,L.04,0.019
+A.1.02.3b.16,"1 m2 Plesteran trasram t=2,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0268
+A.1.02.3b.16,"1 m2 Plesteran trasram t=2,5 cm, mortar 1 PC:1 PP (25 MPa)",m2,SDA-01,10,0,Bahan,M.23,25.84
+A.1.02.3b.17,"1 m2 Plesteran trasram t=2,5 cm, mortar tipe M, 1 PC:2 PP",m2,SDA-01,10,0,Upah,L.01,0.19
+A.1.02.3b.17,"1 m2 Plesteran trasram t=2,5 cm, mortar tipe M, 1 PC:2 PP",m2,SDA-01,10,0,Upah,L.02,0.19
+A.1.02.3b.17,"1 m2 Plesteran trasram t=2,5 cm, mortar tipe M, 1 PC:2 PP",m2,SDA-01,10,0,Upah,L.03,0.019
+A.1.02.3b.17,"1 m2 Plesteran trasram t=2,5 cm, mortar tipe M, 1 PC:2 PP",m2,SDA-01,10,0,Upah,L.04,0.019
+A.1.02.3b.17,"1 m2 Plesteran trasram t=2,5 cm, mortar tipe M, 1 PC:2 PP",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0335
+A.1.02.3b.17,"1 m2 Plesteran trasram t=2,5 cm, mortar tipe M, 1 PC:2 PP",m2,SDA-01,10,0,Bahan,M.23,17.04
+A.1.02.3b.18,"1 m2 Plesteran t=2,5 cm, mortar tipe S, 1 PC:3 PP",m2,SDA-01,10,0,Upah,L.01,0.19
+A.1.02.3b.18,"1 m2 Plesteran t=2,5 cm, mortar tipe S, 1 PC:3 PP",m2,SDA-01,10,0,Upah,L.02,0.19
+A.1.02.3b.18,"1 m2 Plesteran t=2,5 cm, mortar tipe S, 1 PC:3 PP",m2,SDA-01,10,0,Upah,L.03,0.019
+A.1.02.3b.18,"1 m2 Plesteran t=2,5 cm, mortar tipe S, 1 PC:3 PP",m2,SDA-01,10,0,Upah,L.04,0.019
+A.1.02.3b.18,"1 m2 Plesteran t=2,5 cm, mortar tipe S, 1 PC:3 PP",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0385
+A.1.02.3b.18,"1 m2 Plesteran t=2,5 cm, mortar tipe S, 1 PC:3 PP",m2,SDA-01,10,0,Bahan,M.23,12.96
+A.1.02.3b.19,"1 m2 Plesteran t=2,5 cm, mortar tipe N, 1 PC:4 PP",m2,SDA-01,10,0,Upah,L.01,0.19
+A.1.02.3b.19,"1 m2 Plesteran t=2,5 cm, mortar tipe N, 1 PC:4 PP",m2,SDA-01,10,0,Upah,L.02,0.19
+A.1.02.3b.19,"1 m2 Plesteran t=2,5 cm, mortar tipe N, 1 PC:4 PP",m2,SDA-01,10,0,Upah,L.03,0.019
+A.1.02.3b.19,"1 m2 Plesteran t=2,5 cm, mortar tipe N, 1 PC:4 PP",m2,SDA-01,10,0,Upah,L.04,0.019
+A.1.02.3b.19,"1 m2 Plesteran t=2,5 cm, mortar tipe N, 1 PC:4 PP",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0418
+A.1.02.3b.19,"1 m2 Plesteran t=2,5 cm, mortar tipe N, 1 PC:4 PP",m2,SDA-01,10,0,Bahan,M.23,10.4
+A.1.02.3b.20,"1 m2 Plesteran t=2,5 cm, mortar tipe O, 1 PC:5 PP",m2,SDA-01,10,0,Upah,L.01,0.19
+A.1.02.3b.20,"1 m2 Plesteran t=2,5 cm, mortar tipe O, 1 PC:5 PP",m2,SDA-01,10,0,Upah,L.02,0.19
+A.1.02.3b.20,"1 m2 Plesteran t=2,5 cm, mortar tipe O, 1 PC:5 PP",m2,SDA-01,10,0,Upah,L.03,0.019
+A.1.02.3b.20,"1 m2 Plesteran t=2,5 cm, mortar tipe O, 1 PC:5 PP",m2,SDA-01,10,0,Upah,L.04,0.019
+A.1.02.3b.20,"1 m2 Plesteran t=2,5 cm, mortar tipe O, 1 PC:5 PP",m2,SDA-01,10,0,Bahan,M.05.b.3,0.0435
+A.1.02.3b.20,"1 m2 Plesteran t=2,5 cm, mortar tipe O, 1 PC:5 PP",m2,SDA-01,10,0,Bahan,M.23,8.64
+A.1.02.3c,1 m2 Pekerjaan Acian,m2,SDA-01,10,0,Upah,L.01,0.1
+A.1.02.3c,1 m2 Pekerjaan Acian,m2,SDA-01,10,0,Upah,L.02,0.1
+A.1.02.3c,1 m2 Pekerjaan Acian,m2,SDA-01,10,0,Upah,L.03,0.01
+A.1.02.3c,1 m2 Pekerjaan Acian,m2,SDA-01,10,0,Upah,L.04,0.01
+A.1.02.3c,1 m2 Pekerjaan Acian,m2,SDA-01,10,0,Bahan,M.23,3.25
+A.1.02.4b.1.a.1,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 0-1 m'",m3,SDA-01,10,0,Upah,L.01,0.2857
+A.1.02.4b.1.a.1,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 0-1 m'",m3,SDA-01,10,0,Upah,L.02,0.3957
+A.1.02.4b.1.a.1,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 0-1 m'",m3,SDA-01,10,0,Upah,L.04,0.0616
+A.1.02.4b.1.a.1,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 0-1 m'",m3,SDA-01,10,0,Bahan,M.04.a.3,1.3
+A.1.02.4b.1.a.1,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 0-1 m'",m3,SDA-01,10,0,Bahan,M.73.a,13.85
+A.1.02.4b.1.a.1,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 0-1 m'",m3,SDA-01,10,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.1.a.4,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 3-4 m'",m3,SDA-01,10,0,Upah,L.01,0.2857
+A.1.02.4b.1.a.4,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 3-4 m'",m3,SDA-01,10,0,Upah,L.02,0.5096
+A.1.02.4b.1.a.4,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 3-4 m'",m3,SDA-01,10,0,Upah,L.04,0.1528
+A.1.02.4b.1.a.4,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 3-4 m'",m3,SDA-01,10,0,Bahan,M.04.a.3,1.3
+A.1.02.4b.1.a.4,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 3-4 m'",m3,SDA-01,10,0,Bahan,M.73.a,13.85
+A.1.02.4b.1.a.4,"1 m3 Bronjong kawat digalvanis, lubang heksagonal 80x100mm; tinggi 3-4 m'",m3,SDA-01,10,0,Bahan,M.05.b.3,0.432
+A.1.03.1a.1,"1 m3 Beton fc'=10 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.01,1.65
+A.1.03.1a.1,"1 m3 Beton fc'=10 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.02,0.275
+A.1.03.1a.1,"1 m3 Beton fc'=10 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.03,0.0275
+A.1.03.1a.1,"1 m3 Beton fc'=10 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.04,0.165
+A.1.03.1a.1,"1 m3 Beton fc'=10 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.23,267.0
+A.1.03.1a.1,"1 m3 Beton fc'=10 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.05.a.3,871.0
+A.1.03.1a.1,"1 m3 Beton fc'=10 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.04.d.3,1009.0
+A.1.03.1a.1,"1 m3 Beton fc'=10 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.02.a.3,202.0
+A.1.03.1a.2,"1 m3 Beton fc'=15 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.01,1.65
+A.1.03.1a.2,"1 m3 Beton fc'=15 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.02,0.275
+A.1.03.1a.2,"1 m3 Beton fc'=15 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.03,0.0275
+A.1.03.1a.2,"1 m3 Beton fc'=15 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.04,0.165
+A.1.03.1a.2,"1 m3 Beton fc'=15 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.23,306.0
+A.1.03.1a.2,"1 m3 Beton fc'=15 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.05.a.3,832.0
+A.1.03.1a.2,"1 m3 Beton fc'=15 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.04.d.3,1009.0
+A.1.03.1a.2,"1 m3 Beton fc'=15 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.02.a.3,202.0
+A.1.03.1b.1,"1 m3 Beton fc'=20 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.01,1.65
+A.1.03.1b.1,"1 m3 Beton fc'=20 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.02,0.275
+A.1.03.1b.1,"1 m3 Beton fc'=20 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.03,0.0275
+A.1.03.1b.1,"1 m3 Beton fc'=20 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.04,0.165
+A.1.03.1b.1,"1 m3 Beton fc'=20 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.23,348.0
+A.1.03.1b.1,"1 m3 Beton fc'=20 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.05.a.3,790.0
+A.1.03.1b.1,"1 m3 Beton fc'=20 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.04.d.3,1009.0
+A.1.03.1b.1,"1 m3 Beton fc'=20 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.02.a.3,202.0
+A.1.03.1b.2,"1 m3 Beton fc'=25 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.01,1.65
+A.1.03.1b.2,"1 m3 Beton fc'=25 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.02,0.275
+A.1.03.1b.2,"1 m3 Beton fc'=25 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.03,0.0275
+A.1.03.1b.2,"1 m3 Beton fc'=25 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Upah,L.04,0.165
+A.1.03.1b.2,"1 m3 Beton fc'=25 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.23,407.0
+A.1.03.1b.2,"1 m3 Beton fc'=25 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.05.a.3,731.0
+A.1.03.1b.2,"1 m3 Beton fc'=25 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.04.d.3,1009.0
+A.1.03.1b.2,"1 m3 Beton fc'=25 MPa, Slump (10±2,5) cm, ag maks 19 mm, manual",m3,SDA-01,10,0,Bahan,M.02.a.3,202.0
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Upah,L.01,1.0
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Upah,L.02,0.25
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Upah,L.03,0.025
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Upah,L.04,0.1
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Bahan,M.23,452.0
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Bahan,M.35,113.0
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Bahan,M.24.b,4.52
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Bahan,M.05.a.3,573.0
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Bahan,M.04.d.3,1009.0
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Bahan,M.02.a.3,202.0
+A.2.03.1b.1,"1 m3 Beton fc'=40 MPa, Slump (10±2,5) cm, ag maks 19 mm, semi mekanis",m3,SDA-01,10,0,Alat,E.29.c,0.1475
+A.2.05.1a.1,Per-m' penetrasi tiang pancang bambu/kayu/dolken Ø 6-<8 cm,m',SDA-01,10,0,Upah,L.01,0.0121
+A.2.05.1a.1,Per-m' penetrasi tiang pancang bambu/kayu/dolken Ø 6-<8 cm,m',SDA-01,10,0,Upah,L.02,0.006
+A.2.05.1a.1,Per-m' penetrasi tiang pancang bambu/kayu/dolken Ø 6-<8 cm,m',SDA-01,10,0,Upah,L.04,0.0012
+A.2.05.1a.1,Per-m' penetrasi tiang pancang bambu/kayu/dolken Ø 6-<8 cm,m',SDA-01,10,0,Bahan,M.56.a,0.1538
+A.2.05.1a.1,Per-m' penetrasi tiang pancang bambu/kayu/dolken Ø 6-<8 cm,m',SDA-01,10,0,Bahan,M.91.f,0.1538
+A.2.05.1a.1,Per-m' penetrasi tiang pancang bambu/kayu/dolken Ø 6-<8 cm,m',SDA-01,10,0,Alat,To.39.d,0.006
+A.2.05.1a.1,Per-m' penetrasi tiang pancang bambu/kayu/dolken Ø 6-<8 cm,m',SDA-01,10,0,Alat,To.03.h,0.006
+A.2.05.1a.1,Per-m' penetrasi tiang pancang bambu/kayu/dolken Ø 6-<8 cm,m',SDA-01,10,0,Alat,To.03.a,0.006
+A.2.05.1a.2,Per-m' penetrasi tiang pancang cerucuk dolken/bambu/kayu Ø 8-10 cm,m',SDA-01,10,0,Upah,L.01,0.02
+A.2.05.1a.2,Per-m' penetrasi tiang pancang cerucuk dolken/bambu/kayu Ø 8-10 cm,m',SDA-01,10,0,Upah,L.02,0.01
+A.2.05.1a.2,Per-m' penetrasi tiang pancang cerucuk dolken/bambu/kayu Ø 8-10 cm,m',SDA-01,10,0,Upah,L.04,0.002
+A.2.05.1a.2,Per-m' penetrasi tiang pancang cerucuk dolken/bambu/kayu Ø 8-10 cm,m',SDA-01,10,0,Bahan,M.56.b,0.1538
+A.2.05.1a.2,Per-m' penetrasi tiang pancang cerucuk dolken/bambu/kayu Ø 8-10 cm,m',SDA-01,10,0,Bahan,M.91.e,0.1538
+A.2.05.1a.2,Per-m' penetrasi tiang pancang cerucuk dolken/bambu/kayu Ø 8-10 cm,m',SDA-01,10,0,Alat,To.39.d,0.01
+A.2.05.1a.2,Per-m' penetrasi tiang pancang cerucuk dolken/bambu/kayu Ø 8-10 cm,m',SDA-01,10,0,Alat,To.03.h,0.01
+A.2.05.1a.2,Per-m' penetrasi tiang pancang cerucuk dolken/bambu/kayu Ø 8-10 cm,m',SDA-01,10,0,Alat,To.03.a,0.01
+A.2.05.1a.3,Per-m' penetrasi tiang pancang kayu Ø 10-<15 cm,m',SDA-01,10,0,Upah,L.01,0.0384
+A.2.05.1a.3,Per-m' penetrasi tiang pancang kayu Ø 10-<15 cm,m',SDA-01,10,0,Upah,L.02,0.0192
+A.2.05.1a.3,Per-m' penetrasi tiang pancang kayu Ø 10-<15 cm,m',SDA-01,10,0,Upah,L.04,0.0038
+A.2.05.1a.3,Per-m' penetrasi tiang pancang kayu Ø 10-<15 cm,m',SDA-01,10,0,Bahan,M.56.d,0.1538
+A.2.05.1a.3,Per-m' penetrasi tiang pancang kayu Ø 10-<15 cm,m',SDA-01,10,0,Bahan,M.91.d,0.1538
+A.2.05.1a.3,Per-m' penetrasi tiang pancang kayu Ø 10-<15 cm,m',SDA-01,10,0,Alat,To.39.d,0.0192
+A.2.05.1a.3,Per-m' penetrasi tiang pancang kayu Ø 10-<15 cm,m',SDA-01,10,0,Alat,To.03.h,0.0192
+A.2.05.1a.3,Per-m' penetrasi tiang pancang kayu Ø 10-<15 cm,m',SDA-01,10,0,Alat,To.03.a,0.0192
+A.2.05.1a.4,Per-m' penetrasi tiang pancang kayu Ø 15-<18 cm,m',SDA-01,10,0,Upah,L.01,0.0668
+A.2.05.1a.4,Per-m' penetrasi tiang pancang kayu Ø 15-<18 cm,m',SDA-01,10,0,Upah,L.02,0.0334
+A.2.05.1a.4,Per-m' penetrasi tiang pancang kayu Ø 15-<18 cm,m',SDA-01,10,0,Upah,L.04,0.0067
+A.2.05.1a.4,Per-m' penetrasi tiang pancang kayu Ø 15-<18 cm,m',SDA-01,10,0,Bahan,M.56.f,0.1538
+A.2.05.1a.4,Per-m' penetrasi tiang pancang kayu Ø 15-<18 cm,m',SDA-01,10,0,Bahan,M.91.c,0.1538
+A.2.05.1a.4,Per-m' penetrasi tiang pancang kayu Ø 15-<18 cm,m',SDA-01,10,0,Alat,To.39.d,0.0334
+A.2.05.1a.4,Per-m' penetrasi tiang pancang kayu Ø 15-<18 cm,m',SDA-01,10,0,Alat,To.03.h,0.0334
+A.2.05.1a.4,Per-m' penetrasi tiang pancang kayu Ø 15-<18 cm,m',SDA-01,10,0,Alat,To.03.a,0.0334
+A.2.05.1a.5,Per-m' penetrasi tiang pancang kayu Ø 18-<20 cm,m',SDA-01,10,0,Upah,L.01,0.0886
+A.2.05.1a.5,Per-m' penetrasi tiang pancang kayu Ø 18-<20 cm,m',SDA-01,10,0,Upah,L.02,0.0443
+A.2.05.1a.5,Per-m' penetrasi tiang pancang kayu Ø 18-<20 cm,m',SDA-01,10,0,Upah,L.04,0.0089
+A.2.05.1a.5,Per-m' penetrasi tiang pancang kayu Ø 18-<20 cm,m',SDA-01,10,0,Bahan,M.56.f,0.1538
+A.2.05.1a.5,Per-m' penetrasi tiang pancang kayu Ø 18-<20 cm,m',SDA-01,10,0,Bahan,M.91.b,0.1538
+A.2.05.1a.5,Per-m' penetrasi tiang pancang kayu Ø 18-<20 cm,m',SDA-01,10,0,Alat,To.39.d,0.0443
+A.2.05.1a.5,Per-m' penetrasi tiang pancang kayu Ø 18-<20 cm,m',SDA-01,10,0,Alat,To.03.h,0.0443
+A.2.05.1a.5,Per-m' penetrasi tiang pancang kayu Ø 18-<20 cm,m',SDA-01,10,0,Alat,To.03.a,0.0443
+A.2.05.1a.6,Per-m' penetrasi tiang pancang kayu Ø 20-30 cm,m',SDA-01,10,0,Upah,L.01,0.1532
+A.2.05.1a.6,Per-m' penetrasi tiang pancang kayu Ø 20-30 cm,m',SDA-01,10,0,Upah,L.02,0.0766
+A.2.05.1a.6,Per-m' penetrasi tiang pancang kayu Ø 20-30 cm,m',SDA-01,10,0,Upah,L.04,0.0153
+A.2.05.1a.6,Per-m' penetrasi tiang pancang kayu Ø 20-30 cm,m',SDA-01,10,0,Bahan,M.56.g,0.1538
+A.2.05.1a.6,Per-m' penetrasi tiang pancang kayu Ø 20-30 cm,m',SDA-01,10,0,Bahan,M.91.a,0.1538
+A.2.05.1a.6,Per-m' penetrasi tiang pancang kayu Ø 20-30 cm,m',SDA-01,10,0,Alat,To.39.d,0.0766
+A.2.05.1a.6,Per-m' penetrasi tiang pancang kayu Ø 20-30 cm,m',SDA-01,10,0,Alat,To.03.h,0.0766
+A.2.05.1a.6,Per-m' penetrasi tiang pancang kayu Ø 20-30 cm,m',SDA-01,10,0,Alat,To.03.a,0.0766
+A.2.05.1a.11,Per-m' penetrasi tiang pancang kayu kaso 5/7 cm,m',SDA-01,10,0,Upah,L.01,0.011
+A.2.05.1a.11,Per-m' penetrasi tiang pancang kayu kaso 5/7 cm,m',SDA-01,10,0,Upah,L.02,0.0055
+A.2.05.1a.11,Per-m' penetrasi tiang pancang kayu kaso 5/7 cm,m',SDA-01,10,0,Upah,L.04,0.0011
+A.2.05.1a.11,Per-m' penetrasi tiang pancang kayu kaso 5/7 cm,m',SDA-01,10,0,Bahan,M.56.l,0.1538
+A.2.05.1a.11,Per-m' penetrasi tiang pancang kayu kaso 5/7 cm,m',SDA-01,10,0,Bahan,M.91.l,0.1538
+A.2.05.1a.11,Per-m' penetrasi tiang pancang kayu kaso 5/7 cm,m',SDA-01,10,0,Alat,To.39.d,0.0055
+A.2.05.1a.11,Per-m' penetrasi tiang pancang kayu kaso 5/7 cm,m',SDA-01,10,0,Alat,To.03.h,0.0055
+A.2.05.1a.11,Per-m' penetrasi tiang pancang kayu kaso 5/7 cm,m',SDA-01,10,0,Alat,To.03.a,0.0055
+A.2.05.1a.12,Per-m' penetrasi tiang pancang kayu balok 8/12 cm,m',SDA-01,10,0,Upah,L.01,0.03
+A.2.05.1a.12,Per-m' penetrasi tiang pancang kayu balok 8/12 cm,m',SDA-01,10,0,Upah,L.02,0.015
+A.2.05.1a.12,Per-m' penetrasi tiang pancang kayu balok 8/12 cm,m',SDA-01,10,0,Upah,L.04,0.003
+A.2.05.1a.12,Per-m' penetrasi tiang pancang kayu balok 8/12 cm,m',SDA-01,10,0,Bahan,M.56.m,0.1538
+A.2.05.1a.12,Per-m' penetrasi tiang pancang kayu balok 8/12 cm,m',SDA-01,10,0,Bahan,M.91.m,0.1538
+A.2.05.1a.12,Per-m' penetrasi tiang pancang kayu balok 8/12 cm,m',SDA-01,10,0,Alat,To.39.d,0.015
+A.2.05.1a.12,Per-m' penetrasi tiang pancang kayu balok 8/12 cm,m',SDA-01,10,0,Alat,To.03.h,0.015
+A.2.05.1a.12,Per-m' penetrasi tiang pancang kayu balok 8/12 cm,m',SDA-01,10,0,Alat,To.03.a,0.015
+A.1.04.1a,"1 Buah Kistdam pasir/tanah, karung plastik/bagor/goni 43x65 cm",buah,SDA-01,10,0,Upah,L.01,0.04
+A.1.04.1a,"1 Buah Kistdam pasir/tanah, karung plastik/bagor/goni 43x65 cm",buah,SDA-01,10,0,Upah,L.04,0.004
+A.1.04.1a,"1 Buah Kistdam pasir/tanah, karung plastik/bagor/goni 43x65 cm",buah,SDA-01,10,0,Bahan,M.136.a,1.0
+A.1.04.1a,"1 Buah Kistdam pasir/tanah, karung plastik/bagor/goni 43x65 cm",buah,SDA-01,10,0,Bahan,M.150.b,2.0
+A.1.04.1a,"1 Buah Kistdam pasir/tanah, karung plastik/bagor/goni 43x65 cm",buah,SDA-01,10,0,Bahan,M.05.b.3,0.022
+A.1.04.1b,1 Buah Kistdam pasir/tanah dibungkus karung/terpal 45x120 cm,buah,SDA-01,10,0,Upah,L.01,0.075
+A.1.04.1b,1 Buah Kistdam pasir/tanah dibungkus karung/terpal 45x120 cm,buah,SDA-01,10,0,Upah,L.02,0.025
+A.1.04.1b,1 Buah Kistdam pasir/tanah dibungkus karung/terpal 45x120 cm,buah,SDA-01,10,0,Upah,L.04,0.008
+A.1.04.1b,1 Buah Kistdam pasir/tanah dibungkus karung/terpal 45x120 cm,buah,SDA-01,10,0,Bahan,M.136.a,1.3
+A.1.04.1b,1 Buah Kistdam pasir/tanah dibungkus karung/terpal 45x120 cm,buah,SDA-01,10,0,Bahan,M.126,2.0
+A.1.04.1b,1 Buah Kistdam pasir/tanah dibungkus karung/terpal 45x120 cm,buah,SDA-01,10,0,Bahan,M.05.b.2,0.054
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Upah,L.01,0.18
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Upah,L.02,0.06
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Upah,L.04,0.018
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Bahan,M.132.m,7.5
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Bahan,M.132.v,3.2
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Bahan,M.132.aa,25.2
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Alat,To.09.d,0.942
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Alat,To.22.c,0.019
+A.1.04.2,Kerangka kayu untuk 1 m3 kistdam pasir/tanah 43x65 cm,m3,SDA-01,10,0,Upah,L.01,0.1
+A.1.04.2,Kerangka kayu untuk 1 m3 kistdam pasir/tanah 43x65 cm,m3,SDA-01,10,0,Upah,L.02,0.05
+A.1.04.2,Kerangka kayu untuk 1 m3 kistdam pasir/tanah 43x65 cm,m3,SDA-01,10,0,Upah,L.04,0.01
+A.1.04.2,Kerangka kayu untuk 1 m3 kistdam pasir/tanah 43x65 cm,m3,SDA-01,10,0,Bahan,M.50.d,0.0364
+A.1.04.2,Kerangka kayu untuk 1 m3 kistdam pasir/tanah 43x65 cm,m3,SDA-01,10,0,Bahan,M.77.d,0.325
+A.1.06.1a,1 Kali Pelumasan Pintu Angkat Tunggal,buah,SDA-01,10,0,Upah,L.01,0.1
+A.1.06.1a,1 Kali Pelumasan Pintu Angkat Tunggal,buah,SDA-01,10,0,Upah,L.04,0.01
+A.1.06.1a,1 Kali Pelumasan Pintu Angkat Tunggal,buah,SDA-01,10,0,Bahan,M.142.a,0.02
+A.1.06.1a,1 Kali Pelumasan Pintu Angkat Tunggal,buah,SDA-01,10,0,Bahan,M.125.d,0.06
+A.1.06.1a,1 Kali Pelumasan Pintu Angkat Tunggal,buah,SDA-01,10,0,Bahan,M.149,0.01
+A.1.06.1a,1 Kali Pelumasan Pintu Angkat Tunggal,buah,SDA-01,10,0,Bahan,To.18,0.006
+A.1.06.1b.1,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Upah,L.01,0.2
+A.1.06.1b.1,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Upah,L.04,0.02
+A.1.06.1b.1,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,M.142.c,0.03
+A.1.06.1b.1,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,M.142.b,0.01
+A.1.06.1b.1,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,M.125.d,0.06
+A.1.06.1b.1,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,M.149,0.01
+A.1.06.1b.1,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,To.18,0.008
+A.1.06.1b.2,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Upah,L.01,0.3
+A.1.06.1b.2,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Upah,L.04,0.03
+A.1.06.1b.2,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,M.142.c,0.05
+A.1.06.1b.2,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,M.142.b,0.02
+A.1.06.1b.2,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,M.125.d,0.09
+A.1.06.1b.2,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,M.149,0.02
+A.1.06.1b.2,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,To.18,0.014
+A.1.06.1b.3,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Upah,L.01,0.3
+A.1.06.1b.3,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Upah,L.04,0.03
+A.1.06.1b.3,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,M.142.c,0.04
+A.1.06.1b.3,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,M.142.b,0.01
+A.1.06.1b.3,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,M.125.d,0.09
+A.1.06.1b.3,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,M.149,0.02
+A.1.06.1b.3,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,To.18,0.012
+A.1.06.1b.4,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Upah,L.01,0.5
+A.1.06.1b.4,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Upah,L.04,0.05
+A.1.06.1b.4,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,M.142.c,0.06
+A.1.06.1b.4,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,M.142.b,0.02
+A.1.06.1b.4,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,M.125.d,0.14
+A.1.06.1b.4,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,M.149,0.03
+A.1.06.1b.4,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,To.18,0.019
+A.1.06.1b.5,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Upah,L.01,0.5
+A.1.06.1b.5,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Upah,L.04,0.05
+A.1.06.1b.5,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,M.142.c,0.04
+A.1.06.1b.5,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,M.142.b,0.02
+A.1.06.1b.5,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,M.125.d,0.12
+A.1.06.1b.5,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,M.149,0.03
+A.1.06.1b.5,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,To.18,0.016
+A.1.06.1b.6,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Upah,L.01,0.8
+A.1.06.1b.6,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Upah,L.04,0.08
+A.1.06.1b.6,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,M.142.c,0.06
+A.1.06.1b.6,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,M.142.b,0.03
+A.1.06.1b.6,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,M.125.d,0.18
+A.1.06.1b.6,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,M.149,0.05
+A.1.06.1b.6,1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,To.18,0.025
+A.1.06.1c.1,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Upah,L.01,0.3
+A.1.06.1c.1,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Upah,L.04,0.03
+A.1.06.1c.1,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,M.142.c,0.05
+A.1.06.1c.1,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,M.142.b,0.01
+A.1.06.1c.1,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,M.125.d,0.1
+A.1.06.1c.1,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,M.149,0.02
+A.1.06.1c.1,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal < 1m,buah,SDA-01,10,0,Bahan,To.18,0.014
+A.1.06.1c.2,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Upah,L.01,0.5
+A.1.06.1c.2,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Upah,L.04,0.05
+A.1.06.1c.2,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,M.142.c,0.08
+A.1.06.1c.2,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,M.142.b,0.02
+A.1.06.1c.2,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,M.125.d,0.15
+A.1.06.1c.2,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,M.149,0.03
+A.1.06.1c.2,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double < 1m,buah,SDA-01,10,0,Bahan,To.18,0.021
+A.1.06.1c.3,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Upah,L.01,0.5
+A.1.06.1c.3,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Upah,L.04,0.05
+A.1.06.1c.3,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,M.142.c,0.06
+A.1.06.1c.3,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,M.142.b,0.02
+A.1.06.1c.3,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,M.125.d,0.15
+A.1.06.1c.3,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,M.149,0.03
+A.1.06.1c.3,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal 1-2m,buah,SDA-01,10,0,Bahan,To.18,0.019
+A.1.06.1c.4,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Upah,L.01,0.8
+A.1.06.1c.4,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Upah,L.04,0.08
+A.1.06.1c.4,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,M.142.c,0.09
+A.1.06.1c.4,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,M.142.b,0.03
+A.1.06.1c.4,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,M.125.d,0.23
+A.1.06.1c.4,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,M.149,0.05
+A.1.06.1c.4,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double 1-2m,buah,SDA-01,10,0,Bahan,To.18,0.03
+A.1.06.1c.5,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Upah,L.01,0.8
+A.1.06.1c.5,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Upah,L.04,0.08
+A.1.06.1c.5,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,M.142.c,0.07
+A.1.06.1c.5,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,M.142.b,0.03
+A.1.06.1c.5,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,M.125.d,0.2
+A.1.06.1c.5,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,M.149,0.05
+A.1.06.1c.5,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang tunggal > 2m,buah,SDA-01,10,0,Bahan,To.18,0.027
+A.1.06.1c.6,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Upah,L.01,1.3
+A.1.06.1c.6,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Upah,L.04,0.13
+A.1.06.1c.6,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,M.142.c,0.11
+A.1.06.1c.6,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,M.142.b,0.05
+A.1.06.1c.6,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,M.125.d,0.3
+A.1.06.1c.6,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,M.149,0.08
+A.1.06.1c.6,1 Kali Pelumasan Pintu Sorong Baja Roda Gigi Stang Double > 2m,buah,SDA-01,10,0,Bahan,To.18,0.042
+A.1.07.1,Penanaman 1 pohon Bakau,buah,SDA-01,10,0,Upah,L.01,0.008
+A.1.07.1,Penanaman 1 pohon Bakau,buah,SDA-01,10,0,Upah,L.04,0.0008
+A.1.07.1,Penanaman 1 pohon Bakau,buah,SDA-01,10,0,Bahan,M.127,1.0
+A.1.07.1,Penanaman 1 pohon Bakau,buah,SDA-01,10,0,Bahan,M.120.a,1.0
+A.1.07.1,Penanaman 1 pohon Bakau,buah,SDA-01,10,0,Alat,E.28.d,0.003
+A.1.07.1,Penanaman 1 pohon Bakau,buah,SDA-01,10,0,Alat,To.29.c,0.003
+A.1.07.2.a,Pasangan 1 m2 Rakit Bambu atau sebagai Platform BPP,m2,SDA-01,10,0,Upah,L.01,0.12
+A.1.07.2.a,Pasangan 1 m2 Rakit Bambu atau sebagai Platform BPP,m2,SDA-01,10,0,Upah,L.02,0.06
+A.1.07.2.a,Pasangan 1 m2 Rakit Bambu atau sebagai Platform BPP,m2,SDA-01,10,0,Upah,L.04,0.012
+A.1.07.2.a,Pasangan 1 m2 Rakit Bambu atau sebagai Platform BPP,m2,SDA-01,10,0,Bahan,M.40.b,11.5
+A.1.07.2.a,Pasangan 1 m2 Rakit Bambu atau sebagai Platform BPP,m2,SDA-01,10,0,Bahan,M.150.b,3.2
+A.1.07.2.a,Pasangan 1 m2 Rakit Bambu atau sebagai Platform BPP,m2,SDA-01,10,0,Alat,E.48.c,0.01
+A.1.07.2.b,Pasangan 1 m2 Matras Geotekstil sebagai Platform BPP,m2,SDA-01,10,0,Upah,L.01,0.02
+A.1.07.2.b,Pasangan 1 m2 Matras Geotekstil sebagai Platform BPP,m2,SDA-01,10,0,Upah,L.02,0.005
+A.1.07.2.b,Pasangan 1 m2 Matras Geotekstil sebagai Platform BPP,m2,SDA-01,10,0,Upah,L.04,0.002
+A.1.07.2.b,Pasangan 1 m2 Matras Geotekstil sebagai Platform BPP,m2,SDA-01,10,0,Bahan,M.132.c,1.05
+A.1.07.2.b,Pasangan 1 m2 Matras Geotekstil sebagai Platform BPP,m2,SDA-01,10,0,Bahan,M.151.b,3.2
+A.1.07.2.b,Pasangan 1 m2 Matras Geotekstil sebagai Platform BPP,m2,SDA-01,10,0,Alat,E.48.c,0.01
+A.1.07.3.a,Pembuatan 1 Buah Kubus Beton 30 cm,m2,SDA-01,10,0,Upah,L.01,0.0157
+A.1.07.3.a,Pembuatan 1 Buah Kubus Beton 30 cm,m2,SDA-01,10,0,Upah,L.02,0.0039
+A.1.07.3.a,Pembuatan 1 Buah Kubus Beton 30 cm,m2,SDA-01,10,0,Upah,L.04,0.0016
+A.1.07.3.a,Pembuatan 1 Buah Kubus Beton 30 cm,m2,SDA-01,10,0,Bahan,B.01.b.2,0.0275
+A.1.07.3.a,Pembuatan 1 Buah Kubus Beton 30 cm,m2,SDA-01,10,0,Bahan,B.06.b.2,2.754
+A.1.07.3.a,Pembuatan 1 Buah Kubus Beton 30 cm,m2,SDA-01,10,0,Alat,E.29.d,0.00393
+A.1.07.3.a,Pembuatan 1 Buah Kubus Beton 30 cm,m2,SDA-01,10,0,Alat,To.06.a,0.01786
+A.1.07.3.a,Pembuatan 1 Buah Kubus Beton 30 cm,m2,SDA-01,10,0,Alat,E.08.c,0.00393
+A.1.07.3.b,Pembuatan 1 Buah Kubus Beton 40 cm,buah,SDA-01,10,0,Upah,L.01,0.0373
+A.1.07.3.b,Pembuatan 1 Buah Kubus Beton 40 cm,buah,SDA-01,10,0,Upah,L.02,0.0093
+A.1.07.3.b,Pembuatan 1 Buah Kubus Beton 40 cm,buah,SDA-01,10,0,Upah,L.04,0.0037
+A.1.07.3.b,Pembuatan 1 Buah Kubus Beton 40 cm,buah,SDA-01,10,0,Bahan,B.01.b.2,0.0653
+A.1.07.3.b,Pembuatan 1 Buah Kubus Beton 40 cm,buah,SDA-01,10,0,Bahan,B.06.b.2,6.528
+A.1.07.3.b,Pembuatan 1 Buah Kubus Beton 40 cm,buah,SDA-01,10,0,Alat,E.29.d,0.00933
+A.1.07.3.b,Pembuatan 1 Buah Kubus Beton 40 cm,buah,SDA-01,10,0,Alat,To.06.a,0.04233
+A.1.07.3.b,Pembuatan 1 Buah Kubus Beton 40 cm,buah,SDA-01,10,0,Alat,E.08.c,0.00933
+A.1.07.3.c,Pembuatan 1 Buah Kubus Beton 60 cm Masif,buah,SDA-01,10,0,Upah,L.01,0.1259
+A.1.07.3.c,Pembuatan 1 Buah Kubus Beton 60 cm Masif,buah,SDA-01,10,0,Upah,L.02,0.0315
+A.1.07.3.c,Pembuatan 1 Buah Kubus Beton 60 cm Masif,buah,SDA-01,10,0,Upah,L.04,0.0126
+A.1.07.3.c,Pembuatan 1 Buah Kubus Beton 60 cm Masif,buah,SDA-01,10,0,Bahan,B.01.b.2,0.2203
+A.1.07.3.c,Pembuatan 1 Buah Kubus Beton 60 cm Masif,buah,SDA-01,10,0,Bahan,B.06.b.2,22.032
+A.1.07.3.c,Pembuatan 1 Buah Kubus Beton 60 cm Masif,buah,SDA-01,10,0,Alat,E.29.d,0.03147
+A.1.07.3.c,Pembuatan 1 Buah Kubus Beton 60 cm Masif,buah,SDA-01,10,0,Alat,To.06.c,0.14288
+A.1.07.3.c,Pembuatan 1 Buah Kubus Beton 60 cm Masif,buah,SDA-01,10,0,Alat,E.08.c,0.03147
+A.1.07.3.g,"Pembuatan Blok beton berat 0,4 ton Tetrapod/Quadripod/Dolos/Tribar",buah,SDA-01,10,0,Upah,L.01,0.0484
+A.1.07.3.g,"Pembuatan Blok beton berat 0,4 ton Tetrapod/Quadripod/Dolos/Tribar",buah,SDA-01,10,0,Upah,L.02,0.0242
+A.1.07.3.g,"Pembuatan Blok beton berat 0,4 ton Tetrapod/Quadripod/Dolos/Tribar",buah,SDA-01,10,0,Upah,L.04,0.0048
+A.1.07.3.g,"Pembuatan Blok beton berat 0,4 ton Tetrapod/Quadripod/Dolos/Tribar",buah,SDA-01,10,0,Bahan,B.01.b.2,0.17
+A.1.07.3.g,"Pembuatan Blok beton berat 0,4 ton Tetrapod/Quadripod/Dolos/Tribar",buah,SDA-01,10,0,Bahan,B.06.b.2,17.0
+A.1.07.3.g,"Pembuatan Blok beton berat 0,4 ton Tetrapod/Quadripod/Dolos/Tribar",buah,SDA-01,10,0,Alat,E.29.d,0.0243
+A.1.07.3.g,"Pembuatan Blok beton berat 0,4 ton Tetrapod/Quadripod/Dolos/Tribar",buah,SDA-01,10,0,Alat,To.06.h,0.1102
+A.1.07.3.g,"Pembuatan Blok beton berat 0,4 ton Tetrapod/Quadripod/Dolos/Tribar",buah,SDA-01,10,0,Alat,E.08.c,0.02429
+A.1.07.4.a,Pasangan 1 m3 armor Kubus Beton 30 cm,m3,SDA-01,10,0,Upah,L.01,1.0
+A.1.07.4.a,Pasangan 1 m3 armor Kubus Beton 30 cm,m3,SDA-01,10,0,Upah,L.02,0.5
+A.1.07.4.a,Pasangan 1 m3 armor Kubus Beton 30 cm,m3,SDA-01,10,0,Upah,L.04,0.1
+A.1.07.4.a,Pasangan 1 m3 armor Kubus Beton 30 cm,m3,SDA-01,10,0,Bahan,M.121.a,34.421
+A.1.07.4.a,Pasangan 1 m3 armor Kubus Beton 30 cm,m3,SDA-01,10,0,Bahan,M.05.b.3,0.076
+A.1.07.4.b,Pasangan 1 m3 armor Kubus Beton 40 cm,m3,SDA-01,10,0,Upah,L.01,1.2
+A.1.07.4.b,Pasangan 1 m3 armor Kubus Beton 40 cm,m3,SDA-01,10,0,Upah,L.02,0.6
+A.1.07.4.b,Pasangan 1 m3 armor Kubus Beton 40 cm,m3,SDA-01,10,0,Upah,L.04,0.12
+A.1.07.4.b,Pasangan 1 m3 armor Kubus Beton 40 cm,m3,SDA-01,10,0,Bahan,M.121.b,14.589
+A.1.07.4.b,Pasangan 1 m3 armor Kubus Beton 40 cm,m3,SDA-01,10,0,Bahan,M.05.b.3,0.071
+A.1.07.4.c,Pasangan 1 m3 armor Kubus Beton 60 cm Masif,m3,SDA-01,10,0,Upah,L.01,1.4
+A.1.07.4.c,Pasangan 1 m3 armor Kubus Beton 60 cm Masif,m3,SDA-01,10,0,Upah,L.02,0.7
+A.1.07.4.c,Pasangan 1 m3 armor Kubus Beton 60 cm Masif,m3,SDA-01,10,0,Upah,L.04,0.14
+A.1.07.4.c,Pasangan 1 m3 armor Kubus Beton 60 cm Masif,m3,SDA-01,10,0,Bahan,M.121.c,4.384
+A.1.07.4.c,Pasangan 1 m3 armor Kubus Beton 60 cm Masif,m3,SDA-01,10,0,Bahan,M.05.b.3,0.056
+A.1.07.5.a,1 m3 Pasangan batu 1 kg - < 3 kg,m3,SDA-01,10,0,Upah,L.01,0.2857
+A.1.07.5.a,1 m3 Pasangan batu 1 kg - < 3 kg,m3,SDA-01,10,0,Upah,L.02,0.1429
+A.1.07.5.a,1 m3 Pasangan batu 1 kg - < 3 kg,m3,SDA-01,10,0,Upah,L.04,0.0286
+A.1.07.5.a,1 m3 Pasangan batu 1 kg - < 3 kg,m3,SDA-01,10,0,Bahan,M.27.a,1.1
+A.1.07.5.a,1 m3 Pasangan batu 1 kg - < 3 kg,m3,SDA-01,10,0,Alat,E.54.c,0.0714
+A.1.07.5.b,1 m3 Pasangan batu 3 kg - < 5 kg,m3,SDA-01,10,0,Upah,L.01,0.3143
+A.1.07.5.b,1 m3 Pasangan batu 3 kg - < 5 kg,m3,SDA-01,10,0,Upah,L.02,0.1571
+A.1.07.5.b,1 m3 Pasangan batu 3 kg - < 5 kg,m3,SDA-01,10,0,Upah,L.04,0.0314
+A.1.07.5.b,1 m3 Pasangan batu 3 kg - < 5 kg,m3,SDA-01,10,0,Bahan,M.27.b,1.15
+A.1.07.5.b,1 m3 Pasangan batu 3 kg - < 5 kg,m3,SDA-01,10,0,Alat,E.54.c,0.0786
+A.1.07.5.c,1 m3 Pasangan batu 5 kg - < 10 kg,m3,SDA-01,10,0,Upah,L.01,0.3429
+A.1.07.5.c,1 m3 Pasangan batu 5 kg - < 10 kg,m3,SDA-01,10,0,Upah,L.02,0.1714
+A.1.07.5.c,1 m3 Pasangan batu 5 kg - < 10 kg,m3,SDA-01,10,0,Upah,L.04,0.0343
+A.1.07.5.c,1 m3 Pasangan batu 5 kg - < 10 kg,m3,SDA-01,10,0,Bahan,M.27.c,1.2
+A.1.07.5.c,1 m3 Pasangan batu 5 kg - < 10 kg,m3,SDA-01,10,0,Alat,E.54.d,0.0857
+A.1.07.5.d,1 m3 Pasangan batu 10 kg - < 30 kg,m3,SDA-01,10,0,Upah,L.01,0.3714
+A.1.07.5.d,1 m3 Pasangan batu 10 kg - < 30 kg,m3,SDA-01,10,0,Upah,L.02,0.1857
+A.1.07.5.d,1 m3 Pasangan batu 10 kg - < 30 kg,m3,SDA-01,10,0,Upah,L.04,0.0371
+A.1.07.5.d,1 m3 Pasangan batu 10 kg - < 30 kg,m3,SDA-01,10,0,Bahan,M.27.d,1.25
+A.1.07.5.d,1 m3 Pasangan batu 10 kg - < 30 kg,m3,SDA-01,10,0,Alat,E.54.d,0.0929
+A.1.07.6.a,1 Buah buis beton Ø 1 m-pjg 1m diangkut setiap jarak 25 m,buah,SDA-01,10,0,Upah,L.01,0.05
+A.1.07.6.a,1 Buah buis beton Ø 1 m-pjg 1m diangkut setiap jarak 25 m,buah,SDA-01,10,0,Upah,L.04,0.005
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Upah,L.01,1.0
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Upah,L.02,0.25
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Upah,L.03,0.025
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Upah,L.04,0.1
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Bahan,M.23,371.0
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Bahan,M.05.a.3,698.0
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Bahan,M.04.c.3,1047.0
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Bahan,M.02.a.3,215.0
+A.1.07.6.b,"Pengecoran 1 Buah buis beton Ø 1 m-pjg 1m, fc'=20 MPa",buah,SDA-01,10,0,Alat,E.29.d,0.1143
+A.1.07.7.a,1 m2 Pasangan Geotekstil (Land Base),m2,SDA-01,10,0,Upah,L.01,0.018
+A.1.07.7.a,1 m2 Pasangan Geotekstil (Land Base),m2,SDA-01,10,0,Upah,L.02,0.006
+A.1.07.7.a,1 m2 Pasangan Geotekstil (Land Base),m2,SDA-01,10,0,Upah,L.04,0.002
+A.1.07.7.a,1 m2 Pasangan Geotekstil (Land Base),m2,SDA-01,10,0,Bahan,M.132.q,1.3
+A.1.07.7.a,1 m2 Pasangan Geotekstil (Land Base),m2,SDA-01,10,0,Alat,E.20.b,0.006
+A.1.07.7.b,Pembuatan 1 m2 Pola dan/atau 1 m' Pemotongan Karung Geotekstil,m2,SDA-01,10,0,Upah,L.01,0.03
+A.1.07.7.b,Pembuatan 1 m2 Pola dan/atau 1 m' Pemotongan Karung Geotekstil,m2,SDA-01,10,0,Upah,L.02,0.015
+A.1.07.7.b,Pembuatan 1 m2 Pola dan/atau 1 m' Pemotongan Karung Geotekstil,m2,SDA-01,10,0,Upah,L.03,0.002
+A.1.07.7.b,Pembuatan 1 m2 Pola dan/atau 1 m' Pemotongan Karung Geotekstil,m2,SDA-01,10,0,Upah,L.04,0.003
+A.1.07.7.b,Pembuatan 1 m2 Pola dan/atau 1 m' Pemotongan Karung Geotekstil,m2,SDA-01,10,0,Alat,To.33.k,0.015
+A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Upah,L.01,0.12
+A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Upah,L.02,0.06
+A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Upah,L.03,0.006
+A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Upah,L.04,0.012
+A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Bahan,M.132.q,1.8
+A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Bahan,M.132.aa,0.042
+A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Alat,To.22.c,0.06
+A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Upah,L.01,0.392
+A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Upah,L.02,0.098
+A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Upah,L.03,0.0098
+A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Upah,L.04,0.0392
+A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Bahan,M.132.q,1.05
+A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Bahan,M.132.aa,0.21
+A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Alat,To.22.c,0.098
+A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Upah,L.01,0.08
+A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Upah,L.02,0.02
+A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Upah,L.04,0.008
+A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Bahan,M.136.a,1.0
+A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Bahan,M.150.b,2.0
+A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Bahan,M.23,8.5333
+A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Bahan,M.05.b.3,0.02
+A.3.01.1.a.1,1 m2 Striping/kupas top soil menggunakan Buldozer (tanpa angkutan),m2,SDA-01,10,0,Upah,L.01,0.00306
+A.3.01.1.a.1,1 m2 Striping/kupas top soil menggunakan Buldozer (tanpa angkutan),m2,SDA-01,10,0,Upah,L.04,0.00031
+A.3.01.1.a.1,1 m2 Striping/kupas top soil menggunakan Buldozer (tanpa angkutan),m2,SDA-01,10,0,Alat,E.07.c,0.00306
+A.3.01.1a.2,1 m3 Pengerukan sampah/lumpur/sedimen di saluran/sungai,m3,SDA-01,10,0,Upah,L.01,0.0334
+A.3.01.1a.2,1 m3 Pengerukan sampah/lumpur/sedimen di saluran/sungai,m3,SDA-01,10,0,Upah,L.04,0.0034
+A.3.01.1a.2,1 m3 Pengerukan sampah/lumpur/sedimen di saluran/sungai,m3,SDA-01,10,0,Alat,E.15.c,0.0167
+A.3.01.1a.3.a,Menebang 1 Batang Pohon Ø > 15-30 cm menggunakan Chainsaw,batang,SDA-01,10,0,Upah,L.01,1.0542
+A.3.01.1a.3.a,Menebang 1 Batang Pohon Ø > 15-30 cm menggunakan Chainsaw,batang,SDA-01,10,0,Upah,L.04,0.1054
+A.3.01.1a.3.a,Menebang 1 Batang Pohon Ø > 15-30 cm menggunakan Chainsaw,batang,SDA-01,10,0,Alat,E.09.a,0.3514
+A.3.01.1a.3.b,Menebang 1 Batang Pohon Ø > 30-50 cm menggunakan Chainsaw,batang,SDA-01,10,0,Upah,L.01,2.5301
+A.3.01.1a.3.b,Menebang 1 Batang Pohon Ø > 30-50 cm menggunakan Chainsaw,batang,SDA-01,10,0,Upah,L.04,0.253
+A.3.01.1a.3.b,Menebang 1 Batang Pohon Ø > 30-50 cm menggunakan Chainsaw,batang,SDA-01,10,0,Alat,E.09.a,0.8434
+A.3.01.1a.3.c,Menebang 1 Batang Pohon Ø > 15-30 cm menggunakan Feller Buncher,batang,SDA-01,10,0,Upah,L.01,0.3614
+A.3.01.1a.3.c,Menebang 1 Batang Pohon Ø > 15-30 cm menggunakan Feller Buncher,batang,SDA-01,10,0,Upah,L.04,0.0361
+A.3.01.1a.3.c,Menebang 1 Batang Pohon Ø > 15-30 cm menggunakan Feller Buncher,batang,SDA-01,10,0,Alat,E.54.e,0.0904
+A.3.01.1a.3.d,Menebang 1 Batang Pohon Ø > 30-50 cm menggunakan Feller Buncher,batang,SDA-01,10,0,Upah,L.01,0.5582
+A.3.01.1a.3.d,Menebang 1 Batang Pohon Ø > 30-50 cm menggunakan Feller Buncher,batang,SDA-01,10,0,Upah,L.04,0.0558
+A.3.01.1a.3.d,Menebang 1 Batang Pohon Ø > 30-50 cm menggunakan Feller Buncher,batang,SDA-01,10,0,Alat,E.54.f,0.1396
+A.3.01.1a.4.a,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 30-50 cm; Alt-1,batang,SDA-01,10,0,Upah,L.01,0.8032
+A.3.01.1a.4.a,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 30-50 cm; Alt-1,batang,SDA-01,10,0,Upah,L.04,0.0803
+A.3.01.1a.4.a,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 30-50 cm; Alt-1,batang,SDA-01,10,0,Alat,E.15.e,0.2008
+A.3.01.1a.4.b,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 30-50 cm; Alt-2,batang,SDA-01,10,0,Upah,L.01,0.2387
+A.3.01.1a.4.b,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 30-50 cm; Alt-2,batang,SDA-01,10,0,Upah,L.04,0.0239
+A.3.01.1a.4.b,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 30-50 cm; Alt-2,batang,SDA-01,10,0,Alat,E.07.c,0.2387
+A.3.01.1a.4.b,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 30-50 cm; Alt-2,batang,SDA-01,10,0,Alat,To.30.e,0.2387
+A.3.01.1a.4.c,"Mencabut tunggul dan akar dari 1 Batang Pohon Ø > 15-30 cm dengan SRRM, Alt-3",batang,SDA-01,10,0,Upah,L.01,0.0768
+A.3.01.1a.4.c,"Mencabut tunggul dan akar dari 1 Batang Pohon Ø > 15-30 cm dengan SRRM, Alt-3",batang,SDA-01,10,0,Upah,L.04,0.0077
+A.3.01.1a.4.c,"Mencabut tunggul dan akar dari 1 Batang Pohon Ø > 15-30 cm dengan SRRM, Alt-3",batang,SDA-01,10,0,Alat,E.54.a,0.0768
+A.3.01.1a.4.c,"Mencabut tunggul dan akar dari 1 Batang Pohon Ø > 15-30 cm dengan SRRM, Alt-3",batang,SDA-01,10,0,Alat,E.56.b,0.0768
+A.3.01.1a.5,Memuat dan angkut 1 km Hasil Tebang 1 Batang Pohon Ø > 30-50 cm,batang,SDA-01,10,0,Upah,L.01,0.5091
+A.3.01.1a.5,Memuat dan angkut 1 km Hasil Tebang 1 Batang Pohon Ø > 30-50 cm,batang,SDA-01,10,0,Upah,L.04,0.0509
+A.3.01.1a.5,Memuat dan angkut 1 km Hasil Tebang 1 Batang Pohon Ø > 30-50 cm,batang,SDA-01,10,0,Alat,E.15.b,0.2545
+A.3.01.1a.5,Memuat dan angkut 1 km Hasil Tebang 1 Batang Pohon Ø > 30-50 cm,batang,SDA-01,10,0,Alat,E.13.c,0.2545
+A.3.01.1a.6,"Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 50-70 cm, dg SRRM",batang,SDA-01,10,0,Upah,L.01,0.0954
+A.3.01.1a.6,"Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 50-70 cm, dg SRRM",batang,SDA-01,10,0,Upah,L.04,0.0095
+A.3.01.1a.6,"Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 50-70 cm, dg SRRM",batang,SDA-01,10,0,Alat,E.54.b,0.0954
+A.3.01.1a.6,"Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 50-70 cm, dg SRRM",batang,SDA-01,10,0,Alat,E.56.c,0.0954
+A.3.01.1a.7,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 70-90 cm,batang,SDA-01,10,0,Upah,L.01,0.3393
+A.3.01.1a.7,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 70-90 cm,batang,SDA-01,10,0,Upah,L.04,0.0339
+A.3.01.1a.7,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 70-90 cm,batang,SDA-01,10,0,Alat,E.54.c,0.3393
+A.3.01.1a.7,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 70-90 cm,batang,SDA-01,10,0,Alat,E.56.d,0.3393
+A.3.01.1a.8,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 90-100 cm,batang,SDA-01,10,0,Upah,L.01,0.6014
+A.3.01.1a.8,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 90-100 cm,batang,SDA-01,10,0,Upah,L.04,0.0601
+A.3.01.1a.8,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 90-100 cm,batang,SDA-01,10,0,Alat,E.54.d,0.6014
+A.3.01.1a.8,Mencabut/menggali tunggul dan akar dari 1 Batang Pohon Ø > 90-100 cm,batang,SDA-01,10,0,Alat,E.56.e,0.6014
+A.3.01.1b.1,"Mengeruk 1 m3 tanah biasa di SP normal tinggi >1,0 m, dimuat ke DT dg Exca.Std.",m3,SDA-01,10,0,Upah,L.01,0.0177
+A.3.01.1b.1,"Mengeruk 1 m3 tanah biasa di SP normal tinggi >1,0 m, dimuat ke DT dg Exca.Std.",m3,SDA-01,10,0,Upah,L.02,0.0089
+A.3.01.1b.1,"Mengeruk 1 m3 tanah biasa di SP normal tinggi >1,0 m, dimuat ke DT dg Exca.Std.",m3,SDA-01,10,0,Upah,L.04,0.0017
+A.3.01.1b.1,"Mengeruk 1 m3 tanah biasa di SP normal tinggi >1,0 m, dimuat ke DT dg Exca.Std.",m3,SDA-01,10,0,Alat,E.15.e,0.0089
+A.3.01.1b.2,"Mengeruk 1 m3 pasir di SP normal tinggi >1,0 m, dimuat ke DT dg Exca.Std.",m3,SDA-01,10,0,Upah,L.01,0.0173
+A.3.01.1b.2,"Mengeruk 1 m3 pasir di SP normal tinggi >1,0 m, dimuat ke DT dg Exca.Std.",m3,SDA-01,10,0,Upah,L.02,0.0087
+A.3.01.1b.2,"Mengeruk 1 m3 pasir di SP normal tinggi >1,0 m, dimuat ke DT dg Exca.Std.",m3,SDA-01,10,0,Upah,L.04,0.0017
+A.3.01.1b.2,"Mengeruk 1 m3 pasir di SP normal tinggi >1,0 m, dimuat ke DT dg Exca.Std.",m3,SDA-01,10,0,Alat,E.15.e,0.0087
+A.3.01.1b.3,"Mengeruk 1 m3 tanah liat/Lempung di SP normal tinggi >1,0 m, dimuat ke DT",m3,SDA-01,10,0,Upah,L.01,0.0248
+A.3.01.1b.3,"Mengeruk 1 m3 tanah liat/Lempung di SP normal tinggi >1,0 m, dimuat ke DT",m3,SDA-01,10,0,Upah,L.02,0.0124
+A.3.01.1b.3,"Mengeruk 1 m3 tanah liat/Lempung di SP normal tinggi >1,0 m, dimuat ke DT",m3,SDA-01,10,0,Upah,L.04,0.0024
+A.3.01.1b.3,"Mengeruk 1 m3 tanah liat/Lempung di SP normal tinggi >1,0 m, dimuat ke DT",m3,SDA-01,10,0,Alat,E.15.e,0.0124
+A.3.01.1b.4,"Mengeruk 1 m3 cadas/tanah keras di SP normal tinggi >1,0 m, dimuat ke DT",m3,SDA-01,10,0,Upah,L.01,0.0273
+A.3.01.1b.4,"Mengeruk 1 m3 cadas/tanah keras di SP normal tinggi >1,0 m, dimuat ke DT",m3,SDA-01,10,0,Upah,L.02,0.0137
+A.3.01.1b.4,"Mengeruk 1 m3 cadas/tanah keras di SP normal tinggi >1,0 m, dimuat ke DT",m3,SDA-01,10,0,Upah,L.04,0.0027
+A.3.01.1b.4,"Mengeruk 1 m3 cadas/tanah keras di SP normal tinggi >1,0 m, dimuat ke DT",m3,SDA-01,10,0,Alat,E.15.e,0.0137
+A.3.01.1b.5,Mengangkat dan memuat batu belah 12-<25 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.01,0.0388
+A.3.01.1b.5,Mengangkat dan memuat batu belah 12-<25 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.02,0.0194
+A.3.01.1b.5,Mengangkat dan memuat batu belah 12-<25 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.04,0.0038
+A.3.01.1b.5,Mengangkat dan memuat batu belah 12-<25 cm di Stock Pile normal,m3,SDA-01,10,0,Alat,E.15.e,0.0194
+A.3.01.1b.6,Mengangkat dan memuat batu belah 25-<50 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.01,0.0234
+A.3.01.1b.6,Mengangkat dan memuat batu belah 25-<50 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.02,0.0117
+A.3.01.1b.6,Mengangkat dan memuat batu belah 25-<50 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.04,0.0023
+A.3.01.1b.6,Mengangkat dan memuat batu belah 25-<50 cm di Stock Pile normal,m3,SDA-01,10,0,Alat,E.15.e,0.0117
+A.3.01.1b.7,Mengangkat dan memuat batu belah 50-100 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.01,0.0473
+A.3.01.1b.7,Mengangkat dan memuat batu belah 50-100 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.02,0.0237
+A.3.01.1b.7,Mengangkat dan memuat batu belah 50-100 cm di Stock Pile normal,m3,SDA-01,10,0,Upah,L.04,0.0047
+A.3.01.1b.7,Mengangkat dan memuat batu belah 50-100 cm di Stock Pile normal,m3,SDA-01,10,0,Alat,E.15.e,0.0237
+A.3.01.1c.1,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.01,0.0195
+A.3.01.1c.1,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.02,0.0097
+A.3.01.1c.1,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.04,0.0019
+A.3.01.1c.1,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Alat,E.15.e,0.0097
+A.3.01.1c.2,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.01,0.0217
+A.3.01.1c.2,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.02,0.0108
+A.3.01.1c.2,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.04,0.0021
+A.3.01.1c.2,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Alat,E.15.e,0.0108
+A.3.01.1c.3,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.01,0.0238
+A.3.01.1c.3,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.02,0.0119
+A.3.01.1c.3,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Upah,L.04,0.0023
+A.3.01.1c.3,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.Std.",m3,SDA-01,10,0,Alat,E.15.e,0.0119
+A.3.01.1c.4,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.01,0.0316
+A.3.01.1c.4,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.02,0.0158
+A.3.01.1c.4,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.04,0.0031
+A.3.01.1c.4,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Alat,E.15.i,0.0158
+A.3.01.1c.5,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.01,0.0352
+A.3.01.1c.5,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.02,0.0176
+A.3.01.1c.5,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.04,0.0035
+A.3.01.1c.5,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Alat,E.15.i,0.0176
+A.3.01.1c.6,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.01,0.0388
+A.3.01.1c.6,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.02,0.0194
+A.3.01.1c.6,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Upah,L.04,0.0038
+A.3.01.1c.6,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.LA",m3,SDA-01,10,0,Alat,E.15.i,0.0194
+A.3.01.1c.7,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.01,0.0434
+A.3.01.1c.7,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.02,0.0217
+A.3.01.1c.7,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.04,0.0043
+A.3.01.1c.7,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Alat,E.15.l,0.0217
+A.3.01.1c.8,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.01,0.0484
+A.3.01.1c.8,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.02,0.0242
+A.3.01.1c.8,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.04,0.0048
+A.3.01.1c.8,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 40-75% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Alat,E.15.l,0.0242
+A.3.01.1c.9,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.01,0.0532
+A.3.01.1c.9,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.02,0.0266
+A.3.01.1c.9,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Upah,L.04,0.0053
+A.3.01.1c.9,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 75-100% Dm, dimuat ke DT Exca.SLA",m3,SDA-01,10,0,Alat,E.15.l,0.0266
+A.3.01.1c.10,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dg Exca.Std.",m3,SDA-01,10,0,Upah,L.01,0.0195
+A.3.01.1c.10,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dg Exca.Std.",m3,SDA-01,10,0,Upah,L.02,0.0097
+A.3.01.1c.10,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dg Exca.Std.",m3,SDA-01,10,0,Upah,L.04,0.0019
+A.3.01.1c.10,"Menggali 1 m3 tanah biasa di BA/Saluran sedalam 0-40% Dm, dg Exca.Std.",m3,SDA-01,10,0,Alat,E.15.e,0.0097
+A.1.02.1a.1,Bongkar 1 m3 pasangan batu dan pembersihan batu (manual),,SDA-01,15,0,Upah,L.01,0.7
+A.1.02.1a.1,Bongkar 1 m3 pasangan batu dan pembersihan batu (manual),,SDA-01,15,0,Upah,L.04,0.07
+A.1.02.1a.2,Bongkar 1 m3 pasangan batu (manual),,SDA-01,15,0,Upah,L.01,0.6
+A.1.02.1a.2,Bongkar 1 m3 pasangan batu (manual),,SDA-01,15,0,Upah,L.04,0.06
+A.2.02.1a.3,Bongkar 1 m3 pasangan batu dengan Jack Hammer,,SDA-02,15,0,Upah,L.01,0.2
+A.2.02.1a.3,Bongkar 1 m3 pasangan batu dengan Jack Hammer,,SDA-02,15,0,Upah,L.04,0.02
+A.2.02.1a.4,Pembersihan 1 m3 bongkaran pasangan batu untuk pemanfaatan,,SDA-02,15,0,Upah,L.01,0.2
+A.2.02.1a.4,Pembersihan 1 m3 bongkaran pasangan batu untuk pemanfaatan,,SDA-02,15,0,Upah,L.04,0.02
+A.1.02.2a.1,Bongkar 1 m3 pasangan bata merah cara Manual,,SDA-01,15,0,Upah,L.01,0.3
+A.1.02.2a.1,Bongkar 1 m3 pasangan bata merah cara Manual,,SDA-01,15,0,Upah,L.04,0.03
+A.2.02.2a.1,Bongkar 1 m3 pasangan bata merah dengan Jack Hammer,,SDA-02,15,0,Upah,L.01,0.15
+A.2.02.2a.1,Bongkar 1 m3 pasangan bata merah dengan Jack Hammer,,SDA-02,15,0,Upah,L.04,0.015
+A.2.02.2a.1,Bongkar 1 m3 pasangan bata merah dengan Jack Hammer,,SDA-02,15,0,Alat,E.19.a,0.015
+A.1.02.4a.1.a,"Pasangan Batu Kosong yang teratur dan padat-sedikit rongga,",,SDA-01,15,0,Upah,L.01,0.8
+A.1.02.4a.1.a,"Pasangan Batu Kosong yang teratur dan padat-sedikit rongga,",,SDA-01,15,0,Upah,L.02,0.4
+A.1.02.4a.1.a,"Pasangan Batu Kosong yang teratur dan padat-sedikit rongga,",,SDA-01,15,0,Upah,L.04,0.08
+A.1.02.4a.1.a,"Pasangan Batu Kosong yang teratur dan padat-sedikit rongga,",,SDA-01,15,0,Bahan,M.04.a.3,1.25
+A.1.02.4a.1.d,"Pasangan Batu Kosong yang teratur dan padat-sedikit rongga,",,SDA-01,15,0,Upah,L.01,1.1417
+A.1.02.4a.1.d,"Pasangan Batu Kosong yang teratur dan padat-sedikit rongga,",,SDA-01,15,0,Upah,L.02,0.5709
+A.1.02.4a.1.d,"Pasangan Batu Kosong yang teratur dan padat-sedikit rongga,",,SDA-01,15,0,Upah,L.04,0.1142
+A.1.02.4a.1.d,"Pasangan Batu Kosong yang teratur dan padat-sedikit rongga,",,SDA-01,15,0,Bahan,M.04.a.3,1.25
+A.1.02.4a.2.a,"Pasangan batu kosong tidak teratur, kurang padat-banyak",,SDA-01,15,0,Upah,L.01,0.4
+A.1.02.4a.2.a,"Pasangan batu kosong tidak teratur, kurang padat-banyak",,SDA-01,15,0,Upah,L.02,0.2
+A.1.02.4a.2.a,"Pasangan batu kosong tidak teratur, kurang padat-banyak",,SDA-01,15,0,Upah,L.04,0.04
+A.1.02.4a.2.a,"Pasangan batu kosong tidak teratur, kurang padat-banyak",,SDA-01,15,0,Bahan,M.04.a.3,1.2
+A.1.02.4a.2.d,"Pasangan batu kosong tidak teratur, kurang padat-banyak",,SDA-01,15,0,Upah,L.01,0.7417
+A.1.02.4a.2.d,"Pasangan batu kosong tidak teratur, kurang padat-banyak",,SDA-01,15,0,Upah,L.02,0.3709
+A.1.02.4a.2.d,"Pasangan batu kosong tidak teratur, kurang padat-banyak",,SDA-01,15,0,Upah,L.04,0.0742
+A.1.02.4a.2.d,"Pasangan batu kosong tidak teratur, kurang padat-banyak",,SDA-01,15,0,Bahan,M.04.a.3,1.2
+A.1.02.4b.1.b.1,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Upah,L.01,0.1905
+A.1.02.4b.1.b.1,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Upah,L.02,0.3005
+A.1.02.4b.1.b.1,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Upah,L.04,0.052
+A.1.02.4b.1.b.1,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Bahan,M.73.a,14.85
+A.1.02.4b.1.b.1,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.1.b.4,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Upah,L.01,0.1905
+A.1.02.4b.1.b.4,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Upah,L.02,0.4144
+A.1.02.4b.1.b.4,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Upah,L.04,0.0862
+A.1.02.4b.1.b.4,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Bahan,M.73.a,14.85
+A.1.02.4b.1.b.4,"Bronjong kawat galvanis, lubang heksagonal 100 x 120mm;",,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.1.c.1,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 0,,SDA-01,15,0,Upah,L.01,0.0768
+A.1.02.4b.1.c.1,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 0,,SDA-01,15,0,Upah,L.02,0.1868
+A.1.02.4b.1.c.1,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 0,,SDA-01,15,0,Upah,L.04,0.0406
+A.1.02.4b.1.c.1,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 0,,SDA-01,15,0,Bahan,M.61.f,0.55
+A.1.02.4b.1.c.1,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 0,,SDA-01,15,0,Bahan,M.73.a,0.85
+A.1.02.4b.1.c.1,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 0,,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.1.c.4,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 3,,SDA-01,15,0,Upah,L.01,0.0768
+A.1.02.4b.1.c.4,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 3,,SDA-01,15,0,Upah,L.02,0.3007
+A.1.02.4b.1.c.4,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 3,,SDA-01,15,0,Upah,L.04,0.0748
+A.1.02.4b.1.c.4,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 3,,SDA-01,15,0,Bahan,M.64.e,0.55
+A.1.02.4b.1.c.4,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 3,,SDA-01,15,0,Bahan,M.73.a,0.85
+A.1.02.4b.1.c.4,Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 3,,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.1.d.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Upah,L.01,0.3143
+A.1.02.4b.1.d.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Upah,L.02,0.4243
+A.1.02.4b.1.d.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Upah,L.04,0.0644
+A.1.02.4b.1.d.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Bahan,M.04.a.3,1.3
+A.1.02.4b.1.d.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.1.d.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Upah,L.01,0.3143
+A.1.02.4b.1.d.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Upah,L.02,0.5382
+A.1.02.4b.1.d.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Upah,L.04,0.0986
+A.1.02.4b.1.d.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Bahan,M.04.a.3,1.3
+A.1.02.4b.1.d.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100,,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.1.e.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X,,SDA-01,15,0,Upah,L.01,0.2534
+A.1.02.4b.1.e.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X,,SDA-01,15,0,Upah,L.02,0.3634
+A.1.02.4b.1.e.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X,,SDA-01,15,0,Upah,L.04,0.0583
+A.1.02.4b.1.e.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X,,SDA-01,15,0,Bahan,M.04.a.3,1.3
+A.1.02.4b.1.e.1,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X,,SDA-01,15,0,Bahan,M.05.b.3,0.648
+A.1.02.4b.1.e.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x,,SDA-01,15,0,Upah,L.01,0.2534
+A.1.02.4b.1.e.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x,,SDA-01,15,0,Upah,L.02,0.4773
+A.1.02.4b.1.e.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x,,SDA-01,15,0,Upah,L.04,0.0925
+A.1.02.4b.1.e.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x,,SDA-01,15,0,Bahan,M.04.a.3,1.3
+A.1.02.4b.1.e.4,Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x,,SDA-01,15,0,Bahan,M.05.b.3,0.648
+A.1.02.4b.1.f.1,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Upah,L.01,0.21
+A.1.02.4b.1.f.1,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Upah,L.02,0.32
+A.1.02.4b.1.f.1,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Upah,L.04,0.054
+A.1.02.4b.1.f.1,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Bahan,M.04.a.3,1.3
+A.1.02.4b.1.f.1,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.1.f.4,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Upah,L.01,0.21
+A.1.02.4b.1.f.4,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Upah,L.02,0.4339
+A.1.02.4b.1.f.4,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Upah,L.04,0.0882
+A.1.02.4b.1.f.4,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Bahan,M.04.a.3,1.3
+A.1.02.4b.1.f.4,"Bronjong Tambang Nylon/Rami,  untuk lubang kotak 100 x 100",,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.2.a,"Bronjong Kawat pabrikasi, Beda Tinggi > 0 s.d  1 m'",,SDA-01,15,0,Upah,L.01,0.36
+A.1.02.4b.2.a,"Bronjong Kawat pabrikasi, Beda Tinggi > 0 s.d  1 m'",,SDA-01,15,0,Upah,L.02,0.12
+A.1.02.4b.2.a,"Bronjong Kawat pabrikasi, Beda Tinggi > 0 s.d  1 m'",,SDA-01,15,0,Upah,L.04,0.036
+A.1.02.4b.2.a,"Bronjong Kawat pabrikasi, Beda Tinggi > 0 s.d  1 m'",,SDA-01,15,0,Bahan,M.05.b.3,0.432
+A.1.02.4b.2.d,"Bronjong Kawat pabrikasi, Beda Tinggi > 3  s.d  4 m'",,SDA-01,15,0,Upah,L.01,0.7017
+A.1.02.4b.2.d,"Bronjong Kawat pabrikasi, Beda Tinggi > 3  s.d  4 m'",,SDA-01,15,0,Upah,L.02,0.2339
+A.1.02.4b.2.d,"Bronjong Kawat pabrikasi, Beda Tinggi > 3  s.d  4 m'",,SDA-01,15,0,Upah,L.04,0.0701
+A.1.02.4b.3.a,Pasangan Bronjong Kawat di laut 200 m’ dari Tepi pantai,,SDA-01,15,0,Upah,L.01,0.258
+A.1.02.4b.3.a,Pasangan Bronjong Kawat di laut 200 m’ dari Tepi pantai,,SDA-01,15,0,Upah,L.02,0.0516
+A.1.02.4b.3.a,Pasangan Bronjong Kawat di laut 200 m’ dari Tepi pantai,,SDA-01,15,0,Upah,L.04,0.0258
+A.1.02.4b.3.b,Pasangan Bronjong Tambang Nylon/Rami di laut 200 m’ dari,,SDA-01,15,0,Upah,L.01,0.258
+A.1.02.4b.3.b,Pasangan Bronjong Tambang Nylon/Rami di laut 200 m’ dari,,SDA-01,15,0,Upah,L.02,0.0516
+A.1.02.4b.3.b,Pasangan Bronjong Tambang Nylon/Rami di laut 200 m’ dari,,SDA-01,15,0,Upah,L.04,0.0258
+A.1.02.5a.1,Pasangan Batu muka,,SDA-01,15,0,Upah,L.01,0.24
+A.1.02.5a.1,Pasangan Batu muka,,SDA-01,15,0,Upah,L.02,0.012
+A.1.02.5a.1,Pasangan Batu muka,,SDA-01,15,0,Bahan,M.26.b,1.25
+A.1.02.5a.1,Pasangan Batu muka,,SDA-01,15,0,Bahan,M.05.b.1,0.025
+A.1.02.5a.1,Pasangan Batu muka,,SDA-01,15,0,Bahan,M.23,5.0
+A.1.02.5a.2,Pasangan Batu candi,,SDA-01,15,0,Upah,L.01,0.24
+A.1.02.5a.2,Pasangan Batu candi,,SDA-01,15,0,Upah,L.02,0.012
+A.1.02.5a.2,Pasangan Batu candi,,SDA-01,15,0,Upah,L.04,0.024
+A.1.02.5a.2,Pasangan Batu candi,,SDA-01,15,0,Bahan,M.26.b,1.2
+A.1.02.5a.2,Pasangan Batu candi,,SDA-01,15,0,Bahan,M.05.b.1,0.025
+A.1.02.5a.2,Pasangan Batu candi,,SDA-01,15,0,Bahan,M.23,5.0
+A.1.02.5b.1,"Pasangan Geotekstil, Tipis  > 100 s.d. < 400 gr/m2), secara",,SDA-01,15,0,Upah,L.01,0.012
+A.1.02.5b.1,"Pasangan Geotekstil, Tipis  > 100 s.d. < 400 gr/m2), secara",,SDA-01,15,0,Upah,L.02,0.0024
+A.1.02.5b.1,"Pasangan Geotekstil, Tipis  > 100 s.d. < 400 gr/m2), secara",,SDA-01,15,0,Upah,L.04,0.0012
+A.2.02.5b.1,"Pasangan Geotekstil, Tipis (> 100 s.d. < 400 gr/m2), Semi",,SDA-02,15,0,Upah,L.01,0.0016
+A.2.02.5b.1,"Pasangan Geotekstil, Tipis (> 100 s.d. < 400 gr/m2), Semi",,SDA-02,15,0,Upah,L.02,0.0008
+A.2.02.5b.1,"Pasangan Geotekstil, Tipis (> 100 s.d. < 400 gr/m2), Semi",,SDA-02,15,0,Upah,L.04,0.00016
+A.1.02.5b.2,"Pasangan Geotekstil, Tebal sedang (> 400 s.d. < 800 gr/m2),",,SDA-01,15,0,Upah,L.01,0.016
+A.1.02.5b.2,"Pasangan Geotekstil, Tebal sedang (> 400 s.d. < 800 gr/m2),",,SDA-01,15,0,Upah,L.02,0.0032
+A.1.02.5b.2,"Pasangan Geotekstil, Tebal sedang (> 400 s.d. < 800 gr/m2),",,SDA-01,15,0,Upah,L.04,0.0016
+A.2.02.5b.2,"Pasangan Geotekstil, Tipis (> 100 s.d. < 400 gr/m2), Semi",,SDA-02,15,0,Upah,L.01,0.00384
+A.2.02.5b.2,"Pasangan Geotekstil, Tipis (> 100 s.d. < 400 gr/m2), Semi",,SDA-02,15,0,Upah,L.02,0.00192
+A.2.02.5b.2,"Pasangan Geotekstil, Tipis (> 100 s.d. < 400 gr/m2), Semi",,SDA-02,15,0,Upah,L.04,0.00038
+A.1.02.5b.3,"Pasangan Geotekstil, Tebal (> 800 gr/m2), secara Manual",,SDA-01,15,0,Upah,L.01,0.025
+A.1.02.5b.3,"Pasangan Geotekstil, Tebal (> 800 gr/m2), secara Manual",,SDA-01,15,0,Upah,L.02,0.005
+A.1.02.5b.3,"Pasangan Geotekstil, Tebal (> 800 gr/m2), secara Manual",,SDA-01,15,0,Upah,L.04,0.0025
+A.2.02.5b.3,"Pasangan Geotekstil, Tebal (> 800 gr/m2), Semi Mekanis",,SDA-02,15,0,Upah,L.01,0.0064
+A.2.02.5b.3,"Pasangan Geotekstil, Tebal (> 800 gr/m2), Semi Mekanis",,SDA-02,15,0,Upah,L.02,0.0032
+A.2.02.5b.3,"Pasangan Geotekstil, Tebal (> 800 gr/m2), Semi Mekanis",,SDA-02,15,0,Upah,L.04,0.00064
+A.2.02.5b.5.a,"Pengelasan Geotekstil, Tipis (> 100 s.d. < 400 gr/m2), secara",,SDA-02,15,0,Upah,L.01,0.028
+A.2.02.5b.5.a,"Pengelasan Geotekstil, Tipis (> 100 s.d. < 400 gr/m2), secara",,SDA-02,15,0,Upah,L.04,0.0028
+A.2.02.5b.5.b,"Pengelasan Geotekstil, Tebal sedang (400 s.d. < 800 gr/m2),",,SDA-02,15,0,Upah,L.01,0.04
+A.2.02.5b.5.b,"Pengelasan Geotekstil, Tebal sedang (400 s.d. < 800 gr/m2),",,SDA-02,15,0,Upah,L.04,0.004
+A.2.02.5b.5.c,"Pengelasan Geotekstil, Tebal (> 800 gr/m2), secara semi mekanis",,SDA-02,15,0,Upah,L.01,0.06
+A.2.02.5b.5.c,"Pengelasan Geotekstil, Tebal (> 800 gr/m2), secara semi mekanis",,SDA-02,15,0,Upah,L.04,0.006
+A.2.02.5c.1,Bar Screen/saringan kasar *,,SDA-02,15,0,Upah,L.01,0.75
+A.2.02.5c.1,Bar Screen/saringan kasar *,,SDA-02,15,0,Upah,L.02,0.25
+A.2.02.5c.1,Bar Screen/saringan kasar *,,SDA-02,15,0,Upah,L.03,0.025
+A.2.02.5c.1,Bar Screen/saringan kasar *,,SDA-02,15,0,Upah,L.04,0.075
+A.2.02.5d.1,Pasangan (Elastis) atau Construction Joint atau Joint Filler,,SDA-02,15,0,Upah,L.01,0.046
+A.2.02.5d.1,Pasangan (Elastis) atau Construction Joint atau Joint Filler,,SDA-02,15,0,Upah,L.02,0.023
+A.2.02.5d.1,Pasangan (Elastis) atau Construction Joint atau Joint Filler,,SDA-02,15,0,Upah,L.04,0.0046
+A.2.02.5d.2,Sementasi (Slash grouting) Construction Joint,,SDA-02,15,0,Upah,L.01,0.046
+A.2.02.5d.2,Sementasi (Slash grouting) Construction Joint,,SDA-02,15,0,Upah,L.16,0.023
+A.2.02.5d.2,Sementasi (Slash grouting) Construction Joint,,SDA-02,15,0,Upah,L.04,0.0046
+A.2.02.5d.2,Sementasi (Slash grouting) Construction Joint,,SDA-02,15,0,Bahan,M.23,1.05
+A.2.02.5d.2,Sementasi (Slash grouting) Construction Joint,,SDA-02,15,0,Bahan,M.02.a.3,0.2
+A.2.03.1c.1,Beton Ready Mixed dicorkan menggunakan Pompa Beton,,SDA-02,15,0,Upah,L.01,0.019
+A.2.03.1c.1,Beton Ready Mixed dicorkan menggunakan Pompa Beton,,SDA-02,15,0,Upah,L.02,0.00475
+A.2.03.1c.1,Beton Ready Mixed dicorkan menggunakan Pompa Beton,,SDA-02,15,0,Upah,L.03,0.00048
+A.2.03.1c.1,Beton Ready Mixed dicorkan menggunakan Pompa Beton,,SDA-02,15,0,Upah,L.04,0.0019
+A.2.03.1c.1,Beton Ready Mixed dicorkan menggunakan Pompa Beton,,SDA-02,15,0,Alat,E.45.f,0.00475
+A.1.03.2b.1,Bekisting biasa lantai beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Upah,L.01,0.2
+A.1.03.2b.1,Bekisting biasa lantai beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Upah,L.02,0.1
+A.1.03.2b.1,Bekisting biasa lantai beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Upah,L.03,0.01
+A.1.03.2b.1,Bekisting biasa lantai beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Upah,L.04,0.02
+A.1.03.2b.1,Bekisting biasa lantai beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Bahan,M.52.c,0.128
+A.1.03.2b.1,Bekisting biasa lantai beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Bahan,M.50.d,0.005
+A.1.03.2b.1,Bekisting biasa lantai beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Bahan,M.77.d,0.22
+A.1.03.2b.2,Bekisting expose pelat lantai beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.01,0.3
+A.1.03.2b.2,Bekisting expose pelat lantai beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.02,0.3
+A.1.03.2b.2,Bekisting expose pelat lantai beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.03,0.03
+A.1.03.2b.2,Bekisting expose pelat lantai beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.04,0.03
+A.1.03.2b.2,Bekisting expose pelat lantai beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.52.d,0.128
+A.1.03.2b.2,Bekisting expose pelat lantai beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.50.d,0.006
+A.1.03.2b.2,Bekisting expose pelat lantai beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.77.d,0.28
+A.1.03.2b.2,Bekisting expose pelat lantai beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.141.b,0.25
+A.1.03.2b.3,Bekisting biasa pelat lantai beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.01,0.3
+A.1.03.2b.3,Bekisting biasa pelat lantai beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.02,0.15
+A.1.03.2b.3,Bekisting biasa pelat lantai beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.03,0.015
+A.1.03.2b.3,Bekisting biasa pelat lantai beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.04,0.03
+A.1.03.2b.3,Bekisting biasa pelat lantai beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Bahan,M.50.d,0.003
+A.1.03.2c.1,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.01,0.1
+A.1.03.2c.1,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.02,0.05
+A.1.03.2c.1,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.03,0.005
+A.1.03.2c.1,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.04,0.01
+A.1.03.2c.1,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Bahan,M.50.d,0.003
+A.1.03.2c.1,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Bahan,M.77.c,0.27
+A.1.03.2c.2,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.01,0.08
+A.1.03.2c.2,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.02,0.04
+A.1.03.2c.2,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.03,0.004
+A.1.03.2c.2,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.04,0.008
+A.1.03.2c.2,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Bahan,M.46.d,0.0014
+A.1.03.2c.2,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Bahan,M.77.c,0.23
+A.1.03.2c.3,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.01,0.054
+A.1.03.2c.3,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.02,0.027
+A.1.03.2c.3,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.03,0.0027
+A.1.03.2c.3,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.04,0.0054
+A.1.03.2c.3,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Bahan,M.50.d,0.0014
+A.1.03.2c.3,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Bahan,M.77.c,0.21
+A.1.03.2c.4,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.01,0.042
+A.1.03.2c.4,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.02,0.021
+A.1.03.2c.4,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.03,0.0021
+A.1.03.2c.4,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Upah,L.04,0.0042
+A.1.03.2c.4,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Bahan,M.46.d,0.001
+A.1.03.2c.4,Bekisting lantai pakai Floordeck baja berprofil tipe pelat,,SDA-01,15,0,Bahan,M.77.c,0.2
+A.1.03.2d.1,Bekisting biasa balok beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Upah,L.01,0.24
+A.1.03.2d.1,Bekisting biasa balok beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Upah,L.02,0.12
+A.1.03.2d.1,Bekisting biasa balok beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Upah,L.03,0.012
+A.1.03.2d.1,Bekisting biasa balok beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Upah,L.04,0.024
+A.1.03.2d.1,Bekisting biasa balok beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Bahan,M.52.d,0.128
+A.1.03.2d.1,Bekisting biasa balok beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Bahan,M.50.d,0.011
+A.1.03.2d.1,Bekisting biasa balok beton dengan multiflex 12 mm atau 18,,SDA-01,15,0,Bahan,M.77.d,0.25
+A.1.03.2d.2,"Bekisting expose balok beton dengan multiflex 18 mm (TP),",,SDA-01,15,0,Upah,L.01,0.36
+A.1.03.2d.2,"Bekisting expose balok beton dengan multiflex 18 mm (TP),",,SDA-01,15,0,Upah,L.02,0.36
+A.1.03.2d.2,"Bekisting expose balok beton dengan multiflex 18 mm (TP),",,SDA-01,15,0,Upah,L.03,0.036
+A.1.03.2d.2,"Bekisting expose balok beton dengan multiflex 18 mm (TP),",,SDA-01,15,0,Upah,L.04,0.036
+A.1.03.2d.2,"Bekisting expose balok beton dengan multiflex 18 mm (TP),",,SDA-01,15,0,Bahan,M.52.d,0.128
+A.1.03.2d.2,"Bekisting expose balok beton dengan multiflex 18 mm (TP),",,SDA-01,15,0,Bahan,M.50.d,0.013
+A.1.03.2d.2,"Bekisting expose balok beton dengan multiflex 18 mm (TP),",,SDA-01,15,0,Bahan,M.77.d,0.32
+A.1.03.2d.2,"Bekisting expose balok beton dengan multiflex 18 mm (TP),",,SDA-01,15,0,Bahan,M.141.b,0.25
+A.1.03.2d.3,Bekisting biasa balok beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.01,0.36
+A.1.03.2d.3,Bekisting biasa balok beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.02,0.18
+A.1.03.2d.3,Bekisting biasa balok beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.03,0.016
+A.1.03.2d.3,Bekisting biasa balok beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.04,0.036
+A.1.03.2d.3,Bekisting biasa balok beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Bahan,M.52.d,0.014
+A.1.03.2d.3,Bekisting biasa balok beton dengan papan 3/20 cm (TP),,SDA-01,15,0,Bahan,M.50.d,0.008
+A.1.03.2d.4,Perancah Bekisting balok beton dengan Kaso 5/7 tinggi                     4,,SDA-01,15,0,Upah,L.01,0.36
+A.1.03.2d.4,Perancah Bekisting balok beton dengan Kaso 5/7 tinggi                     4,,SDA-01,15,0,Upah,L.02,0.18
+A.1.03.2d.4,Perancah Bekisting balok beton dengan Kaso 5/7 tinggi                     4,,SDA-01,15,0,Upah,L.03,0.018
+A.1.03.2d.4,Perancah Bekisting balok beton dengan Kaso 5/7 tinggi                     4,,SDA-01,15,0,Upah,L.04,0.036
+A.1.03.2d.4,Perancah Bekisting balok beton dengan Kaso 5/7 tinggi                     4,,SDA-01,15,0,Bahan,M.50.d,0.011
+A.1.03.2d.4,Perancah Bekisting balok beton dengan Kaso 5/7 tinggi                     4,,SDA-01,15,0,Bahan,M.77.d,0.24
+A.1.03.2d.5,Perancah Bekisting balok beton dengan kayu dolken ø 8 cm,,SDA-01,15,0,Upah,L.01,0.4
+A.1.03.2d.5,Perancah Bekisting balok beton dengan kayu dolken ø 8 cm,,SDA-01,15,0,Upah,L.02,0.2
+A.1.03.2d.5,Perancah Bekisting balok beton dengan kayu dolken ø 8 cm,,SDA-01,15,0,Upah,L.03,0.02
+A.1.03.2d.5,Perancah Bekisting balok beton dengan kayu dolken ø 8 cm,,SDA-01,15,0,Upah,L.04,0.04
+A.1.03.2d.5,Perancah Bekisting balok beton dengan kayu dolken ø 8 cm,,SDA-01,15,0,Bahan,M.77.d,0.28
+A.1.03.2d.6,Perancah Bekisting balok beton dg Bambu ø 8 cm tinggi              4,,SDA-01,15,0,Upah,L.01,0.38
+A.1.03.2d.6,Perancah Bekisting balok beton dg Bambu ø 8 cm tinggi              4,,SDA-01,15,0,Upah,L.02,0.19
+A.1.03.2d.6,Perancah Bekisting balok beton dg Bambu ø 8 cm tinggi              4,,SDA-01,15,0,Upah,L.03,0.019
+A.1.03.2d.6,Perancah Bekisting balok beton dg Bambu ø 8 cm tinggi              4,,SDA-01,15,0,Upah,L.04,0.038
+A.1.03.2d.6,Perancah Bekisting balok beton dg Bambu ø 8 cm tinggi              4,,SDA-01,15,0,Bahan,M.77.d,0.28
+A.1.03.2e.1,Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Upah,L.01,0.22
+A.1.03.2e.1,Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Upah,L.02,0.11
+A.1.03.2e.1,Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Upah,L.03,0.011
+A.1.03.2e.1,Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Upah,L.04,0.022
+A.1.03.2e.1,Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Bahan,M.52.d,0.128
+A.1.03.2e.1,Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Bahan,M.50.d,0.006
+A.1.03.2e.1,Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Bahan,M.77.d,0.25
+A.1.03.2e.2,Bekisting expose kolom beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.01,0.33
+A.1.03.2e.2,Bekisting expose kolom beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.02,0.33
+A.1.03.2e.2,Bekisting expose kolom beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.03,0.033
+A.1.03.2e.2,Bekisting expose kolom beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.04,0.033
+A.1.03.2e.2,Bekisting expose kolom beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.52.d,0.128
+A.1.03.2e.2,Bekisting expose kolom beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.50.d,0.007
+A.1.03.2e.2,Bekisting expose kolom beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.77.d,0.25
+A.1.03.2e.3,Bekisting biasa kolom beton dengan papan 3/20 cm,,SDA-01,15,0,Upah,L.01,0.34
+A.1.03.2e.3,Bekisting biasa kolom beton dengan papan 3/20 cm,,SDA-01,15,0,Upah,L.02,0.17
+A.1.03.2e.3,Bekisting biasa kolom beton dengan papan 3/20 cm,,SDA-01,15,0,Upah,L.03,0.017
+A.1.03.2e.3,Bekisting biasa kolom beton dengan papan 3/20 cm,,SDA-01,15,0,Upah,L.04,0.034
+A.1.03.2e.3,Bekisting biasa kolom beton dengan papan 3/20 cm,,SDA-01,15,0,Bahan,M.50.d,0.006
+A.1.03.2e.4,Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi         4,,SDA-01,15,0,Upah,L.01,0.34
+A.1.03.2e.4,Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi         4,,SDA-01,15,0,Upah,L.02,0.17
+A.1.03.2e.4,Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi         4,,SDA-01,15,0,Upah,L.03,0.017
+A.1.03.2e.4,Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi         4,,SDA-01,15,0,Upah,L.04,0.034
+A.1.03.2e.4,Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi         4,,SDA-01,15,0,Bahan,M.50.d,0.011
+A.1.03.2e.4,Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi         4,,SDA-01,15,0,Bahan,M.77.d,0.24
+A.1.03.2e.5,"Perancah Bekisting Kolom beton dg kayu dolken ø 8 cm tinggi 4 m**,",,SDA-01,15,0,Upah,L.01,0.38
+A.1.03.2e.5,"Perancah Bekisting Kolom beton dg kayu dolken ø 8 cm tinggi 4 m**,",,SDA-01,15,0,Upah,L.02,0.19
+A.1.03.2e.5,"Perancah Bekisting Kolom beton dg kayu dolken ø 8 cm tinggi 4 m**,",,SDA-01,15,0,Upah,L.03,0.019
+A.1.03.2e.5,"Perancah Bekisting Kolom beton dg kayu dolken ø 8 cm tinggi 4 m**,",,SDA-01,15,0,Upah,L.04,0.038
+A.1.03.2e.5,"Perancah Bekisting Kolom beton dg kayu dolken ø 8 cm tinggi 4 m**,",,SDA-01,15,0,Bahan,M.77.d,0.24
+A.1.03.2e.6,"Perancah Bekisting kolom beton dg Bambu ø 8 cm tinggi 4 m**, JaTm",,SDA-01,15,0,Upah,L.01,0.36
+A.1.03.2e.6,"Perancah Bekisting kolom beton dg Bambu ø 8 cm tinggi 4 m**, JaTm",,SDA-01,15,0,Upah,L.02,0.18
+A.1.03.2e.6,"Perancah Bekisting kolom beton dg Bambu ø 8 cm tinggi 4 m**, JaTm",,SDA-01,15,0,Upah,L.03,0.018
+A.1.03.2e.6,"Perancah Bekisting kolom beton dg Bambu ø 8 cm tinggi 4 m**, JaTm",,SDA-01,15,0,Upah,L.04,0.036
+A.1.03.2e.6,"Perancah Bekisting kolom beton dg Bambu ø 8 cm tinggi 4 m**, JaTm",,SDA-01,15,0,Bahan,M.77.d,0.24
+A.1.03.2f.1,Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Upah,L.01,0.24
+A.1.03.2f.1,Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Upah,L.02,0.12
+A.1.03.2f.1,Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Upah,L.03,0.012
+A.1.03.2f.1,Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Upah,L.04,0.024
+A.1.03.2f.1,Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Bahan,M.52.d,0.128
+A.1.03.2f.1,Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Bahan,M.50.d,0.005
+A.1.03.2f.1,Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm,,SDA-01,15,0,Bahan,M.77.d,0.24
+A.1.03.2f.2,Bekisting expose dinding beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.01,0.36
+A.1.03.2f.2,Bekisting expose dinding beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.02,0.36
+A.1.03.2f.2,Bekisting expose dinding beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.03,0.036
+A.1.03.2f.2,Bekisting expose dinding beton dengan multiflex 18 mm,,SDA-01,15,0,Upah,L.04,0.036
+A.1.03.2f.2,Bekisting expose dinding beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.52.d,0.128
+A.1.03.2f.2,Bekisting expose dinding beton dengan multiflex 18 mm,,SDA-01,15,0,Bahan,M.50.d,0.007
+A.1.03.2f.3,Bekisting biasa dinding beton dengan papan  3/20 cm,,SDA-01,15,0,Upah,L.01,0.36
+A.1.03.2f.3,Bekisting biasa dinding beton dengan papan  3/20 cm,,SDA-01,15,0,Upah,L.02,0.18
+A.1.03.2f.3,Bekisting biasa dinding beton dengan papan  3/20 cm,,SDA-01,15,0,Upah,L.03,0.018
+A.1.03.2f.3,Bekisting biasa dinding beton dengan papan  3/20 cm,,SDA-01,15,0,Upah,L.04,0.036
+A.1.03.2f.3,Bekisting biasa dinding beton dengan papan  3/20 cm,,SDA-01,15,0,Bahan,M.50.d,0.005
+A.1.03.2f.4,"Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5",,SDA-01,15,0,Upah,L.01,0.34
+A.1.03.2f.4,"Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5",,SDA-01,15,0,Upah,L.02,0.18
+A.1.03.2f.4,"Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5",,SDA-01,15,0,Upah,L.03,0.018
+A.1.03.2f.4,"Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5",,SDA-01,15,0,Upah,L.04,0.036
+A.1.03.2f.4,"Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5",,SDA-01,15,0,Bahan,M.50.d,0.01
+A.1.03.2f.4,"Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5",,SDA-01,15,0,Bahan,M.77.d,0.24
+A.1.03.2f.5,"Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5",,SDA-01,15,0,Upah,L.01,0.4
+A.1.03.2f.5,"Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5",,SDA-01,15,0,Upah,L.02,0.2
+A.1.03.2f.5,"Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5",,SDA-01,15,0,Upah,L.03,0.02
+A.1.03.2f.5,"Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5",,SDA-01,15,0,Upah,L.04,0.04
+A.1.03.2f.5,"Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5",,SDA-01,15,0,Bahan,M.50.d,0.02
+A.1.03.2f.5,"Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5",,SDA-01,15,0,Bahan,M.77.d,0.24
+A.1.03.2g.2,Bekisting biasa untuk fondasi dan sloof  beton dengan papan 3/20 cm,,SDA-01,15,0,Upah,L.01,0.3
+A.1.03.2g.2,Bekisting biasa untuk fondasi dan sloof  beton dengan papan 3/20 cm,,SDA-01,15,0,Upah,L.02,0.15
+A.1.03.2g.2,Bekisting biasa untuk fondasi dan sloof  beton dengan papan 3/20 cm,,SDA-01,15,0,Upah,L.03,0.015
+A.1.03.2g.2,Bekisting biasa untuk fondasi dan sloof  beton dengan papan 3/20 cm,,SDA-01,15,0,Upah,L.04,0.03
+A.1.03.2g.2,Bekisting biasa untuk fondasi dan sloof  beton dengan papan 3/20 cm,,SDA-01,15,0,Bahan,M.50.d,0.009
+A.1.03.2g.3,"Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0",,SDA-01,15,0,Upah,L.01,0.2
+A.1.03.2g.3,"Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0",,SDA-01,15,0,Upah,L.02,0.1
+A.1.03.2g.3,"Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0",,SDA-01,15,0,Upah,L.03,0.01
+A.1.03.2g.3,"Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0",,SDA-01,15,0,Upah,L.04,0.02
+A.1.03.2g.3,"Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0",,SDA-01,15,0,Bahan,M.50.d,0.014
+A.1.03.2g.3,"Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0",,SDA-01,15,0,Bahan,M.77.d,0.25
+A.1.03.2h.1,"Pagar kaso 5/7 cm untuk tinggi dan JaT 0,8-1,0 m pada Tangga,",,SDA-01,15,0,Upah,L.01,0.3
+A.1.03.2h.1,"Pagar kaso 5/7 cm untuk tinggi dan JaT 0,8-1,0 m pada Tangga,",,SDA-01,15,0,Upah,L.02,0.15
+A.1.03.2h.1,"Pagar kaso 5/7 cm untuk tinggi dan JaT 0,8-1,0 m pada Tangga,",,SDA-01,15,0,Upah,L.03,0.015
+A.1.03.2h.1,"Pagar kaso 5/7 cm untuk tinggi dan JaT 0,8-1,0 m pada Tangga,",,SDA-01,15,0,Upah,L.04,0.03
+A.1.03.2h.1,"Pagar kaso 5/7 cm untuk tinggi dan JaT 0,8-1,0 m pada Tangga,",,SDA-01,15,0,Bahan,M.50.d,0.0117
+A.1.03.2h.1,"Pagar kaso 5/7 cm untuk tinggi dan JaT 0,8-1,0 m pada Tangga,",,SDA-01,15,0,Bahan,M.77.d,0.5
+A.1.03.2h.2,"Anak Tangga (lebar 0,6 -1 m') pakai papan 3/20 cm (TP)",,SDA-01,15,0,Upah,L.01,0.24
+A.1.03.2h.2,"Anak Tangga (lebar 0,6 -1 m') pakai papan 3/20 cm (TP)",,SDA-01,15,0,Upah,L.02,0.12
+A.1.03.2h.2,"Anak Tangga (lebar 0,6 -1 m') pakai papan 3/20 cm (TP)",,SDA-01,15,0,Upah,L.03,0.012
+A.1.03.2h.2,"Anak Tangga (lebar 0,6 -1 m') pakai papan 3/20 cm (TP)",,SDA-01,15,0,Upah,L.04,0.024
+A.1.03.2h.2,"Anak Tangga (lebar 0,6 -1 m') pakai papan 3/20 cm (TP)",,SDA-01,15,0,Bahan,M.50.d,0.008
+A.1.03.2h.3,"Perancah Anak tangga dengan kaso 5/7 cm  tinggi 4 m**   dan JaTm 0,60",,SDA-01,15,0,Upah,L.01,0.2
+A.1.03.2h.3,"Perancah Anak tangga dengan kaso 5/7 cm  tinggi 4 m**   dan JaTm 0,60",,SDA-01,15,0,Upah,L.02,0.1
+A.1.03.2h.3,"Perancah Anak tangga dengan kaso 5/7 cm  tinggi 4 m**   dan JaTm 0,60",,SDA-01,15,0,Upah,L.03,0.01
+A.1.03.2h.3,"Perancah Anak tangga dengan kaso 5/7 cm  tinggi 4 m**   dan JaTm 0,60",,SDA-01,15,0,Upah,L.04,0.02
+A.1.03.2h.3,"Perancah Anak tangga dengan kaso 5/7 cm  tinggi 4 m**   dan JaTm 0,60",,SDA-01,15,0,Bahan,M.50.d,0.04
+A.1.03.2h.3,"Perancah Anak tangga dengan kaso 5/7 cm  tinggi 4 m**   dan JaTm 0,60",,SDA-01,15,0,Bahan,M.77.d,0.25
+A.1.03.2h.4,Bordes Tangga pakai papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.01,0.3
+A.1.03.2h.4,Bordes Tangga pakai papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.02,0.15
+A.1.03.2h.4,Bordes Tangga pakai papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.03,0.015
+A.1.03.2h.4,Bordes Tangga pakai papan 3/20 cm (TP),,SDA-01,15,0,Upah,L.04,0.03
+A.1.03.2h.4,Bordes Tangga pakai papan 3/20 cm (TP),,SDA-01,15,0,Bahan,M.50.d,0.008
+A.1.03.2h.4,Bordes Tangga pakai papan 3/20 cm (TP),,SDA-01,15,0,Bahan,M.77.d,0.25
+A.1.03.2i.1,Bongkar 1 m2 bekisting dan perancah secara biasa (dan membereskan,,SDA-01,15,0,Upah,L.01,0.04
+A.1.03.2i.1,Bongkar 1 m2 bekisting dan perancah secara biasa (dan membereskan,,SDA-01,15,0,Upah,L.04,0.004
+A.1.03.2i.2,Bongkar 1 m2 bekisting dan perancah secara hati-hati (dan membereskan,,SDA-01,15,0,Upah,L.01,0.06
+A.1.03.2i.2,Bongkar 1 m2 bekisting dan perancah secara hati-hati (dan membereskan,,SDA-01,15,0,Upah,L.04,0.006
+A.2.03.2j.1,"Bongkar 1 m3 beton dengan Jack Hammer Drill 2,5 KW+Genset 5 KW",,SDA-02,15,0,Upah,L.01,0.18
+A.2.03.2j.1,"Bongkar 1 m3 beton dengan Jack Hammer Drill 2,5 KW+Genset 5 KW",,SDA-02,15,0,Upah,L.04,0.018
+A.2.03.2j.2,Bongkar 1 m3 beton dengan Jack Hammer Kompressor-75 HP,,SDA-02,15,0,Upah,L.01,0.05
+A.2.03.2j.2,Bongkar 1 m3 beton dengan Jack Hammer Kompressor-75 HP,,SDA-02,15,0,Upah,L.04,0.005
+A.1.03.2k.1,Pasangan 1 bh Modul: Tipe T atau Tipe S,,SDA-01,15,0,Upah,L.01,0.056
+A.1.03.2k.1,Pasangan 1 bh Modul: Tipe T atau Tipe S,,SDA-01,15,0,Upah,L.02,0.028
+A.1.03.2k.1,Pasangan 1 bh Modul: Tipe T atau Tipe S,,SDA-01,15,0,Upah,L.03,0.0028
+A.1.03.2k.1,Pasangan 1 bh Modul: Tipe T atau Tipe S,,SDA-01,15,0,Upah,L.04,0.0056
+A.1.03.2k.2,Pasangan 1 bh Modul: Capping,,SDA-01,15,0,Upah,L.01,0.056
+A.1.03.2k.2,Pasangan 1 bh Modul: Capping,,SDA-01,15,0,Upah,L.02,0.028
+A.1.03.2k.2,Pasangan 1 bh Modul: Capping,,SDA-01,15,0,Upah,L.03,0.0028
+A.1.03.2k.2,Pasangan 1 bh Modul: Capping,,SDA-01,15,0,Upah,L.04,0.0056
+A.1.03.2k.2,Pasangan 1 bh Modul: Capping,,SDA-01,15,0,Bahan,M.05.d.3,0.03
+A.1.03.2k.3,Pasangan 1 bh Modul: Pondasi,,SDA-01,15,0,Upah,L.01,0.056
+A.1.03.2k.3,Pasangan 1 bh Modul: Pondasi,,SDA-01,15,0,Upah,L.02,0.028
+A.1.03.2k.3,Pasangan 1 bh Modul: Pondasi,,SDA-01,15,0,Upah,L.03,0.0028
+A.1.03.2k.3,Pasangan 1 bh Modul: Pondasi,,SDA-01,15,0,Upah,L.04,0.0056
+A.1.03.2k.3,Pasangan 1 bh Modul: Pondasi,,SDA-01,15,0,Bahan,M.05.d.3,0.0144
+A.1.03.2k.4,Pasangan 1 bh Modul: Tipe Siku,,SDA-01,15,0,Upah,L.01,0.084
+A.1.03.2k.4,Pasangan 1 bh Modul: Tipe Siku,,SDA-01,15,0,Upah,L.02,0.042
+A.1.03.2k.4,Pasangan 1 bh Modul: Tipe Siku,,SDA-01,15,0,Upah,L.03,0.0042
+A.1.03.2k.4,Pasangan 1 bh Modul: Tipe Siku,,SDA-01,15,0,Upah,L.04,0.0084
+A.1.03.2k.4,Pasangan 1 bh Modul: Tipe Siku,,SDA-01,15,0,Bahan,M.05.d.3,0.0756
+A.1.03.2k.5.a,Bh Pengadaan dan Pemasangan Beton L-Shape 103.30.33.8,,SDA-01,15,0,Upah,L.01,0.0887
+A.1.03.2k.5.a,Bh Pengadaan dan Pemasangan Beton L-Shape 103.30.33.8,,SDA-01,15,0,Upah,L.02,0.0444
+A.1.03.2k.5.a,Bh Pengadaan dan Pemasangan Beton L-Shape 103.30.33.8,,SDA-01,15,0,Upah,L.03,0.0044
+A.1.03.2k.5.a,Bh Pengadaan dan Pemasangan Beton L-Shape 103.30.33.8,,SDA-01,15,0,Upah,L.04,0.0089
+A.1.03.2k.5.a,Bh Pengadaan dan Pemasangan Beton L-Shape 103.30.33.8,,SDA-01,15,0,Bahan,M.23,1.33
+A.1.03.2k.5.b,Bh Pengadaan dan Pemasangan Beton L-Shape 83.30.33.8,,SDA-01,15,0,Upah,L.01,0.0745
+A.1.03.2k.5.b,Bh Pengadaan dan Pemasangan Beton L-Shape 83.30.33.8,,SDA-01,15,0,Upah,L.02,0.0373
+A.1.03.2k.5.b,Bh Pengadaan dan Pemasangan Beton L-Shape 83.30.33.8,,SDA-01,15,0,Upah,L.03,0.0037
+A.1.03.2k.5.b,Bh Pengadaan dan Pemasangan Beton L-Shape 83.30.33.8,,SDA-01,15,0,Upah,L.04,0.0075
+A.1.03.2k.5.b,Bh Pengadaan dan Pemasangan Beton L-Shape 83.30.33.8,,SDA-01,15,0,Bahan,M.23,1.271
+A.1.03.2k.5.c,Bh Pengadaan dan Pemasangan Beton L-Shape 63.30.33.8,,SDA-01,15,0,Upah,L.01,0.0603
+A.1.03.2k.5.c,Bh Pengadaan dan Pemasangan Beton L-Shape 63.30.33.8,,SDA-01,15,0,Upah,L.02,0.0302
+A.1.03.2k.5.c,Bh Pengadaan dan Pemasangan Beton L-Shape 63.30.33.8,,SDA-01,15,0,Upah,L.03,0.003
+A.1.03.2k.5.c,Bh Pengadaan dan Pemasangan Beton L-Shape 63.30.33.8,,SDA-01,15,0,Upah,L.04,0.006
+A.1.03.2k.5.c,Bh Pengadaan dan Pemasangan Beton L-Shape 63.30.33.8,,SDA-01,15,0,Bahan,M.23,1.046
+A.1.03.2k.6,Bh Pengadaan dan Pemasangan Cover Beton,,SDA-01,15,0,Upah,L.01,0.0887
+A.1.03.2k.6,Bh Pengadaan dan Pemasangan Cover Beton,,SDA-01,15,0,Upah,L.02,0.0444
+A.1.03.2k.6,Bh Pengadaan dan Pemasangan Cover Beton,,SDA-01,15,0,Upah,L.03,0.0044
+A.1.03.2k.6,Bh Pengadaan dan Pemasangan Cover Beton,,SDA-01,15,0,Upah,L.04,0.0089
+A.1.03.2k.6,Bh Pengadaan dan Pemasangan Cover Beton,,SDA-01,15,0,Bahan,M.23,0.563
+A.1.03.2k.7.a,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Lantai,,SDA-01,15,0,Upah,L.01,0.0649
+A.1.03.2k.7.a,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Lantai,,SDA-01,15,0,Upah,L.02,0.0325
+A.1.03.2k.7.a,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Lantai,,SDA-01,15,0,Upah,L.03,0.0032
+A.1.03.2k.7.a,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Lantai,,SDA-01,15,0,Upah,L.04,0.0065
+A.1.03.2k.7.b,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Dinding,,SDA-01,15,0,Upah,L.01,0.0894
+A.1.03.2k.7.b,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Dinding,,SDA-01,15,0,Upah,L.02,0.0447
+A.1.03.2k.7.b,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Dinding,,SDA-01,15,0,Upah,L.03,0.0045
+A.1.03.2k.7.b,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Dinding,,SDA-01,15,0,Upah,L.04,0.0089
+A.1.03.2k.7.b,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Dinding,,SDA-01,15,0,Bahan,M.23,0.06
+A.1.03.2k.7.c,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Penutup,,SDA-01,15,0,Upah,L.01,0.0981
+A.1.03.2k.7.c,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Penutup,,SDA-01,15,0,Upah,L.02,0.049
+A.1.03.2k.7.c,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Penutup,,SDA-01,15,0,Upah,L.03,0.0049
+A.1.03.2k.7.c,Bh Pengadaan dan Pemasangan Precast Terowongan Segmen Penutup,,SDA-01,15,0,Upah,L.04,0.0098
+A.2.03.2l.1,"Campuran beton ferosemen mutu, fc’ = 30 Mpa",,SDA-02,15,0,Upah,L.01,1.65
+A.2.03.2l.1,"Campuran beton ferosemen mutu, fc’ = 30 Mpa",,SDA-02,15,0,Upah,L.02,0.275
+A.2.03.2l.1,"Campuran beton ferosemen mutu, fc’ = 30 Mpa",,SDA-02,15,0,Upah,L.03,0.028
+A.2.03.2l.1,"Campuran beton ferosemen mutu, fc’ = 30 Mpa",,SDA-02,15,0,Upah,L.04,0.165
+A.1.03.2l.1,Bekisting lantai beton ferosemen dengan multiflex 12 mm,,SDA-01,15,0,Upah,L.01,0.2
+A.1.03.2l.1,Bekisting lantai beton ferosemen dengan multiflex 12 mm,,SDA-01,15,0,Upah,L.02,0.1
+A.1.03.2l.1,Bekisting lantai beton ferosemen dengan multiflex 12 mm,,SDA-01,15,0,Upah,L.03,0.01
+A.1.03.2l.1,Bekisting lantai beton ferosemen dengan multiflex 12 mm,,SDA-01,15,0,Upah,L.04,0.02
+A.1.03.2l.2,Penulangan 1 m2 Ferrocement dengan Wiremess M6 (jaring kawat kotak),,SDA-01,15,0,Upah,L.01,0.0036
+A.1.03.2l.2,Penulangan 1 m2 Ferrocement dengan Wiremess M6 (jaring kawat kotak),,SDA-01,15,0,Upah,L.02,0.0012
+A.1.03.2l.2,Penulangan 1 m2 Ferrocement dengan Wiremess M6 (jaring kawat kotak),,SDA-01,15,0,Upah,L.03,0.00012
+A.1.03.2l.2,Penulangan 1 m2 Ferrocement dengan Wiremess M6 (jaring kawat kotak),,SDA-01,15,0,Upah,L.04,0.00036
+A.1.03.2l.2,Penulangan 1 m2 Ferrocement dengan Wiremess M6 (jaring kawat kotak),,SDA-01,15,0,Bahan,M.72,0.01
+A.1.05.1a.1,"Per-m' penjepit bambu/dolken ø 6-8 cm cerucuk ø 8-10 tiap jarak 0,25 m' dg",,SDA-01,15,0,Upah,L.01,0.0272
+A.1.05.1a.1,"Per-m' penjepit bambu/dolken ø 6-8 cm cerucuk ø 8-10 tiap jarak 0,25 m' dg",,SDA-01,15,0,Upah,L.02,0.0272
+A.1.05.1a.1,"Per-m' penjepit bambu/dolken ø 6-8 cm cerucuk ø 8-10 tiap jarak 0,25 m' dg",,SDA-01,15,0,Upah,L.04,0.0027
+A.1.05.1a.1,"Per-m' penjepit bambu/dolken ø 6-8 cm cerucuk ø 8-10 tiap jarak 0,25 m' dg",,SDA-01,15,0,Bahan,M.91.f,0.4904
+A.1.05.1a.2,"Per-m' penjepit bambu/dolken ø 6-8 cm cerucuk ø 8-10 tiap jarak 0,25 m' dg",,SDA-01,15,0,Upah,L.01,0.0367
+A.1.05.1a.2,"Per-m' penjepit bambu/dolken ø 6-8 cm cerucuk ø 8-10 tiap jarak 0,25 m' dg",,SDA-01,15,0,Upah,L.02,0.0367
+A.1.05.1a.2,"Per-m' penjepit bambu/dolken ø 6-8 cm cerucuk ø 8-10 tiap jarak 0,25 m' dg",,SDA-01,15,0,Upah,L.04,0.0037
+A.1.05.1a.2,"Per-m' penjepit bambu/dolken ø 6-8 cm cerucuk ø 8-10 tiap jarak 0,25 m' dg",,SDA-01,15,0,Bahan,M.91.f,0.7339
+A.2.05.1a.7,Per-m' penetrasi tiang pancang kayu papan (2-3)/10 cm,,SDA-02,15,0,Upah,L.01,0.0078
+A.2.05.1a.7,Per-m' penetrasi tiang pancang kayu papan (2-3)/10 cm,,SDA-02,15,0,Upah,L.02,0.0039
+A.2.05.1a.7,Per-m' penetrasi tiang pancang kayu papan (2-3)/10 cm,,SDA-02,15,0,Upah,L.04,0.0008
+A.2.05.1a.8,Per-m' penetrasi tiang pancang kayu papan (2-3)/20 cm,,SDA-02,15,0,Upah,L.01,0.0156
+A.2.05.1a.8,Per-m' penetrasi tiang pancang kayu papan (2-3)/20 cm,,SDA-02,15,0,Upah,L.02,0.0078
+A.2.05.1a.8,Per-m' penetrasi tiang pancang kayu papan (2-3)/20 cm,,SDA-02,15,0,Upah,L.04,0.0016
+A.2.05.1a.9,Per-m' penetrasi tiang pancang kayu papan (2-3)/25 cm,,SDA-02,15,0,Upah,L.01,0.0196
+A.2.05.1a.9,Per-m' penetrasi tiang pancang kayu papan (2-3)/25 cm,,SDA-02,15,0,Upah,L.02,0.0098
+A.2.05.1a.9,Per-m' penetrasi tiang pancang kayu papan (2-3)/25 cm,,SDA-02,15,0,Upah,L.04,0.002
+A.2.05.1a.10,Per-m' penetrasi tiang pancang kayu papan (2-3)/30 cm,,SDA-02,15,0,Upah,L.01,0.0234
+A.2.05.1a.10,Per-m' penetrasi tiang pancang kayu papan (2-3)/30 cm,,SDA-02,15,0,Upah,L.02,0.0117
+A.2.05.1a.10,Per-m' penetrasi tiang pancang kayu papan (2-3)/30 cm,,SDA-02,15,0,Upah,L.04,0.0023
+A.2.05.1b.1,Per-m' penetrasi tiang pancang pipa baja ø 15 cm atau 15 x 15 cm,,SDA-02,15,0,Upah,L.01,0.16
+A.2.05.1b.1,Per-m' penetrasi tiang pancang pipa baja ø 15 cm atau 15 x 15 cm,,SDA-02,15,0,Upah,L.02,0.04
+A.2.05.1b.1,Per-m' penetrasi tiang pancang pipa baja ø 15 cm atau 15 x 15 cm,,SDA-02,15,0,Upah,L.04,0.016
+A.2.05.1b.2,Per-m' penetrasi Tiang pancang pipa baja ø 20 cm atau 20 x 20 cm,,SDA-02,15,0,Upah,L.01,0.1776
+A.2.05.1b.2,Per-m' penetrasi Tiang pancang pipa baja ø 20 cm atau 20 x 20 cm,,SDA-02,15,0,Upah,L.02,0.0444
+A.2.05.1b.2,Per-m' penetrasi Tiang pancang pipa baja ø 20 cm atau 20 x 20 cm,,SDA-02,15,0,Upah,L.04,0.0178
+A.2.05.1b.3,Per-m' penetrasi tiang pancang pipa baja ø 25 cm atau 25 x 25 cm,,SDA-02,15,0,Upah,L.01,0.2
+A.2.05.1b.3,Per-m' penetrasi tiang pancang pipa baja ø 25 cm atau 25 x 25 cm,,SDA-02,15,0,Upah,L.02,0.05
+A.2.05.1b.3,Per-m' penetrasi tiang pancang pipa baja ø 25 cm atau 25 x 25 cm,,SDA-02,15,0,Upah,L.04,0.02
+A.2.05.1b.4,Per-m’ penetrasi tiang pancang pipa baja ∅ 30 cm atau 30 x 30 cm,,SDA-02,15,0,Upah,L.01,0.2284
+A.2.05.1b.4,Per-m’ penetrasi tiang pancang pipa baja ∅ 30 cm atau 30 x 30 cm,,SDA-02,15,0,Upah,L.02,0.0571
+A.2.05.1b.4,Per-m’ penetrasi tiang pancang pipa baja ∅ 30 cm atau 30 x 30 cm,,SDA-02,15,0,Upah,L.04,0.0228
+A.2.05.1b.5,Per-m’ penetrasi tiang pancang pipa baja ∅ 35 cm atau 35 x 35 cm,,SDA-02,15,0,Upah,L.01,0.45
+A.2.05.1b.5,Per-m’ penetrasi tiang pancang pipa baja ∅ 35 cm atau 35 x 35 cm,,SDA-02,15,0,Upah,L.02,0.075
+A.2.05.1b.5,Per-m’ penetrasi tiang pancang pipa baja ∅ 35 cm atau 35 x 35 cm,,SDA-02,15,0,Upah,L.04,0.045
+A.2.05.1b.6,Per-m’ penetrasi tiang pancang pipa baja ∅ 40 cm atau 40 x 40 cm,,SDA-02,15,0,Upah,L.01,0.45
+A.2.05.1b.6,Per-m’ penetrasi tiang pancang pipa baja ∅ 40 cm atau 40 x 40 cm,,SDA-02,15,0,Upah,L.02,0.075
+A.2.05.1b.6,Per-m’ penetrasi tiang pancang pipa baja ∅ 40 cm atau 40 x 40 cm,,SDA-02,15,0,Upah,L.04,0.045
+A.2.05.1c.1,Per-m' penetrasi tiang pancang beton 15 x 15 cm,,SDA-02,15,0,Upah,L.01,0.1332
+A.2.05.1c.1,Per-m' penetrasi tiang pancang beton 15 x 15 cm,,SDA-02,15,0,Upah,L.02,0.0444
+A.2.05.1c.1,Per-m' penetrasi tiang pancang beton 15 x 15 cm,,SDA-02,15,0,Upah,L.04,0.0133
+A.2.05.1c.2,Per-m' penetrasi tiang pancang beton 20 x 20 cm,,SDA-02,15,0,Upah,L.01,0.15
+A.2.05.1c.2,Per-m' penetrasi tiang pancang beton 20 x 20 cm,,SDA-02,15,0,Upah,L.02,0.05
+A.2.05.1c.2,Per-m' penetrasi tiang pancang beton 20 x 20 cm,,SDA-02,15,0,Upah,L.04,0.015
+A.2.05.1c.3,Per-m' penetrasi tiang pancang beton 25 x 25 cm,,SDA-02,15,0,Upah,L.01,0.2
+A.2.05.1c.3,Per-m' penetrasi tiang pancang beton 25 x 25 cm,,SDA-02,15,0,Upah,L.02,0.05
+A.2.05.1c.3,Per-m' penetrasi tiang pancang beton 25 x 25 cm,,SDA-02,15,0,Upah,L.04,0.02
+A.2.05.1d.1,"Per-m' penetrasi untuk 1 m2 turap (12,5 - 16,67 Buah) kayu dolken ∅ 6 - 8",,SDA-02,15,0,Upah,L.01,0.0875
+A.2.05.1d.1,"Per-m' penetrasi untuk 1 m2 turap (12,5 - 16,67 Buah) kayu dolken ∅ 6 - 8",,SDA-02,15,0,Upah,L.02,0.0292
+A.2.05.1d.1,"Per-m' penetrasi untuk 1 m2 turap (12,5 - 16,67 Buah) kayu dolken ∅ 6 - 8",,SDA-02,15,0,Upah,L.04,0.0088
+A.2.05.1d.2,"Per-m' penetrasi untuk 1 m2 turap (10 -12,5 Buah) kayu dolken ∅ 8 - <10 cm",,SDA-02,15,0,Upah,L.01,0.0744
+A.2.05.1d.2,"Per-m' penetrasi untuk 1 m2 turap (10 -12,5 Buah) kayu dolken ∅ 8 - <10 cm",,SDA-02,15,0,Upah,L.02,0.0372
+A.2.05.1d.2,"Per-m' penetrasi untuk 1 m2 turap (10 -12,5 Buah) kayu dolken ∅ 8 - <10 cm",,SDA-02,15,0,Upah,L.04,0.0074
+A.2.05.1d.3,"Per-m' penetrasi untuk 1 m2 turap (6,67 - 10 Buah) kayu dolken ∅ 10 - < 15",,SDA-02,15,0,Upah,L.01,0.1064
+A.2.05.1d.3,"Per-m' penetrasi untuk 1 m2 turap (6,67 - 10 Buah) kayu dolken ∅ 10 - < 15",,SDA-02,15,0,Upah,L.02,0.0532
+A.2.05.1d.3,"Per-m' penetrasi untuk 1 m2 turap (6,67 - 10 Buah) kayu dolken ∅ 10 - < 15",,SDA-02,15,0,Upah,L.04,0.0106
+A.2.05.1d.4,"Per-m' penetrasi untuk 1 m2 turap (5,56 - 6,67 Buah) kayu dolken ∅ 15 - < 18",,SDA-02,15,0,Upah,L.01,0.136
+A.2.05.1d.4,"Per-m' penetrasi untuk 1 m2 turap (5,56 - 6,67 Buah) kayu dolken ∅ 15 - < 18",,SDA-02,15,0,Upah,L.02,0.068
+A.2.05.1d.4,"Per-m' penetrasi untuk 1 m2 turap (5,56 - 6,67 Buah) kayu dolken ∅ 15 - < 18",,SDA-02,15,0,Upah,L.04,0.0136
+A.2.05.1d.5,"Per-m' penetrasi untuk 1 m2 turap (5 - 5,56 Buah) kayu dolken ∅ 18 - < 20",,SDA-02,15,0,Upah,L.01,0.1556
+A.2.05.1d.5,"Per-m' penetrasi untuk 1 m2 turap (5 - 5,56 Buah) kayu dolken ∅ 18 - < 20",,SDA-02,15,0,Upah,L.02,0.0778
+A.2.05.1d.5,"Per-m' penetrasi untuk 1 m2 turap (5 - 5,56 Buah) kayu dolken ∅ 18 - < 20",,SDA-02,15,0,Upah,L.04,0.0156
+A.2.05.1d.6,"Per-m' penetrasi untuk 1 m2 turap (3,33 - 5 Buah) kayu dolken ∅ 20 - 30 cm",,SDA-02,15,0,Upah,L.01,0.3189
+A.2.05.1d.6,"Per-m' penetrasi untuk 1 m2 turap (3,33 - 5 Buah) kayu dolken ∅ 20 - 30 cm",,SDA-02,15,0,Upah,L.02,0.1063
+A.2.05.1d.6,"Per-m' penetrasi untuk 1 m2 turap (3,33 - 5 Buah) kayu dolken ∅ 20 - 30 cm",,SDA-02,15,0,Upah,L.04,0.0319
+A.2.05.1d.7,Per-m' penetrasi untuk 1 m2 turap (10 Buah) kayu papan (2-3)/10 cm,,SDA-02,15,0,Upah,L.01,0.026
+A.2.05.1d.7,Per-m' penetrasi untuk 1 m2 turap (10 Buah) kayu papan (2-3)/10 cm,,SDA-02,15,0,Upah,L.02,0.013
+A.2.05.1d.7,Per-m' penetrasi untuk 1 m2 turap (10 Buah) kayu papan (2-3)/10 cm,,SDA-02,15,0,Upah,L.04,0.0026
+A.2.05.1d.8,Per-m' penetrasi untuk 1 m2 turap (5 Buah) kayu papan (2-3)/20 cm,,SDA-02,15,0,Upah,L.01,0.026
+A.2.05.1d.8,Per-m' penetrasi untuk 1 m2 turap (5 Buah) kayu papan (2-3)/20 cm,,SDA-02,15,0,Upah,L.02,0.013
+A.2.05.1d.8,Per-m' penetrasi untuk 1 m2 turap (5 Buah) kayu papan (2-3)/20 cm,,SDA-02,15,0,Upah,L.04,0.0026
+A.2.05.1d.9,Per-m' penetrasi untuk 1 m2 turap (4 Buah) kayu papan (2-3)/25 cm,,SDA-02,15,0,Upah,L.01,0.026
+A.2.05.1d.9,Per-m' penetrasi untuk 1 m2 turap (4 Buah) kayu papan (2-3)/25 cm,,SDA-02,15,0,Upah,L.02,0.013
+A.2.05.1d.9,Per-m' penetrasi untuk 1 m2 turap (4 Buah) kayu papan (2-3)/25 cm,,SDA-02,15,0,Upah,L.04,0.0026
+A.2.05.1d.10,"Per-m' penetrasi untuk 1 m2 turap (3,33 Buah) kayu papan (2-3)/30 cm",,SDA-02,15,0,Upah,L.01,0.026
+A.2.05.1d.10,"Per-m' penetrasi untuk 1 m2 turap (3,33 Buah) kayu papan (2-3)/30 cm",,SDA-02,15,0,Upah,L.02,0.013
+A.2.05.1d.10,"Per-m' penetrasi untuk 1 m2 turap (3,33 Buah) kayu papan (2-3)/30 cm",,SDA-02,15,0,Upah,L.04,0.0026
+A.2.05.1d.11,"Per-m' penetrasi untuk 1 m2 turap (14,3 Batang) kayu kaso 5/7 tebal 5 cm",,SDA-02,15,0,Upah,L.01,0.052
+A.2.05.1d.11,"Per-m' penetrasi untuk 1 m2 turap (14,3 Batang) kayu kaso 5/7 tebal 5 cm",,SDA-02,15,0,Upah,L.02,0.026
+A.2.05.1d.11,"Per-m' penetrasi untuk 1 m2 turap (14,3 Batang) kayu kaso 5/7 tebal 5 cm",,SDA-02,15,0,Upah,L.04,0.0052
+A.2.05.1d.11,"Per-m' penetrasi untuk 1 m2 turap (14,3 Batang) kayu kaso 5/7 tebal 5 cm",,SDA-02,15,0,Bahan,M.56.l,0.1538
+A.2.05.1d.11,"Per-m' penetrasi untuk 1 m2 turap (14,3 Batang) kayu kaso 5/7 tebal 5 cm",,SDA-02,15,0,Bahan,M.91.l,0.1538
+A.2.05.1d.12,Per-m' penetrasi untuk 1 m2 turap (20 Buah) kayu kaso 5/7 tebal 7 cm,,SDA-02,15,0,Upah,L.01,0.0728
+A.2.05.1d.12,Per-m' penetrasi untuk 1 m2 turap (20 Buah) kayu kaso 5/7 tebal 7 cm,,SDA-02,15,0,Upah,L.02,0.0364
+A.2.05.1d.12,Per-m' penetrasi untuk 1 m2 turap (20 Buah) kayu kaso 5/7 tebal 7 cm,,SDA-02,15,0,Upah,L.04,0.0073
+A.2.05.1d.12,Per-m' penetrasi untuk 1 m2 turap (20 Buah) kayu kaso 5/7 tebal 7 cm,,SDA-02,15,0,Bahan,M.56.l,0.1538
+A.2.05.1d.12,Per-m' penetrasi untuk 1 m2 turap (20 Buah) kayu kaso 5/7 tebal 7 cm,,SDA-02,15,0,Bahan,M.91.l,0.1538
+A.2.05.1d.13,"Per-m' penetrasi untuk 1 m2 turap (8,33 Buah) kayu balok 8/12 tebal 8 cm",,SDA-02,15,0,Upah,L.01,0.1248
+A.2.05.1d.13,"Per-m' penetrasi untuk 1 m2 turap (8,33 Buah) kayu balok 8/12 tebal 8 cm",,SDA-02,15,0,Upah,L.02,0.0416
+A.2.05.1d.13,"Per-m' penetrasi untuk 1 m2 turap (8,33 Buah) kayu balok 8/12 tebal 8 cm",,SDA-02,15,0,Upah,L.04,0.0125
+A.2.05.1d.13,"Per-m' penetrasi untuk 1 m2 turap (8,33 Buah) kayu balok 8/12 tebal 8 cm",,SDA-02,15,0,Bahan,M.56.m,0.1538
+A.2.05.1d.13,"Per-m' penetrasi untuk 1 m2 turap (8,33 Buah) kayu balok 8/12 tebal 8 cm",,SDA-02,15,0,Bahan,M.91.m,0.1538
+A.2.05.1d.14,"Per-m' penetrasi untuk 1 m2 turap (12,5 Buah) kayu balok 8/12 tebal 12 cm",,SDA-02,15,0,Upah,L.01,0.1872
+A.2.05.1d.14,"Per-m' penetrasi untuk 1 m2 turap (12,5 Buah) kayu balok 8/12 tebal 12 cm",,SDA-02,15,0,Upah,L.02,0.0624
+A.2.05.1d.14,"Per-m' penetrasi untuk 1 m2 turap (12,5 Buah) kayu balok 8/12 tebal 12 cm",,SDA-02,15,0,Upah,L.04,0.0187
+A.2.05.1d.14,"Per-m' penetrasi untuk 1 m2 turap (12,5 Buah) kayu balok 8/12 tebal 12 cm",,SDA-02,15,0,Bahan,M.56.m,0.1538
+A.2.05.1d.14,"Per-m' penetrasi untuk 1 m2 turap (12,5 Buah) kayu balok 8/12 tebal 12 cm",,SDA-02,15,0,Bahan,M.91.m,0.1538
+A.2.05.1e.1,"Per-m' penetrasi turap baja profil Larsen 400x100x10,5 mm; 48 kg/m';",,SDA-02,15,0,Upah,L.01,0.1614
+A.2.05.1e.1,"Per-m' penetrasi turap baja profil Larsen 400x100x10,5 mm; 48 kg/m';",,SDA-02,15,0,Upah,L.02,0.0538
+A.2.05.1e.1,"Per-m' penetrasi turap baja profil Larsen 400x100x10,5 mm; 48 kg/m';",,SDA-02,15,0,Upah,L.04,0.0161
+A.2.05.1e.2,"Per-m' penetrasi turap baja profil Larsen 400 x 170 x 15,5 mm; 76,1",,SDA-02,15,0,Upah,L.01,0.1614
+A.2.05.1e.2,"Per-m' penetrasi turap baja profil Larsen 400 x 170 x 15,5 mm; 76,1",,SDA-02,15,0,Upah,L.02,0.0538
+A.2.05.1e.2,"Per-m' penetrasi turap baja profil Larsen 400 x 170 x 15,5 mm; 76,1",,SDA-02,15,0,Upah,L.04,0.0161
+A.2.05.1f.1,Per-m' penetrasi turap beton tulang pre-cast W-400; pjg - 4 m'; berat 350,,SDA-02,15,0,Upah,L.01,0.2502
+A.2.05.1f.1,Per-m' penetrasi turap beton tulang pre-cast W-400; pjg - 4 m'; berat 350,,SDA-02,15,0,Upah,L.02,0.0417
+A.2.05.1f.1,Per-m' penetrasi turap beton tulang pre-cast W-400; pjg - 4 m'; berat 350,,SDA-02,15,0,Upah,L.04,0.025
+A.2.05.1f.2,Per-m' penetrasi turap beton tulang pre-cast W-600; pjg - 4 m'; berat 375,,SDA-02,15,0,Upah,L.01,0.0444
+A.2.05.1f.2,Per-m' penetrasi turap beton tulang pre-cast W-600; pjg - 4 m'; berat 375,,SDA-02,15,0,Upah,L.02,0.0222
+A.2.05.1f.2,Per-m' penetrasi turap beton tulang pre-cast W-600; pjg - 4 m'; berat 375,,SDA-02,15,0,Upah,L.04,0.0044
+A.2.05.1f.3,Per-m' penetrasi 1 buah turap beton pre-cast  12 x 30 cm,,SDA-02,15,0,Upah,L.01,0.0832
+A.2.05.1f.3,Per-m' penetrasi 1 buah turap beton pre-cast  12 x 30 cm,,SDA-02,15,0,Upah,L.02,0.0416
+A.2.05.1f.3,Per-m' penetrasi 1 buah turap beton pre-cast  12 x 30 cm,,SDA-02,15,0,Upah,L.04,0.0083
+A.2.05.1f.4,Per-m' penetrasi 1 buah turap beton pre-cast  15 x 40 cm,,SDA-02,15,0,Upah,L.01,0.1168
+A.2.05.1f.4,Per-m' penetrasi 1 buah turap beton pre-cast  15 x 40 cm,,SDA-02,15,0,Upah,L.02,0.0584
+A.2.05.1f.4,Per-m' penetrasi 1 buah turap beton pre-cast  15 x 40 cm,,SDA-02,15,0,Upah,L.04,0.0117
+A.2.05.1f.5,Per-m' penetrasi 1 buah turap beton pre-cast  22 x 50 cm,,SDA-02,15,0,Upah,L.01,0.2168
+A.2.05.1f.5,Per-m' penetrasi 1 buah turap beton pre-cast  22 x 50 cm,,SDA-02,15,0,Upah,L.02,0.1084
+A.2.05.1f.5,Per-m' penetrasi 1 buah turap beton pre-cast  22 x 50 cm,,SDA-02,15,0,Upah,L.04,0.0217
+A.2.05.1g.1,Per-1 x potong Tiang pancang beton ∅ 40 cm atau Persegi 40 cm,,SDA-02,15,0,Upah,L.01,0.4
+A.2.05.1g.1,Per-1 x potong Tiang pancang beton ∅ 40 cm atau Persegi 40 cm,,SDA-02,15,0,Upah,L.02,0.2
+A.2.05.1g.1,Per-1 x potong Tiang pancang beton ∅ 40 cm atau Persegi 40 cm,,SDA-02,15,0,Upah,L.04,0.04
+A.2.05.1g.2,Per-1 x potong Tiang pancang pipa baja ∅ 40 cm atau 40 x 40 cm2,,SDA-02,15,0,Upah,L.01,0.16
+A.2.05.1g.2,Per-1 x potong Tiang pancang pipa baja ∅ 40 cm atau 40 x 40 cm2,,SDA-02,15,0,Upah,L.02,0.08
+A.2.05.1g.2,Per-1 x potong Tiang pancang pipa baja ∅ 40 cm atau 40 x 40 cm2,,SDA-02,15,0,Upah,L.04,0.016
+A.2.05.1g.3,Per-1 x potong Tiang Pancang Beton W-450,,SDA-02,15,0,Upah,L.01,0.45625
+A.2.05.1g.3,Per-1 x potong Tiang Pancang Beton W-450,,SDA-02,15,0,Upah,L.02,0.228125
+A.2.05.1g.3,Per-1 x potong Tiang Pancang Beton W-450,,SDA-02,15,0,Upah,L.04,0.045625
+A.2.05.2a.1,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.01,0.0668
+A.2.05.2a.1,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.02,0.0167
+A.2.05.2a.1,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.04,0.0066
+A.2.05.2a.2,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.01,0.1064
+A.2.05.2a.2,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.02,0.0266
+A.2.05.2a.2,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.04,0.0106
+A.2.05.2a.3,Pengeboran 1 m' Lubang Bored Pile ∅ 20 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.01,1.0664
+A.2.05.2a.3,Pengeboran 1 m' Lubang Bored Pile ∅ 20 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.02,0.2666
+A.2.05.2a.3,Pengeboran 1 m' Lubang Bored Pile ∅ 20 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.04,0.1066
+A.2.05.2a.4,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada Tanah keras atau Cadas,,SDA-02,15,0,Upah,L.01,0.7108
+A.2.05.2a.4,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada Tanah keras atau Cadas,,SDA-02,15,0,Upah,L.02,0.1777
+A.2.05.2a.4,Pengeboran 1m' Lubang Bored Pile ∅ 20 cm pada Tanah keras atau Cadas,,SDA-02,15,0,Upah,L.04,0.071
+A.2.05.2a.5,Penulangan dan pengecoran 1m' panjang Lubang Bored Pile ∅ 20 cm,,SDA-02,15,0,Upah,L.01,0.0189
+A.2.05.2a.5,Penulangan dan pengecoran 1m' panjang Lubang Bored Pile ∅ 20 cm,,SDA-02,15,0,Upah,L.02,0.0094
+A.2.05.2a.5,Penulangan dan pengecoran 1m' panjang Lubang Bored Pile ∅ 20 cm,,SDA-02,15,0,Upah,L.04,0.0018
+A.2.05.2b.1,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.01,0.1
+A.2.05.2b.1,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.02,0.06
+A.2.05.2b.1,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.04,0.1
+A.2.05.2b.2,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.01,0.24
+A.2.05.2b.2,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.02,0.06
+A.2.05.2b.2,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.04,0.024
+A.2.05.2b.3,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanahkeras/Cadas/Batu,,SDA-02,15,0,Upah,L.01,1.6
+A.2.05.2b.3,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanahkeras/Cadas/Batu,,SDA-02,15,0,Upah,L.02,0.4
+A.2.05.2b.3,Pengeboran 1m' Lubang Bored Pile  ∅ 30 cm pada tanahkeras/Cadas/Batu,,SDA-02,15,0,Upah,L.04,0.16
+A.2.05.2b.4,Pengeboran 1 m' Lubang Bored Pile ∅ 30 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.01,2.4
+A.2.05.2b.4,Pengeboran 1 m' Lubang Bored Pile ∅ 30 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.02,0.4
+A.2.05.2b.4,Pengeboran 1 m' Lubang Bored Pile ∅ 30 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.04,0.24
+A.2.05.2b.5,Penulangan dan pengecoran beton 1m' Lubang Bored Pile ∅ 30 cm,,SDA-02,15,0,Upah,L.01,0.0428
+A.2.05.2b.5,Penulangan dan pengecoran beton 1m' Lubang Bored Pile ∅ 30 cm,,SDA-02,15,0,Upah,L.02,0.0107
+A.2.05.2b.5,Penulangan dan pengecoran beton 1m' Lubang Bored Pile ∅ 30 cm,,SDA-02,15,0,Upah,L.04,0.0042
+A.2.05.2c.1,Pengeboran 1 m' Lubang Bored Pile ∅ 40 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.01,0.2
+A.2.05.2c.1,Pengeboran 1 m' Lubang Bored Pile ∅ 40 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.02,0.05
+A.2.05.2c.1,Pengeboran 1 m' Lubang Bored Pile ∅ 40 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.04,0.02
+A.2.05.2c.2,Pengeboran 1 m' Lubang Bored Pile ∅ 40 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.01,0.4268
+A.2.05.2c.2,Pengeboran 1 m' Lubang Bored Pile ∅ 40 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.02,0.1067
+A.2.05.2c.2,Pengeboran 1 m' Lubang Bored Pile ∅ 40 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.04,0.0426
+A.2.05.2c.3,Pengeboran 1m' Lubang Bored Pile ∅ 40 cm pada tanah keras/Cadas/Batu,,SDA-02,15,0,Upah,L.01,1.9048
+A.2.05.2c.3,Pengeboran 1m' Lubang Bored Pile ∅ 40 cm pada tanah keras/Cadas/Batu,,SDA-02,15,0,Upah,L.02,0.4762
+A.2.05.2c.3,Pengeboran 1m' Lubang Bored Pile ∅ 40 cm pada tanah keras/Cadas/Batu,,SDA-02,15,0,Upah,L.04,0.1905
+A.2.05.2c.4,Pengeboran 1m' Lubang Bored Pile ∅ 40 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.01,2.8571
+A.2.05.2c.4,Pengeboran 1m' Lubang Bored Pile ∅ 40 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.02,0.7143
+A.2.05.2c.4,Pengeboran 1m' Lubang Bored Pile ∅ 40 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.04,0.2857
+A.2.05.2c.5,Penulangan dan pengecoran 1m' Lubang Bored Pile ∅ 40 cm,,SDA-02,15,0,Upah,L.01,0.0756
+A.2.05.2c.5,Penulangan dan pengecoran 1m' Lubang Bored Pile ∅ 40 cm,,SDA-02,15,0,Upah,L.02,0.0189
+A.2.05.2c.5,Penulangan dan pengecoran 1m' Lubang Bored Pile ∅ 40 cm,,SDA-02,15,0,Upah,L.04,0.0075
+A.2.05.2d.1,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.01,0.4
+A.2.05.2d.1,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.02,0.1
+A.2.05.2d.1,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah agak lunak,,SDA-02,15,0,Upah,L.04,0.04
+A.2.05.2d.2,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.01,0.6664
+A.2.05.2d.2,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.02,0.1666
+A.2.05.2d.2,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah sedang (biasa),,SDA-02,15,0,Upah,L.04,0.0666
+A.2.05.2d.3,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah keras/Cadas/Batu,,SDA-02,15,0,Upah,L.01,4.4444
+A.2.05.2d.3,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah keras/Cadas/Batu,,SDA-02,15,0,Upah,L.02,1.1111
+A.2.05.2d.3,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah keras/Cadas/Batu,,SDA-02,15,0,Upah,L.04,0.4444
+A.2.05.2d.4,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.01,6.6664
+A.2.05.2d.4,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.02,1.6666
+A.2.05.2d.4,Pengeboran 1 m' Lubang Bored Pile ∅ 50 cm pada tanah berbatu *),,SDA-02,15,0,Upah,L.04,0.6666
+A.2.05.2d.5,Penulangan dan pengecoran 1m' Lubang Bored Pile ∅ 50 cm,,SDA-02,15,0,Upah,L.01,0.118
+A.2.05.2d.5,Penulangan dan pengecoran 1m' Lubang Bored Pile ∅ 50 cm,,SDA-02,15,0,Upah,L.02,0.0295
+A.2.05.2d.5,Penulangan dan pengecoran 1m' Lubang Bored Pile ∅ 50 cm,,SDA-02,15,0,Upah,L.04,0.0118
+A.1.04.3,Kerangka baja profil L.50.50 atau L.60.60 atau profil berlubang utk 1 m3,,SDA-01,15,0,Upah,L.01,0.06
+A.1.04.3,Kerangka baja profil L.50.50 atau L.60.60 atau profil berlubang utk 1 m3,,SDA-01,15,0,Upah,L.02,0.03
+A.1.04.3,Kerangka baja profil L.50.50 atau L.60.60 atau profil berlubang utk 1 m3,,SDA-01,15,0,Upah,L.04,0.006
+A.1.04.3,Kerangka baja profil L.50.50 atau L.60.60 atau profil berlubang utk 1 m3,,SDA-01,15,0,Bahan,M.59.d,15.383
+A.1.07.3.d,Pembuatan 1  Buah Kubus Beton 60 cm Berongga,,SDA-01,15,0,Upah,L.01,2.012
+A.1.07.3.d,Pembuatan 1  Buah Kubus Beton 60 cm Berongga,,SDA-01,15,0,Upah,L.02,1.006
+A.1.07.3.d,Pembuatan 1  Buah Kubus Beton 60 cm Berongga,,SDA-01,15,0,Upah,L.04,0.2012
+A.1.07.3.e,"Pembuatan 1  Buah Armor-3B: Berkait, Berongga dan Bertangga",,SDA-01,15,0,Upah,L.01,0.0315
+A.1.07.3.e,"Pembuatan 1  Buah Armor-3B: Berkait, Berongga dan Bertangga",,SDA-01,15,0,Upah,L.02,0.0158
+A.1.07.3.e,"Pembuatan 1  Buah Armor-3B: Berkait, Berongga dan Bertangga",,SDA-01,15,0,Upah,L.04,0.0032
+A.1.07.3.f,Pembuatan 1  Buah Armor Blok Beton Bergigi,,SDA-01,15,0,Upah,L.01,0.1179
+A.1.07.3.f,Pembuatan 1  Buah Armor Blok Beton Bergigi,,SDA-01,15,0,Upah,L.02,0.0295
+A.1.07.3.f,Pembuatan 1  Buah Armor Blok Beton Bergigi,,SDA-01,15,0,Upah,L.04,0.0118
+A.1.07.3.h,"Pembuatan Blok beton berat 0,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.01,0.1214
+A.1.07.3.h,"Pembuatan Blok beton berat 0,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.02,0.0304
+A.1.07.3.h,"Pembuatan Blok beton berat 0,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.04,0.0121
+A.1.07.3.i,"Pembuatan Blok beton berat 0,75 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.01,0.1817
+A.1.07.3.i,"Pembuatan Blok beton berat 0,75 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.02,0.0454
+A.1.07.3.i,"Pembuatan Blok beton berat 0,75 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.04,0.0182
+A.1.07.3.j,"Pembuatan Blok beton berat 1,0 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.01,0.2429
+A.1.07.3.j,"Pembuatan Blok beton berat 1,0 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.02,0.0607
+A.1.07.3.j,"Pembuatan Blok beton berat 1,0 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.04,0.0243
+A.1.07.3.k,"Pembuatan Blok beton berat 1,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.01,0.364
+A.1.07.3.k,"Pembuatan Blok beton berat 1,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.02,0.091
+A.1.07.3.k,"Pembuatan Blok beton berat 1,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.04,0.0364
+A.1.07.3.l,"Pembuatan Blok beton berat 2,0 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.01,0.4857
+A.1.07.3.l,"Pembuatan Blok beton berat 2,0 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.02,0.1214
+A.1.07.3.l,"Pembuatan Blok beton berat 2,0 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.04,0.0486
+A.1.07.3.m,"Pembuatan Blok beton berat 2,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.01,0.4046
+A.1.07.3.m,"Pembuatan Blok beton berat 2,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.02,0.1011
+A.1.07.3.m,"Pembuatan Blok beton berat 2,5 ton Quadripod, tetrapod, dolos, tribar dll.",,SDA-01,15,0,Upah,L.04,0.0405
+A.1.07.4.d,Pasangan 1 m3 armor Kubus Beton 60 cm Berongga,,SDA-01,15,0,Upah,L.01,0.4
+A.1.07.4.d,Pasangan 1 m3 armor Kubus Beton 60 cm Berongga,,SDA-01,15,0,Upah,L.02,0.2
+A.1.07.4.d,Pasangan 1 m3 armor Kubus Beton 60 cm Berongga,,SDA-01,15,0,Upah,L.04,0.04
+A.1.07.4.d,Pasangan 1 m3 armor Kubus Beton 60 cm Berongga,,SDA-01,15,0,Bahan,M.121.l,4.384
+A.1.07.4.d,Pasangan 1 m3 armor Kubus Beton 60 cm Berongga,,SDA-01,15,0,Bahan,M.05.b.3,0.056
+A.1.07.4.e,"Pasangan 1 m3 Blok Beton armor-3B: Berkait, Berongga dan Bertangga",,SDA-01,15,0,Upah,L.01,1.1
+A.1.07.4.e,"Pasangan 1 m3 Blok Beton armor-3B: Berkait, Berongga dan Bertangga",,SDA-01,15,0,Upah,L.02,0.55
+A.1.07.4.e,"Pasangan 1 m3 Blok Beton armor-3B: Berkait, Berongga dan Bertangga",,SDA-01,15,0,Upah,L.04,0.11
+A.1.07.4.f,Pasangan 1 m3 armor Blok Beton Bergigi,,SDA-01,15,0,Upah,L.01,0.7
+A.1.07.4.f,Pasangan 1 m3 armor Blok Beton Bergigi,,SDA-01,15,0,Upah,L.02,0.35
+A.1.07.4.f,Pasangan 1 m3 armor Blok Beton Bergigi,,SDA-01,15,0,Upah,L.04,0.07
+A.1.07.4.f,Pasangan 1 m3 armor Blok Beton Bergigi,,SDA-01,15,0,Bahan,M.121.d,4.4
+A.1.07.4.f,Pasangan 1 m3 armor Blok Beton Bergigi,,SDA-01,15,0,Bahan,M.05.b.3,0.124
+A.1.07.4.g,"Pasangan 1 m3 armor Blok Beton 0,4 Ton",,SDA-01,15,0,Upah,L.01,0.8
+A.1.07.4.g,"Pasangan 1 m3 armor Blok Beton 0,4 Ton",,SDA-01,15,0,Upah,L.02,0.4
+A.1.07.4.g,"Pasangan 1 m3 armor Blok Beton 0,4 Ton",,SDA-01,15,0,Upah,L.04,0.08
+A.1.07.4.g,"Pasangan 1 m3 armor Blok Beton 0,4 Ton",,SDA-01,15,0,Bahan,M.121.q,5.035
+A.1.07.4.g,"Pasangan 1 m3 armor Blok Beton 0,4 Ton",,SDA-01,15,0,Bahan,M.05.b.3,0.071
+A.1.07.4.h,"Pasangan 1 m3 armor Blok Beton 0,5 Ton",,SDA-01,15,0,Upah,L.01,0.854
+A.1.07.4.h,"Pasangan 1 m3 armor Blok Beton 0,5 Ton",,SDA-01,15,0,Upah,L.02,0.427
+A.1.07.4.h,"Pasangan 1 m3 armor Blok Beton 0,5 Ton",,SDA-01,15,0,Upah,L.04,0.0854
+A.1.07.4.i,"Pasangan 1 m3 armor Blok Beton 0,75 Ton",,SDA-01,15,0,Upah,L.01,0.96
+A.1.07.4.i,"Pasangan 1 m3 armor Blok Beton 0,75 Ton",,SDA-01,15,0,Upah,L.02,0.48
+A.1.07.4.i,"Pasangan 1 m3 armor Blok Beton 0,75 Ton",,SDA-01,15,0,Upah,L.04,0.096
+A.1.07.4.i,"Pasangan 1 m3 armor Blok Beton 0,75 Ton",,SDA-01,15,0,Bahan,M.121.s,2.8447
+A.1.07.4.i,"Pasangan 1 m3 armor Blok Beton 0,75 Ton",,SDA-01,15,0,Bahan,M.05.b.3,0.078
+A.1.07.4.j,"Pasangan 1 m3 armor Blok Beton 1,0 Ton",,SDA-01,15,0,Upah,L.01,1.04
+A.1.07.4.j,"Pasangan 1 m3 armor Blok Beton 1,0 Ton",,SDA-01,15,0,Upah,L.02,0.52
+A.1.07.4.j,"Pasangan 1 m3 armor Blok Beton 1,0 Ton",,SDA-01,15,0,Upah,L.04,0.104
+A.1.07.4.j,"Pasangan 1 m3 armor Blok Beton 1,0 Ton",,SDA-01,15,0,Bahan,M.121.d,2.2222
+A.1.07.4.j,"Pasangan 1 m3 armor Blok Beton 1,0 Ton",,SDA-01,15,0,Bahan,M.05.b.3,0.142
+A.1.07.4.k,"Pasangan 1 m3 armor Blok Beton 1,5 Ton",,SDA-01,15,0,Upah,L.01,1.28
+A.1.07.4.k,"Pasangan 1 m3 armor Blok Beton 1,5 Ton",,SDA-01,15,0,Upah,L.02,0.64
+A.1.07.4.k,"Pasangan 1 m3 armor Blok Beton 1,5 Ton",,SDA-01,15,0,Upah,L.04,0.128
+A.1.07.4.k,"Pasangan 1 m3 armor Blok Beton 1,5 Ton",,SDA-01,15,0,Bahan,M.121.d,1.5106
+A.1.07.4.k,"Pasangan 1 m3 armor Blok Beton 1,5 Ton",,SDA-01,15,0,Bahan,M.05.b.3,0.142
+A.1.07.4.l,Pasangan 1 m3 armor Blok Beton 2 Ton,,SDA-01,15,0,Upah,L.01,1.52
+A.1.07.4.l,Pasangan 1 m3 armor Blok Beton 2 Ton,,SDA-01,15,0,Upah,L.02,0.76
+A.1.07.4.l,Pasangan 1 m3 armor Blok Beton 2 Ton,,SDA-01,15,0,Upah,L.04,0.152
+A.1.07.4.l,Pasangan 1 m3 armor Blok Beton 2 Ton,,SDA-01,15,0,Bahan,M.121.d,1.1408
+A.1.07.4.l,Pasangan 1 m3 armor Blok Beton 2 Ton,,SDA-01,15,0,Bahan,M.05.b.3,0.142
+A.1.07.4.m,"Pasangan 1 m3 armor Blok Beton 2,5 Ton",,SDA-01,15,0,Upah,L.01,1.72
+A.1.07.4.m,"Pasangan 1 m3 armor Blok Beton 2,5 Ton",,SDA-01,15,0,Upah,L.02,0.86
+A.1.07.4.m,"Pasangan 1 m3 armor Blok Beton 2,5 Ton",,SDA-01,15,0,Upah,L.04,0.172
+A.1.07.4.m,"Pasangan 1 m3 armor Blok Beton 2,5 Ton",,SDA-01,15,0,Bahan,M.121.d,0.9163
+A.1.07.4.m,"Pasangan 1 m3 armor Blok Beton 2,5 Ton",,SDA-01,15,0,Bahan,M.05.b.3,0.142
+A.1.08.1a,"Rangka baja L.40.40.4 per-m' dengan tinggi 1,8 m'",,SDA-01,15,0,Upah,L.01,0.2
+A.1.08.1a,"Rangka baja L.40.40.4 per-m' dengan tinggi 1,8 m'",,SDA-01,15,0,Upah,L.02,0.1
+A.1.08.1a,"Rangka baja L.40.40.4 per-m' dengan tinggi 1,8 m'",,SDA-01,15,0,Upah,L.04,0.02
+A.1.08.1b,"Rangka Kayu per-m' dengan tinggi 1,8 m'",,SDA-01,15,0,Upah,L.01,0.18
+A.1.08.1b,"Rangka Kayu per-m' dengan tinggi 1,8 m'",,SDA-01,15,0,Upah,L.02,0.1
+A.1.08.1b,"Rangka Kayu per-m' dengan tinggi 1,8 m'",,SDA-01,15,0,Upah,L.04,0.018
+A.1.08.3a,Pengangkatan Gulma dan/atau Sampah Apung  Secara Manual,,SDA-01,15,0,Upah,L.01,0.03
+A.1.08.3a,Pengangkatan Gulma dan/atau Sampah Apung  Secara Manual,,SDA-01,15,0,Upah,L.04,0.003
+A.2.08.3a,Pengangkatan Gulma dan/atau Sampah Apung  Secara Semi Mekanis,,SDA-02,15,0,Upah,L.01,0.004
+A.2.08.3a,Pengangkatan Gulma dan/atau Sampah Apung  Secara Semi Mekanis,,SDA-02,15,0,Upah,L.04,0.0004
+A.1.08.4a,"Pengangkatan Gulma Padat dan/atau Sampah, ketebalan 25cm Secara",,SDA-01,15,0,Upah,L.01,0.5
+A.1.08.4a,"Pengangkatan Gulma Padat dan/atau Sampah, ketebalan 25cm Secara",,SDA-01,15,0,Upah,L.04,0.05
+A.2.08.4a,"Pengangkatan Gulma Padat dan/atau Sampah, ketebalan 25cm Secara",,SDA-02,15,0,Upah,L.01,0.1
+A.2.08.4a,"Pengangkatan Gulma Padat dan/atau Sampah, ketebalan 25cm Secara",,SDA-02,15,0,Upah,L.04,0.01
+A.1.08.5a.1,Pekerjaan Serutan Papan atau Balok Kayu (Manual),,SDA-01,15,0,Upah,L.01,0.05
+A.1.08.5a.1,Pekerjaan Serutan Papan atau Balok Kayu (Manual),,SDA-01,15,0,Upah,L.02,0.15
+A.1.08.5a.1,Pekerjaan Serutan Papan atau Balok Kayu (Manual),,SDA-01,15,0,Upah,L.03,0.015
+A.1.08.5a.1,Pekerjaan Serutan Papan atau Balok Kayu (Manual),,SDA-01,15,0,Upah,L.04,0.005
+A.1.08.5a.2,Pasangan Papan Kayu,,SDA-01,15,0,Upah,L.01,0.58
+A.1.08.5a.2,Pasangan Papan Kayu,,SDA-01,15,0,Upah,L.02,1.74
+A.1.08.5a.2,Pasangan Papan Kayu,,SDA-01,15,0,Upah,L.03,0.174
+A.1.08.5a.2,Pasangan Papan Kayu,,SDA-01,15,0,Upah,L.04,0.029
+A.1.08.5a.2,Pasangan Papan Kayu,,SDA-01,15,0,Bahan,M.77.a,0.15
+A.1.08.5a.2,Pasangan Papan Kayu,,SDA-01,15,0,Bahan,M.138.a,0.25
+A.1.08.5a.4,Memasang Konstruksi dari Balok Kayu Kelas I,,SDA-01,15,0,Upah,L.03,0.33
+A.1.08.5a.4,Memasang Konstruksi dari Balok Kayu Kelas I,,SDA-01,15,0,Upah,L.04,0.165
+A.1.08.5a.4,Memasang Konstruksi dari Balok Kayu Kelas I,,SDA-01,15,0,Bahan,M.77.c,1.2
+A.1.08.5a.4,Memasang Konstruksi dari Balok Kayu Kelas I,,SDA-01,15,0,Bahan,M.62.h,1.0
+A.1.08.5a.4,Memasang Konstruksi dari Balok Kayu Kelas I,,SDA-01,15,0,Bahan,M.138.a,0.25
+A.1.08.5a.5,Memasang Konstruksi dari Balok Kayu Kelas II dan/atau III,,SDA-01,15,0,Upah,L.01,2.8
+A.1.08.5a.5,Memasang Konstruksi dari Balok Kayu Kelas II dan/atau III,,SDA-01,15,0,Upah,L.02,8.4
+A.1.08.5a.5,Memasang Konstruksi dari Balok Kayu Kelas II dan/atau III,,SDA-01,15,0,Upah,L.03,0.84
+A.1.08.5a.5,Memasang Konstruksi dari Balok Kayu Kelas II dan/atau III,,SDA-01,15,0,Upah,L.04,0.14
+A.1.08.5a.5,Memasang Konstruksi dari Balok Kayu Kelas II dan/atau III,,SDA-01,15,0,Bahan,M.77.b,0.85
+A.1.08.5a.5,Memasang Konstruksi dari Balok Kayu Kelas II dan/atau III,,SDA-01,15,0,Bahan,M.77.c,1.2
+A.1.08.5a.5,Memasang Konstruksi dari Balok Kayu Kelas II dan/atau III,,SDA-01,15,0,Bahan,M.138.a,1.0
+A.2.08.5b.1,Pekerjaan Serutan Papan atau Balok Kayu (Semi Mekanis),,SDA-02,15,0,Upah,L.01,0.03
+A.2.08.5b.1,Pekerjaan Serutan Papan atau Balok Kayu (Semi Mekanis),,SDA-02,15,0,Upah,L.02,0.06
+A.2.08.5b.1,Pekerjaan Serutan Papan atau Balok Kayu (Semi Mekanis),,SDA-02,15,0,Upah,L.03,0.006
+A.2.08.5b.1,Pekerjaan Serutan Papan atau Balok Kayu (Semi Mekanis),,SDA-02,15,0,Upah,L.04,0.0015
+A.2.08.5b.2,Memasang Konstruksi yang terbuat dari Papan atau Balok Kayu (Semi,,SDA-02,15,0,Upah,L.03,0.22
+A.2.08.5b.2,Memasang Konstruksi yang terbuat dari Papan atau Balok Kayu (Semi,,SDA-02,15,0,Upah,L.04,0.11
+A.2.08.5b.2,Memasang Konstruksi yang terbuat dari Papan atau Balok Kayu (Semi,,SDA-02,15,0,Bahan,M.77.b,0.85
+A.2.08.5b.2,Memasang Konstruksi yang terbuat dari Papan atau Balok Kayu (Semi,,SDA-02,15,0,Bahan,M.77.c,1.2
+A.2.08.5b.2,Memasang Konstruksi yang terbuat dari Papan atau Balok Kayu (Semi,,SDA-02,15,0,Bahan,M.62.h,1.0
+A.2.08.5b.2,Memasang Konstruksi yang terbuat dari Papan atau Balok Kayu (Semi,,SDA-02,15,0,Bahan,M.138.a,0.25
+A.2.08.6a,"Pemasangan 1 kg besi profil Siku, IWF, INP, UNP atau Pipa",,SDA-02,15,0,Upah,L.01,0.02
+A.2.08.6a,"Pemasangan 1 kg besi profil Siku, IWF, INP, UNP atau Pipa",,SDA-02,15,0,Upah,L.02,0.01
+A.2.08.6a,"Pemasangan 1 kg besi profil Siku, IWF, INP, UNP atau Pipa",,SDA-02,15,0,Upah,L.03,0.001
+A.2.08.6a,"Pemasangan 1 kg besi profil Siku, IWF, INP, UNP atau Pipa",,SDA-02,15,0,Upah,L.04,0.002
+A.2.08.6b,Pengerjaan 100 kg  pekerjaan perakitan Konstruksi besi/baja,,SDA-02,15,0,Upah,L.01,1.0
+A.2.08.6b,Pengerjaan 100 kg  pekerjaan perakitan Konstruksi besi/baja,,SDA-02,15,0,Upah,L.02,0.5
+A.2.08.6b,Pengerjaan 100 kg  pekerjaan perakitan Konstruksi besi/baja,,SDA-02,15,0,Upah,L.03,0.05
+A.2.08.6b,Pengerjaan 100 kg  pekerjaan perakitan Konstruksi besi/baja,,SDA-02,15,0,Upah,L.04,0.1
+A.2.08.6c,"Pembuatan 1 m2 pintu besi plat  baja tebal 2 mm rangkap, rangka baja siku",,SDA-02,15,0,Upah,L.01,1.0
+A.2.08.6c,"Pembuatan 1 m2 pintu besi plat  baja tebal 2 mm rangkap, rangka baja siku",,SDA-02,15,0,Upah,L.02,0.25
+A.2.08.6c,"Pembuatan 1 m2 pintu besi plat  baja tebal 2 mm rangkap, rangka baja siku",,SDA-02,15,0,Upah,L.03,0.025
+A.2.08.6c,"Pembuatan 1 m2 pintu besi plat  baja tebal 2 mm rangkap, rangka baja siku",,SDA-02,15,0,Upah,L.04,0.1
+A.2.08.6c,"Pembuatan 1 m2 pintu besi plat  baja tebal 2 mm rangkap, rangka baja siku",,SDA-02,15,0,Bahan,M.58.a,4.0
+A.2.08.6c,"Pembuatan 1 m2 pintu besi plat  baja tebal 2 mm rangkap, rangka baja siku",,SDA-02,15,0,Bahan,M.66.a,2.0
+A.2.08.6c,"Pembuatan 1 m2 pintu besi plat  baja tebal 2 mm rangkap, rangka baja siku",,SDA-02,15,0,Alat,E.16.c,0.25
+A.1.08.6e,"Membuat lubang baut ∅ 10 mm pada besi tebal 4 mm**, secara Manual",,SDA-01,15,0,Upah,L.01,0.02
+A.1.08.6e,"Membuat lubang baut ∅ 10 mm pada besi tebal 4 mm**, secara Manual",,SDA-01,15,0,Upah,L.04,0.002
+A.2.08.6f,"Membuat lubang baut ∅ 10 mm pada besi tebal 4 mm*, secara semi-Mekanis",,SDA-02,15,0,Upah,L.01,0.005
+A.2.08.6f,"Membuat lubang baut ∅ 10 mm pada besi tebal 4 mm*, secara semi-Mekanis",,SDA-02,15,0,Upah,L.04,0.0005
+A.2.08.6f,"Membuat lubang baut ∅ 10 mm pada besi tebal 4 mm*, secara semi-Mekanis",,SDA-02,15,0,Alat,E.16.c,0.035
+A.2.08.6g,"Membuat lubang baut ∅ 10 mm pada besi tebal 4 mm*, secara Mekanis",,SDA-02,15,0,Upah,L.01,0.003
+A.2.08.6g,"Membuat lubang baut ∅ 10 mm pada besi tebal 4 mm*, secara Mekanis",,SDA-02,15,0,Upah,L.04,0.0003
+A.2.08.6g,"Membuat lubang baut ∅ 10 mm pada besi tebal 4 mm*, secara Mekanis",,SDA-02,15,0,Alat,E.16.c,0.021
+A.1.08.6h,"Menggergaji profil untuk luas penampang tergergaji 100 cm2, secara Manual",,SDA-01,15,0,Upah,L.01,0.03
+A.1.08.6h,"Menggergaji profil untuk luas penampang tergergaji 100 cm2, secara Manual",,SDA-01,15,0,Upah,L.04,0.003
+A.2.08.6i,"Menggergaji profil untuk luas penampang tergergaji 100 cm2, secara Semi-",,SDA-02,15,0,Upah,L.01,0.06
+A.2.08.6i,"Menggergaji profil untuk luas penampang tergergaji 100 cm2, secara Semi-",,SDA-02,15,0,Upah,L.04,0.006
+A.2.08.6i,"Menggergaji profil untuk luas penampang tergergaji 100 cm2, secara Semi-",,SDA-02,15,0,Alat,E.16.c,0.042
+A.2.08.6j,"Menggergaji pelat dengan panjang penampang tergergaji 20 cm, tebal 5 mm*,",,SDA-02,15,0,Upah,L.01,0.02
+A.2.08.6j,"Menggergaji pelat dengan panjang penampang tergergaji 20 cm, tebal 5 mm*,",,SDA-02,15,0,Upah,L.04,0.002
+A.2.08.6k,"Menggergaji pelat dengan panjang penampang tergergaji 20 cm, tebal 5 mm*,",,SDA-02,15,0,Upah,L.01,0.06
+A.2.08.6k,"Menggergaji pelat dengan panjang penampang tergergaji 20 cm, tebal 5 mm*,",,SDA-02,15,0,Upah,L.04,0.006
+A.2.08.6k,"Menggergaji pelat dengan panjang penampang tergergaji 20 cm, tebal 5 mm*,",,SDA-02,15,0,Alat,E.16.c,0.042
+A.1.08.6l,"Pasangan 1 buah Baut ∅ 10 mm - 5 cm, secara Manual",,SDA-01,15,0,Upah,L.01,0.02
+A.1.08.6l,"Pasangan 1 buah Baut ∅ 10 mm - 5 cm, secara Manual",,SDA-01,15,0,Upah,L.02,0.01
+A.1.08.6l,"Pasangan 1 buah Baut ∅ 10 mm - 5 cm, secara Manual",,SDA-01,15,0,Upah,L.04,0.002
+A.1.08.6l,"Pasangan 1 buah Baut ∅ 10 mm - 5 cm, secara Manual",,SDA-01,15,0,Bahan,M.62.b,1.0
+A.2.08.6m,"Pasangan 1 buah Bold-nut ∅ 10 mm - 5 cm, secara semi-Mekanik",,SDA-02,15,0,Upah,L.01,0.006
+A.2.08.6m,"Pasangan 1 buah Bold-nut ∅ 10 mm - 5 cm, secara semi-Mekanik",,SDA-02,15,0,Upah,L.02,0.003
+A.2.08.6m,"Pasangan 1 buah Bold-nut ∅ 10 mm - 5 cm, secara semi-Mekanik",,SDA-02,15,0,Upah,L.04,0.0006
+A.2.08.6m,"Pasangan 1 buah Bold-nut ∅ 10 mm - 5 cm, secara semi-Mekanik",,SDA-02,15,0,Bahan,M.62.b,1.0
+A.2.08.6m,"Pasangan 1 buah Bold-nut ∅ 10 mm - 5 cm, secara semi-Mekanik",,SDA-02,15,0,Alat,E.16.a,0.021
+A.1.08.7,Pemasangan Rubber Joint,,SDA-01,15,0,Upah,L.01,0.08
+A.1.08.7,Pemasangan Rubber Joint,,SDA-01,15,0,Upah,L.02,0.04
+A.1.08.7,Pemasangan Rubber Joint,,SDA-01,15,0,Upah,L.03,0.004
+A.1.08.7,Pemasangan Rubber Joint,,SDA-01,15,0,Upah,L.04,0.008
