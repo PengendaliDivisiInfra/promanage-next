@@ -1,7 +1,7 @@
 import { getProjectById } from '@/app/actions/projects';
 import { ProjectForm } from '@/components/settings/ProjectForm';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, Calculator } from 'lucide-react';
+import { ChevronLeft, Calculator, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -24,11 +24,18 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             [{project.code}] · {project.status}
           </p>
         </div>
-        <Link href={`/calculator?project=${project.id}`}>
-          <Button variant="outline">
-            <Calculator className="h-4 w-4 mr-1" /> Buka di Calculator
-          </Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link href={`/settings/projects/${project.id}/hsd`}>
+            <Button variant="outline">
+              <BookOpen className="h-4 w-4 mr-1" /> HSD Book
+            </Button>
+          </Link>
+          <Link href={`/calculator?project=${project.id}`}>
+            <Button variant="outline">
+              <Calculator className="h-4 w-4 mr-1" /> Buka di Calculator
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <div className="bg-white border rounded-lg p-6">
