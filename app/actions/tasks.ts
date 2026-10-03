@@ -5,7 +5,8 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
 import type { Database } from '@/lib/supabase/types';
 
-type TaskUpdate = Database['public']['Tables']['tasks']['Update'];
+// type TaskUpdate = Database['public']['Tables']['tasks']['Update']; // (regenerate Supabase types diperlukan)
+type TaskUpdate = any;
 
 export interface TaskFormData {
   task_code: string;
@@ -139,7 +140,7 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
 
   const projectId = existing?.project_id;
 
-  const updates: TaskUpdate = {};
+  const updates: any = {};
   if (data.task_code !== undefined) updates.task_code = data.task_code.trim();
   if (data.wbs !== undefined) {
     const wbs = String(data.wbs || '').trim().replace(/\.+$/, '').replace(/\.+/g, '.');
