@@ -323,7 +323,7 @@ A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Bahan,M.132.m
 A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Bahan,M.132.v,3.2,False,,,,
 A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Bahan,M.132.aa,25.2,False,,Geotekstil benang besar,Rol,1450.0
 A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Alat,To.09.d,0.942,False,,,,
-A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Alat,To.22.c,0.019,False,,,,
+A.1.04.1c,Membuat 1 Buah geobag ukuran 145x240 cm,buah,SDA-01,10,0,Alat,To.22.c,0.019,False,,"Mesin Jahit (Pro) kain tipis-tebal/kulit; 0,40 KW",Jam,38970.71
 A.1.04.2,Kerangka kayu untuk 1 m3 kistdam pasir/tanah 43x65 cm,m3,SDA-01,10,0,Upah,L.01,0.1,False,,Pekerja,OJ,21428.57
 A.1.04.2,Kerangka kayu untuk 1 m3 kistdam pasir/tanah 43x65 cm,m3,SDA-01,10,0,Upah,L.02,0.05,False,,Tukang,OJ,27142.86
 A.1.04.2,Kerangka kayu untuk 1 m3 kistdam pasir/tanah 43x65 cm,m3,SDA-01,10,0,Upah,L.04,0.01,False,,Mandor,OJ,32142.86
@@ -531,14 +531,14 @@ A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm
 A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Upah,L.04,0.012,False,,Mandor,OJ,32142.86
 A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Bahan,M.132.q,1.8,False,,Geotextile Non-Woven,m2,75900.0
 A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Bahan,M.132.aa,0.042,False,,Geotekstil benang besar,Rol,1450.0
-A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Alat,To.22.c,0.06,False,,,,
+A.1.07.7.c,Pembuatan 1 m' Karung Geotekstil Non-Woven untuk Scour Apron Ø 50 cm,m',SDA-01,10,0,Alat,To.22.c,0.06,False,,"Mesin Jahit (Pro) kain tipis-tebal/kulit; 0,40 KW",Jam,38970.71
 A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Upah,L.01,0.392,False,,Pekerja,OJ,21428.57
 A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Upah,L.02,0.098,False,,Tukang,OJ,27142.86
 A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Upah,L.03,0.0098,False,,Kepala tukang,OH,5500.0
 A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Upah,L.04,0.0392,False,,Mandor,OJ,32142.86
 A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Bahan,M.132.q,1.05,False,,Geotextile Non-Woven,m2,75900.0
 A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Bahan,M.132.aa,0.21,False,,Geotekstil benang besar,Rol,1450.0
-A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Alat,To.22.c,0.098,False,,,,
+A.1.07.7.d,"Pembuatan 1 m2 Karung Geotekstil, Berdasarkan Luas Bahan Geotekstil",m2,SDA-01,10,0,Alat,To.22.c,0.098,False,,"Mesin Jahit (Pro) kain tipis-tebal/kulit; 0,40 KW",Jam,38970.71
 A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Upah,L.01,0.08,False,,Pekerja,OJ,21428.57
 A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Upah,L.02,0.02,False,,Tukang,OJ,27142.86
 A.1.07.8.a,1 bh Pemasangan Sand Cement Bag,buah,SDA-01,10,0,Upah,L.04,0.008,False,,Mandor,OJ,32142.86

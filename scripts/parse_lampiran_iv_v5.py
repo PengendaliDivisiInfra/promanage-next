@@ -1,4 +1,4 @@
-﻿"""Parser v4.1 = v4 (proven) + capture harga. Logika identik v4, hanya +2 group."""
+﻿"""Parser Lampiran IV v4.2 - fix RE_AHSP anchor + To. prefix."""
 import re, csv
 from pypdf import PdfReader
 
@@ -7,8 +7,9 @@ OUT = "scripts/data/ahsp-from-table-v5.csv"
 START_PAGE = 280
 END_PAGE = 1689
 
+# FIX 1: tambah ^ anchor
 RE_AHSP = re.compile(
-    r"([A-Z]\.\d+(?:\.[a-z0-9]+)+)\s+"
+    r"^([A-Z]\.\d+(?:\.[a-z0-9]+)+)\s+"
     r"(?:(?:\d+)\s+)?"
     r"(?:(?:m3|m2|m|kg|bh|unit|LS|batang|lembar|titik|jam|hari|set|pohon|mm|cm|Buah|Per)\s+)?"
     r"([A-Z(][^\n]{2,300})"
@@ -19,11 +20,11 @@ RE_SECTION = re.compile(
     re.IGNORECASE
 )
 
-# v4 regex + 2 extra optional groups (harga, jumlah_harga)
+# FIX 2: [LMET]o? untuk handle To.X
 RE_COMP = re.compile(
     r"^(\d+)\s+"
     r"(.+?)\s+"
-    r"([LMET]\.\d+(?:\.[a-z0-9]+)*)\s+"
+    r"([LMET]o?\.\d+(?:\.[a-z0-9]+)*)\s+"
     r"([A-Za-z][A-Za-z0-9/.]*)\s+"
     r"(\d+[.,]\d{2,6})"
     r"(?:\s+([\d.,]+))?"
@@ -38,6 +39,7 @@ def infer_type(k):
     if k.startswith("M."): return "Bahan"
     if k.startswith("E."): return "Alat"
     if k.startswith("T."): return "Upah"
+    if k.startswith("To."): return "Bahan"
     return "Alat"
 
 def infer_sda_category(kode):
@@ -53,7 +55,6 @@ def parse_num(s):
         return None
 
 def preprocess_page_text(txt):
-    """IDENTIK dengan v4 yang proven."""
     lines = txt.split("\n")
     merged = []
     for ln in lines:
@@ -107,7 +108,8 @@ def parse(start, end):
                 })
                 continue
 
-            ma = RE_AHSP.search(line)
+            # FIX 1: pakai .match() (anchor ^ implicit)
+            ma = RE_AHSP.match(line)
             if ma:
                 cur["kode"] = ma.group(1)
                 cur["desc"] = ma.group(2)[:300]
