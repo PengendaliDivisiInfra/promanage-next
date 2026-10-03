@@ -1,25 +1,29 @@
-import { Users } from 'lucide-react';
+import { getCurrentProject } from '@/lib/supabase/project';
+import { getProjectResourceRollup } from '@/app/actions/task-resources';
+import { redirect } from 'next/navigation';
+import { ResourceSheetClient } from '@/components/resources/ResourceSheetClient';
 import { PageHeader } from '@/components/shared/page-header';
-import { EmptyState } from '@/components/shared/empty-state';
-import { Button } from '@/components/ui/button';
+import { Users } from 'lucide-react';
 
-export default function ResourceSheetPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function ResourcesPage() {
+  const project = await getCurrentProject();
+  if (!project) redirect('/onboarding');
+
+  const rollup = await getProjectResourceRollup(project.id);
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Resource Sheet"
-        description="Kelola Work, Material, dan Cost resources."
+        description={`${project.name} · ${(rollup || []).length} jenis resource`}
         icon={Users}
       />
-      <EmptyState
-        icon={Users}
-        title="Fitur dalam Pengembangan"
-        description="Halaman ini akan tersedia pada Fase berikutnya. Fitur akan diporting dari aplikasi ProManage v27 (Google Apps Script)."
-        action={
-          <Button variant="outline" disabled>
-            Coming Soon
-          </Button>
-        }
+      <ResourceSheetClient
+        data={rollup || []}
+        projectId={project.id}
+        projectName={project.name}
       />
     </div>
   );
