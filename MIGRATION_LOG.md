@@ -594,3 +594,44 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 **Last updated:** 2026-10-03
 **Next milestone:** Fase 8 (Backlog) — lihat `MIGRATION_PHASES.md`
+
+---
+
+## 2026-10-03 — Fase 8.d & 8.e DONE
+
+### 8.e: Force-dynamic 5 route (Medium priority)
+- **Problem:** `/baseline`, `/tracking`, `/lookahead`, `/evm`, `/settings` render static padahal butuh cookies (via `getCurrentProject()`)
+- **Fix:** 
+  - `export const dynamic = 'force-dynamic'` di `baseline/page.tsx`, `tracking/page.tsx`, `lookahead/page.tsx`, `settings/page.tsx`
+  - `evm/page.tsx` adalah Client Component → pakai `evm/layout.tsx` dengan `dynamic` export
+- **Commit:** `f76ba10` — 6 files changed, 31 insertions(+), 2 deletions(-)
+- **Verified:** Build output semua 5 route jadi `f` (Dynamic)
+
+### 8.d: Chunk error auto-reload (Low priority, 600+ console errors)
+- **Attempt 1 (GAGAL):** `next.config.ts` `async headers()` dengan `Cache-Control: public, max-age=0, must-revalidate`
+  - **Alasan gagal:** OpenNext for Cloudflare serve HTML via ASSETS binding, bukan Worker runtime. `headers()` config tidak apply ke static assets.
+  - **Temuan bonus:** Cache-Control **BERHASIL** untuk `_next/static/chunks/*.js` (verified via F12 Network)
+- **Attempt 2 (SUKSES):** Client-side chunk error handler
+  - `app/error.tsx` di-patch: deteksi `ChunkLoadError` patterns (`Loading chunk`, `Failed to fetch dynamically imported module`, dll) → auto-reload dengan safeguard 10 detik via `sessionStorage` (hindari loop)
+  - `app/global-error.tsx` dibuat baru: handle error di root layout level
+  - UI existing dipertahankan: "Coba Lagi" + "Ke Dashboard"
+- **Commit:** `aebb28a` — 2 files changed, 174 insertions(+), 3 deletions(-)
+
+### Infrastructure Notes
+- Cloudflare Dashboard API error 403 (`access.api.error.not_enabled`) — bug dashboard, tidak mempengaruhi production
+- Env var `CLOUDFLARE_API_TOKEN` expired di session PowerShell (dari Apps Script lama) — sudah di-clean
+- Auto-deploy Git Integration kembali berfungsi setelah trigger empty commit + re-save GitHub App permission
+- Version `93e436a1` aktif di production
+
+### Files Modified
+next.config.ts (Cache-Control header)
+app/error.tsx (chunk handler)
+app/global-error.tsx (new — global boundary)
+app/(dashboard)/baseline/page.tsx (force-dynamic)
+app/(dashboard)/tracking/page.tsx (force-dynamic)
+app/(dashboard)/lookahead/page.tsx (force-dynamic)
+app/(dashboard)/settings/page.tsx (force-dynamic)
+app/(dashboard)/evm/layout.tsx (new — force-dynamic via layout)
+
+### Next Session
+Pilih dari Fase 8 sisa: 8.b (enrich HSD), 8.c (import 382 AHSP), atau 8.a (multi-user invite).

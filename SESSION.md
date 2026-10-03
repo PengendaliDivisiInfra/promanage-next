@@ -298,3 +298,36 @@ Issue yang belum di-fix — akan dikerjakan di Fase 8:
 
 Last updated: 2026-10-03
 Next session: Pilih prioritas dari Fase 8 (lihat MIGRATION_PHASES.md)
+
+---
+
+## Sesi 2026-10-03 (Quick Wins)
+
+**Fokus:** Fase 8.d (chunk error) + 8.e (force-dynamic)
+
+### Done
+- ✅ 8.e Force-dynamic 5 route (baseline, tracking, lookahead, evm, settings) — commit `f76ba10`
+- ✅ 8.d Cache-Control header (partial, work untuk JS chunks) + chunk error auto-reload handler — commit `aebb28a`
+- ✅ Verified production: 5 route render benar, console bersih
+- ✅ Troubleshooting Cloudflare auto-build (env token expired + GitHub App re-save)
+
+### Known Issues Resolved
+- ✅ #1 600+ console errors setelah rapid deploy — 8.d handler + Cache-Control chunks
+- ✅ #2 Static route butuh cookies tapi render static — 8.e force-dynamic
+
+### Known Issues Remaining
+- ⚠️ #3 HSD names masih kode only — Fase 8.b
+- ⚠️ #4 382 AHSP kosong — Fase 8.c
+- ⚠️ #5 Drag-drop Gantt — Backlog fitur
+- ⚠️ Cloudflare Dashboard API 403 (bug dashboard, tidak fatal)
+- ⚠️ `/onboarding` dynamic server usage warning (Next.js prerender) — bisa di-fix lain waktu
+
+### Next Session
+Pilih prioritas dari Fase 8:
+- 8.b — Enrich 89 HSD placeholder names (1-2 jam)
+- 8.c — Import 382 AHSP kosong (1 jam)
+- 8.a — Multi-user invite flow (4-6 jam)
+- 8.f — Import RAB dari Excel (3-4 jam)
+- 8.g — Print/PDF RAB dengan logo (2 jam)
+
+**Last commit:** `aebb28a` — fix(cache): auto-reload on stale chunk error (8.d)

@@ -462,8 +462,8 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 
 ## 🎯 FASE 8 — Backlog 🟡 PENDING
 
-**Status:** Belum dimulai
-**Prioritas:** Akan dipilih di sesi berikutnya
+**Status:** 🟡 IN PROGRESS (2/13 done — 8.d, 8.e selesai)
+**Prioritas:** Quick wins selesai. Berikutnya: data completeness (8.b, 8.c)
 
 ### 🥇 Prioritas Tinggi (Quick Wins)
 
@@ -492,21 +492,21 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 
 **Value:** Coverage 100% — semua AHSP tersedia
 
-#### 8.d — Cache Busting
+#### 8.d — ✅ DONE — Chunk Error Auto-Reload
+**Effort:** 30 min (aktual ~1.5 jam termasuk troubleshoot Cloudflare)
+- [x] ~~Generate `version.json` di build time~~ (approach alternatif: chunk handler)
+- [x] Patch `app/error.tsx` + add `app/global-error.tsx` (ChunkLoadError handler)
+- [x] Cache-Control header `next.config.ts` (efektif untuk JS chunks)
+
+**Value:** Deploy tanpa stale chunks — auto-reload otomatis saat chunk 404. Commit: `aebb28a`
+
+#### 8.e — ✅ DONE — Force Dynamic 5 Routes
 **Effort:** 30 min
-- [ ] Generate `version.json` di build time
-- [ ] Inject version ke `<head>`
-- [ ] Fix 600+ console errors setelah rapid deploy
-
-**Value:** Deploy tanpa stale chunks
-
-#### 8.e — Fix Static Route
-**Effort:** 30 min
-- [ ] Tambah `export const dynamic = 'force-dynamic'` di:
-  - `/baseline`, `/evm`, `/lookahead`, `/settings`
-- [ ] Verify tidak di-render static
-
-**Value:** Halaman dengan cookies render dengan benar
+- [x] Tambah `export const dynamic = 'force-dynamic'` di:
+  - `/baseline`, `/evm`, `/lookahead`, `/settings`, `/tracking`
+  - `/evm` via `evm/layout.tsx` (Client Component — config di layout)
+- [x] Verify tidak di-render static — build output semua `ƒ` (Dynamic)
+**Value:** Halaman dengan cookies render benar. Commit: `f76ba10`
 
 ### 🥈 Prioritas Sedang
 
