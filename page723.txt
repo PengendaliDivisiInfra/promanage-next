@@ -1,0 +1,63 @@
+﻿ - 1004 -  
+ 
+A.1.06 PEKERJAAN PINTU AIR DAN PERALATAN HIDROMEKANIK 
+  (Normatif) 
+A.1.06.1 AHSP Pelumasan Pintu Air 
+Pelaksanaan pelumasan setiap 2 minggu sekali atau 26 kali/tahun atau sesuai SOP-nya. 
+A. Pintu Angkat 
+A.1.06.1a 1 Kali Pelumasan Pintu Angkat Stang Tunggal 
+No. Uraian Kode Satuan Koefisien 
+Harga 
+Satuan       
+(Rp) 
+Jumlah 
+Harga                  
+(Rp) 
+1 2 3 4 5 6 7 
+A Tenaga Kerja            
+1 Pekerja L.01  OH 0,10   
+2 Mandor L.04  OH 0,01        25, 
+ Jumlah Harga Tenaga Kerja  
+B Bahan           
+1 Oli SAE 40  M.142.a Liter 0,02   
+2 Solar non Subsidi M.125.d Liter 0,06   
+3 Stempet M.149 kg 0,01   
+4 Kuas/Kwas 2ö-4ö To.18 Buah 0,006   
+  Jumlah Harga Bahan  
+C Peralatan           
+   Jumlah Harga Peralatan   
+D Jumlah Harga Tenaga Kerja, Bahan dan Peralatan (A+B+C)  
+E Biaya Umum dan Keuntungan (10% - 15%) x D 15% x D 76,64  
+F Harga Satuan Pekerjaan per û Buah (D+E)   # 
+ 
+ 
+A.1.06.1b Pintu Sorong Kayu dengan Roda Gigi 
+A.1.06.1b.1 1 Kali Pelumasan Pintu Sorong Kayu Roda Gigi Stang tunggal < 1m 
+No. Uraian Kode Satuan Koefisien 
+Harga 
+Satuan       
+(Rp) 
+Jumlah 
+Harga                  
+(Rp) 
+1 2 3 4 5 6 7 
+A Tenaga Kerja            
+1 Pekerja L.01  OH 0,20   
+2 Mandor L.04  OH 0,02        25, 
+ Jumlah Harga Tenaga Kerja  
+B Bahan           
+1 Oli SAE 90 M.142.c Liter 0,03   
+2 Oli SAE 20 M.142.b Liter 0,01   
+3 Solar non Subsidi M.125.d Liter 0,06   
+4 Stempet M.149 kg 0,01   
+5 Kuas/Kwas 2ö-4ö To.18 Buah 0,008   
+  Jumlah Harga Bahan  
+C Peralatan           
+   Jumlah Harga Peralatan   
+D Jumlah Harga Tenaga Kerja, Bahan dan Peralatan (A+B+C)  
+E Biaya Umum dan Keuntungan (10% - 15%) x D 15% x D 76,64  
+F Harga Satuan Pekerjaan per û Buah (D+E)   # 
+ 
+ 
+ 
+ 
