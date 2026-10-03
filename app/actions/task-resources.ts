@@ -120,7 +120,12 @@ export async function recalculateProjectResources(projectId: string) {
     revalidatePath('/resources');
     revalidatePath(`/settings/projects/${projectId}`);
 
-    return { ok: true, ...result };
+    return {
+      ok: true,
+      processed: result.processed,
+      failed: result.failed,
+      errors: result.errors,
+    };
   } catch (err: any) {
     return { ok: false, error: err.message };
   }
