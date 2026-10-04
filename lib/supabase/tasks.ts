@@ -58,6 +58,9 @@ export interface Task {
   ahsp_code?: string | null;
   ahsp_description?: string | null;
   ahsp_unit?: string | null;
+  // Enriched dari assignments (Fase C.2)
+  total_cost?: number;
+  cost_breakdown?: { upah: number; bahan: number; alat: number };
 }
 
 export async function getTasksByProject(projectId: string): Promise<Task[]> {
@@ -75,7 +78,6 @@ export async function getTasksByProject(projectId: string): Promise<Task[]> {
 
   if (error) {
     console.error('[getTasksByProject]', error.message);
-    // Fallback: query tanpa join (kalau FK belum ada)
     const { data: fallback } = await supabase
       .from('tasks').select('*')
       .eq('project_id', projectId)
@@ -84,12 +86,45 @@ export async function getTasksByProject(projectId: string): Promise<Task[]> {
     return (fallback || []) as Task[];
   }
 
-  return (data || []).map((row: any) => ({
+  const tasks = (data || []).map((row: any) => ({
     ...row,
     ahsp_code: row.ahsp?.ahsp_code || null,
     ahsp_description: row.ahsp?.description || null,
     ahsp_unit: row.ahsp?.unit || null,
   })) as Task[];
+
+  // Enrich total_cost dari assignments (batch)
+  if (tasks.length === 0) return tasks;
+
+  const taskIds = tasks.map((t) => t.id);
+  const { data: assigns } = await supabase
+    .from('assignments')
+    .select(`
+      task_id, units,
+      resource:resources (category, std_rate)
+    `)
+    .in('task_id', taskIds);
+
+  const costMap: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+  (assigns || []).forEach((a: any) => {
+    const r = a.resource;
+    if (!r) return;
+    const cost = (Number(a.units) || 0) * (Number(r.std_rate) || 0);
+    if (!costMap[a.task_id]) costMap[a.task_id] = { total: 0, upah: 0, bahan: 0, alat: 0 };
+    costMap[a.task_id].total += cost;
+    if (r.category === 'Upah') costMap[a.task_id].upah += cost;
+    else if (r.category === 'Bahan') costMap[a.task_id].bahan += cost;
+    else if (r.category === 'Alat') costMap[a.task_id].alat += cost;
+  });
+
+  return tasks.map((t) => {
+    const c = costMap[t.id];
+    return {
+      ...t,
+      total_cost: c?.total || 0,
+      cost_breakdown: c ? { upah: c.upah, bahan: c.bahan, alat: c.alat } : undefined,
+    };
+  });
 }
 
 export async function getTaskById(taskId: string): Promise<Task | null> {

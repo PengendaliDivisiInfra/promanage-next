@@ -56,6 +56,7 @@ export const navigation: NavGroup[] = [
     title: 'Resources',
     items: [
       { title: 'Resource Sheet', href: '/resources', icon: Users },
+      { title: 'Resource Graph', href: '/resources/graph', icon: TrendingUp },
     ],
   },
   {

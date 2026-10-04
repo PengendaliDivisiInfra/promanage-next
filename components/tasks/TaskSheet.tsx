@@ -254,8 +254,25 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      accessorKey: 'cost', header: 'COST', size: 120,
-      cell: (info) => <span className="block text-right font-mono text-[11px]">{fmtCurrency(info.getValue() as number)}</span>,
+      accessorKey: 'total_cost', header: 'COST', size: 120,
+      cell: (info) => {
+        const task = info.row.original;
+        const total = Number((task as any).total_cost) || 0;
+        const manual = Number(task.cost) || 0;
+        const value = total > 0 ? total : manual;
+        const breakdown = (task as any).cost_breakdown;
+        if (value === 0) {
+          return <span className="block text-right font-mono text-[11px] text-gray-300">Rp 0</span>;
+        }
+        return (
+          <span
+            className="block text-right font-mono text-[11px] font-semibold"
+            title={breakdown ? `Upah: ${fmtCurrency(breakdown.upah)} | Bahan: ${fmtCurrency(breakdown.bahan)} | Alat: ${fmtCurrency(breakdown.alat)}` : undefined}
+          >
+            {fmtCurrency(value)}
+          </span>
+        );
+      },
     },
     {
       id: 'actions', header: 'AKSI', size: 95,
