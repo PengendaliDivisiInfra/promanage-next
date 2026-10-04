@@ -1,5 +1,6 @@
 import { getProjectById } from '@/app/actions/projects';
 import { ProjectForm } from '@/components/settings/ProjectForm';
+import { CompanyLogoUpload } from '@/components/settings/CompanyLogoUpload';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, Calculator, BookOpen, Settings2 } from 'lucide-react';
 import Link from 'next/link';
@@ -46,6 +47,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       <div className="bg-white border rounded-lg p-6">
         <ProjectForm mode="edit" projectId={project.id} initial={project} />
       </div>
+
+      <CompanyLogoUpload
+        projectId={project.id}
+        currentLogoUrl={(project as any).company_logo_url ?? null}
+      />
     </div>
   );
 }

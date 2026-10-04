@@ -1,4 +1,4 @@
-﻿import {
+import {
   LayoutDashboard,
   GanttChart,
   ListTodo,
@@ -56,7 +56,7 @@ export const navigation: NavGroup[] = [
   {
     title: 'Cost & Estimation',
     items: [
-      { title: 'Calculator AHSP', href: '/calculator', icon: Calculator },
+      { title: 'AHSP', href: '/calculator', icon: Calculator },
       { title: 'Daftar HSD', href: '/hsd', icon: DollarSign },
     ],
   },
