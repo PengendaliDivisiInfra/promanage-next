@@ -1,3 +1,79 @@
+## 2026-10-05 - Session 18: Live RAB Integration (Fase C.1)
+
+**Durasi:** ~3 jam
+**Fokus:** Live RAB dari assignments + sidebar menu + guard redirect
+**Status Akhir:** RAB live, auto-sync dengan project switcher
+
+### Goals
+1. Fix `generate-rab.ts` baca dari assignments (bukan task_resources)
+2. Live RAB Page auto-redirect ke current project
+3. Sidebar menu RAB (icon FileText)
+4. Guard redirect untuk `/reports/rab/[projectId]` + pompa
+
+### Yang Dikerjakan
+
+**Fix bug `lib/rab/generate-rab.ts`:**
+- Bug 1: `t.wbs_code` tidak ada -> `t.wbs` (kolom aktual)
+- Bug 2: `t.sort_order` tidak ada -> `t.wbs` (order)
+- Refactor: cost baca dari `assignments` (bukan `task_resources`)
+  - Query assignments + resources + std_rate
+  - Cost per task: SUM(units x std_rate)
+  - Resource rollup dari assignments
+  - Overhead + SMKK dari project (fallback 10%/0%)
+- Logging untuk debug: `[buildRabData] access denied|project not found`
+
+**Index Route `app/(dashboard)/reports/rab/page.tsx`:**
+- Auto-redirect ke `/reports/rab/[current-project-id]`
+- Kalau tidak ada project -> tampil empty state dengan link buat project
+
+**Sidebar `lib/config/navigation.ts`:**
+- Tambah menu `RAB` (icon FileText) di section Reports
+- Fix trailing comma di Audit Log AHSP (existing bug)
+
+**Guard Redirect:**
+- `reports/rab/[projectId]/page.tsx`: cek URL projectId vs current cookie -> redirect ke index kalau beda
+- `reports/pompa/[projectId]/page.tsx`: sama guard
+- Effect: switch project via Topbar -> page auto-refresh ke project baru
+
+### Build Failures & Fixes
+Tidak ada. Build compiled successfully 1758ms.
+
+### Hasil Akhir
+
+**Commit:** `f9125d2` (5 files, 116 ins, 58 del)
+
+**Live RAB Verified:**
+- Total Pekerjaan: Rp 75.082.931 (dari T32 + T34)
+- Overhead (10%): Rp 7.508.293
+- SMKK (0%): Rp 0
+- Grand Total: Rp 82.591.224
+- Resources: Upah Rp 36.97 jt (3 item), Bahan Rp 0, Alat Rp 38.12 jt (1 item)
+
+**PDF Generate Working:**
+- Cover: logo + Nama Perusahaan + Total Anggaran
+- Page 2: Rincian Anggaran Biaya
+- Page 3: Rekapitulasi Sumber Daya
+- Page 4-5: Lembar Pengesahan
+
+**Guard Verified:**
+- Switch project "R" -> RAB Rp 0 (empty)
+- Switch balik "Rehabilitasi" -> RAB Rp 82.6 jt
+- URL auto-update via redirect
+
+### Catatan untuk Sesi Berikutnya
+- Fase C.2: Update kolom COST di Task Sheet dari assignment
+- Fase C.3: Auto-recompute tasks.cost (trigger atau on-the-fly)
+- Fase B.3: Resource Graph (workload mingguan)
+- A2.2/A2.3: SS/FF/SF scheduler
+- Baseline Compare UI (variance view)
+
+### Lesson Learned
+1. URL param page + cookie switcher = butuh guard redirect
+2. `reports/[projectId]` deep-link tetap preserve untuk share link
+3. Supabase SQL Editor tidak support `$1` param -> pakai hardcoded value
+4. Live RAB dari assignments = single source of truth (tidak ada duplicate cost)
+
+---
 ## 2026-10-05 - Session 16: Resource Assignment (Fase B.1) + Tracking/Baseline/Lookahead
 
 **Durasi:** ~4 jam
