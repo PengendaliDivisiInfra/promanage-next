@@ -968,3 +968,66 @@ Semua SQL pakai `IF NOT EXISTS` + `DROP POLICY IF EXISTS` supaya aman kalau di-r
 - Optional: 8.b.2 fetch 89 missing HSD
 
 ---
+
+---
+
+## 2026-10-05 - Session 14: Backfill Migrations 004-007
+
+Gap migration 004-007 ditemukan saat audit files. Backfill 10 file
+migration dari production information_schema.
+
+### Yang Dikerjakan
+
+**Diagnostic gap:**
+- `Get-ChildItem supabase\migrations\` -> gap 004-007
+- Referensi kode: `parent_ahsp_id`, `working_owner_id`, `ahsp_audit_log`
+- Query `information_schema.columns` untuk 5 tabel + 7 tabel tambahan
+
+**10 file migration:**
+
+| File | Isi | Size |
+|------|-----|------|
+| `004_master_ahsp_refactor.sql` | Rename + drop legacy + working copy | 3874 B |
+| `005_master_hsd_refactor.sql` | Rename + drop legacy | 2939 B |
+| `006_ahsp_audit_log.sql` | Audit trail Fase 5.f | 1913 B |
+| `007a_ahsp_components.sql` | Komponen AHSP | 2153 B |
+| `007b_master_kategori_sda.sql` | 10 kategori SDA | 1767 B |
+| `007c_master_unit_conversion.sql` | Konversi satuan | 1226 B |
+| `007d_project_hsd_overrides.sql` | Override harga per project | 1848 B |
+| `007e_project_unit_conversion_overrides.sql` | Density override | 1890 B |
+| `007f_task_resources.sql` | Resource explosion result | 1778 B |
+| `007g_project_audit_log.sql` | Audit trail multi-user | 1565 B |
+
+**Idempotency:**
+- `DO $$ ... END $$` untuk rename column conditional
+- `DROP COLUMN IF EXISTS` untuk legacy
+- `CREATE TABLE IF NOT EXISTS` + `CREATE INDEX IF NOT EXISTS`
+- `DROP POLICY IF EXISTS ...; CREATE POLICY ...`
+
+**Commit:** `403fef7f` — 10 files changed, 691 insertions(+)
+
+### Hasil Akhir
+
+Migration history 001-017 **LENGKAP** (25 files di `supabase/migrations/`).
+
+| Fase | Migration | Status |
+|------|-----------|:------:|
+| 0 | 001, 002 | ✅ |
+| 1-4 | (existing) | ✅ |
+| 5 | 003, 004, 005, 006, 007a, 007b | ✅ |
+| 6 | (existing) | ✅ |
+| 7 | 007c, 007d, 007e, 007f | ✅ |
+| 8 | 007g, 008-017 | ✅ |
+
+### Lesson Learned
+1. Test SQL di production via SQL Editor aman kalau pakai IF NOT EXISTS
+2. Reconstruct dari `information_schema` cover columns + indexes + policies + FKs
+3. Skip backup tables (`*_backup_*`) dari migration — temporary, bukan schema design
+4. Gap numbering (004-007) umumin migration lama yang dibuat via SQL Editor manual
+
+### Catatan untuk Sesi Berikutnya
+- Migration history 001-017 lengkap ✅
+- Optional: 8.b.2 (89 missing HSD)
+- Optional: fitur baru (pompa PDF report)
+
+---

@@ -759,3 +759,47 @@ Aman di-replay tanpa error di production.
 - Optional: fitur baru (report pompa PDF)
 
 ---
+
+---
+
+## Session 14 - 2026-10-05 - Backfill Migrations 004-007 (History Lengkap)
+
+**Status:** Migration history 001-017 LENGKAP (25 files)
+
+### Gap yang Ditemukan
+
+Saat audit, ditemukan gap 004-007 (files tidak ada di repo tapi schema sudah di production). Gap ini terjadi karena migration lama dibuat via SQL Editor manual (bukan CLI).
+
+### Yang Dikerjakan
+
+- [x] Query `information_schema` untuk 12 tabel
+- [x] Reconstruct 10 file migration
+- [x] Test SQL via SQL Editor (004-006 aman karena idempotent)
+- [x] Commit: `403fef7f` (10 files, 691 insertions)
+
+### Migrations Baru
+
+| File | Isi |
+|------|-----|
+| `004_master_ahsp_refactor.sql` | Rename kolom + drop legacy + working copy fields |
+| `005_master_hsd_refactor.sql` | Rename kolom + drop legacy |
+| `006_ahsp_audit_log.sql` | Audit trail Fase 5.f |
+| `007a_ahsp_components.sql` | Komponen AHSP (Bahan/Upah/Alat) |
+| `007b_master_kategori_sda.sql` | 10 kategori SDA |
+| `007c_master_unit_conversion.sql` | Konversi satuan default |
+| `007d_project_hsd_overrides.sql` | Override harga HSD per project |
+| `007e_project_unit_conversion_overrides.sql` | Density override per project |
+| `007f_task_resources.sql` | Hasil resource explosion |
+| `007g_project_audit_log.sql` | Audit trail multi-user Fase 8.a |
+
+### Migration History Status
+
+**Total: 25 files, migration history fully tracked 001-017.**
+
+### Catatan untuk Sesi Berikutnya
+
+- Migration history lengkap (001-017)
+- Optional: 8.b.2 (89 missing HSD)
+- Optional: fitur baru (pompa PDF, multi-pompa)
+
+---

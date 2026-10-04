@@ -1,3 +1,77 @@
+## 2026-10-05 - Session 14: Backfill Migrations 004-007 (Migration History Lengkap)
+
+**Durasi:** ~2 jam
+**Fokus:** Backfill 10 migration file yang missing (gap 004-007) — refactor + audit log + resource.
+**Status Akhir:** Migration history 001-017 lengkap. Gap 004-007 filled.
+
+### Goals
+1. Audit gap migration (004-007 hilang dari repo)
+2. Reconstruct SQL dari production information_schema
+3. Write 10 file migration (004, 005, 006, 007a-g)
+4. Commit + push
+
+### Yang Dikerjakan
+
+**Audit gap:**
+- Cek `Get-ChildItem supabase\migrations\` -> gap 004-007
+- Cek referensi kode (`ahsp_audit_log`, `parent_ahsp_id`, `working_owner_id`)
+- Query `information_schema` production untuk reconstruct schema
+
+**Query schema production (via SQL Editor):**
+- `ahsp_audit_log`: 7 kolom (id, ahsp_id, action, changed_by, old_value, new_value, created_at)
+- `master_ahsp`: 25 kolom (rename: wbs->ahsp_code, category->sda_category, component->description)
+- `master_hsd`: 13 kolom (rename: hsd_code->code, component->name, harga_ahsp->base_price)
+- 7 tabel lain: `ahsp_components`, `master_kategori_sda`, `master_unit_conversion`, `project_hsd_overrides`, `project_unit_conversion_overrides`, `task_resources`, `project_audit_log`
+
+**10 file migration baru:**
+- `004_master_ahsp_refactor.sql` (3874 B) — refactor per-org + working copy
+- `005_master_hsd_refactor.sql` (2939 B) — refactor per-org
+- `006_ahsp_audit_log.sql` (1913 B) — audit trail Fase 5.f
+- `007a_ahsp_components.sql` (2153 B) — komponen AHSP
+- `007b_master_kategori_sda.sql` (1767 B) — 10 kategori SDA
+- `007c_master_unit_conversion.sql` (1226 B) — konversi satuan
+- `007d_project_hsd_overrides.sql` (1848 B) — override harga per project
+- `007e_project_unit_conversion_overrides.sql` (1890 B) — density override
+- `007f_task_resources.sql` (1778 B) — hasil resource explosion
+- `007g_project_audit_log.sql` (1565 B) — audit trail multi-user
+
+**Idempotency pattern:**
+- `DO $$ ... END $$` untuk rename column (conditional)
+- `DROP COLUMN IF EXISTS` untuk legacy
+- `CREATE TABLE IF NOT EXISTS` + `CREATE INDEX IF NOT EXISTS`
+- `DROP POLICY IF EXISTS ...; CREATE POLICY ...`
+
+### Build Failures & Fixes
+Tidak ada. Build compiled successfully 1287ms.
+
+### Hasil Akhir
+
+**Commits:**
+- `403fef7f` — chore(db): backfill migrations 004-007 (refactor + audit + resource)
+  - 10 files changed, 691 insertions(+)
+
+**Migration history 001-017 lengkap:**
+- 25 files di `supabase/migrations/`
+- Semua gap filled (004-007)
+- Siap re-run di environment baru (idempotent)
+
+### Catatan untuk Sesi Berikutnya
+- Migration history lengkap (001-017) ✅
+- Optional: 8.b.2 (fetch 89 missing HSD Lampiran I)
+- Optional: fitur baru (report pompa PDF, multi-pompa comparison)
+- Optional: fix mojibake minor di docs (en-dash, arrow)
+
+### Lesson Learned
+1. Supabase SQL Editor hanya tampilkan hasil query TERAKHIR
+   -> jalankan 1 query per paste, copy hasil sebelum berikutnya
+2. Test SQL di production aman kalau pakai IF NOT EXISTS / IF EXISTS
+   -> 004-006 sudah di-test via SQL Editor tanpa efek samping
+3. Reconstruct dari `information_schema` reliable
+   -> cover tabel + columns + indexes + policies + FKs
+4. Skip backup tables (`*_backup_*`) dari migration
+   -> itu temporary, bukan bagian dari schema design
+
+---
 ## 2026-10-05 - Session 13: Commit Migrations 013a-017 ke Repo
 
 **Durasi:** ~1.5 jam
