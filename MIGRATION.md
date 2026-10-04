@@ -51,6 +51,8 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢aâ‚¬ 
 | **Email** | Resend (opsional, tidak dipakai) | ÃƒÂ¢Ã…Â¡Ã‚Âª |
 
 
+> **Update Session 20 (2026-10-05):** Layer 2, 5, 9, 10 = 100%. Vision ~90%. Detail Cost Dialog (auto-detect), Live RAB + RAP (plan vs actual + variance), Resource Graph edit capacity, PDF dengan kolom Harsat RAB + RAP + VAR. Migrations 020 & 021 (auto-recompute triggers).
+
 > **Update Session 14 (2026-10-05):** Migrations `004`-`007g` (10 files) sudah
 > di-backfill ke `supabase/migrations/`. Migration history 001-017 sekarang
 > **LENGKAP** (25 files). Semua gap terisi, idempotent, siap re-run.

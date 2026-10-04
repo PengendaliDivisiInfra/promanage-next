@@ -803,3 +803,45 @@ Saat audit, ditemukan gap 004-007 (files tidak ada di repo tapi schema sudah di 
 - Optional: fitur baru (pompa PDF, multi-pompa)
 
 ---
+
+---
+
+## Session 20 - 2026-10-05 - Layer 2, 5, 9, 10 = 100%
+
+**Status:** 4 layer complete. Vision ~90%.
+
+### Layer 2 - Task Sheet (100%)
+- [x] Cost Detail Dialog (auto-detect mode)
+- [x] Summary rollup recursive dari descendants
+- [x] Kolom COST (plan) + ACTUAL (RAP) + VAR cost
+- [x] Fix WBS hierarchy (migration 021)
+
+### Layer 5 - Assignment (100%)
+- [x] Header kategori: total hours + subtotal
+- [x] Footer summary bar (X resource, Y hours, Z auto/manual)
+- [x] Export CSV assignment
+
+### Layer 9 - Live RAB + RAP (100%)
+- [x] Migration 020 (auto-recompute cost trigger)
+- [x] Migration 021 (auto-compute hierarchy trigger)
+- [x] RAB = base_price, RAP = actual_price
+- [x] RAB page: 3 card + per kategori
+- [x] AHSP Recap clean
+- [x] PDF: kolom Harsat RAB + Harsat RAP + VAR
+- [x] Signature layout fixed
+
+### Layer 10 - Resource Graph (100%)
+- [x] Edit capacity inline
+- [x] Export CSV heatmap
+- [x] Dismiss banner overallocation
+
+### Commits
+- 90afdd0 - Layer 2
+- e5cdf55 - RAB vs RAP
+- dc6a388 - AHSP recap fix
+- 5a0d42e - docs
+
+### Catatan untuk Session 21
+Fokus: Layer 6 (Tracking) + Layer 4 (Resource Sheet) - analytics
+
+---

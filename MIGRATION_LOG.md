@@ -1031,3 +1031,78 @@ Migration history 001-017 **LENGKAP** (25 files di `supabase/migrations/`).
 - Optional: fitur baru (pompa PDF report)
 
 ---
+
+---
+
+## 2026-10-05 - Session 20: Layer 2, 5, 9, 10 = 100% (RAB/RAP + Variance)
+
+Wrap-up 4 layer: task cost, assignment polish, live RAB/RAP, resource graph.
+
+### Goals
+1. Layer 2: Task Sheet dengan kolom ACTUAL + VAR cost
+2. Layer 5: Assignment polish (total hours + Export)
+3. Layer 9: Live RAB + RAP (plan vs actual) + variance
+4. Layer 10: Resource Graph edit capacity + export
+
+### Yang Dikerjakan
+
+**Layer 2 - Task Sheet:**
+- Cost Detail Dialog auto-detect mode (SUMMARY/LEAF/MANUAL/EMPTY)
+- Summary rollup recursive dari descendants
+- Kolom COST (plan) + ACTUAL (RAP) + VAR cost
+- Fix WBS hierarchy mismatch (migration 021)
+
+**Layer 5 - Assignment:**
+- Header kategori dengan total hours + subtotal
+- Footer summary bar (count, hours, cost, auto/manual)
+- Export CSV assignment
+
+**Layer 9 - Live RAB + RAP:**
+- Migration 020: auto-recompute tasks.cost via trigger
+- Migration 021: auto-compute outline_level + is_summary
+- RAB = sum(units x master_hsd.base_price)
+- RAP = sum(units x master_hsd.actual_price)
+- RAB page: 3 card (RAB/RAP/Variance) + per kategori
+- AHSP Recap clean (hanya task dengan ahsp_id)
+- PDF: kolom Harsat RAB + Harsat RAP + VAR
+- Signature layout fixed (tidak menumpuk)
+
+**Layer 10 - Resource Graph:**
+- Inline edit capacity (max_units)
+- Export CSV heatmap
+- Dismiss banner overallocation (localStorage)
+
+### Migrations Applied
+- 020_auto_recompute_task_cost.sql
+- 021_auto_compute_task_hierarchy.sql
+
+### Build Failures & Fixes
+1. Pattern replace silent fail -> full rewrite with regex
+2. AHSP Recap field name mismatch ({ code, desc } vs { ahsp_code, ahsp_description })
+3. admin.from('master_ahsp') return 0 rows -> 4-attempt fallback
+4. Next.js cache stale -> kill + clear .next
+
+### Commits Session 20
+- 90afdd0 - feat(layer-2): task cost detail dialog (auto-detect mode)
+- e5cdf55 - feat(rab): RAB vs RAP (plan vs actual) + variance + signature fix
+- dc6a388 - fix(rab): AHSP recap field name mismatch
+- 5a0d42e - docs(session-20): 4 layer 100%
+
+### Layer Progress
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| 2 Task Sheet | 95% | 100% |
+| 5 Assignment | 90% | 100% |
+| 9 Live RAB | 90% | 100% |
+| 10 Resource Graph | 85% | 100% |
+
+**Vision total: ~90%**
+
+### Catatan untuk Session 21
+- Layer 6 Tracking (70%): historical progress + milestone + delay
+- Layer 4 Resource Sheet (85%): add manual + detail drawer
+- Layer 7 Baseline (60%): compare UI variance
+- Layer 8 Lookahead (70%): editable readiness + weekly
+- Layer 3 Gantt (92%): SS/FF/SF dependencies
+
+---
