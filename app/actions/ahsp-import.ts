@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
 import { MAX_OVERHEAD_PCT, MAX_SMKK_PCT } from '@/lib/ahsp/types';
+import { logAhspAuditBatch, snapshotAhsp } from '@/lib/audit/logger';
 
 export interface ImportAHSPRow {
   ahsp_code: string;
@@ -15,7 +16,7 @@ export interface ImportAHSPRow {
   component_type: 'Bahan' | 'Upah' | 'Alat' | 'INFORMATIONAL';
   hsd_code: string;
   coefficient: number;
-  // NEW — Fase 8.c.2
+  // NEW â€” Fase 8.c.2
   estimated?: boolean;
   estimated_from?: string;
 }
@@ -31,7 +32,7 @@ export interface ImportResult {
 }
 
 // ============================================================================
-// BATCH import — ~10 query bulk total.
+// BATCH import â€” ~10 query bulk total.
 // Fase 8.c.2: terima AHSP tanpa komponen + simpan flag estimated/estimated_from.
 // ============================================================================
 export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportResult> {
@@ -78,7 +79,7 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
             smkk_pct: Math.min(Number(r.smkk_pct) || 0, MAX_SMKK_PCT),
             regulation_ref: 'SE DJBK No. 47/SE/Dk/2026',
             is_template: true,
-            // NEW — audit trail (Fase 8.c.2)
+            // NEW â€” audit trail (Fase 8.c.2)
             estimated: isEstimated,
             estimated_from: isEstimated ? (r.estimated_from || null) : null,
           },
@@ -87,7 +88,7 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
         if (isEstimated) result.estimated_count++;
         else result.verified_count++;
       }
-      // Skip INFORMATIONAL & baris tanpa hsd_code — header tetap dibuat
+      // Skip INFORMATIONAL & baris tanpa hsd_code â€” header tetap dibuat
       const isInformational =
         r.component_type === 'INFORMATIONAL' ||
         !r.hsd_code ||
@@ -131,6 +132,31 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
     }
     const codeToId: Record<string, string> = {};
     (ahspList as any[]).forEach((a) => { codeToId[a.ahsp_code] = a.id; });
+
+    // ----- 4b. Kumpulkan audit items (Fase 8.j) — log per AHSP
+    const auditItems: Array<{
+      ahspId: string;
+      action: 'CREATE';
+      changedBy: string;
+      oldValue: null;
+      newValue: Record<string, unknown>;
+    }> = [];
+    for (const code of codes) {
+      const ahspId = codeToId[code];
+      if (!ahspId) continue;
+      auditItems.push({
+        ahspId,
+        action: 'CREATE',
+        changedBy: user.id,
+        oldValue: null,
+        newValue: snapshotAhsp({
+          ...grouped[code].header,
+          id: ahspId,
+          is_master: true,
+          is_normative: false,
+        }),
+      });
+    }
 
     const allAhspIds = Object.values(codeToId);
     if (allAhspIds.length === 0) {
@@ -189,6 +215,11 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
       } else {
         result.components_added += chunk.length;
       }
+    }
+
+    // ----- 9. Log audit batch (Fase 8.j)
+    if (auditItems.length > 0) {
+      logAhspAuditBatch(auditItems);
     }
 
     result.ok = result.errors.length === 0;
