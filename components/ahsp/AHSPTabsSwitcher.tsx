@@ -63,12 +63,12 @@ export function AHSPTabsSwitcher({ masterList, workingList, hsdList, projects }:
             onChange={e => setProjectFilter(e.target.value)}
             className="flex h-8 rounded-md border border-input bg-white px-2 text-xs min-w-[280px]"
           >
-            <option value="">â€” Semua Proyek ({workingList.length}) â€”</option>
+            <option value="">Ã¢â‚¬â€ Semua Proyek ({workingList.length}) Ã¢â‚¬â€</option>
             {projects.map(p => {
               const count = workingList.filter(w => w.project_id === p.id).length;
               return (
                 <option key={p.id} value={p.id}>
-                  [{p.code}] {p.name} â€” {count} AHSP
+                  [{p.code}] {p.name} Ã¢â‚¬â€ {count} AHSP
                 </option>
               );
             })}
@@ -79,12 +79,20 @@ export function AHSPTabsSwitcher({ masterList, workingList, hsdList, projects }:
       {/* Info banner */}
       {tab === 'master' && (
         <div className="rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-xs text-blue-900">
-          <strong>Master SE 47/2026</strong> â€” AHSP referensi nasional. Untuk modifikasi per-proyek, klik <em>Duplikat ke Proyek</em>.
+          <strong>Master SE 47/2026</strong> Ã¢â‚¬â€ AHSP referensi nasional. Untuk modifikasi per-proyek, klik <em>Duplikat ke Proyek</em>.
         </div>
       )}
       {tab === 'working' && (
-        <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900">
-          <strong>Working Copy</strong> â€” editan di sini tidak mengubah master. Aman untuk eksperimen & override.
+        <div className="flex flex-wrap items-start justify-between gap-3 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900">
+          <div className="flex-1">
+            <strong>Working Copy</strong> — editan di sini tidak mengubah master. Aman untuk eksperimen & override.
+          </div>
+          <AHSPFormDialog
+            mode="working"
+            projects={projects}
+            defaultProjectId={projectFilter}
+          />
+          <strong>Working Copy</strong> Ã¢â‚¬â€ editan di sini tidak mengubah master. Aman untuk eksperimen & override.
         </div>
       )}
 
