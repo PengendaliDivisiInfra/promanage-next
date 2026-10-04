@@ -9,6 +9,7 @@ import {
   listAlatProduktivitas,
   getAlatProduktivitas,
   buildAHSPFromProduktivitas,
+  buildInputFromAlat,
 } from '@/lib/alat/produktivitas';
 import {
   type ProduktivitasInput,
@@ -21,9 +22,6 @@ type ActionResult = {
   data?: any;
 };
 
-// ============================================================================
-// Guard
-// ============================================================================
 async function assertOwnerOrAdmin(): Promise<{ orgId: string; userId: string }> {
   const profile = await getCurrentProfile();
   if (!profile?.org_id) throw new Error('User tidak punya organisasi');
@@ -33,9 +31,7 @@ async function assertOwnerOrAdmin(): Promise<{ orgId: string; userId: string }> 
   return { orgId: profile.org_id, userId: profile.id };
 }
 
-// ============================================================================
-// 1. LIST alat produktivitas untuk org
-// ============================================================================
+// 1. LIST
 export async function listAlat(): Promise<{
   ok: boolean;
   data?: AlatProduktivitasRow[];
@@ -51,9 +47,7 @@ export async function listAlat(): Promise<{
   }
 }
 
-// ============================================================================
-// 2. HITUNG produktivitas (preview, tidak simpan)
-// ============================================================================
+// 2. HITUNG (preview)
 export async function hitungProduktivitas(
   input: Partial<ProduktivitasInput>
 ): Promise<ActionResult> {
@@ -68,9 +62,7 @@ export async function hitungProduktivitas(
   }
 }
 
-// ============================================================================
-// 3. UPSERT alat produktivitas
-// ============================================================================
+// 3. UPSERT alat
 export async function upsertAlat(
   alatId: string | null,
   payload: Partial<AlatProduktivitasRow>
@@ -86,9 +78,20 @@ export async function upsertAlat(
       deskripsi: payload.deskripsi || null,
       kapasitas_bucket: payload.kapasitas_bucket || 0,
       cycle_time_detik: payload.cycle_time_detik || 0,
+      cycle_time_menit: payload.cycle_time_menit || 0,
       fill_factor_default: payload.fill_factor_default || 0.8,
       efisiensi_default: payload.efisiensi_default || 0.83,
       swell_factor_default: payload.swell_factor_default || 0.8,
+      blade_height: payload.blade_height || 0,
+      blade_length: payload.blade_length || 0,
+      roller_width: payload.roller_width || 0,
+      roller_speed: payload.roller_speed || 0,
+      layer_thickness: payload.layer_thickness || 0,
+      n_passes: payload.n_passes || 1,
+      grader_speed: payload.grader_speed || 0,
+      effective_width: payload.effective_width || 0,
+      overlap_width: payload.overlap_width || 0,
+      pump_debit: payload.pump_debit || 0,
       hsd_id: payload.hsd_id || null,
       catatan: payload.catatan || null,
       is_active: payload.is_active ?? true,
@@ -107,16 +110,14 @@ export async function upsertAlat(
       if (error) return { ok: false, error: error.message };
     }
 
-    revalidatePath('/calculator');
+    revalidatePath('/calculator/alat');
     return { ok: true };
   } catch (e: any) {
     return { ok: false, error: e.message || 'Terjadi kesalahan' };
   }
 }
 
-// ============================================================================
-// 4. DELETE alat produktivitas
-// ============================================================================
+// 4. DELETE
 export async function deleteAlat(alatId: string): Promise<ActionResult> {
   try {
     const { orgId } = await assertOwnerOrAdmin();
@@ -129,16 +130,14 @@ export async function deleteAlat(alatId: string): Promise<ActionResult> {
 
     if (error) return { ok: false, error: error.message };
 
-    revalidatePath('/calculator');
+    revalidatePath('/calculator/alat');
     return { ok: true };
   } catch (e: any) {
     return { ok: false, error: e.message || 'Terjadi kesalahan' };
   }
 }
 
-// ============================================================================
-// 5. PREVIEW AHSP A.3 dari produktivitas (tanpa commit)
-// ============================================================================
+// 5. PREVIEW AHSP
 export async function previewAHSP(
   alatId: string,
   input: Partial<ProduktivitasInput>,
@@ -155,6 +154,9 @@ export async function previewAHSP(
     const alat = await getAlatProduktivitas(alatId);
     if (!alat) return { ok: false, error: 'Alat tidak ditemukan' };
 
+    const errors = validateProduktivitasInput(input);
+    if (errors.length > 0) return { ok: false, error: errors.join('; ') };
+
     const produktivitas = calculateProduktivitas(input);
     const preview = buildAHSPFromProduktivitas({
       alat,
@@ -165,6 +167,18 @@ export async function previewAHSP(
     });
 
     return { ok: true, data: { preview, produktivitas } };
+  } catch (e: any) {
+    return { ok: false, error: e.message || 'Terjadi kesalahan' };
+  }
+}
+
+// 6. GET INPUT DEFAULT dari alat
+export async function getInputFromAlat(alatId: string): Promise<ActionResult> {
+  try {
+    const alat = await getAlatProduktivitas(alatId);
+    if (!alat) return { ok: false, error: 'Alat tidak ditemukan' };
+    const input = buildInputFromAlat(alat);
+    return { ok: true, data: input };
   } catch (e: any) {
     return { ok: false, error: e.message || 'Terjadi kesalahan' };
   }
