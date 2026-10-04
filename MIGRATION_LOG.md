@@ -2,8 +2,8 @@
 
 Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue yang di-resolve, verifikasi, dan next step.
 
-**Last updated:** 2026-10-03
-**Total Milestone:** 30+ commit
+**Last updated:** 2026-10-04
+**Total Milestone:** 35+ commit
 **Build Success Rate:** 87% (26/30)
 
 ---
@@ -19,6 +19,9 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - [Fase 5 — AHSP & Calculator](#-fase-5--ahsp--calculator)
 - [Fase 6 — Reports + Multi-Project](#-fase-6--reports--multi-project)
 - [Fase 7 — Resource Explosion](#-fase-7--resource-explosion)
+- [Fase 8.a — Multi-User](#-fase-8a--multi-user)
+- [Fase 8.b — HSD Enrichment](#-fase-8b--hsd-enrichment)
+- [Fase 8.c — AHSP Coverage](#-fase-8c--ahsp-coverage)
 - [Build Failures & Fixes](#-build-failures--fixes)
 - [Statistik Keseluruhan](#-statistik-keseluruhan)
 
@@ -534,6 +537,107 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 ---
 
+## 🎯 FASE 8.a — Multi-User
+
+### 2026-10-03 — Session 3: Multi-User Invite Flow DONE + BONUS ✅ 🏆
+
+**What was built:**
+- Migrations 003-007 (project_members, invites, archive, audit, RLS fix)
+- Multi-tenant role hierarchy (owner/admin/member)
+- Self-register via Google OAuth (auto-assign org_id + role='member')
+- User isolation via RLS (member hanya lihat own projects)
+- Admin read-only mode (no UPDATE/DELETE policies)
+- Approval flow (admin invite → pending_approval → owner approve)
+- Owner settings UI: promote/demote/remove user
+- Role-aware sidebar + server-side guards
+- Project archive (archived_at/deleted_at) + audit log
+
+**Commits:** 4da4b5c, 7be9601, cc6450d, 58742a4, 05d0455, 85f8f7f, 1de7f19
+
+**Issues resolved:**
+- RLS infinite recursion (projects <-> project_members) → SECURITY DEFINER helpers
+- auth/callback missing profile auto-create → patch + admin client
+- `next/headers` in Client Component → split members.ts (queries) vs members-actions.ts
+- PowerShell wildcard `[id]` in path → pakai -LiteralPath
+- Supabase schema cache stale → NOTIFY pgrst + split query (no join)
+- Supabase `.eq('email', ...)` silent fail → filter by UUID instead
+- Git push 57MB PDF timeout → rewrite history via filter-branch + gc
+
+---
+
+## 🎯 FASE 8.b — HSD Enrichment
+
+### 2026-10-03 — Session 3: HSD Data Enrichment PARTIAL (78.8%) 🟡
+
+**What was built:**
+- Parser v4.2 (parse_lampiran_iv_v5.py) — 4903 rows dari PDF
+- Extract hsd_description + hsd_unit + harga_satuan + jumlah_harga
+- HSD master builder (build_hsd_master.py) — 211 unique HSD
+- Formula validation: koef x harga = jumlah_harga (90.4% pass)
+
+**Coverage:**
+- v6 master: 2498 rows, 507 AHSP, 1969 with harga (78.8%)
+- 89 HSD missing (top: M.77.d 93 rows, M.04.a.3 60 rows)
+
+**Commits:** e084add, 9fd304c
+
+**Bug fixes:**
+- RE_AHSP.search() → .match() + anchor (false-positive HSD as AHSP)
+- [LMET]o? prefix (handle To.X)
+- Multi-line component merge via pending buffer
+
+---
+
+## 🎯 FASE 8.c — AHSP Coverage
+
+### 2026-10-04 — Session 4: Import v6 (508 AHSP) DONE ✅ 🏆
+
+**Milestone:** App-side import + audit trail untuk AHSP hasil sintesis.
+
+**What was built:**
+
+**Migrasi DB:**
+- `008_ahsp_estimated_flag.sql`
+- Kolom `estimated BOOLEAN NOT NULL DEFAULT FALSE`
+- Kolom `estimated_from TEXT`
+- Index partial `idx_master_ahsp_estimated`
+
+**Server action patch:**
+- Extend `ImportAHSPRow` dengan `estimated?: boolean` + `estimated_from?: string`
+- `component_type` union tambah `'INFORMATIONAL'`
+- `ImportResult` tambah `estimated_count` + `verified_count`
+- Header upsert sertakan `estimated` + `estimated_from`
+- Skip komponen untuk baris INFORMATIONAL (bukan buang AHSP-nya)
+
+**Client patch (`AHSPImportDialog.tsx`):**
+- `VALID_COMPONENT_TYPES` tambah `INFORMATIONAL`
+- Parser terima baris informational (dengan `component_type: 'INFORMATIONAL'`, `coefficient: 0`)
+- Parse flag `estimated` dari CSV string (`"True"`/`"False"` → boolean)
+- Badge header: `X Verified` (hijau) / `Y Estimated` (kuning + Sparkles) / `Z Tanpa Komponen` (abu)
+- Badge per-item: `Verified` vs `Est.` + tampilkan `estimated_from` di subtitle
+- Toast breakdown: `X AHSP baru · Y komponen · Z verified · W estimated`
+
+**Test:**
+- Subset 6 AHSP: 4 verified + 2 estimated + 8 komponen → **PASSED**
+- Verifikasi DB: flag `estimated` & `estimated_from` tersimpan benar
+- Badge visual di preview sesuai ekspektasi
+- Toast breakdown akurat
+
+**Full import v6:**
+- **508 AHSP · 2347 komponen · 317 verified · 191 estimated**
+- 153 error HSD missing (expected, backlog 8.b.2)
+- No duplicate (upsert by `org_id, ahsp_code` bekerja sempurna)
+
+**Issues resolved:**
+- Baris informational-only yang sebelumnya di-skip parser → sekarang tetap di-import (AHSP tanpa komponen)
+- Flag `estimated` dari synthesizer 8.c → sekarang tersimpan sebagai audit trail
+
+**Commit:** `7066278`
+
+**Value:** Coverage 100% — semua AHSP tersedia dengan audit trail.
+
+---
+
 ## ❌ Build Failures & Fixes
 
 | # | Commit | Error | Fix | Commit Fix |
@@ -560,6 +664,8 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 | Resource Explosion verified | 2026-10-03 | L.01 = 1,332.38 OH |
 | Multi-project isolation | 2026-10-03 | `assertProjectAccess` |
 | HSD Book + Density UI | 2026-10-03 | `/settings/projects/[id]/hsd` + `/units` |
+| Multi-user invite + RBAC | 2026-10-03 | Owner/Admin/Member hierarchy |
+| **AHSP v6 import (508 AHSP)** | **2026-10-04** | **317 verified + 191 estimated** |
 
 ---
 
@@ -567,16 +673,16 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 | Metrik | Nilai |
 |---|---|
-| Total Fase | 8 (0–7 DONE, 8 PENDING) |
-| Total Commit | ~30 |
+| Total Fase | 8 (0–7 DONE, 8 = 46% DONE) |
+| Total Commit | ~35 |
 | Build Failures | 4 |
 | Build Success Rate | 87% |
-| Line Insertions | ~2500+ |
-| Line Deletions | ~500+ |
-| Files Created | 25+ |
-| Files Modified | 20+ |
-| Total Deploys | 30+ |
-| Timeline | 2 hari (target awal 4 bulan) |
+| Line Insertions | ~3000+ |
+| Line Deletions | ~600+ |
+| Files Created | 30+ |
+| Files Modified | 25+ |
+| Total Deploys | 35+ |
+| Timeline | 3 hari (target awal 4 bulan) |
 
 ---
 
@@ -588,12 +694,12 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 | `MIGRATION.md` | Master plan — objective, principle, milestone |
 | `MIGRATION_PHASES.md` | Checklist detail Fase 0–8 |
 | `MIGRATION_LOG.md` | File ini — log kronologis per milestone |
-| `SESSION_LOG.md` | Ringkasan per sesi kerja |
+| `SESSION.md` | Ringkasan per sesi kerja |
 
 ---
 
-**Last updated:** 2026-10-03
-**Next milestone:** Fase 8 (Backlog) — lihat `MIGRATION_PHASES.md`
+**Last updated:** 2026-10-04
+**Next milestone:** Fase 8.f (Import RAB), 8.g (Print/PDF), atau 8.b.2 (Fetch missing HSD)
 
 ---
 
@@ -601,7 +707,7 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 ### 8.e: Force-dynamic 5 route (Medium priority)
 - **Problem:** `/baseline`, `/tracking`, `/lookahead`, `/evm`, `/settings` render static padahal butuh cookies (via `getCurrentProject()`)
-- **Fix:** 
+- **Fix:**
   - `export const dynamic = 'force-dynamic'` di `baseline/page.tsx`, `tracking/page.tsx`, `lookahead/page.tsx`, `settings/page.tsx`
   - `evm/page.tsx` adalah Client Component → pakai `evm/layout.tsx` dengan `dynamic` export
 - **Commit:** `f76ba10` — 6 files changed, 31 insertions(+), 2 deletions(-)
@@ -635,90 +741,3 @@ app/(dashboard)/evm/layout.tsx (new — force-dynamic via layout)
 
 ### Next Session
 Pilih dari Fase 8 sisa: 8.b (enrich HSD), 8.c (import 382 AHSP), atau 8.a (multi-user invite).
----
-
-## 2026-10-03 - Session 3: Fase 8.a + 8.b + 8.c COMPLETE
-
-### 8.a: Multi-User Invite Flow + Role-Based Access DONE + BONUS
-
-**What was built:**
-- Migrations 003-007 (project_members, invites, archive, audit, RLS fix)
-- Multi-tenant role hierarchy (owner/admin/member)
-- Self-register via Google OAuth (auto-assign org_id + role='member')
-- User isolation via RLS (member hanya lihat own projects)
-- Admin read-only mode (no UPDATE/DELETE policies)
-- Approval flow (admin invite -> pending_approval -> owner approve)
-- Owner settings UI: promote/demote/remove user
-- Role-aware sidebar + server-side guards
-- Project archive (archived_at/deleted_at) + audit log
-
-**Commits:** 4da4b5c, 7be9601, cc6450d, 58742a4, 05d0455, 85f8f7f, 1de7f19
-
-**Issues resolved:**
-- RLS infinite recursion (projects <-> project_members) -> SECURITY DEFINER helpers
-- auth/callback missing profile auto-create -> patch + admin client
-- `next/headers` in Client Component -> split members.ts (queries) vs members-actions.ts
-- PowerShell wildcard `[id]` in path -> pakai -LiteralPath
-- Supabase schema cache stale -> NOTIFY pgrst + split query (no join)
-- Supabase `.eq('email', ...)` silent fail -> filter by UUID instead
-- Git push 57MB PDF timeout -> rewrite history via filter-branch + gc
-
-### 8.b: HSD Data Enrichment PARTIAL (78.8%)
-
-**What was built:**
-- Parser v4.2 (parse_lampiran_iv_v5.py) - 4903 rows dari PDF
-- Extract hsd_description + hsd_unit + harga_satuan + jumlah_harga
-- HSD master builder (build_hsd_master.py) - 211 unique HSD
-- Formula validation: koef x harga = jumlah_harga (90.4% pass)
-
-**Coverage:**
-- v6 master: 2498 rows, 507 AHSP, 1969 with harga (78.8%)
-- 89 HSD missing (top: M.77.d 93 rows, M.04.a.3 60 rows)
-
-**Commits:** e084add, 9fd304c
-
-**Bug fixes:**
-- RE_AHSP.search() -> .match() + anchor (false-positive HSD as AHSP)
-- [LMET]o? prefix (handle To.X)
-- Multi-line component merge via pending buffer
-
-### 8.c: AHSP Coverage PARTIAL (data-side 507/507)
-
-**What was built:**
-- Coverage 507/507 (316 verified + 191 synthesized)
-- Audit trail: estimated (bool) + estimated_from (proxy)
-- Scripts: synthesize_missing.py, audit_missing_ahsp.py
-
-**Commits:** a603599, e3be347
-
-**Data pipeline:**
-- ahsp-se47-2026-v2.csv (merge partial)
-- ahsp-se47-2026-v3.csv (507/507 verified + estimated)
-- ahsp-se47-2026-v6.csv (v3 + harga, 78.8%)
-
-### Housekeeping
-- Git history rewrite (remove 54MB PDF + 3MB TXT)
-- Repo: 57 MB -> 1.10 MB
-- Backup branch remote: backup-2026-10-03-pre-rewrite
-- .gitattributes, .gitignore, scripts/dev/ folder
-
-### Files Summary
-
-**Created:**
-lib/invites/*.ts (4), lib/org/*.ts (3), lib/projects/queries.ts
-components/invites/*.tsx (3), components/dashboard/*.tsx (2), components/settings/organization-members.tsx
-app/invite/[token]/{page,accept-button}.tsx
-app/(dashboard)/settings/projects/[id]/members/page.tsx
-supabase/migrations/{003,004,005,006,007}_*.sql
-
-**Modified:**
-app/auth/callback/route.ts, app/(dashboard)/layout.tsx, components/layout/Sidebar.tsx
-lib/config/navigation.ts, app/(dashboard)/settings/organization/page.tsx
-
-### Next Session Priorities
-1. 8.c.2 (1 jam) - Patch AHSPImportDialog, import v6 ke DB
-2. 8.b.2 (1-2 jam) - Fetch Lampiran I untuk 89 missing HSD
-3. 8.g (2 jam) - Print/PDF dengan logo
-4. Test E2E invite flow (butuh akun Google kedua)
-
-**Status Fase 8:** 5/13 DONE (38%)
