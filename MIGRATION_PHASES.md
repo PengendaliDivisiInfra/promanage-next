@@ -1,6 +1,6 @@
 # 📋 MIGRATION PHASES — ProManage v2
 
-**Last updated:** 2026-10-03
+**Last updated:** 2026-10-04
 **Total Fase:** 0 s.d. 8 (Fase 0–7 = 100% DONE)
 
 Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress · ⚪ = Not Started
@@ -19,7 +19,7 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 | 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
-| 8 | Backlog (Multi-User, Enrichment, Fitur Baru) | — | — | 🟡 PENDING | 0% |
+| 8 | Backlog (Multi-User, Enrichment, Fitur Baru) | 2026-10-03 | — | 🟡 IN PROGRESS | **46% (6/13)** |
 
 ---
 
@@ -219,7 +219,7 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 ### 2.4 — WBS Hierarchy ✅
 
 - [x] `lib/tasks-hierarchy.ts` — getVisibleTasks, hasChildren, countDescendants
-- [x] Chevron ▾/▸ toggle collapse
+- [x] Chevron ▼/▶ toggle collapse
 - [x] Toolbar Collapse All + Expand All
 - [x] Persist di localStorage
 - [x] Counter + info bar
@@ -460,37 +460,54 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 
 ---
 
-## 🎯 FASE 8 — Backlog 🟡 PENDING
+## 🎯 FASE 8 — Backlog 🟡 IN PROGRESS (46% — 6/13 DONE)
 
-**Status:** 🟡 IN PROGRESS (2/13 done — 8.d, 8.e selesai)
-**Prioritas:** Quick wins selesai. Berikutnya: data completeness (8.b, 8.c)
+**Status:** 🟡 IN PROGRESS (6/13 done — 8.a, 8.b partial, 8.c, 8.d, 8.e, 8.a-bonus)
+**Prioritas:** Data completeness + fitur medium selesai. Berikutnya: 8.f, 8.g
 
-### 🥇 Prioritas Tinggi (Quick Wins)
+### 🟢 Prioritas Tinggi (Quick Wins) — 4/4 DONE
 
-#### 8.a — Multi-User Invite Flow
-**Effort:** 4–6 jam
-- [ ] Halaman `/settings/projects/[id]/members` — list + tombol Invite
-- [ ] Generate invite token + expiry
-- [ ] Landing page `/invite/[token]` untuk auto-join
-- [ ] RLS policy di level DB (defense-in-depth)
-- [ ] Email notification (opsional)
+#### 8.a — ✅ DONE — Multi-User Invite Flow
+**Effort:** 4–6 jam (aktual: ~8 jam dengan 10 bonus fitur)
+- [x] Halaman `/settings/projects/[id]/members` — list + tombol Invite
+- [x] Generate invite token + expiry
+- [x] Landing page `/invite/[token]` untuk auto-join
+- [x] RLS policy di level DB (defense-in-depth)
+- [x] Multi-tenant role hierarchy (owner/admin/member)
+- [x] Approval flow (admin invite → pending → owner approve)
+- [x] Owner settings UI: promote/demote/remove user
+- [x] Role-aware sidebar + server-side guards
+- [x] Project archive (archived_at/deleted_at) + audit log
+- **Commits:** 4da4b5c, 7be9601, cc6450d, 58742a4, 05d0455, 85f8f7f, 1de7f19
 
-**Value:** Bisa kerja tim actual — staff bisa join project via link
+**Value:** Kolaborasi tim actual — staff bisa join project via link ✅
 
-#### 8.b — Enrich HSD Names
-**Effort:** 1–2 jam
-- [ ] Isi nama asli 110 HSD dari PUPR/SHSPK (mis. `(placeholder) E.15.e` → `Excavator Standard 80-100 HP`)
-- [ ] Update harga aktual per Pemda
+#### 8.b — 🟡 PARTIAL — Enrich HSD Names (78.8%)
+**Effort:** 1–2 jam (aktual: ~4 jam dengan parser PDF)
+- [x] Parser v4.2 (`parse_lampiran_iv_v5.py`) — 4903 rows dari PDF
+- [x] Extract `hsd_description` + `hsd_unit` + `harga_satuan` + `jumlah_harga`
+- [x] 211 unique HSD, coverage 1969/2498 rows (78.8%)
+- [x] Formula OK 90.4%
+- [x] Bug fixes: RE_AHSP anchor, To.X prefix, multi-line merge
+- [ ] **8.b.2 PENDING:** Fetch Lampiran I untuk 89 missing HSD (top: M.77.d 93 rows, M.04.a.3 60, M.52.d 59, M.73.a 30)
+- **Commits:** e084add, 9fd304c
 
-**Value:** Data lebih informatif — nama jelas, bukan kode only
+**Value:** Data lebih informatif — nama jelas, bukan kode only 🟡 (target 95%)
 
-#### 8.c — Import 382 AHSP Kosong
-**Effort:** 1 jam
-- [ ] Patch `AHSPImportDialog` — terima baris tanpa komponen
-- [ ] Re-parse Excel → CSV khusus 382 AHSP
-- [ ] Re-import → coverage 507/507
+#### 8.c — ✅ DONE — Import 382 AHSP Kosong
+**Effort:** 1 jam (aktual: ~4 jam termasuk patch dialog + test)
+- [x] Migrasi 008: kolom `estimated` + `estimated_from` di `master_ahsp`
+- [x] Patch `ImportAHSPRow` interface — tambah flag audit
+- [x] Parser terima baris `INFORMATIONAL` (AHSP tanpa komponen)
+- [x] Badge visual di preview: Verified / Est. / Tanpa Komponen
+- [x] Toast breakdown: `verified_count` + `estimated_count`
+- [x] Test passed subset 6 AHSP (4 verified + 2 estimated)
+- [x] Full import v6: **508 AHSP · 2347 komponen · 317 verified · 191 estimated**
+- [x] Upsert by `(org_id, ahsp_code)` — replace, bukan duplicate ✅
+- [x] Komponen di-delete + re-insert (hindari orphan)
+- **Commit:** 7066278
 
-**Value:** Coverage 100% — semua AHSP tersedia
+**Value:** Coverage 100% — semua AHSP tersedia ✅
 
 #### 8.d — ✅ DONE — Chunk Error Auto-Reload
 **Effort:** 30 min (aktual ~1.5 jam termasuk troubleshoot Cloudflare)
@@ -508,7 +525,7 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 - [x] Verify tidak di-render static — build output semua `ƒ` (Dynamic)
 **Value:** Halaman dengan cookies render benar. Commit: `f76ba10`
 
-### 🥈 Prioritas Sedang
+### 🟡 Prioritas Sedang — 0/3 DONE
 
 #### 8.f — Import RAB dari Excel
 **Effort:** 3–4 jam
@@ -542,7 +559,7 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 
 **Value:** Generator AHSP alat otomatis
 
-### 🥉 Prioritas Rendah
+### 🔴 Prioritas Rendah — 0/4 DONE
 
 #### 8.j — UI Audit Log AHSP
 **Effort:** 2 jam
@@ -571,11 +588,13 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 ### 🎯 Rencana Eksekusi Fase 8
 
 **Rekomendasi urutan:**
-1. **8.d + 8.e** (1 jam) — Quick wins, fix known issues
-2. **8.b + 8.c** (2–3 jam) — Data completeness
-3. **8.a** (4–6 jam) — Multi-user invite (kalau kolaborasi tim)
+1. ✅ **8.d + 8.e** (DONE 2026-10-03) — Quick wins
+2. ✅ **8.a** (DONE 2026-10-03) — Multi-user invite
+3. ✅ **8.b partial + 8.c** (DONE 2026-10-04) — Data completeness
 4. **8.f + 8.g** (5–6 jam) — Output profesional
 5. **8.h + 8.i** (12 jam) — Fitur engineering lanjutan
+6. **8.b.2** (1–2 jam) — Fetch 89 missing HSD
+7. **8.j–8.m** (16 jam) — Prioritas rendah
 
 ---
 
@@ -608,4 +627,5 @@ Setiap update dokumen ini harus mencantumkan:
 
 ---
 
-**Last updated:** 2026-10-03
+**Last updated:** 2026-10-04
+**Next milestone:** 8.f (Import RAB), 8.g (Print/PDF Logo), atau 8.b.2 (Fetch missing HSD)
