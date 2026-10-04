@@ -1,4 +1,5 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { getCurrentProject } from '@/lib/supabase/project';
 import Link from 'next/link';
 import { ChevronLeft, FileText } from 'lucide-react';
 import { buildRabData } from '@/lib/rab/generate-rab';
@@ -14,6 +15,13 @@ export default async function RabReportPage({
   params: Promise<{ projectId: string }>;
 }) {
   const { projectId } = await params;
+
+  // Guard: kalau projectId di URL != current project, redirect ke index
+  const currentProject = await getCurrentProject();
+  if (currentProject && currentProject.id !== projectId) {
+    redirect('/reports/rab');
+  }
+
   const data = await buildRabData(projectId);
   if (!data) notFound();
 

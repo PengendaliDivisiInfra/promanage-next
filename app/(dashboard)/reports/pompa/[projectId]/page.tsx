@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { getCurrentProject } from '@/lib/supabase/project';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getCurrentProfile } from '@/lib/supabase/queries';
 import { PageHeader } from '@/components/shared/page-header';
@@ -20,6 +21,12 @@ interface PageProps {
 
 export default async function PompaSimulatorPage({ params }: PageProps) {
   const { projectId } = await params;
+
+  // Guard: kalau projectId di URL != current project, redirect ke index
+  const currentProject = await getCurrentProject();
+  if (currentProject && currentProject.id !== projectId) {
+    redirect('/reports/pompa');
+  }
 
   const profile = await getCurrentProfile();
   if (!profile?.id) redirect('/login');

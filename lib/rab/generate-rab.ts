@@ -1,75 +1,84 @@
 // ============================================================
-// RAB Generator — Fetch data + build RabData
+// RAB Generator — Fetch data + build RabData (LIVE dari assignments)
 // ============================================================
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { RabData, RabItem, ResourceItem, ResourceSummary } from './types';
 import { assertProjectAccess } from '@/lib/auth/project-access';
 
-/**
- * Ambil semua data yang dibutuhkan untuk generate RAB PDF.
- */
 export async function buildRabData(projectId: string): Promise<RabData | null> {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
 
-  // Verify access
   const access = await assertProjectAccess(user.id, projectId, 'member');
-  if (!access.ok) return null;
+  if (!access.ok) {
+    console.error('[buildRabData] access denied:', access.error, '| user:', user.id, '| project:', projectId);
+    return null;
+  }
 
   const admin = createAdminClient();
 
-  // 1. Get project + company info
-  const { data: project } = await (admin.from('projects') as any)
+  // 1. Project + company info
+  const { data: project, error: projErr } = await (admin.from('projects') as any)
     .select('*')
     .eq('id', projectId)
     .single();
-  if (!project) return null;
+  if (!project) {
+    console.error('[buildRabData] project not found:', projErr?.message, '| projectId:', projectId);
+    return null;
+  }
 
-  // 2. Get tasks dengan AHSP + volume
+  // 2. Tasks dengan AHSP + volume (kolom: wbs, bukan wbs_code)
   const { data: tasks } = await (admin.from('tasks') as any)
     .select(`
-      id, task_code, name, outline_level, is_summary, wbs_code,
+      id, task_code, name, outline_level, is_summary, wbs,
       volume, volume_unit, ahsp_id,
-      ahsp:master_ahsp(
-        id, ahsp_code, description, unit, overhead_pct, smkk_pct
-      )
+      ahsp:master_ahsp(id, ahsp_code, description, unit, overhead_pct, smkk_pct)
     `)
     .eq('project_id', projectId)
-    .order('sort_order', { ascending: true });
+    .order('wbs', { ascending: true })
+    .order('task_code', { ascending: true });
 
-  // 3. Get task_resources rollup untuk harga satuan + resources
-  const { data: resources } = await (admin.from('task_resources') as any)
-    .select(`
-      task_id, hsd_id, coefficient, volume, total_native, total_normalized,
-      hsd:master_hsd(code, name, unit, category, base_price, actual_price)
-    `)
-    .eq('project_id', projectId);
+  const taskList = tasks || [];
+  const taskIds = taskList.map((t: any) => t.id);
 
-  // Build task_resources map by task_id
-  const resourcesByTask: Record<string, any[]> = {};
-  (resources || []).forEach((r: any) => {
-    if (!resourcesByTask[r.task_id]) resourcesByTask[r.task_id] = [];
-    resourcesByTask[r.task_id].push(r);
+  // 3. Assignments per task (LIVE cost)
+  let assignments: any[] = [];
+  if (taskIds.length > 0) {
+    const { data } = await (admin.from('assignments') as any)
+      .select(`
+        task_id, units,
+        resource:resources(id, code, name, category, unit, std_rate, hsd_id)
+      `)
+      .in('task_id', taskIds);
+    assignments = data || [];
+  }
+
+  // Group by task_id
+  const assignByTask: Record<string, any[]> = {};
+  assignments.forEach((a: any) => {
+    if (!assignByTask[a.task_id]) assignByTask[a.task_id] = [];
+    assignByTask[a.task_id].push(a);
   });
 
-  // 4. Build RabItem list dengan harga satuan per task
+  // 4. Build RabItem per task (subtotal = SUM dari assignments)
   const items: RabItem[] = [];
   let totalRab = 0;
 
-  (tasks || []).forEach((t: any) => {
-    const taskResources = resourcesByTask[t.id] || [];
-    const unitPrice = taskResources.reduce((s: number, r: any) => {
-      const price = Number(r.hsd?.actual_price) || Number(r.hsd?.base_price) || 0;
-      return s + (Number(r.total_normalized) || 0) * price;
-    }, 0);
+  taskList.forEach((t: any) => {
+    const taskAssigns = assignByTask[t.id] || [];
+    const totalCost = taskAssigns.reduce(
+      (s: number, a: any) => s + (Number(a.units) || 0) * (Number(a.resource?.std_rate) || 0),
+      0,
+    );
 
     const volume = Number(t.volume) || 0;
-    const subtotal = t.is_summary ? 0 : volume * unitPrice;
+    const unitPrice = volume > 0 ? totalCost / volume : 0;
+    const subtotal = t.is_summary ? 0 : totalCost;
 
     items.push({
-      wbs_code: t.wbs_code || t.task_code || '',
+      wbs_code: t.wbs || t.task_code || '',
       task_name: t.name || '',
       ahsp_code: t.ahsp?.ahsp_code || null,
       ahsp_description: t.ahsp?.description || null,
@@ -85,27 +94,28 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
     if (!t.is_summary) totalRab += subtotal;
   });
 
-  // 5. Build resource summary (rollup dari task_resources)
+  // 5. Resource rollup dari assignments
   const resourceMap: Record<string, ResourceItem> = {};
-  (resources || []).forEach((r: any) => {
-    if (!r.hsd) return;
-    const code = r.hsd.code;
-    const price = Number(r.hsd.actual_price) || Number(r.hsd.base_price) || 0;
-    const qty = Number(r.total_normalized) || 0;
+  assignments.forEach((a: any) => {
+    const r = a.resource;
+    if (!r) return;
+    const key = r.code || r.id;
+    const qty = Number(a.units) || 0;
+    const price = Number(r.std_rate) || 0;
 
-    if (!resourceMap[code]) {
-      resourceMap[code] = {
-        hsd_code: code,
-        hsd_name: r.hsd.name || code,
-        unit: r.hsd.unit || '-',
-        category: r.hsd.category || 'Bahan',
+    if (!resourceMap[key]) {
+      resourceMap[key] = {
+        hsd_code: r.code || r.id,
+        hsd_name: r.name || r.code || '-',
+        unit: r.unit || '-',
+        category: r.category || 'Bahan',
         total_qty: 0,
         unit_price: price,
         subtotal: 0,
       };
     }
-    resourceMap[code].total_qty += qty;
-    resourceMap[code].subtotal += qty * price;
+    resourceMap[key].total_qty += qty;
+    resourceMap[key].subtotal += qty * price;
   });
 
   const allResources = Object.values(resourceMap);
@@ -125,9 +135,9 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
   resourceSummary.grand_total =
     resourceSummary.total_upah + resourceSummary.total_bahan + resourceSummary.total_alat;
 
-  // 6. Overhead & SMKK
-  const overheadPct = 10;
-  const smkkPct = 0;
+  // 6. Overhead & SMKK (dari master_ahsp aggregate atau default)
+  const overheadPct = Number(project.overhead_pct) || 10;
+  const smkkPct = Number(project.smkk_pct) || 0;
   const totalOverhead = (totalRab * overheadPct) / 100;
   const totalSmkk = (totalRab * smkkPct) / 100;
   const grandTotal = totalRab + totalOverhead + totalSmkk;

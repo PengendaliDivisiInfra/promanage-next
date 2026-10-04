@@ -17,6 +17,7 @@ import {
   User,
   BookOpen,
   History,
+  FileText,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -69,6 +70,7 @@ export const navigation: NavGroup[] = [
     title: 'Reports',
     items: [
       { title: 'S-Curve', href: '/scurve', icon: TrendingUp },
+      { title: 'RAB', href: '/reports/rab', icon: FileText },
       { title: 'Lookahead', href: '/lookahead', icon: CalendarRange },
       { title: 'EVM Dashboard', href: '/evm', icon: BarChart3 },
       { title: 'Simulator Pompa', href: '/reports/pompa', icon: Droplet },
@@ -80,7 +82,7 @@ export const navigation: NavGroup[] = [
       { title: 'Projects', href: '/settings/projects', icon: FolderKanban },
       { title: 'Profile', href: '/settings/profile', icon: User },
       { title: 'Kategori SDA', href: '/settings/kategori-sda', icon: Tags, roles: ['owner', 'admin'] },
-  { title: 'Faktor Referensi', href: '/settings/faktor-referensi', icon: BookOpen, roles: ['owner', 'admin'] },
+      { title: 'Faktor Referensi', href: '/settings/faktor-referensi', icon: BookOpen, roles: ['owner', 'admin'] },
       { title: 'Audit Log AHSP', href: '/settings/audit/ahsp', icon: History, roles: ['owner', 'admin'] },
       { title: 'Organisasi', href: '/settings/organization', icon: Building2, roles: ['owner', 'admin'] },
     ],
