@@ -1,3 +1,126 @@
+## 2026-10-05 - Session 16: Resource Assignment (Fase B.1) + Tracking/Baseline/Lookahead
+
+**Durasi:** ~4 jam
+**Fokus:** (1) MS Project-style Resource Assignment, (2) Implement 3 page SCHEDULING
+**Status Akhir:** Semua halaman sync dengan Project Switcher. Fase B core DONE.
+
+### Goals
+1. Fase B.1 - Resource Assignment (MS Project + AHSP hybrid)
+2. Fix Pompa route - pakai getCurrentProject
+3. Implement Tracking, Baseline, Lookahead
+4. Add link Resources di project detail
+
+### Yang Dikerjakan
+
+**Fase B.1 - Resource Assignment:**
+
+*Migration 018 (resource_assignment.sql):*
+- Extend resources: hsd_id, category, source, is_active
+- Extend assignments: source, override_coefficient, created_at/updated_at
+- Function sync_task_resources_to_assignments() - bridge task_resources -> resources + assignments
+- Trigger trg_task_resources_sync (AFTER INSERT/UPDATE/DELETE on task_resources)
+- Backfill existing 6 task_resources -> 4 unique resources + 6 assignments
+- RLS baru pakai project_members (bukan org_id)
+
+*Migration 019 (fix_resource_std_rate.sql):*
+- Root cause: COALESCE(actual_price, base_price, 0) balik 0 karena actual_price default 0
+- Fix: CASE WHEN actual_price > 0 THEN actual_price WHEN base_price > 0 THEN base_price ELSE 0
+- Update existing resources + re-create function
+
+*Lib helper (lib/resources/project-resources.ts):*
+- getProjectResources(projectId) - list + assignment_count
+- getProjectCostRollup(projectId) - cost estimate per kategori
+
+*Server actions (app/actions/resources.ts):*
+- listProjectResources, updateResource, deleteResource (soft delete)
+- getProjectCostRollupAction, syncProjectResources
+
+*UI (components/settings/ProjectResourcesClient.tsx):*
+- Stat cards (Total/Upah/Bahan/Alat)
+- Cost rollup card (biru gradient)
+- Filter tabs + search
+- Inline edit dialog (name, std_rate, unit)
+- Sync button (re-run dari task_resources)
+- Export CSV
+
+*Page (app/(dashboard)/settings/projects/[id]/resources/page.tsx):*
+- Route baru untuk master resource per project
+- Access control via project_members
+
+**Page Implementations (project-scoped):**
+
+*Tracking (/tracking):*
+- Table task: progress plan vs actual + variance + status
+- Stat cards: Total, Belum Mulai, Berjalan, Selesai, Terlambat
+- Progress bar keseluruhan
+- Expected progress linear berdasarkan tanggal
+- Status badge: Belum Mulai / Berjalan / Selesai / Terlambat / Overdue
+
+*Baseline (/baseline + /baseline/new):*
+- List baseline slots (1-5) + task count + created date
+- Form slot picker dengan indikator slot terpakai
+- Server action saveBaseline (snapshot tasks ke baseline_slots.snapshot_data)
+- Server action deleteBaseline
+
+*Lookahead (/lookahead):*
+- Task 7 hari ke depan (start_date BETWEEN today AND today+7)
+- Readiness checklist: Material, Alat, Tenaga
+- Stat cards: Total, Siap 100%, Partial, Belum Siap
+- Server action updateReadiness
+
+*Fix (/reports/pompa):*
+- Pakai getCurrentProject() -> redirect ke project yang dipilih
+- Hapus self-picker (redundan dengan Project Switcher)
+
+*Patch (/settings/projects/[id]):*
+- Tambah link Resources di header (sebelah HSD Book & Density)
+
+### Build Failures & Fixes
+1. Migration 018 di-paste verify query (bukan SQL) -> re-paste dari clipboard
+2. std_rate = 0 -> fix dengan migration 019 (COALESCE issue)
+3. Get-Content path [id] bracket error -> pakai -LiteralPath
+4. /baseline/new belum ada -> tambah page + client
+
+### Hasil Akhir
+
+**Commits Session 16:**
+- 2d28e8e - feat(resources): MS Project-style Resource Assignment (Fase B.1)
+  - 6 files, 1114 insertions
+- 0dce239 - feat(pages): implement Tracking + Baseline + Lookahead (project-scoped)
+  - 9 files, 719 insertions, 114 deletions
+
+**Total: 2 commits, 15 files, 1833 insertions, 114 deletions**
+
+**State DB:**
+- resources: 4 rows (L.01 Pekerja, L.02 Tukang, L.04 Mandor, E.15.e Excavator)
+- assignments: 6 rows (dari task_resources backfill)
+- Function: sync_task_resources_to_assignments aktif
+
+### Fitur Baru Working
+- Master Resource per project (/settings/projects/[id]/resources)
+- Auto-bridge task_resources -> resources + assignments (via trigger)
+- Cost rollup estimate (units x std_rate)
+- Tracking page real-time progress variance
+- Baseline snapshot (form slot 1-5)
+- Lookahead 7-day dengan readiness checklist
+- Semua page project-scoped (kecuali Master data AHSP/HSD/Kalkulator)
+
+### Catatan untuk Sesi Berikutnya
+- Fase B.2: Task Assignment Panel (assign resource via UI task)
+- Fase B.3: Resource Graph (workload mingguan)
+- Fase C: Live RAB integration (cost recompute otomatis)
+- A2.2/A2.3: SS/FF/SF scheduler rewrite
+- Baseline Compare UI (variance view)
+
+### Lesson Learned
+1. Supabase SQL Editor = 1 query view only. Paste verify query itu overwrite clipboard, jadi harus re-copy file SQL.
+2. COALESCE dengan 0 sebagai default = trap. Cek actual data > 0, bukan just IS NOT NULL.
+3. Get-Content path [id] di PowerShell = bracket wildcard issue -> pakai -LiteralPath.
+4. Split page jadi Server Component + Client Component (untuk form interaction).
+5. Trigger DB = bridge yang bersih, tidak perlu ubah existing explode engine.
+6. Kalau mau test paste dari clipboard, cek dulu dengan `Get-Clipboard | Select-Object -First 5`.
+
+---
 ## 2026-10-05 - Session 15: Multi-Project Switcher + Gantt Drag-Drop + Mojibake Fix
 
 **Durasi:** ~3 jam
