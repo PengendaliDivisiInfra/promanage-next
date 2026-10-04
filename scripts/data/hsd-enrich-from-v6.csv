@@ -1,0 +1,37 @@
+code,name,unit,base_price
+E.07.c,Bulldozer  155 HP,Jam,795315.02
+E.13.c,Dump truck 7 ton; Bak 6 m3; 130 HP (utk jarak 1 Km),jam,361712.18
+E.15.b,Excavator Std,jam,235565.27
+E.15.c,"Excavator (Std.); Bucket 0,90 m3; 155 HP; Dm 6,6m'",Jam,562993.62
+E.15.e,Excavator PC-200,Jam,705851.85
+E.16.c,Generator (D): Genset 5 KW,Jam,49825.13
+E.20.b,Flaat Deck Truck 7 Ton;Bak 8m3;120 HP,jam,372097.42
+E.29.c,"Beton Molen 0,75 m3 (10 HP)+Pengumpan bahan (5 HP)",Jam,54096.42
+E.48.c,"Ponton-1, 10 - 15 Ton",Jam,283670.23
+L.01,Pekerja,OJ,21428.57
+L.02,Tukang,OJ,27142.86
+L.03,Kepala tukang,OH,5500.0
+L.04,Mandor,OJ,32142.86
+L.16,Tukang pompa,OJ,17857.14
+M.04.d.3,Koral,m3,148548.6
+M.05.b.3,Pasir Pasang,m3,120000.0
+M.132.aa,Geotekstil benang besar,Rol,1450.0
+M.132.q,Geotextile Non-Woven,m2,75900.0
+M.23,PC,Kg,1400.0
+M.24.b,Superplastizer,Kg,35000.0
+M.27.a,Batu kali/bulat/ oval 1 kg - 3 kg,m3,162900.0
+M.27.b,Batu 3 kg - 5 kg,m3,156900.0
+M.27.c,Batu kali/bulat/ oval 5 kg - 10 kg,m3,151000.0
+M.27.d,Batu kali/bulat/ oval 10 kg - 30 kg,m3,146600.0
+M.50.d,Kaso 4/6 cm (Kelas 3),m3,2100000.0
+M.56.a,Alat penyambung dolken/bambu ø 6 -< 8 cm,Buah,37500.0
+M.56.b,Alat penyambung dolken/bambu ø 8 -< 10 cm,Buah,50000.0
+M.56.f,-< 20 cm,Buah,93750.0
+M.56.l,Alat penyambung kaso 5/7,Buah,33750.0
+M.56.m,Alat penyambung balok 8/12,Buah,93750.0
+M.91.b,Sepatu pancang dolken ø 18 -< 20 cm,Buah,82500.0
+M.91.e,Sepatu pancang dolken/bambu ø 8 -< 10 cm,Buah,45000.0
+M.91.f,Sepatu pancang dolken/bambu ø 6 -< 8 cm,Buah,26250.0
+M.91.l,Sepatu pancang kaso 5/7,Buah,25125.0
+M.91.m,Sepatu pancang kaso 5/7,Buah,25125.0
+To.22.c,"Mesin Jahit (Pro) kain tipis-tebal/kulit; 0,40 KW",Jam,38970.71
