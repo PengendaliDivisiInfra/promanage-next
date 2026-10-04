@@ -4,8 +4,9 @@ import { useState, useMemo, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Loader2, Save, RotateCcw, Search, Download, Package, Users, Wrench } from 'lucide-react';
+import { Loader2, Save, RotateCcw, Search, Download, Package, Users, Wrench, Zap } from 'lucide-react';
 import { upsertHSDOverride } from '@/app/actions/project-hsd';
+import { recalculateAllHsdAlat } from '@/app/actions/hsd-alat';
 import { cn } from '@/lib/utils';
 
 interface HSDRow {
@@ -34,6 +35,7 @@ export function ProjectHSDBook({ projectId, projectCode, initialData }: Props) {
   const [edits, setEdits] = useState<Record<string, { base: string; actual: string }>>({});
   const [isPending, startTransition] = useTransition();
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [isRecalculating, setIsRecalculating] = useState(false);
 
   const grouped = useMemo(() => {
     const g: Record<string, HSDRow[]> = { Upah: [], Bahan: [], Alat: [] };
@@ -136,6 +138,23 @@ export function ProjectHSDBook({ projectId, projectCode, initialData }: Props) {
     URL.revokeObjectURL(url);
   };
 
+  const handleRecalculateAlat = async () => {
+    if (tab !== 'Alat') return;
+    if (!confirm('Hitung ulang HSD untuk SEMUA alat?\n\nIni akan meng-overwrite actual_price master HSD Alat berdasarkan parameter Tabel II.1. Harga override per-project tidak terpengaruh.')) return;
+    setIsRecalculating(true);
+    try {
+      const result = await recalculateAllHsdAlat();
+      if (result.ok) {
+        toast.success(`Batch selesai: ${result.processed ?? 0} diproses, ${result.skipped ?? 0} di-skip`);
+        router.refresh();
+      } else {
+        toast.error(result.error || 'Gagal batch calculate');
+      }
+    } finally {
+      setIsRecalculating(false);
+    }
+  };
+
   const tabs: Array<{ key: 'Upah' | 'Bahan' | 'Alat'; icon: any; count: number }> = [
     { key: 'Upah', icon: Users, count: stats.Upah },
     { key: 'Bahan', icon: Package, count: stats.Bahan },
@@ -158,10 +177,27 @@ export function ProjectHSDBook({ projectId, projectCode, initialData }: Props) {
             className="w-full pl-8 pr-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30"
           />
         </div>
-        <Button variant="outline" size="sm" onClick={handleExport}>
-          <Download className="h-4 w-4 mr-1" />
-          Export CSV
-        </Button>
+        <div className="flex items-center gap-2">
+          {tab === 'Alat' && (
+            <Button
+              variant="default"
+              size="sm"
+              onClick={handleRecalculateAlat}
+              disabled={isRecalculating || isPending}
+              title="Hitung ulang HSD Alat dari parameter Tabel II.1"
+            >
+              {isRecalculating
+                ? <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+                : <Zap className="h-4 w-4 mr-1" />
+              }
+              {isRecalculating ? 'Menghitung...' : 'Hitung HSD Otomatis'}
+            </Button>
+          )}
+          <Button variant="outline" size="sm" onClick={handleExport}>
+            <Download className="h-4 w-4 mr-1" />
+            Export CSV
+          </Button>
+        </div>
       </div>
 
       {/* Tabs */}
