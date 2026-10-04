@@ -5,12 +5,8 @@ import { useRouter } from "next/navigation"
 import * as XLSX from "xlsx"
 import { toast } from "sonner"
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
+  Dialog, DialogContent, DialogDescription, DialogFooter,
+  DialogHeader, DialogTitle,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -18,11 +14,7 @@ import { Badge } from "@/components/ui/badge"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import {
-  Upload,
-  FileSpreadsheet,
-  Loader2,
-  AlertTriangle,
-  CheckCircle2,
+  Upload, FileSpreadsheet, Loader2, AlertTriangle, CheckCircle2, Sparkles,
 } from "lucide-react"
 import {
   importAHSPFromRows,
@@ -30,15 +22,11 @@ import {
 } from "@/app/actions/ahsp-import"
 
 const REQUIRED_COLUMNS = [
-  "ahsp_code",
-  "description",
-  "unit",
-  "component_type",
-  "hsd_code",
-  "coefficient",
+  "ahsp_code", "description", "unit", "component_type", "hsd_code", "coefficient",
 ] as const
 
-const VALID_COMPONENT_TYPES = ["Bahan", "Upah", "Alat"] as const
+// NEW: tambah INFORMATIONAL untuk baris tanpa komponen
+const VALID_COMPONENT_TYPES = ["Bahan", "Upah", "Alat", "INFORMATIONAL"] as const
 
 type GroupedAHSP = {
   ahsp_code: string
@@ -48,6 +36,10 @@ type GroupedAHSP = {
   overhead_pct: number
   smkk_pct: number
   components: ImportAHSPRow[]
+  // NEW — Fase 8.c.2
+  estimated: boolean
+  estimated_from?: string
+  hasComponents: boolean
 }
 
 export function AHSPImportDialog() {
@@ -74,24 +66,28 @@ export function AHSPImportDialog() {
           overhead_pct: Number(r.overhead_pct ?? 10),
           smkk_pct: Number(r.smkk_pct ?? 0),
           components: [],
+          estimated: Boolean(r.estimated),
+          estimated_from: r.estimated_from,
+          hasComponents: false,
         })
       }
-      if (r.hsd_code && r.component_type) {
-        map.get(code)!.components.push(r)
+      const g = map.get(code)!
+      // Hanya push ke components kalau bukan INFORMATIONAL dan ada hsd_code
+      if (r.hsd_code && r.component_type && r.component_type !== "INFORMATIONAL") {
+        g.components.push(r)
+        g.hasComponents = true
       }
     }
     return Array.from(map.values())
   }, [rows])
 
-  const totalComponents = grouped.reduce(
-    (s, g) => s + g.components.length,
-    0,
-  )
+  const totalComponents = grouped.reduce((s, g) => s + g.components.length, 0)
+  const estimatedCount = grouped.filter((g) => g.estimated).length
+  const verifiedCount = grouped.length - estimatedCount
+  const noComponentsCount = grouped.filter((g) => !g.hasComponents).length
 
   const reset = useCallback(() => {
-    setFileName(null)
-    setRows([])
-    setError(null)
+    setFileName(null); setRows([]); setError(null)
     if (fileInputRef.current) fileInputRef.current.value = ""
   }, [])
 
@@ -101,9 +97,7 @@ export function AHSPImportDialog() {
   }
 
   const handleFile = async (file: File) => {
-    setError(null)
-    setRows([])
-    setFileName(file.name)
+    setError(null); setRows([]); setFileName(file.name)
 
     try {
       const buf = await file.arrayBuffer()
@@ -113,8 +107,7 @@ export function AHSPImportDialog() {
 
       const sheet = wb.Sheets[sheetName]
       const raw = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, {
-        defval: "",
-        raw: false,
+        defval: "", raw: false,
       })
       if (raw.length === 0) throw new Error("Tidak ada baris data di file.")
 
@@ -126,13 +119,9 @@ export function AHSPImportDialog() {
         return out
       })
 
-      const missing = REQUIRED_COLUMNS.filter(
-        (c) => !(c in normalized[0]),
-      )
+      const missing = REQUIRED_COLUMNS.filter((c) => !(c in normalized[0]))
       if (missing.length > 0) {
-        throw new Error(
-          "Kolom wajib tidak ditemukan: " + missing.join(", "),
-        )
+        throw new Error("Kolom wajib tidak ditemukan: " + missing.join(", "))
       }
 
       const parsed: ImportAHSPRow[] = []
@@ -147,45 +136,50 @@ export function AHSPImportDialog() {
           invalidRows.push("baris " + (idx + 2) + ": ahsp_code kosong")
           return
         }
-        if (!hsd_code || !component_type) return
 
-        if (
-          !VALID_COMPONENT_TYPES.includes(
-            component_type as (typeof VALID_COMPONENT_TYPES)[number],
-          )
-        ) {
-          invalidRows.push(
-            "baris " +
-              (idx + 2) +
-              ": component_type harus Bahan/Upah/Alat (dapat: " +
-              component_type +
-              ")",
-          )
-          return
+        // NEW: terima baris INFORMATIONAL / tanpa komponen
+        const isInformational =
+          !hsd_code || !component_type || component_type === "INFORMATIONAL"
+
+        if (!isInformational) {
+          if (!VALID_COMPONENT_TYPES.includes(
+            component_type as (typeof VALID_COMPONENT_TYPES)[number]
+          )) {
+            invalidRows.push(
+              "baris " + (idx + 2) + ": component_type harus Bahan/Upah/Alat/INFORMATIONAL (dapat: " + component_type + ")"
+            )
+            return
+          }
         }
+
+        // Parse estimated flag — dari CSV string "True"/"False"
+        const estimatedRaw = String(r.estimated ?? "").trim().toLowerCase()
+        const estimated = estimatedRaw === "true" || estimatedRaw === "1"
+        const estimated_from = r.estimated_from
+          ? String(r.estimated_from).trim()
+          : undefined
 
         parsed.push({
           ahsp_code,
           description: String(r.description ?? "").trim(),
           unit: String(r.unit ?? "").trim(),
-          sda_category: r.sda_category
-            ? String(r.sda_category).trim()
-            : undefined,
+          sda_category: r.sda_category ? String(r.sda_category).trim() : undefined,
           overhead_pct: r.overhead_pct ? Number(r.overhead_pct) : undefined,
           smkk_pct: r.smkk_pct ? Number(r.smkk_pct) : undefined,
-          component_type:
-            component_type as ImportAHSPRow["component_type"],
-          hsd_code,
-          coefficient: Number(r.coefficient ?? 0),
+          component_type: isInformational
+            ? "INFORMATIONAL"
+            : (component_type as ImportAHSPRow["component_type"]),
+          hsd_code: isInformational ? "" : hsd_code,
+          coefficient: isInformational ? 0 : Number(r.coefficient ?? 0),
+          estimated,
+          estimated_from,
         })
       })
 
       if (invalidRows.length > 0) {
         throw new Error(
           invalidRows.slice(0, 5).join("; ") +
-            (invalidRows.length > 5
-              ? " (+" + (invalidRows.length - 5) + " lainnya)"
-              : ""),
+            (invalidRows.length > 5 ? " (+" + (invalidRows.length - 5) + " lainnya)" : "")
         )
       }
       if (parsed.length === 0) {
@@ -201,12 +195,10 @@ export function AHSPImportDialog() {
   }
 
   const handleImport = async () => {
-    console.log("[AHSPImport] handleImport START, rows:", rows.length)
     if (rows.length === 0) return
     setImporting(true)
     try {
       const result = await importAHSPFromRows(rows)
-      console.log("[AHSPImport] result:", result)
 
       if (!result.ok) {
         const first = result.errors[0]?.message ?? "Import gagal."
@@ -214,25 +206,23 @@ export function AHSPImportDialog() {
           description:
             first +
             (result.errors.length > 1
-              ? " (+" + (result.errors.length - 1) + " error lain)"
-              : ""),
+              ? " (+" + (result.errors.length - 1) + " error lain)" : ""),
         })
         return
       }
 
-      toast.success("Import AHSP berhasil", {
-        description:
-          result.ahsp_created +
-          " AHSP baru, " +
-          result.components_added +
-          " komponen.",
-      })
+      const desc =
+        result.ahsp_created + " AHSP baru · " +
+        result.components_added + " komponen · " +
+        result.verified_count + " verified · " +
+        result.estimated_count + " estimated"
+
+      toast.success("Import AHSP berhasil", { description: desc })
       setOpen(false)
       reset()
       router.refresh()
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Import gagal."
-      console.error("[AHSPImport] error:", e)
       toast.error("Import gagal", { description: msg })
     } finally {
       setImporting(false)
@@ -241,11 +231,7 @@ export function AHSPImportDialog() {
 
   return (
     <>
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => setOpen(true)}
-      >
+      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
         <Upload className="mr-2 h-4 w-4" />
         Import AHSP
       </Button>
@@ -257,7 +243,8 @@ export function AHSPImportDialog() {
             <DialogDescription>
               Unggah file CSV dengan header: ahsp_code, description, unit,
               sda_category, overhead_pct, smkk_pct, component_type, hsd_code,
-              coefficient. component_type wajib Bahan/Upah/Alat.
+              coefficient, estimated, estimated_from. component_type wajib
+              Bahan/Upah/Alat (atau INFORMATIONAL untuk AHSP tanpa komponen).
             </DialogDescription>
           </DialogHeader>
 
@@ -289,16 +276,30 @@ export function AHSPImportDialog() {
 
             {grouped.length > 0 ? (
               <div className="rounded-md border">
-                <div className="flex items-center justify-between border-b bg-muted/40 px-3 py-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-3 py-2">
                   <span className="flex items-center gap-2 text-sm font-medium">
                     <CheckCircle2 className="h-4 w-4 text-green-600" />
                     Pratinjau
                   </span>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <Badge variant="secondary">{grouped.length} AHSP</Badge>
-                    <Badge variant="secondary">
-                      {totalComponents} Komponen
-                    </Badge>
+                    <Badge variant="secondary">{totalComponents} Komponen</Badge>
+                    {verifiedCount > 0 && (
+                      <Badge variant="outline" className="border-green-600/40 text-green-700">
+                        {verifiedCount} Verified
+                      </Badge>
+                    )}
+                    {estimatedCount > 0 && (
+                      <Badge variant="outline" className="border-amber-500/40 text-amber-700">
+                        <Sparkles className="mr-1 h-3 w-3" />
+                        {estimatedCount} Estimated
+                      </Badge>
+                    )}
+                    {noComponentsCount > 0 && (
+                      <Badge variant="outline" className="text-muted-foreground">
+                        {noComponentsCount} Tanpa Komponen
+                      </Badge>
+                    )}
                   </div>
                 </div>
                 <ScrollArea className="max-h-64">
@@ -311,13 +312,27 @@ export function AHSPImportDialog() {
                               {g.description || g.ahsp_code}
                             </p>
                             <p className="truncate text-xs text-muted-foreground">
-                              {g.ahsp_code} · {g.unit || "-"} · OH{" "}
-                              {g.overhead_pct}% · SMKK {g.smkk_pct}%
+                              {g.ahsp_code} · {g.unit || "-"} · OH {g.overhead_pct}% · SMKK {g.smkk_pct}%
+                              {g.estimated && g.estimated_from
+                                ? " · dari " + g.estimated_from
+                                : ""}
                             </p>
                           </div>
-                          <Badge variant="outline" className="shrink-0">
-                            {g.components.length} komponen
-                          </Badge>
+                          <div className="flex shrink-0 gap-1">
+                            {g.estimated ? (
+                              <Badge variant="outline" className="border-amber-500/40 text-amber-700">
+                                <Sparkles className="mr-1 h-3 w-3" />
+                                Est.
+                              </Badge>
+                            ) : (
+                              <Badge variant="outline" className="border-green-600/40 text-green-700">
+                                Verified
+                              </Badge>
+                            )}
+                            <Badge variant="outline">
+                              {g.components.length} komponen
+                            </Badge>
+                          </div>
                         </div>
                       </li>
                     ))}
@@ -341,9 +356,7 @@ export function AHSPImportDialog() {
               onClick={handleImport}
               disabled={rows.length === 0 || importing}
             >
-              {importing ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : null}
+              {importing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Import
               {grouped.length > 0 ? " (" + grouped.length + " AHSP)" : ""}
             </Button>

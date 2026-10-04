@@ -12,9 +12,12 @@ export interface ImportAHSPRow {
   sda_category?: string;
   overhead_pct?: number;
   smkk_pct?: number;
-  component_type: 'Bahan' | 'Upah' | 'Alat';
+  component_type: 'Bahan' | 'Upah' | 'Alat' | 'INFORMATIONAL';
   hsd_code: string;
   coefficient: number;
+  // NEW — Fase 8.c.2
+  estimated?: boolean;
+  estimated_from?: string;
 }
 
 export interface ImportResult {
@@ -22,12 +25,14 @@ export interface ImportResult {
   total: number;
   ahsp_created: number;
   components_added: number;
+  estimated_count: number;   // NEW
+  verified_count: number;    // NEW
   errors: { row: number; message: string }[];
 }
 
 // ============================================================================
-// BATCH import — menggantikan versi sequential yang timeout di Cloudflare.
-// ~10 query bulk total (sebelumnya ~785 query).
+// BATCH import — ~10 query bulk total.
+// Fase 8.c.2: terima AHSP tanpa komponen + simpan flag estimated/estimated_from.
 // ============================================================================
 export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportResult> {
   const result: ImportResult = {
@@ -35,6 +40,8 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
     total: rows.length,
     ahsp_created: 0,
     components_added: 0,
+    estimated_count: 0,
+    verified_count: 0,
     errors: [],
   };
 
@@ -59,6 +66,7 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
         return;
       }
       if (!grouped[code]) {
+        const isEstimated = Boolean(r.estimated);
         grouped[code] = {
           header: {
             org_id: orgId,
@@ -70,11 +78,21 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
             smkk_pct: Math.min(Number(r.smkk_pct) || 0, MAX_SMKK_PCT),
             regulation_ref: 'SE DJBK No. 47/SE/Dk/2026',
             is_template: true,
+            // NEW — audit trail (Fase 8.c.2)
+            estimated: isEstimated,
+            estimated_from: isEstimated ? (r.estimated_from || null) : null,
           },
           components: [],
         };
+        if (isEstimated) result.estimated_count++;
+        else result.verified_count++;
       }
-      if (r.hsd_code && r.component_type) {
+      // Skip INFORMATIONAL & baris tanpa hsd_code — header tetap dibuat
+      const isInformational =
+        r.component_type === 'INFORMATIONAL' ||
+        !r.hsd_code ||
+        !r.component_type;
+      if (!isInformational) {
         grouped[code].components.push(r);
       }
     });
@@ -93,7 +111,7 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
     const existingCodes = new Set((existingList || []).map((x: any) => x.ahsp_code));
     result.ahsp_created = codes.filter((c) => !existingCodes.has(c)).length;
 
-    // ----- 3. BULK UPSERT master_ahsp (1 query untuk 125 header)
+    // ----- 3. BULK UPSERT master_ahsp
     const headers = codes.map((c) => grouped[c].header);
     const { error: upsertErr } = await (adminClient.from('master_ahsp') as any)
       .upsert(headers, { onConflict: 'org_id,ahsp_code', ignoreDuplicates: false });
@@ -102,7 +120,7 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
       return result;
     }
 
-    // ----- 4. Ambil semua ahsp_id (1 query)
+    // ----- 4. Ambil semua ahsp_id
     const { data: ahspList, error: fetchErr } = await (adminClient.from('master_ahsp') as any)
       .select('id, ahsp_code')
       .eq('org_id', orgId)
@@ -120,7 +138,7 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
       return result;
     }
 
-    // ----- 5. BULK DELETE existing components (1 query)
+    // ----- 5. BULK DELETE existing components
     const { error: delErr } = await (adminClient.from('ahsp_components') as any)
       .delete()
       .in('ahsp_id', allAhspIds);
@@ -129,7 +147,7 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
       return result;
     }
 
-    // ----- 6. Fetch HSD mapping (1 query)
+    // ----- 6. Fetch HSD mapping
     const hsdCodes = [...new Set(rows.map(r => String(r.hsd_code || '').trim()).filter(Boolean))];
     const { data: hsdList } = await (adminClient.from('master_hsd') as any)
       .select('id, code')
