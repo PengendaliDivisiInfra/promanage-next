@@ -1,3 +1,76 @@
+## 2026-10-05 - Session 19: Task Cost + Resource Graph (Fase B.3 + C.2)
+
+**Durasi:** ~2 jam
+**Fokus:** Live cost di Task Sheet + Heatmap workload per resource
+**Status Akhir:** Task Sheet cost akurat, Resource Graph live dengan overallocation detection
+
+### Goals
+1. Fase C.2: Kolom COST Task Sheet dari assignments (bukan manual)
+2. Fase B.3: Resource Graph (workload mingguan + overallocation warning)
+
+### Yang Dikerjakan
+
+**Task Cost (Fase C.2):**
+- lib/supabase/tasks.ts: enrich getTasksByProject dengan total_cost dari assignments
+  - Batch query assignments per project
+  - Map cost per task (total + breakdown Upah/Bahan/Alat)
+- components/tasks/TaskSheet.tsx: kolom COST baca total_cost (fallback manual cost)
+  - Kalau total_cost > 0, pakai dari assignments
+  - Kalau 0, fallback ke tasks.cost manual
+  - Tooltip: breakdown Upah/Bahan/Alat
+- Hasil verified: T32 = Rp 32.838.716, T34 = Rp 42.244.214
+
+**Resource Graph (Fase B.3):**
+- lib/resources/workload.ts: getResourceWorkload(projectId)
+  - Agregasi per resource per minggu
+  - Linear distribution units ke minggu berdasarkan task range
+  - Week start = Senin (start of week)
+  - Overallocation detection: units/minggu > max_units
+- app/actions/workload.ts: server action dengan access control
+- components/resources/ResourceGraphView.tsx (10363 B):
+  - Heatmap table: resource (baris) x minggu (kolom)
+  - Color scale: hijau -> kuning -> orange -> merah (overallocated)
+  - Filter kategori (Upah/Bahan/Alat)
+  - Stat cards + warning banner overallocation
+  - Sticky kolom resource + total cost
+  - Legend warna
+- app/(dashboard)/resources/graph/page.tsx: route baru
+- navigation.ts: menu Resource Graph di section Resources
+
+### Build Failures & Fixes
+1. PowerShell multi-line `git commit -m $msg` pecah jadi multiple args
+   -> Fix: pakai temp file `git commit -F $file`
+2. Fix pattern untuk commit message yang panjang
+
+### Hasil Akhir
+
+**Commit:** `4521b9c` (7 files, 579 insertions, 4 deletions)
+
+**Live Verified:**
+- Task Sheet COST: T32 Rp 32.8 jt, T34 Rp 42.2 jt
+- Resource Graph: heatmap dengan 14 minggu overallocated di L.01
+- Sidebar: menu Resource Graph muncul di section Resources
+
+**Workload Data:**
+- L.01 Pekerja: 14 minggu overallocated (peak 666.19 OH di 15 Agu - 6 Sep)
+- E.15.e Excavator: warna kuning konsisten
+- L.04 Mandor: kolom kuning di minggu akhir project
+
+### Catatan untuk Sesi Berikutnya
+- Fase C.3: Auto-recompute tasks.cost via trigger (opsional, sekarang on-the-fly cukup)
+- A2.2/A2.3: SS/FF/SF scheduler rewrite
+- Baseline Compare UI (variance view)
+- Report pompa PDF
+- Fitur non-AHSP resource (equipment sewa, jasa)
+
+### Lesson Learned
+1. PowerShell `git commit -m` dengan multi-line string -> error "pathspec did not match"
+   Solusi: tulis msg ke temp file, pakai `git commit -F $file`
+2. Batch query assignments per project (bukan per task) = 1 query untuk semua task
+3. Heatmap color scale = efektif untuk visualisasi workload tanpa chart library
+4. Overallocation detection sederhana: unit/minggu > max_units (bisa dikembangkan threshold custom)
+
+---
 ## 2026-10-05 - Session 18: Live RAB Integration (Fase C.1)
 
 **Durasi:** ~3 jam
