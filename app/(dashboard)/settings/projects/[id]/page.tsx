@@ -2,7 +2,7 @@ import { getProjectById } from '@/app/actions/projects';
 import { ProjectForm } from '@/components/settings/ProjectForm';
 import { CompanyLogoUpload } from '@/components/settings/CompanyLogoUpload';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, Calculator, BookOpen, Settings2 } from 'lucide-react';
+import { ChevronLeft, Calculator, BookOpen, Settings2, Users } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -31,7 +31,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <BookOpen className="h-4 w-4 mr-1" /> HSD Book
             </Button>
           </Link>
-          <Link href={`/settings/projects/${project.id}/units`}>
+          <Link href={`/settings/projects/${project.id}/resources`}>
+              <Button variant="outline">
+                <Users className="h-4 w-4 mr-1" /> Resources
+              </Button>
+            </Link>
+            <Link href={`/settings/projects/${project.id}/units`}>
             <Button variant="outline">
               <Settings2 className="h-4 w-4 mr-1" /> Density
             </Button>
