@@ -9,10 +9,10 @@ import {
   DollarSign,
   BarChart3,
   GitBranch,
-  Settings,
   FolderKanban,
   Building2,
   Tags,
+  User,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -23,7 +23,7 @@ export interface NavItem {
   href: string;
   icon: LucideIcon;
   badge?: string;
-  roles?: UserRole[]; // undefined = accessible untuk semua role
+  roles?: UserRole[];
 }
 
 export interface NavGroup {
@@ -72,8 +72,7 @@ export const navigation: NavGroup[] = [
     title: 'Configuration',
     items: [
       { title: 'Projects', href: '/settings/projects', icon: FolderKanban },
-      { title: 'Settings', href: '/settings', icon: Settings },
-      // Owner + Admin only
+      { title: 'Profile', href: '/settings/profile', icon: User },
       { title: 'Kategori SDA', href: '/settings/kategori-sda', icon: Tags, roles: ['owner', 'admin'] },
       { title: 'Organisasi', href: '/settings/organization', icon: Building2, roles: ['owner', 'admin'] },
     ],
