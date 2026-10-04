@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { AHSPCard } from './AHSPCard';
+import { AHSPFormDialog } from './AHSPFormDialog';
 import { Layers, Briefcase } from 'lucide-react';
 
 interface ProjectOpt {
@@ -62,12 +63,12 @@ export function AHSPTabsSwitcher({ masterList, workingList, hsdList, projects }:
             onChange={e => setProjectFilter(e.target.value)}
             className="flex h-8 rounded-md border border-input bg-white px-2 text-xs min-w-[280px]"
           >
-            <option value="">— Semua Proyek ({workingList.length}) —</option>
+            <option value="">â€” Semua Proyek ({workingList.length}) â€”</option>
             {projects.map(p => {
               const count = workingList.filter(w => w.project_id === p.id).length;
               return (
                 <option key={p.id} value={p.id}>
-                  [{p.code}] {p.name} — {count} AHSP
+                  [{p.code}] {p.name} â€” {count} AHSP
                 </option>
               );
             })}
@@ -78,12 +79,12 @@ export function AHSPTabsSwitcher({ masterList, workingList, hsdList, projects }:
       {/* Info banner */}
       {tab === 'master' && (
         <div className="rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-xs text-blue-900">
-          <strong>Master SE 47/2026</strong> — AHSP referensi nasional. Untuk modifikasi per-proyek, klik <em>Duplikat ke Proyek</em>.
+          <strong>Master SE 47/2026</strong> â€” AHSP referensi nasional. Untuk modifikasi per-proyek, klik <em>Duplikat ke Proyek</em>.
         </div>
       )}
       {tab === 'working' && (
         <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900">
-          <strong>Working Copy</strong> — editan di sini tidak mengubah master. Aman untuk eksperimen & override.
+          <strong>Working Copy</strong> â€” editan di sini tidak mengubah master. Aman untuk eksperimen & override.
         </div>
       )}
 
@@ -92,7 +93,7 @@ export function AHSPTabsSwitcher({ masterList, workingList, hsdList, projects }:
         <div className="text-center py-12 border border-dashed rounded-md text-gray-500 text-sm">
           {tab === 'master'
             ? 'Belum ada master AHSP. Import dari CSV dulu.'
-            : 'Belum ada working copy. Duplikat master ke proyek dulu.'}
+            : 'Belum ada working copy. Duplikat master atau buat AHSP baru di atas.'}
         </div>
       ) : (
         <div className="space-y-3">
