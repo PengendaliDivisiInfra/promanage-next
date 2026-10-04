@@ -1,3 +1,85 @@
+## 2026-10-05 - Session 20: Layer 2, 5, 9, 10 → 100% (RAB/RAP + Variance)
+
+**Durasi:** ~6 jam (multi-batch)
+**Fokus:** Task cost, Resource graph polish, Live RAB dengan plan vs actual (RAB/RAP)
+**Status Akhir:** 4 layer complete. Vision ~90%
+
+### Goals
+1. Layer 2 Task Sheet → 100% (kolom ACTUAL + VAR cost)
+2. Layer 5 Assignment → 100% (total hours + Export)
+3. Layer 9 Live RAB → 100% (RAB vs RAP + variance)
+4. Layer 10 Resource Graph → 100% (edit capacity + export + dismiss)
+
+### Yang Dikerjakan
+
+**Layer 2 — Task Sheet (100%):**
+- Cost Detail Dialog: auto-detect mode (SUMMARY/LEAF/MANUAL/EMPTY)
+- Summary mode: breakdown per child + resource aggregated
+- Manual mode: fallback manual cost
+- Kolom COST + ACTUAL + VAR cost (dari assignments)
+
+**Layer 5 — Assignment (100%):**
+- Header kategori: total hours + subtotal
+- Footer summary bar: X resource, Y hours, Z auto/manual
+- Export CSV assignment
+
+**Layer 9 — Live RAB + RAP (100%):**
+- Migration 020: auto-recompute tasks.cost via trigger
+- Migration 021: auto-compute outline_level + is_summary dari WBS
+- Cost dari master_hsd.base_price (RAB) + actual_price (RAP)
+- RAB page: 3 card + per kategori (Upah/Bahan/Alat)
+- AHSP Recap clean (hanya task dengan ahsp_id)
+- PDF: kolom Harsat RAB + Harsat RAP + VAR
+- Signature layout fixed (tidak menumpuk)
+- TaskFormDialog: hapus field actual_cost manual
+
+**Layer 10 — Resource Graph (100%):**
+- Inline edit capacity (max_units)
+- Export CSV heatmap
+- Dismiss banner overallocation (localStorage)
+
+### Build Failures & Fixes
+1. Pattern replace silent fail (whitespace mismatch)
+   -> Rewrite full file dengan regex match
+2. AHSP Recap "-" — field name mismatch `{ code, desc }` vs `{ ahsp_code, ahsp_description }`
+   -> Fix key naming konsisten
+3. `admin.from('master_ahsp')` return 0 rows meski data ada
+   -> Fallback 4-attempt (admin .in / user .in / admin ALL / user ALL)
+4. Next.js cache stale setelah patch
+   -> Kill dev server + clear .next cache
+
+### Hasil Akhir
+
+**Commits Session 20:**
+- 90afdd0 - feat(layer-2): task cost detail dialog (auto-detect mode)
+- e5cdf55 - feat(rab): RAB vs RAP (plan vs actual) + variance + signature fix
+- dc6a388 - fix(rab): AHSP recap field name mismatch
+
+**Layer Progress:**
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| 2 Task Sheet | 95% | 100% |
+| 5 Assignment | 90% | 100% |
+| 9 Live RAB | 90% | 100% |
+| 10 Resource Graph | 85% | 100% |
+
+**Vision total: ~90%**
+
+### Catatan untuk Sesi Berikutnya (Session 21)
+- Layer 6 (Tracking): historical progress + milestone tracker + delay analysis
+- Layer 4 (Resource Sheet): add manual resource + detail panel
+- Layer 7 (Baseline): compare UI variance
+- Layer 8 (Lookahead): editable readiness + weekly grouping
+- Layer 3 (Gantt): SS/FF/SF dependencies
+
+### Lesson Learned
+1. Field name consistency interface vs runtime = kunci (compile tidak selalu catch)
+2. Multi-attempt fetch pattern berguna untuk debug RLS issue
+3. Next.js cache stale sering bikin "sudah di-fix tapi masih bug"
+4. Full rewrite lebih cepat dari patch bertahap untuk file yang sudah banyak berubah
+5. Trigger DB = single source of truth yang powerful
+
+---
 ## 2026-10-05 - Session 19: Task Cost + Resource Graph (Fase B.3 + C.2)
 
 **Durasi:** ~2 jam
