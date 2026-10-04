@@ -1,4 +1,4 @@
-# 🗓️ SESSION LOG — ProManage v2
+# ðŸ—“ï¸ SESSION LOG â€” ProManage v2
 
 Catatan ringkas per sesi kerja. Setiap sesi mencatat: goals, hasil, isu yang di-resolve, dan catatan untuk sesi berikutnya.
 
@@ -6,13 +6,13 @@ Catatan ringkas per sesi kerja. Setiap sesi mencatat: goals, hasil, isu yang di-
 
 ---
 
-## 📅 Template Sesi Baru
+## ðŸ“… Template Sesi Baru
 
 Gunakan template ini untuk setiap sesi baru.
 
 - **Durasi:** X jam
 - **Fokus:** ...
-- **Status Akhir:** Fase X → Y%
+- **Status Akhir:** Fase X â†’ Y%
 
 **Goals:**
 1. ...
@@ -21,8 +21,8 @@ Gunakan template ini untuk setiap sesi baru.
 - ...
 
 **Build Failures & Fixes:**
-- Build A → Fix A
-- Build B → Fix B
+- Build A â†’ Fix A
+- Build B â†’ Fix B
 
 **Hasil Akhir:**
 - DB state: ...
@@ -34,7 +34,7 @@ Gunakan template ini untuk setiap sesi baru.
 
 ---
 
-## 📅 2026-10-04 — Session 5: Fase 8.g DONE (Print/PDF RAB + UI Cleanup)
+## ðŸ“… 2026-10-04 â€” Session 5: Fase 8.g DONE (Print/PDF RAB + UI Cleanup)
 
 **Durasi:** ~4 jam
 **Fokus:** Menyelesaikan Fase 8.g (PDF RAB dengan logo) + UI cleanup menyeluruh.
@@ -45,40 +45,40 @@ Gunakan template ini untuk setiap sesi baru.
 1. Implementasi upload logo ke Supabase Storage
 2. PDF generator dengan header perusahaan (logo + kontraktor + proyek)
 3. Halaman `/reports/rab/[projectId]` dengan Print Preview + Download
-4. Rename "Calculator AHSP" → "AHSP"
+4. Rename "Calculator AHSP" â†’ "AHSP"
 5. Fix duplikasi header "Settings" + tabs di halaman sub-settings
 6. Topbar per-user (nama + initials dari `full_name`)
 
 ### Yang Dikerjakan
 
-**Fase 8.g — Supabase Storage:**
+**Fase 8.g â€” Supabase Storage:**
 - Bucket `company-logos` (public, 2 MB limit) + RLS policies
 - Server action `uploadCompanyLogo()` + `deleteCompanyLogo()`
 - Client component `CompanyLogoUpload` di `/settings/projects/[id]`
 - Integrasi dengan Supabase Storage API
 
-**Fase 8.g — PDF Generator:**
-- `lib/rab/types.ts` — Type definitions (RabData, RabItem, ResourceItem, PdfOptions)
-- `lib/rab/pdf-template.ts` — jsPDF + autotable layout:
+**Fase 8.g â€” PDF Generator:**
+- `lib/rab/types.ts` â€” Type definitions (RabData, RabItem, ResourceItem, PdfOptions)
+- `lib/rab/pdf-template.ts` â€” jsPDF + autotable layout:
   - Cover page (logo + proyek + total)
   - RAB table (WBS + volume + harga)
   - Rekap resources (Upah/Bahan/Alat)
   - Lembar pengesahan (signature)
-- `lib/rab/generate-rab.ts` — Server-side data fetch + build RabData
-- `components/reports/RabPreviewClient.tsx` — Client component dengan tombol
+- `lib/rab/generate-rab.ts` â€” Server-side data fetch + build RabData
+- `components/reports/RabPreviewClient.tsx` â€” Client component dengan tombol
 
-**Fase 8.g — Halaman `/reports/rab/[projectId]`:**
+**Fase 8.g â€” Halaman `/reports/rab/[projectId]`:**
 - Stat cards (Total Pekerjaan, Overhead, SMKK, Grand Total)
 - Resource cards (Upah, Bahan, Alat)
 - Tombol **Print Preview** (buka PDF di tab baru)
 - Tombol **Download PDF** (langsung download)
 
 **UI Cleanup (Bonus):**
-- Sidebar: "Calculator AHSP" → **"AHSP"**
-- Header `/calculator`: "Calculator AHSP" → **"AHSP"**
+- Sidebar: "Calculator AHSP" â†’ **"AHSP"**
+- Header `/calculator`: "Calculator AHSP" â†’ **"AHSP"**
 - Hapus duplikasi header "Settings" + tabs di `settings/layout.tsx`
 - Tambah PageHeader di `settings/profile` + `settings/organization`
-- Sidebar: "Settings" → **"Profile"** item
+- Sidebar: "Settings" â†’ **"Profile"** item
 - **Topbar per-user:** display name + initials dari `full_name` (bukan email prefix)
 - Topbar: hapus menu "Settings" duplikat di dropdown
 
@@ -120,22 +120,22 @@ Gunakan template ini untuk setiap sesi baru.
 - `MIGRATION.md`, `MIGRATION_PHASES.md`, `MIGRATION_LOG.md`, `SESSION.md` (docs)
 
 **Commits:**
-- `a14238a` — 8.g: Print/PDF RAB dengan logo perusahaan
-- `1c9c80b` — 8.g: Print/PDF RAB + UI cleanup
-- `87e1e63` — 8.g: UI cleanup (settings layout, page headers, topbar)
+- `a14238a` â€” 8.g: Print/PDF RAB dengan logo perusahaan
+- `1c9c80b` â€” 8.g: Print/PDF RAB + UI cleanup
+- `87e1e63` â€” 8.g: UI cleanup (settings layout, page headers, topbar)
 
 ### Catatan untuk Sesi Berikutnya
 
 **Prioritas berikutnya:**
-1. **8.c.2** (1 jam) — Patch `AHSPImportDialog` untuk import data v6 (jika belum)
-2. **8.b.2** (1–2 jam) — Fetch 89 missing HSD dari Lampiran I PDF
-3. **8.f** (3–4 jam) — Import RAB dari Excel (parser RAB lama → Task + AHSP)
-4. **8.j** (2 jam) — UI Audit Log AHSP viewer
+1. **8.c.2** (1 jam) â€” Patch `AHSPImportDialog` untuk import data v6 (jika belum)
+2. **8.b.2** (1â€“2 jam) â€” Fetch 89 missing HSD dari Lampiran I PDF
+3. **8.f** (3â€“4 jam) â€” Import RAB dari Excel (parser RAB lama â†’ Task + AHSP)
+4. **8.j** (2 jam) â€” UI Audit Log AHSP viewer
 
 **Known issues belum di-fix:**
-- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) → backlog 8.b.2
-- 153 komponen di-skip saat import v6 (HSD missing) → akan auto-fix setelah 8.b.2
-- `/onboarding` dynamic server usage warning (Next.js prerender) — bisa di-fix lain waktu
+- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) â†’ backlog 8.b.2
+- 153 komponen di-skip saat import v6 (HSD missing) â†’ akan auto-fix setelah 8.b.2
+- `/onboarding` dynamic server usage warning (Next.js prerender) â€” bisa di-fix lain waktu
 - Cloudflare Dashboard API 403 (bug dashboard, tidak fatal)
 
 **Reminder setup:**
@@ -147,18 +147,18 @@ Gunakan template ini untuk setiap sesi baru.
 
 ---
 
-## 📅 2026-10-04 — Session 4: Fase 8.c.2 DONE (Import v6 508 AHSP)
+## ðŸ“… 2026-10-04 â€” Session 4: Fase 8.c.2 DONE (Import v6 508 AHSP)
 
 **Durasi:** ~3 jam
-**Fokus:** Menyelesaikan Fase 8.c.2 — import AHSP tanpa komponen + audit trail `estimated`/`estimated_from`.
+**Fokus:** Menyelesaikan Fase 8.c.2 â€” import AHSP tanpa komponen + audit trail `estimated`/`estimated_from`.
 **Status Akhir:** Fase 8 = 46% (6/13 DONE)
 
 ### Goals
 
-1. Patch `AHSPImportDialog.tsx` — terima baris tanpa komponen (INFORMATIONAL)
-2. Patch `ahsp-import.ts` — simpan flag `estimated` & `estimated_from`
-3. Migrasi DB — tambah 2 kolom baru di `master_ahsp`
-4. Import full v6 — coverage 507+ AHSP
+1. Patch `AHSPImportDialog.tsx` â€” terima baris tanpa komponen (INFORMATIONAL)
+2. Patch `ahsp-import.ts` â€” simpan flag `estimated` & `estimated_from`
+3. Migrasi DB â€” tambah 2 kolom baru di `master_ahsp`
+4. Import full v6 â€” coverage 507+ AHSP
 
 ### Yang Dikerjakan
 
@@ -166,7 +166,7 @@ Gunakan template ini untuk setiap sesi baru.
 - `ALTER TABLE master_ahsp ADD COLUMN estimated BOOLEAN NOT NULL DEFAULT FALSE`
 - `ALTER TABLE master_ahsp ADD COLUMN estimated_from TEXT`
 - Index partial `idx_master_ahsp_estimated`
-- Apply via Supabase SQL Editor → verified 2 rows
+- Apply via Supabase SQL Editor â†’ verified 2 rows
 - Simpan file ke `supabase/migrations/008_ahsp_estimated_flag.sql`
 
 **Server action patch (`app/actions/ahsp-import.ts`):**
@@ -183,30 +183,30 @@ Gunakan template ini untuk setiap sesi baru.
 - Badge header: Verified / Estimated / Tanpa Komponen
 - Badge per-item: `Verified` / `Est.` + Sparkles icon
 - Subtitle tampilkan `estimated_from`
-- Toast breakdown: `X AHSP baru · Y komponen · Z verified · W estimated`
+- Toast breakdown: `X AHSP baru Â· Y komponen Â· Z verified Â· W estimated`
 
 **Test subset:**
 - CSV test 6 AHSP (4 verified + 2 estimated + 8 komponen)
-- Upload via dialog → badge + toast sesuai ekspektasi ✅
-- Verify DB: flag `estimated` & `estimated_from` tersimpan benar ✅
+- Upload via dialog â†’ badge + toast sesuai ekspektasi âœ…
+- Verify DB: flag `estimated` & `estimated_from` tersimpan benar âœ…
 - Cleanup test data
 
 **Full import v6:**
 - Backup DB: `master_ahsp_backup_20261004` (122 rows)
 - Upload `scripts/data/ahsp-se47-2026-v6.csv` (2499 lines)
-- Dialog preview: 507 AHSP · 2498 Komponen · 316 Verified · 191 Estimated
-- Klik Import → toast: `Import selesai dengan error` — `[A.2.02.2a.1] HSD "E.19.a" tidak ditemukan (+153 error lain)` — **expected**
+- Dialog preview: 507 AHSP Â· 2498 Komponen Â· 316 Verified Â· 191 Estimated
+- Klik Import â†’ toast: `Import selesai dengan error` â€” `[A.2.02.2a.1] HSD "E.19.a" tidak ditemukan (+153 error lain)` â€” **expected**
 
 **Hasil DB akhir:**
 - Total: **508 AHSP** (317 verified + 191 estimated)
 - Komponen: **2347**
 - No duplicate
-- Sample `estimated=true` rows: `A.1.02.4a.1.b` dari `A.1.02.4a.1.a` ✅
+- Sample `estimated=true` rows: `A.1.02.4a.1.b` dari `A.1.02.4a.1.a` âœ…
 
 ### Hasil Akhir
 
 **DB state:**
-- Migrations applied: 001–008
+- Migrations applied: 001â€“008
 - `master_ahsp`: 508 rows (317 verified + 191 estimated)
 - `ahsp_components`: 2347 rows
 - Backup table: `master_ahsp_backup_20261004`
@@ -223,23 +223,23 @@ Gunakan template ini untuk setiap sesi baru.
 - `SESSION.md`
 
 **Commit:**
-- `7066278` — 8.c.2: import AHSP tanpa komponen + flag estimated/verified
+- `7066278` â€” 8.c.2: import AHSP tanpa komponen + flag estimated/verified
 
 ### Catatan untuk Sesi Berikutnya
 
 **Prioritas berikutnya:**
-1. **8.b.2** (1–2 jam) — Fetch 89 missing HSD dari Lampiran I PDF → coverage 95%+
-2. **8.f** (3–4 jam) — Import RAB dari Excel (parser lama → Task + AHSP)
-3. **8.g** (2 jam) — Print/PDF RAB dengan logo perusahaan
-4. **8.j** (2 jam) — UI Audit Log AHSP viewer
+1. **8.b.2** (1â€“2 jam) â€” Fetch 89 missing HSD dari Lampiran I PDF â†’ coverage 95%+
+2. **8.f** (3â€“4 jam) â€” Import RAB dari Excel (parser lama â†’ Task + AHSP)
+3. **8.g** (2 jam) â€” Print/PDF RAB dengan logo perusahaan
+4. **8.j** (2 jam) â€” UI Audit Log AHSP viewer
 
 **Known issues belum di-fix:**
-- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) → backlog 8.b.2
-- 153 komponen di-skip saat import v6 (HSD missing) → akan auto-fix setelah 8.b.2
-- 382 AHSP kosong dari 507 → **RESOLVED** di 8.c
+- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) â†’ backlog 8.b.2
+- 153 komponen di-skip saat import v6 (HSD missing) â†’ akan auto-fix setelah 8.b.2
+- 382 AHSP kosong dari 507 â†’ **RESOLVED** di 8.c
 
 **Reminder setup:**
-- Backup table `master_ahsp_backup_20261004` — bisa di-drop setelah puas dengan hasil import
+- Backup table `master_ahsp_backup_20261004` â€” bisa di-drop setelah puas dengan hasil import
 - Selalu `pnpm build` lokal sebelum `git push`
 - Dynamic route `[id]`: pakai `[System.IO.Directory]::CreateDirectory()`
 - Kolom baru Supabase: cast `supabase: any` kalau types belum regen
@@ -247,11 +247,11 @@ Gunakan template ini untuk setiap sesi baru.
 
 ---
 
-## 📅 2026-10-03 — Fase 5 (tuntaskan), 6 (extend), 7 (semua sub-fase), 8.a/b/d/e
+## ðŸ“… 2026-10-03 â€” Fase 5 (tuntaskan), 6 (extend), 7 (semua sub-fase), 8.a/b/d/e
 
 **Durasi:** ~14 jam (multi-session)
 **Fokus:** Menuntaskan Fase 5, extend Fase 6, menyelesaikan Fase 7, dan sebagian Fase 8.
-**Status Akhir:** Fase 0–7 = 100% DONE; Fase 8 = 38% DONE
+**Status Akhir:** Fase 0â€“7 = 100% DONE; Fase 8 = 38% DONE
 
 ### Goals
 
@@ -263,18 +263,18 @@ Gunakan template ini untuk setiap sesi baru.
 
 ### Yang Dikerjakan
 
-**Fase 5 — AHSP & Calculator (100%):**
-- Batch import optimization (785 → 10 query, 3 menit → 10 detik)
-- Cleanup konflik HSD (U1 → L.01, M1 → M.05.a, A1 → E.11.a)
+**Fase 5 â€” AHSP & Calculator (100%):**
+- Batch import optimization (785 â†’ 10 query, 3 menit â†’ 10 detik)
+- Cleanup konflik HSD (U1 â†’ L.01, M1 â†’ M.05.a, A1 â†’ E.11.a)
 - Seed 89 HSD placeholder + 21 existing = 110 kode
-- Parse AHSP_SDA_2026_SE47_LENGKAP.xlsx → CSV (1042 baris)
+- Parse AHSP_SDA_2026_SE47_LENGKAP.xlsx â†’ CSV (1042 baris)
 - Import 125 AHSP + 660 komponen ke DB
 - Fix is_normative: 79 A.1 Normatif, 17 A.2 Normatif, 30 A.3 Informatif
 - P0-1 guard is_normative di server actions
 - P0-2 badge "Tidak Patuh" di AHSPCard
 - Working copy architecture (parent_ahsp_id, is_master)
 
-**Fase 6 — Multi-Project + Access Control (100%):**
+**Fase 6 â€” Multi-Project + Access Control (100%):**
 - Extended project fields (13 kolom baru)
 - Project CRUD UI (`/settings/projects`, `/new`, `/[id]`)
 - Sidebar menu Projects di section Configuration
@@ -282,42 +282,42 @@ Gunakan template ini untuk setiap sesi baru.
 - Access control guards (assertProjectAccess, listUserProjectIds)
 - Semua server action di-guard
 
-**Fase 7 — Resource Explosion (100%):**
+**Fase 7 â€” Resource Explosion (100%):**
 - Tables: project_hsd_overrides, master_unit_conversion, project_unit_conversion_overrides, task_resources
 - Extend tasks: ahsp_id, volume, volume_unit, resource_exploded_at
 - lib/ahsp/project-hsd.ts, lib/ahsp/resource-explosion.ts
 - Task UI: section "AHSP & Volume", kolom AHSP + VOL, tombol Resources
-- /resources — Resource Sheet rollup
-- /settings/projects/[id]/hsd — HSD Book per project
-- /settings/projects/[id]/units — Density config per project
+- /resources â€” Resource Sheet rollup
+- /settings/projects/[id]/hsd â€” HSD Book per project
+- /settings/projects/[id]/units â€” Density config per project
 
-**Fase 8.a — Multi-User Invite + RBAC:**
-- Migrations 003–007
+**Fase 8.a â€” Multi-User Invite + RBAC:**
+- Migrations 003â€“007
 - Role hierarchy owner/admin/member
 - Self-register via Google OAuth
-- Approval flow (admin invite → owner approve)
+- Approval flow (admin invite â†’ owner approve)
 - Owner settings UI: promote/demote/remove user
 - Role-aware sidebar + server-side guards
 - Project archive + audit log
 
-**Fase 8.b — HSD Enrichment (PARTIAL 78.8%):**
+**Fase 8.b â€” HSD Enrichment (PARTIAL 78.8%):**
 - Parser v4.2 dari PDF Lampiran IV (4903 rows)
 - 211 unique HSD, coverage 1969/2498 rows
 - Formula OK 90.4%
 - Backlog 8.b.2: fetch 89 missing HSD
 
-**Fase 8.d — Chunk Error Auto-Reload:**
+**Fase 8.d â€” Chunk Error Auto-Reload:**
 - `app/error.tsx` + `app/global-error.tsx` patch
 - Cache-Control header untuk JS chunks
 
-**Fase 8.e — Force Dynamic 5 Route:**
+**Fase 8.e â€” Force Dynamic 5 Route:**
 - `/baseline`, `/tracking`, `/lookahead`, `/evm`, `/settings`
 
 ### Build Failures & Fixes
 
 | Build | Root Cause | Fix |
 |---|---|---|
-| 2fc1169 | is_normative belum di types | Cast as any → proper type di MasterAHP |
+| 2fc1169 | is_normative belum di types | Cast as any â†’ proper type di MasterAHP |
 | 6ca0e3e | { ok: true, ...result } duplicate key | Explicit fields |
 | bd7f7b19 | TaskUpdate type incomplete | Cast supabase: any di semua action |
 | 0a470d7 | PowerShell New-Item wildcard [id] | Pakai [System.IO.Directory]::CreateDirectory() |
@@ -329,23 +329,23 @@ Build success rate: 87% (26/30)
 ### Catatan untuk Sesi Berikutnya
 
 **Prioritas:**
-1. 8.c — Import 382 AHSP kosong (1 jam) — coverage 507/507
-2. 8.b.2 — Fetch 89 missing HSD (1–2 jam) — coverage 95%+
-3. 8.f — Import RAB dari Excel (3–4 jam)
-4. 8.g — Print/PDF RAB dengan logo (2 jam)
+1. 8.c â€” Import 382 AHSP kosong (1 jam) â€” coverage 507/507
+2. 8.b.2 â€” Fetch 89 missing HSD (1â€“2 jam) â€” coverage 95%+
+3. 8.f â€” Import RAB dari Excel (3â€“4 jam)
+4. 8.g â€” Print/PDF RAB dengan logo (2 jam)
 
 **Known issues:**
-- 89 HSD codes tanpa harga → backlog 8.b.2
-- 382 AHSP kosong → akan di-fix di 8.c
+- 89 HSD codes tanpa harga â†’ backlog 8.b.2
+- 382 AHSP kosong â†’ akan di-fix di 8.c
 - Cloudflare Dashboard API 403 (bug dashboard, tidak fatal)
 
 ---
 
-## 📅 2026-10-02 — Foundation (Fase 0–4 + Fase 5/6 partial)
+## ðŸ“… 2026-10-02 â€” Foundation (Fase 0â€“4 + Fase 5/6 partial)
 
 **Durasi:** ~24 jam (multi-session)
 **Fokus:** Setup foundation + migrate core features dari Google Apps Script.
-**Status Akhir:** Fase 0–4 = DONE; Fase 5–6 = Partial
+**Status Akhir:** Fase 0â€“4 = DONE; Fase 5â€“6 = Partial
 
 ### Goals
 
@@ -358,44 +358,44 @@ Build success rate: 87% (26/30)
 
 ### Yang Dikerjakan
 
-**Fase 0 — Persiapan:**
+**Fase 0 â€” Persiapan:**
 - Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui di `D:\promanage-next`
 - Supabase project (Singapore, 15 tabel, 16 RLS policies)
 - Cloudflare Workers deploy via OpenNext
 - CI/CD pipeline (GitHub Actions + Cloudflare Git)
 - Sentry monitoring aktif
 
-**Fase 1 — Auth + Layout:**
+**Fase 1 â€” Auth + Layout:**
 - Google OAuth E2E
 - Dashboard layout (Sidebar + Topbar)
 - 11 placeholder pages
 - Organization + Profile settings
 - Onboarding wizard
 
-**Fase 2 — Task Management:**
+**Fase 2 â€” Task Management:**
 - 51 tasks migrated dari Google Sheets (0 failed)
 - TanStack Table v8 (downgrade dari v9 alpha)
 - CRUD + Import/Export CSV/XLSX/TSV
 - WBS hierarchy + collapse + persist
 - Realtime sync (Supabase Realtime) + Live indicator
 
-**Fase 3 — CPM Scheduler:**
-- Port dari scheduler.gs → lib/cpm/scheduler.ts
+**Fase 3 â€” CPM Scheduler:**
+- Port dari scheduler.gs â†’ lib/cpm/scheduler.ts
 - 7 constraint types (ASAP, MSO, MFO, SNET, SNLT, FNET, FNLT)
 - 17 unit tests passing dengan Vitest
 
-**Fase 4 — Gantt Chart:**
+**Fase 4 â€” Gantt Chart:**
 - Custom implementation (React + SVG)
 - 3 zoom levels + today line + progress bar
 - Dependencies (FS) + arrow markers
 
-**Fase 5 — AHSP & Calculator (partial):**
+**Fase 5 â€” AHSP & Calculator (partial):**
 - Kategori SDA CRUD (SDA-01 s.d. SDA-10)
 - Template CSV SE DJBK 47/2026 + seed HSD
 - UI Import CSV dialog
 - Compliance validation SMKK
 
-**Fase 6 — Reports & Analytics (partial):**
+**Fase 6 â€” Reports & Analytics (partial):**
 - S-Curve (Chart.js)
 - EVM Dashboard (SPI, CPI, EAC, VAC)
 - Lookahead view
@@ -413,7 +413,7 @@ Build success rate: 87% (26/30)
 
 ---
 
-## 📊 Rekap Progress Keseluruhan
+## ðŸ“Š Rekap Progress Keseluruhan
 
 | Fase | Nama | Mulai | Selesai | Status |
 |:----:|------|:-----:|:-------:|:------:|
@@ -425,14 +425,14 @@ Build success rate: 87% (26/30)
 | 5 | AHSP & Calculator | 2026-10-02 | 2026-10-03 | DONE |
 | 6 | Reports + Multi-Project + Access | 2026-10-02 | 2026-10-03 | DONE |
 | 7 | Resource Explosion + HSD Override | 2026-10-03 | 2026-10-03 | DONE |
-| 8 | Backlog (Multi-User, Fitur Baru) | 2026-10-03 | — | IN PROGRESS (54%, 7/13) |
+| 8 | Backlog (Multi-User, Fitur Baru) | 2026-10-03 | â€” | IN PROGRESS (54%, 7/13) |
 
 Total: 8 fase, 7 selesai, 1 in progress (54%)
 Timeline: 3 hari (target awal 4 bulan)
 
 ---
 
-## 🔴 Resolved Issues — Konsolidasi
+## ðŸ”´ Resolved Issues â€” Konsolidasi
 
 | # | Issue | Sesi | Fix |
 |---|---|---|---|
@@ -455,32 +455,32 @@ Timeline: 3 hari (target awal 4 bulan)
 
 ---
 
-## 🎯 Known Issues (Backlog)
+## ðŸŽ¯ Known Issues (Backlog)
 
 | # | Issue | Severity | Fix (Fase 8) |
 |---|---|---|---|
 | 1 | 89 HSD codes tanpa harga | Low | 8.b.2 Fetch Lampiran I |
-| 2 | 153 komponen di-skip saat import v6 (HSD missing) | Low | 8.b.2 — auto-fix setelah HSD dilengkapi |
+| 2 | 153 komponen di-skip saat import v6 (HSD missing) | Low | 8.b.2 â€” auto-fix setelah HSD dilengkapi |
 | 3 | Drag-drop Gantt | Low | Backlog fitur |
-| 4 | `/onboarding` dynamic server usage warning | Low | Next.js prerender — bisa di-fix lain waktu |
-| 5 | ~~382 AHSP kosong~~ | — | ✅ RESOLVED di 8.c |
+| 4 | `/onboarding` dynamic server usage warning | Low | Next.js prerender â€” bisa di-fix lain waktu |
+| 5 | ~~382 AHSP kosong~~ | â€” | âœ… RESOLVED di 8.c |
 
 ---
 
-## 📎 File Referensi di Repo
+## ðŸ“Ž File Referensi di Repo
 
 | File | Isi |
 |---|---|
 | README.md | Onboarding + consolidated documentation |
-| MIGRATION.md | Master plan — objective, principle, milestone |
-| MIGRATION_PHASES.md | Checklist detail Fase 0–8 |
+| MIGRATION.md | Master plan â€” objective, principle, milestone |
+| MIGRATION_PHASES.md | Checklist detail Fase 0â€“8 |
 | MIGRATION_LOG.md | Commit log chronological |
-| SESSION_LOG.md | File ini — ringkasan per sesi |
+| SESSION_LOG.md | File ini â€” ringkasan per sesi |
 
 ---
 
 Last updated: 2026-10-04
-Next session: Pilih prioritas dari Fase 8 — lihat `MIGRATION_PHASES.md`
+Next session: Pilih prioritas dari Fase 8 â€” lihat `MIGRATION_PHASES.md`
 
 ---
 
@@ -489,12 +489,12 @@ Next session: Pilih prioritas dari Fase 8 — lihat `MIGRATION_PHASES.md`
 **Fokus:** Fase 8.d (chunk error) + 8.e (force-dynamic)
 
 ### Done
-- ✅ 8.e Force-dynamic 5 route — commit `f76ba10`
-- ✅ 8.d Cache-Control + chunk error auto-reload — commit `aebb28a`
+- âœ… 8.e Force-dynamic 5 route â€” commit `f76ba10`
+- âœ… 8.d Cache-Control + chunk error auto-reload â€” commit `aebb28a`
 
 ### Known Issues Resolved
-- ✅ 600+ console errors setelah rapid deploy — 8.d handler
-- ✅ Static route butuh cookies tapi render static — 8.e force-dynamic
+- âœ… 600+ console errors setelah rapid deploy â€” 8.d handler
+- âœ… Static route butuh cookies tapi render static â€” 8.e force-dynamic
 
 ### Next Session
 Pilih prioritas dari Fase 8: 8.b, 8.c, 8.a
@@ -503,7 +503,7 @@ Pilih prioritas dari Fase 8: 8.b, 8.c, 8.a
 
 ---
 
-## 📅 2026-10-03 — Session 3: Fase 8.a + 8.b + 8.c
+## ðŸ“… 2026-10-03 â€” Session 3: Fase 8.a + 8.b + 8.c
 
 **Durasi:** ~8 jam
 **Fokus:** Menyelesaikan 8.a (Multi-User), 8.b (HSD Enrichment), 8.c (AHSP Coverage)

@@ -1,4 +1,4 @@
-﻿# ProManage v27 → Next.js + Supabase + Cloudflare Workers
+# ProManage v27 → Next.js + Supabase + Cloudflare Workers
 
 **Migration Master Plan & Progress Tracker**
 
@@ -76,7 +76,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 | 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
-| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | — | 🟡 IN PROGRESS | **54% (7/13)** |
+| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | — | 🟡 IN PROGRESS | **62% (8/13)** |
 
 **Legend:** ✅ Done · 🟡 In Progress/Pending · ⚪ Not Started · 🔴 Blocked
 
@@ -97,6 +97,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 | Multi-user invite + RBAC | 2026-10-03 | Owner/Admin/Member hierarchy |
 | **PDF RAB dengan logo perusahaan** | **2026-10-04** | **`/reports/rab/[projectId]`** |
 | **UI Cleanup: AHSP rename + Topbar per-user** | **2026-10-04** | **Commit 1c9c80b + 87e1e63** |
+| **Audit Log AHSP + auto-logging 8 actions** | **2026-10-04** | **`/settings/audit/ahsp` + Commit f3b69a1 + 3f5ff37** |
 
 ---
 
@@ -194,7 +195,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 - ✅ 8.a Multi-user invite flow (DONE 2026-10-03)
 - ✅ 8.g Print/PDF RAB dengan logo (DONE 2026-10-04)
 - 8.f Import RAB dari Excel
-- 8.j UI Audit Log AHSP
+- ✅ 8.j UI Audit Log AHSP (DONE 2026-10-04)
 - 8.l Master faktor referensi
 
 **Large (6+ jam):**
@@ -318,7 +319,7 @@ README.md
 <div align="center">
 
 **Fase 0–7 = 100% DONE** ✅
-**Fase 8 = 54% (7/13)** 🟡
+**Fase 8 = 62% (8/13)** 🟡
 
 **Production URL:** https://promanage-next.engineringf.workers.dev
 **Biaya:** Rp 0/bulan
