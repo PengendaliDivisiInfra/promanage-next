@@ -18,6 +18,7 @@ import {
 import { cn } from '@/lib/utils';
 import { TaskFormDialog } from './TaskFormDialog';
 import { TaskAssignmentPanel } from './TaskAssignmentPanel';
+import { TaskCostDetailDialog } from './TaskCostDetailDialog';
 import { DeleteConfirmDialog } from './DeleteConfirmDialog';
 import { ExportMenu } from './ExportMenu';
 import { ImportDialog } from './ImportDialog';
@@ -57,6 +58,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
   const [importOpen, setImportOpen] = useState(false);
   const [deletingTask, setDeletingTask] = useState<Task | null>(null);
   const [resourcesTask, setResourcesTask] = useState<Task | null>(null);
+  const [costTask, setCostTask] = useState<Task | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
   const handleRecalculate = async () => {
@@ -258,18 +260,44 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       cell: (info) => {
         const task = info.row.original;
         const total = Number((task as any).total_cost) || 0;
-        const manual = Number(task.cost) || 0;
+        // NOTE: untuk summary, total_cost sudah = SUM descendant (dari query layer)
+        // Untuk leaf tanpa assignment, fallback ke manual cost
+        const manual = !task.is_summary ? Number(task.cost) || 0 : 0;
         const value = total > 0 ? total : manual;
         const breakdown = (task as any).cost_breakdown;
         if (value === 0) {
           return <span className="block text-right font-mono text-[11px] text-gray-300">Rp 0</span>;
         }
         return (
-          <span
-            className="block text-right font-mono text-[11px] font-semibold"
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setCostTask(task); }}
+            className="block w-full text-right font-mono text-[11px] font-semibold text-blue-700 hover:underline cursor-pointer"
             title={breakdown ? `Upah: ${fmtCurrency(breakdown.upah)} | Bahan: ${fmtCurrency(breakdown.bahan)} | Alat: ${fmtCurrency(breakdown.alat)}` : undefined}
           >
             {fmtCurrency(value)}
+          </button>
+        );
+      },
+    },
+    {
+      id: 'variance', header: 'VAR', size: 60,
+      cell: (info) => {
+        const task = info.row.original as any;
+        if (task.is_summary) return <span className="text-gray-300 text-[10px] text-center block">—</span>;
+        const start = task.start_date ? new Date(task.start_date) : null;
+        const finish = task.finish_date ? new Date(task.finish_date) : null;
+        if (!start || !finish) return <span className="text-gray-300 text-[10px] text-center block">—</span>;
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const totalDays = Math.max(1, Math.round((finish.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1);
+        const elapsed = Math.max(0, Math.min(totalDays, Math.round((today.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1));
+        const expected = Math.round((elapsed / totalDays) * 100);
+        const actual = Number(task.progress_pct) || 0;
+        const variance = actual - expected;
+        const color = variance < -10 ? 'text-red-600' : variance < 0 ? 'text-orange-600' : 'text-emerald-600';
+        return (
+          <span className={`text-center block font-mono text-[10px] font-semibold ${color}`}>
+            {variance > 0 ? '+' : ''}{variance}%
           </span>
         );
       },
@@ -418,6 +446,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       <ImportDialog open={importOpen} onOpenChange={setImportOpen} projectId={projectId} onSuccess={handleSuccess} />
       <DeleteConfirmDialog open={deleteOpen} onOpenChange={setDeleteOpen} task={deletingTask} onSuccess={handleSuccess} />
       <TaskAssignmentPanel open={!!resourcesTask} onOpenChange={(o) => !o && setResourcesTask(null)} taskId={resourcesTask?.id || null} taskName={resourcesTask?.name} projectId={projectId} />
+      <TaskCostDetailDialog open={!!costTask} onOpenChange={(o) => !o && setCostTask(null)} taskId={costTask?.id || null} taskCode={costTask?.task_code} taskName={costTask?.name} />
     </div>
   );
 }

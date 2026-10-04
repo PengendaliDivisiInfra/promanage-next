@@ -66,11 +66,25 @@ export interface ResourceSummary {
 // ============================================================
 // RAB Data Bundle — semua yang dibutuhkan untuk generate PDF
 // ============================================================
-export interface RabData {
+
+// ============================================================
+// AHSP Summary — group items by ahsp_code
+// ============================================================
+export interface AhspSummaryItem {
+  ahsp_code: string;
+  ahsp_description: string | null;
+  unit: string | null;
+  task_count: number;
+  total_volume: number;
+  total_cost: number;
+}
+
+// Update RabData untuk include ahspSummaryexport interface RabData {
   project: ProjectInfo;
   company: CompanyInfo;
   items: RabItem[];
   resources: ResourceSummary;
+  ahsp_summary: AhspSummaryItem[];
   // Totals untuk cover
   total_rab: number;
   overhead_pct: number;

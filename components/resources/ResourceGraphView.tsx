@@ -1,8 +1,14 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { Users, Package, Wrench, AlertTriangle, TrendingUp, Layers } from 'lucide-react';
+import { useState, useMemo, useEffect } from 'react';
+import {
+  Users, Package, Wrench, AlertTriangle, TrendingUp, Layers,
+  X, Pencil, Download, Loader2, Save,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { updateResourceCapacity } from '@/app/actions/resources';
 
 interface WeekCol {
   week_start: string;
@@ -32,8 +38,41 @@ interface Props {
   projectName: string;
 }
 
+const DEFAULT_CAPACITY = 100;
+
 export function ResourceGraphView({ data, projectId, projectName }: Props) {
   const [filter, setFilter] = useState<string>('all');
+  const [editing, setEditing] = useState<ResourceRow | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+
+  // Load dismiss state
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setBannerDismissed(localStorage.getItem(`pm_workload_banner_${projectId}`) === '1');
+  }, [projectId]);
+
+  const handleDismissBanner = () => {
+    localStorage.setItem(`pm_workload_banner_${projectId}`, '1');
+    setBannerDismissed(true);
+  };
+
+  const handleSaveCapacity = async (resourceId: string, maxUnits: number) => {
+    setSaving(true);
+    try {
+      const res = await updateResourceCapacity(projectId, resourceId, maxUnits);
+      if (res.ok) {
+        toast.success('Capacity diupdate');
+        setEditing(null);
+        // Refresh page data
+        window.location.reload();
+      } else {
+        toast.error(res.error || 'Gagal update');
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const filtered = useMemo(() => {
     if (filter === 'all') return data.resources;
@@ -54,7 +93,6 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
     };
   }, [data.resources]);
 
-  // Hitung max per resource (untuk color scale)
   const maxPerResource = useMemo(() => {
     const map = new Map<string, number>();
     data.resources.forEach((r) => {
@@ -66,7 +104,6 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
   const fmtNum = (n: number) =>
     Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
 
-  // Color scale: 0=none, low=light green, mid=yellow, high=red
   const cellColor = (value: number, max: number) => {
     if (value === 0) return 'bg-gray-50 text-gray-300';
     const ratio = value / max;
@@ -75,6 +112,30 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
     if (ratio > 0.5) return 'bg-amber-100 text-amber-900';
     if (ratio > 0.25) return 'bg-emerald-100 text-emerald-900';
     return 'bg-emerald-50 text-emerald-800';
+  };
+
+  // ============================================================
+  // EXPORT CSV
+  // ============================================================
+  const handleExport = () => {
+    const headers = ['Kode', 'Nama', 'Kategori', ...data.weeks.map((w) => w.week_label)];
+    const rows = filtered.map((r) => [
+      r.code || '',
+      r.name,
+      r.category || '',
+      ...r.weekly.map((v) => v.toFixed(2)),
+    ]);
+    const csv = [headers, ...rows]
+      .map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `resource-workload-${projectName.replace(/\s+/g, '-')}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success(`Export ${filtered.length} resource`);
   };
 
   if (data.weeks.length === 0 || data.resources.length === 0) {
@@ -100,19 +161,29 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
         <StatCard label="Alat" value={stats.alat} icon={Wrench} color="violet" />
       </div>
 
-      {/* Overallocation warning */}
-      {data.overallocated_total > 0 && (
-        <div className="border border-red-200 bg-red-50 rounded-lg p-3 flex items-center gap-2 text-sm text-red-800">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
-          <div>
-            <strong>{data.overallocated_total} minggu overallocated</strong> di{' '}
-            {data.resources.filter((r) => r.overallocated_count > 0).length} resource.
-            Cek sel berwarna merah untuk lihat detail.
+      {/* Overallocation warning (dismissable) */}
+      {data.overallocated_total > 0 && !bannerDismissed && (
+        <div className="border border-red-200 bg-red-50 rounded-lg p-3 flex items-center justify-between gap-2 text-sm text-red-800">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <div>
+              <strong>{data.overallocated_total} minggu overallocated</strong> di{' '}
+              {data.resources.filter((r) => r.overallocated_count > 0).length} resource.
+              Cek sel berwarna merah untuk lihat detail.
+            </div>
           </div>
+          <button
+            type="button"
+            onClick={handleDismissBanner}
+            className="text-red-700 hover:text-red-900 shrink-0"
+            title="Sembunyikan"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
       )}
 
-      {/* Filter */}
+      {/* Toolbar */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-1 rounded-md border p-0.5">
           {(['all', 'Upah', 'Bahan', 'Alat'] as const).map((f) => (
@@ -132,20 +203,27 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] text-gray-500">
-          <span className="font-semibold">Intensitas:</span>
-          <span className="w-3 h-3 rounded bg-emerald-50 border border-emerald-200"></span>
-          <span>Rendah</span>
-          <span className="w-3 h-3 rounded bg-amber-100 border border-amber-200"></span>
-          <span>Sedang</span>
-          <span className="w-3 h-3 rounded bg-orange-200 border border-orange-300"></span>
-          <span>Tinggi</span>
-          <span className="w-3 h-3 rounded bg-red-200 border border-red-300"></span>
-          <span>Overallocated</span>
+        <div className="flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2 text-[10px] text-gray-500">
+            <span className="font-semibold">Intensitas:</span>
+            <span className="w-3 h-3 rounded bg-emerald-50 border border-emerald-200"></span>
+            <span>Rendah</span>
+            <span className="w-3 h-3 rounded bg-amber-100 border border-amber-200"></span>
+            <span>Sedang</span>
+            <span className="w-3 h-3 rounded bg-orange-200 border border-orange-300"></span>
+            <span>Tinggi</span>
+            <span className="w-3 h-3 rounded bg-red-200 border border-red-300"></span>
+            <span>Overallocated</span>
+          </div>
+
+          <Button variant="outline" size="sm" onClick={handleExport}>
+            <Download className="h-3.5 w-3.5 mr-1" />
+            Export CSV
+          </Button>
         </div>
       </div>
 
-      {/* Heatmap Table */}
+      {/* Heatmap */}
       <div className="border rounded-lg overflow-hidden bg-white">
         <div className="overflow-x-auto">
           <table className="text-xs" style={{ minWidth: '100%' }}>
@@ -198,6 +276,14 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
                           <span className="truncate" title={r.name}>
                             {r.name}
                           </span>
+                          <button
+                            type="button"
+                            onClick={() => setEditing(r)}
+                            className="ml-auto shrink-0 p-0.5 rounded text-gray-400 hover:text-blue-600 hover:bg-blue-50"
+                            title="Edit capacity"
+                          >
+                            <Pencil className="h-3 w-3" />
+                          </button>
                         </div>
                         {r.overallocated_count > 0 && (
                           <div className="text-[9px] text-red-600 mt-0.5 flex items-center gap-1">
@@ -235,9 +321,78 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
       <div className="text-[11px] text-gray-500 flex items-start gap-1.5">
         <TrendingUp className="h-3 w-3 shrink-0 mt-0.5" />
         <div>
-          Workload dihitung dengan membagi total units per task secara linear ke
-          range tanggal task. Overallocated = total units/minggu &gt; kapasitas max
-          (100 unit default).
+          Klik <Pencil className="h-2.5 w-2.5 inline" /> untuk edit kapasitas mingguan
+          (default {DEFAULT_CAPACITY} unit). Overallocated = total units/minggu &gt; kapasitas.
+        </div>
+      </div>
+
+      {/* Edit Capacity Dialog */}
+      {editing && (
+        <EditCapacityDialog
+          resource={editing}
+          saving={saving}
+          onSave={handleSaveCapacity}
+          onClose={() => setEditing(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+// ============================================================
+// EDIT CAPACITY DIALOG
+// ============================================================
+function EditCapacityDialog({
+  resource,
+  saving,
+  onSave,
+  onClose,
+}: {
+  resource: ResourceRow;
+  saving: boolean;
+  onSave: (id: string, maxUnits: number) => Promise<void>;
+  onClose: () => void;
+}) {
+  const [value, setValue] = useState<number>(DEFAULT_CAPACITY);
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center">
+      <div className="absolute inset-0 bg-black/50" onClick={() => !saving && onClose()} />
+      <div className="relative z-10 w-full max-w-sm rounded-lg bg-white shadow-xl">
+        <div className="border-b p-4">
+          <h3 className="text-lg font-bold">Edit Kapasitas</h3>
+          <p className="text-xs text-muted-foreground mt-0.5 truncate">
+            {resource.code} · {resource.name}
+          </p>
+        </div>
+        <div className="p-4 space-y-3">
+          <div>
+            <label className="text-xs font-medium text-gray-700 block mb-1">
+              Kapasitas mingguan maks ({resource.unit || 'unit'})
+            </label>
+            <input
+              type="number"
+              value={value}
+              onChange={(e) => setValue(Number(e.target.value) || 0)}
+              min={1}
+              step={1}
+              className="w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              disabled={saving}
+              autoFocus
+            />
+            <div className="text-[10px] text-gray-500 mt-1">
+              Default: {DEFAULT_CAPACITY} unit/minggu. Overallocated kalau workload &gt; nilai ini.
+            </div>
+          </div>
+        </div>
+        <div className="border-t p-4 flex justify-end gap-2">
+          <Button variant="outline" onClick={onClose} disabled={saving}>
+            Batal
+          </Button>
+          <Button onClick={() => onSave(resource.id, value)} disabled={saving}>
+            {saving ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Save className="h-4 w-4 mr-1" />}
+            Simpan
+          </Button>
         </div>
       </div>
     </div>

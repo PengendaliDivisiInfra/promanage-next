@@ -142,6 +142,32 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
   const totalSmkk = (totalRab * smkkPct) / 100;
   const grandTotal = totalRab + totalOverhead + totalSmkk;
 
+  // 7. AHSP summary (group per ahsp_code)
+  const ahspMap: Record<string, { code: string; desc: string | null; unit: string | null; task_count: number; total_volume: number; total_cost: number }> = {};
+  taskList.forEach((t: any) => {
+    if (!t.ahsp?.ahsp_code || t.is_summary) return;
+    const key = t.ahsp.ahsp_code;
+    if (!ahspMap[key]) {
+      ahspMap[key] = {
+        code: key,
+        desc: t.ahsp.description || null,
+        unit: t.ahsp.unit || null,
+        task_count: 0,
+        total_volume: 0,
+        total_cost: 0,
+      };
+    }
+    const taskAssigns = assignByTask[t.id] || [];
+    const taskCost = taskAssigns.reduce(
+      (s: number, a: any) => s + (Number(a.units) || 0) * (Number(a.resource?.std_rate) || 0),
+      0,
+    );
+    ahspMap[key].task_count += 1;
+    ahspMap[key].total_volume += Number(t.volume) || 0;
+    ahspMap[key].total_cost += taskCost;
+  });
+  const ahspSummary = Object.values(ahspMap).sort((a, b) => a.code.localeCompare(b.code));
+
   return {
     project: {
       id: project.id,
@@ -164,6 +190,7 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
     },
     items,
     resources: resourceSummary,
+    ahsp_summary: ahspSummary,
     total_rab: totalRab,
     overhead_pct: overheadPct,
     smkk_pct: smkkPct,

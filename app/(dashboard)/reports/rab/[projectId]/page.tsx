@@ -63,6 +63,63 @@ export default async function RabReportPage({
         />
       </div>
 
+      {/* AHSP Recap */}
+      {data.ahsp_summary.length > 0 && (
+        <div className="border rounded-lg overflow-hidden bg-white">
+          <div className="bg-gray-50 px-4 py-2 border-b">
+            <h3 className="font-semibold text-sm">Rekapitulasi per AHSP Code</h3>
+            <p className="text-[10px] text-muted-foreground">
+              Grouping pekerjaan berdasarkan kode AHSP SE 47/2026
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead className="bg-gray-50 border-b">
+                <tr>
+                  <th className="text-left px-3 py-2 font-semibold w-24">Kode</th>
+                  <th className="text-left px-3 py-2 font-semibold">Deskripsi</th>
+                  <th className="text-right px-3 py-2 font-semibold w-16">Task</th>
+                  <th className="text-right px-3 py-2 font-semibold w-24">Volume</th>
+                  <th className="text-right px-3 py-2 font-semibold w-32">Total Cost</th>
+                  <th className="text-right px-3 py-2 font-semibold w-16">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.ahsp_summary.map((a) => {
+                  const pct = data.total_rab > 0 ? (a.total_cost / data.total_rab) * 100 : 0;
+                  return (
+                    <tr key={a.ahsp_code} className="border-b last:border-0 hover:bg-blue-50/40">
+                      <td className="px-3 py-2 font-mono text-[10px] text-blue-700 font-semibold">
+                        {a.ahsp_code}
+                      </td>
+                      <td className="px-3 py-2 truncate max-w-md" title={a.ahsp_description || ''}>
+                        {a.ahsp_description || '-'}
+                      </td>
+                      <td className="px-3 py-2 text-right font-mono">{a.task_count}</td>
+                      <td className="px-3 py-2 text-right font-mono">
+                        {a.total_volume.toLocaleString('id-ID', { maximumFractionDigits: 2 })}{' '}
+                        <span className="text-gray-500">{a.unit || ''}</span>
+                      </td>
+                      <td className="px-3 py-2 text-right font-mono font-semibold">
+                        {fmt(a.total_cost)}
+                      </td>
+                      <td className="px-3 py-2 text-right font-mono text-[10px] text-gray-500">
+                        {pct.toFixed(1)}%
+                      </td>
+                    </tr>
+                  );
+                })}
+                <tr className="border-t-2 border-gray-300 bg-gray-50 font-semibold">
+                  <td colSpan={4} className="px-3 py-2 text-right">TOTAL</td>
+                  <td className="px-3 py-2 text-right font-mono">{fmt(data.total_rab)}</td>
+                  <td className="px-3 py-2 text-right font-mono text-[10px]">100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {/* Resources summary */}
       <div className="grid gap-4 md:grid-cols-3">
         <StatCard

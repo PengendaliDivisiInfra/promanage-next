@@ -154,3 +154,34 @@ export async function syncProjectResources(projectId: string) {
     return { ok: false, error: err.message };
   }
 }
+// ============================================================
+// UPDATE capacity (max_units) — untuk Resource Graph inline edit
+// ============================================================
+export async function updateResourceCapacity(
+  projectId: string,
+  resourceId: string,
+  maxUnits: number,
+) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const access = await assertProjectAccess(user.id, projectId, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    const admin = createAdminClient();
+    const { error } = await (admin.from('resources') as any)
+      .update({ max_units: Number(maxUnits) || 100 })
+      .eq('id', resourceId)
+      .eq('project_id', projectId);
+
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePath('/resources/graph');
+    revalidatePath(`/settings/projects/${projectId}/resources`);
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}

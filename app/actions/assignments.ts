@@ -210,3 +210,196 @@ export async function listProjectResourcesForPicker(projectId: string) {
 
   return data || [];
 }
+// ============================================================
+// GET SUMMARY COST BREAKDOWN — untuk summary task & project goal
+// Return: direct children + aggregated resources dari semua descendant
+// ============================================================
+export async function getSummaryCostBreakdown(taskId: string) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+
+    // 1. Get target task
+    const { data: task } = await (admin.from('tasks') as any)
+      .select('id, project_id, task_code, name, wbs, is_summary, outline_level')
+      .eq('id', taskId)
+      .single();
+    if (!task) return { ok: false, error: 'Task tidak ditemukan' };
+
+    const access = await assertProjectAccess(user.id, task.project_id, 'viewer');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    // 2. Get all project tasks
+    const { data: allTasks } = await (admin.from('tasks') as any)
+      .select('id, task_code, name, wbs, parent_task_id, is_summary, outline_level, cost')
+      .eq('project_id', task.project_id)
+      .order('wbs', { ascending: true });
+
+    if (!allTasks) return { ok: false, error: 'Tasks fetch failed' };
+
+    // 3. Build children map (parent_task_id + WBS fallback)
+    const taskById: Record<string, any> = {};
+    allTasks.forEach((t: any) => { taskById[t.id] = t; });
+
+    const childrenMap: Record<string, string[]> = {};
+    allTasks.forEach((t: any) => {
+      if (t.parent_task_id) {
+        if (!childrenMap[t.parent_task_id]) childrenMap[t.parent_task_id] = [];
+        childrenMap[t.parent_task_id].push(t.id);
+      }
+    });
+    // WBS fallback
+    allTasks.forEach((t: any) => {
+      if (t.parent_task_id || !t.wbs) return;
+      const parts = String(t.wbs).split('.');
+      if (parts.length <= 1) return;
+      const parentWbs = parts.slice(0, -1).join('.');
+      const parent = allTasks.find((p: any) => p.wbs === parentWbs);
+      if (parent) {
+        if (!childrenMap[parent.id]) childrenMap[parent.id] = [];
+        if (!childrenMap[parent.id].includes(t.id)) childrenMap[parent.id].push(t.id);
+      }
+    });
+
+    // 4. Collect ALL descendants (recursive)
+    function collectDescendants(id: string, acc: string[] = []): string[] {
+      const children = childrenMap[id] || [];
+      children.forEach((cid) => {
+        acc.push(cid);
+        collectDescendants(cid, acc);
+      });
+      return acc;
+    }
+    const descendantIds = collectDescendants(taskId);
+    const allIds = [taskId, ...descendantIds];
+
+    // 5. Get assignments untuk semua id (target + descendants)
+    const { data: assigns } = await (admin.from('assignments') as any)
+      .select(`
+        task_id, units,
+        resource:resources (id, code, name, category, unit, std_rate)
+      `)
+      .in('task_id', allIds);
+
+    // 6. Cost per leaf task (fallback manual cost untuk leaf tanpa assignment)
+    const leafCost: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+    (assigns || []).forEach((a: any) => {
+      const r = a.resource;
+      if (!r) return;
+      const cost = (Number(a.units) || 0) * (Number(r.std_rate) || 0);
+      if (!leafCost[a.task_id]) leafCost[a.task_id] = { total: 0, upah: 0, bahan: 0, alat: 0 };
+      leafCost[a.task_id].total += cost;
+      if (r.category === 'Upah') leafCost[a.task_id].upah += cost;
+      else if (r.category === 'Bahan') leafCost[a.task_id].bahan += cost;
+      else if (r.category === 'Alat') leafCost[a.task_id].alat += cost;
+    });
+
+    // Fallback manual cost untuk leaf tanpa assignment
+    allTasks.forEach((t: any) => {
+      const hasKids = (childrenMap[t.id] || []).length > 0;
+      if (hasKids || t.is_summary) return;
+      if (!leafCost[t.id]) {
+        const manual = Number(t.cost) || 0;
+        if (manual > 0) leafCost[t.id] = { total: manual, upah: 0, bahan: 0, alat: 0 };
+      }
+    });
+
+    // 7. Rollup cost per task (recursive)
+    const rollupCache: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+    function rollup(id: string): { total: number; upah: number; bahan: number; alat: number } {
+      if (rollupCache[id]) return rollupCache[id];
+      const t = taskById[id];
+      if (!t) return { total: 0, upah: 0, bahan: 0, alat: 0 };
+      const hasKids = (childrenMap[id] || []).length > 0;
+      const isSum = hasKids || t.is_summary;
+      if (!isSum) {
+        const c = leafCost[id] || { total: 0, upah: 0, bahan: 0, alat: 0 };
+        rollupCache[id] = c;
+        return c;
+      }
+      const result = { total: 0, upah: 0, bahan: 0, alat: 0 };
+      (childrenMap[id] || []).forEach((cid) => {
+        const childCost = rollup(cid);
+        result.total += childCost.total;
+        result.upah += childCost.upah;
+        result.bahan += childCost.bahan;
+        result.alat += childCost.alat;
+      });
+      rollupCache[id] = result;
+      return result;
+    }
+
+    // 8. Direct children breakdown
+    const directChildIds = childrenMap[taskId] || [];
+    const totalCost = rollup(taskId).total;
+    const children = directChildIds.map((cid) => {
+      const child = taskById[cid];
+      const childCost = rollup(cid);
+      return {
+        id: cid,
+        task_code: child?.task_code || '',
+        name: child?.name || '',
+        wbs: child?.wbs || '',
+        outline_level: child?.outline_level || 0,
+        is_summary: !!child?.is_summary || (childrenMap[cid] || []).length > 0,
+        cost: childCost.total,
+        percent: totalCost > 0 ? (childCost.total / totalCost) * 100 : 0,
+      };
+    }).sort((a, b) => (a.wbs || '').localeCompare(b.wbs || ''));
+
+    // 9. Aggregated resources dari SEMUA descendants
+    const resAgg: Record<string, { code: string; name: string; category: string; unit: string; std_rate: number; total_units: number; total_cost: number; task_count: Set<string> }> = {};
+    (assigns || []).forEach((a: any) => {
+      const r = a.resource;
+      if (!r) return;
+      const key = r.code || r.id;
+      if (!resAgg[key]) {
+        resAgg[key] = {
+          code: r.code || '',
+          name: r.name || '',
+          category: r.category || 'Bahan',
+          unit: r.unit || '',
+          std_rate: Number(r.std_rate) || 0,
+          total_units: 0,
+          total_cost: 0,
+          task_count: new Set(),
+        };
+      }
+      resAgg[key].total_units += Number(a.units) || 0;
+      resAgg[key].total_cost += (Number(a.units) || 0) * (Number(r.std_rate) || 0);
+      resAgg[key].task_count.add(a.task_id);
+    });
+
+    const resources = Object.values(resAgg).map((r) => ({
+      code: r.code,
+      name: r.name,
+      category: r.category,
+      unit: r.unit,
+      std_rate: r.std_rate,
+      total_units: r.total_units,
+      total_cost: r.total_cost,
+      task_count: r.task_count.size,
+    })).sort((a, b) => (a.category || '').localeCompare(b.category || '') || (a.code || '').localeCompare(b.code || ''));
+
+    const totals = rollup(taskId);
+
+    return {
+      ok: true,
+      task: {
+        id: task.id,
+        task_code: task.task_code,
+        name: task.name,
+        is_summary: task.is_summary,
+      },
+      children,
+      resources,
+      totals,
+      descendant_count: descendantIds.length,
+    };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}

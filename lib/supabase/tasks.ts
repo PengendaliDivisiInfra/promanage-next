@@ -61,6 +61,8 @@ export interface Task {
   // Enriched dari assignments (Fase C.2)
   total_cost?: number;
   cost_breakdown?: { upah: number; bahan: number; alat: number };
+  has_children?: boolean;
+  is_effective_summary?: boolean;
 }
 
 export async function getTasksByProject(projectId: string): Promise<Task[]> {
@@ -93,9 +95,18 @@ export async function getTasksByProject(projectId: string): Promise<Task[]> {
     ahsp_unit: row.ahsp?.unit || null,
   })) as Task[];
 
-  // Enrich total_cost dari assignments (batch)
   if (tasks.length === 0) return tasks;
 
+  // ============================================================
+  // ENRICH COST — hierarchical rollup (MS Project style)
+  // ============================================================
+  // Hierarchy:
+  //   - Leaf task        = SUM assignments (fallback manual cost)
+  //   - Summary task     = SUM semua descendant (recursive)
+  //   - Milestone        = leaf dengan durasi 0
+  // ============================================================
+
+  // 1. Query assignments untuk semua task
   const taskIds = tasks.map((t) => t.id);
   const { data: assigns } = await supabase
     .from('assignments')
@@ -117,12 +128,93 @@ export async function getTasksByProject(projectId: string): Promise<Task[]> {
     else if (r.category === 'Alat') costMap[a.task_id].alat += cost;
   });
 
-  return tasks.map((t) => {
+  // 2. Build parent -> children map (berdasarkan parent_task_id ATAU WBS prefix)
+  const childrenMap: Record<string, string[]> = {};
+  const taskById: Record<string, any> = {};
+  tasks.forEach((t) => {
+    taskById[t.id] = t;
+    if (t.parent_task_id) {
+      if (!childrenMap[t.parent_task_id]) childrenMap[t.parent_task_id] = [];
+      childrenMap[t.parent_task_id].push(t.id);
+    }
+  });
+
+  // Fallback: kalau parent_task_id kosong, derive dari WBS
+  tasks.forEach((t) => {
+    if (t.parent_task_id) return;
+    if (!t.wbs) return;
+    const wbsParts = String(t.wbs).split('.');
+    if (wbsParts.length <= 1) return;
+    // Cari parent dengan WBS prefix
+    const parentWbs = wbsParts.slice(0, -1).join('.');
+    const parent = tasks.find((p) => p.wbs === parentWbs);
+    if (parent) {
+      if (!childrenMap[parent.id]) childrenMap[parent.id] = [];
+      if (!childrenMap[parent.id].includes(t.id)) {
+        childrenMap[parent.id].push(t.id);
+      }
+    }
+  });
+
+  // 3. Leaf cost (dari assignments, fallback manual)
+  const leafCost: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+  tasks.forEach((t) => {
+    const hasKids = (childrenMap[t.id] || []).length > 0;
+    // Kalau task punya children → summary, skip leaf logic
+    if (hasKids || t.is_summary) return;
+
     const c = costMap[t.id];
+    const manual = Number(t.cost) || 0;
+    if (c && c.total > 0) {
+      leafCost[t.id] = c;
+    } else if (manual > 0) {
+      leafCost[t.id] = { total: manual, upah: 0, bahan: 0, alat: 0 };
+    }
+  });
+
+  // 4. Recursive rollup untuk summary
+  const rollupCache: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+
+  function rollup(taskId: string, visited: Set<string> = new Set()): { total: number; upah: number; bahan: number; alat: number } {
+    if (rollupCache[taskId]) return rollupCache[taskId];
+    if (visited.has(taskId)) return { total: 0, upah: 0, bahan: 0, alat: 0 };
+    visited.add(taskId);
+
+    const t = taskById[taskId];
+    if (!t) return { total: 0, upah: 0, bahan: 0, alat: 0 };
+
+    const hasKids = (childrenMap[taskId] || []).length > 0;
+    const isSummary = hasKids || t.is_summary;
+
+    if (!isSummary) {
+      const cost = leafCost[taskId] || { total: 0, upah: 0, bahan: 0, alat: 0 };
+      rollupCache[taskId] = cost;
+      return cost;
+    }
+
+    const children = childrenMap[taskId] || [];
+    const result = { total: 0, upah: 0, bahan: 0, alat: 0 };
+    children.forEach((childId) => {
+      const childCost = rollup(childId, visited);
+      result.total += childCost.total;
+      result.upah += childCost.upah;
+      result.bahan += childCost.bahan;
+      result.alat += childCost.alat;
+    });
+    rollupCache[taskId] = result;
+    return result;
+  }
+
+  // 5. Map hasil ke tasks
+  return tasks.map((t) => {
+    const cost = rollup(t.id);
+    const hasKids = (childrenMap[t.id] || []).length > 0;
     return {
       ...t,
-      total_cost: c?.total || 0,
-      cost_breakdown: c ? { upah: c.upah, bahan: c.bahan, alat: c.alat } : undefined,
+      total_cost: cost.total,
+      cost_breakdown: cost.total > 0 ? cost : undefined,
+      has_children: hasKids,
+      is_effective_summary: !!t.is_summary || hasKids,
     };
   });
 }
