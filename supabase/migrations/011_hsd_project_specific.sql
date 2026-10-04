@@ -47,3 +47,17 @@ DROP TRIGGER IF EXISTS trg_enforce_owner_master_hsd ON master_hsd;
 CREATE TRIGGER trg_enforce_owner_master_hsd
   BEFORE UPDATE OR DELETE ON master_hsd
   FOR EACH ROW EXECUTE FUNCTION enforce_owner_only_master_hsd();
+
+-- ============================================================================
+-- 6. Fix: ganti unique constraint (org_id, code) global -> partial unique
+-- ============================================================================
+-- Sebelumnya: master_hsd_org_code_uniq berlaku global (semua row)
+-- Problem: HSD manual project-specific (L-002) konflik dengan HSD nasional
+-- Solusi: unique hanya untuk HSD nasional (is_project_specific = FALSE)
+
+ALTER TABLE master_hsd 
+  DROP CONSTRAINT IF EXISTS master_hsd_org_code_uniq;
+
+CREATE UNIQUE INDEX IF NOT EXISTS master_hsd_org_code_national_uniq
+  ON master_hsd (org_id, code)
+  WHERE is_project_specific = FALSE;

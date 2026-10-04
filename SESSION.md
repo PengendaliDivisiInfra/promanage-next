@@ -1,4 +1,59 @@
-﻿## 2026-10-04 - Session 8: Fase 8.k DONE (Generator AHSP Baru)
+## 2026-10-04 - Session 9: Fase 8.k.1 DONE (Manual HSD Entry)
+
+**Durasi:** ~5 jam
+**Fokus:** 8.k.1 - Manual HSD entry per project + RBAC owner-only
+**Status Akhir:** Fase 8 = 85% (11/13 DONE)
+
+### Goals
+1. Extend master_hsd dengan project_id + is_project_specific + created_by
+2. UI toggle "Manual" di ComponentRowEditor
+3. Auto-code: L-001/L-002/M-xxx/E-xxx per project
+4. RBAC: owner-only untuk Master HSD/AHSP update
+
+### Yang Dikerjakan
+- Migrasi 011: 3 kolom baru + 2 index + RLS policy + owner-only trigger
+- Migrasi 011 fix: ganti unique (org_id,code) global -> partial unique
+- lib/ahsp/types.ts: extend DraftComponent + MANUAL_HSD_PREFIX
+- components/ahsp/ComponentRowEditor.tsx: mode toggle dropdown/manual
+- components/ahsp/AHSPFormDialog.tsx: tombol "Manual" + validasi + serialize
+- app/actions/ahsp.ts: createWorkingAHSP + insert manual HSD inline
+  - Auto-code sequential per kategori per project (L-002 terdeteksi)
+  - Rollback on failure
+- lib/ahsp/project-hsd.ts: include HSD project-specific + is_custom flag
+
+### Build Failures & Fixes
+- **Migration gap**: Migrasi 011 dibuat tapi belum applied di Supabase
+  - Error: `Could not find the 'created_by' column of 'master_hsd'`
+  - Fix: apply manual via Supabase SQL Editor
+- **Unique constraint conflict**: `master_hsd_org_code_uniq` global block project-specific
+  - Error: `duplicate key value violates unique constraint`
+  - Fix: drop constraint, ganti partial unique (WHERE is_project_specific = FALSE)
+- **Resolve-Path error**: `[System.IO.File]::WriteAllText((Resolve-Path ...))` gagal untuk file baru
+  - Fix: pakai absolute path langsung tanpa Resolve-Path
+
+### Hasil Akhir
+- DB: master_hsd + 3 kolom baru + 2 index + RLS + trigger + constraint fix
+- HSD manual auto-code: L-002 (sequential per project)
+- Files: types.ts, ComponentRowEditor.tsx (rewrite), AHSPFormDialog.tsx (patch),
+  ahsp.ts (patch), project-hsd.ts (patch), 011_hsd_project_specific.sql
+- E2E: Working copy dengan manual HSD berhasil dibuat
+  - AHSP TEST-MANUAL-001 tersimpan
+  - Komponen Upah L-002 Tukang Lokal Custom (is_project_specific=true)
+  - Auto-hitung: D=60000, E=6000, F=66000
+
+### Catatan untuk Sesi Berikutnya
+- 8.f: Import RAB dari Excel (3-4 jam)
+- 8.b.2: Fetch 89 missing HSD (1-2 jam)
+- 8.l: Master faktor referensi (2 jam)
+
+### Lesson Learned
+1. **Verify migration applied** - SELALU cek DB schema setelah buat migrasi
+2. **Audit existing constraints** - unique constraint global bisa blocking namespace baru
+3. **Resolve-Path limitation** - tidak bisa dipakai untuk file yang belum ada
+4. **Supabase SQL Editor** - hanya tampilkan hasil query TERAKHIR, select ulang untuk lihat query sebelumnya
+
+---
+## 2026-10-04 - Session 8: Fase 8.k DONE (Generator AHSP Baru)
 
 **Durasi:** ~8 jam
 **Fokus:** 8.k - Form AHSP working copy dengan komponen inline + auto-hitung PUPR

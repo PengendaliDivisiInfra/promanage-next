@@ -1,10 +1,10 @@
-﻿'use client';
+'use client';
 
 import { Fragment, useState, useTransition, useMemo, useEffect } from 'react';
 import { createAHSP, createWorkingAHSP } from '@/app/actions/ahsp';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Loader2, Plus, AlertTriangle } from 'lucide-react';
+import { Loader2, Plus, AlertTriangle, Edit3 } from 'lucide-react';
 import { ComponentRowEditor } from './ComponentRowEditor';
 import {
   MAX_OVERHEAD_PCT,
@@ -90,7 +90,7 @@ export function AHSPFormDialog({
     return { A, B, C, D, E, F };
   }, [components, overheadPct]);
 
-  const addRow = (type: ComponentType) => {
+  const addRow = (type: ComponentType, isManual: boolean = false) => {
     setComponents((prev) => [
       ...prev,
       {
@@ -103,6 +103,11 @@ export function AHSPFormDialog({
         coefficient: 0,
         base_price: 0,
         actual_price: 0,
+        is_manual: isManual,
+        manual_code: '',
+        manual_name: '',
+        manual_unit: '',
+        manual_price: 0,
       },
     ]);
   };
@@ -136,7 +141,11 @@ export function AHSPFormDialog({
         toast.error('Ada HSD duplikat. Hapus/ubah komponen yang bertanda merah.');
         return;
       }
-      const incomplete = components.some((c) => !c.hsd_id);
+      const incomplete = components.some((c) =>
+        c.is_manual
+          ? !c.manual_name || !c.manual_unit || !c.manual_price
+          : !c.hsd_id
+      );
       if (incomplete) {
         toast.error('Ada komponen yang belum dipilih HSD-nya.');
         return;
@@ -150,14 +159,19 @@ export function AHSPFormDialog({
       formData.set(
         'components',
         JSON.stringify(
-          components
-            .filter((c) => c.hsd_id)
-            .map((c) => ({
-              hsd_id: c.hsd_id,
-              component_type: c.component_type,
-              coefficient: c.coefficient,
-            }))
-        )
+            components
+              .filter((c) => c.is_manual || c.hsd_id)
+              .map((c) => ({
+                hsd_id: c.hsd_id,
+                component_type: c.component_type,
+                coefficient: c.coefficient,
+                is_manual: c.is_manual || false,
+                manual_code: c.manual_code || '',
+                manual_name: c.manual_name || '',
+                manual_unit: c.manual_unit || '',
+                manual_price: c.manual_price || 0,
+              }))
+          )
       );
     }
 
@@ -352,6 +366,15 @@ export function AHSPFormDialog({
                           className="h-6 text-[10px] px-2"
                         >
                           <Plus className="h-3 w-3 mr-1" /> Tambah {COMPONENT_SECTION[activeType].code}
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => addRow(activeType, true)}
+                          className="h-6 text-[10px] px-2 border-purple-300 text-purple-700 hover:bg-purple-50"
+                        >
+                          <Edit3 className="h-3 w-3 mr-1" /> Manual
                         </Button>
                       </div>
                     </div>

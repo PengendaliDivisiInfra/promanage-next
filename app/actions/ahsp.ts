@@ -1,4 +1,4 @@
-﻿'use server';
+'use server';
 
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -481,16 +481,18 @@ export async function createWorkingAHSP(formData: FormData) {
       .insert([payload]).select('id, ahsp_code').single();
     if (error) return { ok: false, error: error.message };
 
-    // 2. Parse & insert components (kalau ada)
+    // 2. Parse components
     const componentsRaw = String(formData.get('components') || '[]');
     let components: any[] = [];
     try { components = JSON.parse(componentsRaw); } catch { components = []; }
 
     if (components.length > 0) {
-      // Validasi duplikat
+      const manualComps = components.filter((c) => c.is_manual);
+      const existingComps = components.filter((c) => !c.is_manual && c.hsd_id);
+
+      // 2a. Validasi duplikat HSD (existing saja)
       const seen = new Set<string>();
-      for (const c of components) {
-        if (!c.hsd_id) continue;
+      for (const c of existingComps) {
         if (seen.has(c.hsd_id)) {
           await (adminClient.from('master_ahsp') as any).delete().eq('id', inserted.id);
           return { ok: false, error: 'HSD duplikat dalam satu AHSP' };
@@ -498,14 +500,70 @@ export async function createWorkingAHSP(formData: FormData) {
         seen.add(c.hsd_id);
       }
 
-      const rows = components
-        .filter((c) => c.hsd_id)
-        .map((c) => ({
+      // 2b. Insert manual HSD
+      const manualHsdIds: Record<number, string> = {};
+      for (let i = 0; i < manualComps.length; i++) {
+        const mc = manualComps[i];
+        if (!mc.manual_name || !mc.manual_unit || !mc.manual_price) {
+          await (adminClient.from('master_ahsp') as any).delete().eq('id', inserted.id);
+          return { ok: false, error: 'Komponen manual wajib isi nama, satuan, dan harga' };
+        }
+
+        const prefix = mc.component_type === 'Upah' ? 'L' : mc.component_type === 'Bahan' ? 'M' : 'E';
+        let code = String(mc.manual_code || '').trim();
+        if (!code) {
+          const { data: lastHsd } = await (adminClient.from('master_hsd') as any)
+            .select('code').eq('org_id', orgId).eq('project_id', projectId)
+            .eq('is_project_specific', true)
+            .like('code', `${prefix}-%`)
+            .order('code', { ascending: false }).limit(1).maybeSingle();
+
+          let nextNum = 1;
+          if (lastHsd?.code) {
+            const m = lastHsd.code.match(/-(\d+)$/);
+            if (m) nextNum = parseInt(m[1], 10) + 1;
+          }
+          code = `${prefix}-${String(nextNum).padStart(3, '0')}`;
+        }
+
+        const { data: newHsd, error: hsdErr } = await (adminClient.from('master_hsd') as any)
+          .insert([{
+            org_id: orgId,
+            project_id: projectId,
+            code,
+            name: mc.manual_name,
+            unit: mc.manual_unit,
+            category: mc.component_type,
+            base_price: Number(mc.manual_price) || 0,
+            actual_price: Number(mc.manual_price) || 0,
+            is_project_specific: true,
+            created_by: user.id,
+          }])
+          .select('id').single();
+
+        if (hsdErr || !newHsd) {
+          await (adminClient.from('master_ahsp') as any).delete().eq('id', inserted.id);
+          return { ok: false, error: `Gagal simpan HSD manual: ${hsdErr?.message || 'unknown'}` };
+        }
+
+        manualHsdIds[i] = newHsd.id;
+      }
+
+      // 2c. Insert semua komponen
+      const rows = [
+        ...manualComps.map((c, i) => ({
+          ahsp_id: inserted.id,
+          hsd_id: manualHsdIds[i],
+          component_type: c.component_type,
+          coefficient: Number(c.coefficient) || 0,
+        })),
+        ...existingComps.map((c) => ({
           ahsp_id: inserted.id,
           hsd_id: c.hsd_id,
           component_type: c.component_type,
           coefficient: Number(c.coefficient) || 0,
-        }));
+        })),
+      ];
 
       const { error: compErr } = await (adminClient.from('ahsp_components') as any).insert(rows);
       if (compErr) {

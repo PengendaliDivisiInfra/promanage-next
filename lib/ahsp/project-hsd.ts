@@ -6,9 +6,17 @@ import { createAdminClient } from '@/lib/supabase/admin';
 export async function getProjectHSDBook(projectId: string) {
   const admin = createAdminClient();
 
-  // 1. Ambil master HSD
+  // 1. Ambil org_id dari project
+  const { data: proj } = await (admin.from('projects') as any)
+    .select('org_id').eq('id', projectId).single();
+  if (!proj?.org_id) return [];
+  const orgId = proj.org_id;
+
+  // 2. Ambil master HSD (nasional + project-specific dari project ini)
   const { data: masterHSD } = await (admin.from('master_hsd') as any)
-    .select('id, code, name, category, unit, base_price, actual_price')
+    .select('id, code, name, category, unit, base_price, actual_price, is_project_specific, project_id')
+    .eq('org_id', orgId)
+    .or(`is_project_specific.eq.false,project_id.eq.${projectId}`)
     .order('code', { ascending: true });
 
   // 2. Ambil override project
@@ -31,6 +39,7 @@ export async function getProjectHSDBook(projectId: string) {
       has_override: !!o,
       master_base_price: Number(h.base_price),
       master_actual_price: Number(h.actual_price),
+      is_custom: h.is_project_specific === true,
     };
   });
 }

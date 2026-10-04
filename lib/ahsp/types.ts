@@ -212,6 +212,12 @@ export interface DraftComponent {
   coefficient: number;
   base_price: number;
   actual_price: number;
+  // Manual mode (Fase 8.k.1)
+  is_manual?: boolean;
+  manual_code?: string;
+  manual_name?: string;
+  manual_unit?: string;
+  manual_price?: number;
 }
 
 // Label PUPR untuk section header A/B/C
@@ -219,4 +225,12 @@ export const COMPONENT_SECTION: Record<ComponentType, { code: string; label: str
   'Upah': { code: 'A', label: 'TENAGA' },
   'Bahan': { code: 'B', label: 'BAHAN' },
   'Alat': { code: 'C', label: 'PERALATAN' },
+};
+
+
+// Prefix auto-code untuk HSD manual (Fase 8.k.1)
+export const MANUAL_HSD_PREFIX: Record<ComponentType, string> = {
+  'Upah':  'L',
+  'Bahan': 'M',
+  'Alat':  'E',
 };
