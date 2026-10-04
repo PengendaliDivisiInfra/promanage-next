@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Menu, Bell, LogOut, User, ChevronDown } from 'lucide-react';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
+import { ProjectSwitcher } from './ProjectSwitcher';
 
 interface TopbarProps {
   user: SupabaseUser | null;
@@ -65,7 +66,7 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
         <Menu className="h-5 w-5" />
       </button>
 
-      <div className="flex-1" />
+      <ProjectSwitcher />`n`n      <div className="flex-1" />
 
       <button
         type="button"

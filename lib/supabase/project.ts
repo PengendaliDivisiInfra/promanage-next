@@ -1,16 +1,19 @@
+import { cookies } from 'next/headers';
 import { createClient } from './server';
 
+// Cookie name untuk current project selection
+export const CURRENT_PROJECT_COOKIE = 'pm_current_project';
+
 /**
- * Get current project untuk org user yang login.
- * Ambil project pertama (nanti bisa multi-project selection).
+ * Get current project untuk user yang login.
+ * Priority: cookie -> fallback first active project.
+ * Validasi: project harus milik org user.
  */
 export async function getCurrentProject() {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-
   if (!user) return null;
 
-  // Get user org_id
   const { data: profile } = await supabase
     .from('profiles')
     .select('org_id')
@@ -19,20 +22,86 @@ export async function getCurrentProject() {
 
   if (!profile?.org_id) return null;
 
-  // Get first project in org
-  const { data: project, error } = await supabase
+  // 1. Try cookie
+  const cookieStore = await cookies();
+  const cookieId = cookieStore.get(CURRENT_PROJECT_COOKIE)?.value;
+
+  if (cookieId) {
+    const { data: byCookie } = await supabase
+      .from('projects')
+      .select('*')
+      .eq('id', cookieId)
+      .eq('org_id', profile.org_id)
+      .maybeSingle();
+    if (byCookie) return byCookie;
+  }
+
+  // 2. Fallback: first active project
+  const { data: fallback, error } = await supabase
     .from('projects')
     .select('*')
     .eq('org_id', profile.org_id)
     .eq('status', 'active')
     .order('created_at', { ascending: true })
     .limit(1)
-    .single();
+    .maybeSingle();
 
   if (error) {
     console.error('[getCurrentProject]', error.message);
     return null;
   }
 
-  return project;
+  return fallback;
+}
+
+/**
+ * List semua project dalam org user (active + archived).
+ * Dipakai untuk ProjectSwitcher dropdown.
+ */
+export async function listUserProjects() {
+  const supabase: any = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('org_id')
+    .eq('id', user.id)
+    .single();
+
+  if (!profile?.org_id) return [];
+
+  const { data } = await supabase
+    .from('projects')
+    .select('*')
+    .eq('org_id', profile.org_id)
+    .order('status', { ascending: true })
+    .order('created_at', { ascending: false });
+
+  return data || [];
+}
+
+/**
+ * Helper: verify bahwa projectId milik org user (untuk server actions).
+ */
+export async function assertProjectBelongsToOrg(projectId: string): Promise<boolean> {
+  const supabase: any = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return false;
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('org_id')
+    .eq('id', user.id)
+    .single();
+  if (!profile?.org_id) return false;
+
+  const { data } = await supabase
+    .from('projects')
+    .select('id')
+    .eq('id', projectId)
+    .eq('org_id', profile.org_id)
+    .maybeSingle();
+
+  return !!data;
 }

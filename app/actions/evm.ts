@@ -1,6 +1,7 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
+import { getCurrentProject } from '@/lib/supabase/project';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 export interface EVMMetrics {
@@ -18,7 +19,7 @@ export async function getCurrentUserEVMMetrics() {
   const { data: profile } = await (adminClient.from('profiles') as any).select('org_id').eq('id', user.id).single();
   if (!profile?.org_id) return null;
 
-  const { data: project } = await (adminClient.from('projects') as any).select('id, name').eq('org_id', profile.org_id).limit(1).single();
+  const project = await getCurrentProject();
   if (!project) return null;
 
   const metrics = await getEVMMetrics(project.id);
