@@ -1,4 +1,44 @@
-﻿## 2026-10-04 - Session 10: Fase 8.f DONE (Import RAB dari Excel)
+﻿## 2026-10-04 - Session 11: Fase 8.l DONE (Master Faktor Referensi)
+
+**Durasi:** ~2 jam
+**Fokus:** 8.l - Master Faktor Referensi (SE DJBK No. 47/SE/Dk/2026)
+**Status Akhir:** Fase 8 = 100% (13/13 DONE) 🎉
+
+### Goals
+1. Tabel master_faktor_referensi
+2. Seed 15 placeholder tabel faktor
+3. UI accordion (konsisten AHSP)
+4. Navigation menu
+
+### Yang Dikerjakan
+- Migrasi 012: master_faktor_referensi + RLS owner-only + seed 15
+- app/actions/faktor-referensi.ts: listFaktorReferensi, getFaktorByKode, updateFaktorJson
+- components/settings/FaktorCard.tsx: accordion card
+- app/(dashboard)/settings/faktor-referensi/page.tsx: list page
+- Patch lib/config/navigation.ts: menu Faktor Referensi
+
+### Build Failures & Fixes
+1. Supabase SQL Editor: paste path bukan content
+   -> Fix: Set-Clipboard via PowerShell, paste Ctrl+V
+2. BookOpen belum di-import di navigation.ts
+   -> Fix: tambah ke multi-line import
+3. Seed pakai LIMIT 1 tanpa ORDER BY -> org_id mismatch
+   -> Fix: UPDATE org_id + fix migrasi pakai ORDER BY created_at
+
+### Hasil Akhir
+- 15 tabel faktor referensi (A.1, A.5, ..., Tabel 11) tampil di UI
+- Accordion expand/collapse berfungsi
+- Empty state "Data faktor belum diisi" placeholder
+- Sidebar menu Faktor Referensi muncul
+- Migrasi 012 fixed (ORDER BY) untuk future org
+
+### Catatan untuk Sesi Berikutnya
+- Fase 8 = 100% DONE 🎉
+- Optional: 8.b.2 (Fetch 89 missing HSD)
+- Optional: 8.h/8.i (Backlog fitur besar)
+
+---
+## 2026-10-04 - Session 10: Fase 8.f DONE (Import RAB dari Excel)
 
 **Durasi:** ~4 jam
 **Fokus:** 8.f - Import RAB dari Excel + auto-detect sheet + hybrid AHSP match
@@ -732,4 +772,5 @@ Pilih prioritas dari Fase 8: 8.b, 8.c, 8.a
 - Cloudflare Workers deploy belum test dengan RBAC baru
 
 **Last commit:** `1de7f19` - chore: gitignore large data files
+
 
