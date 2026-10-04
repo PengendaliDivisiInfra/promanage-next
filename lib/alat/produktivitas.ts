@@ -271,25 +271,27 @@ export async function getAlatProduktivitas(alatId: string): Promise<AlatProdukti
 // BUILD INPUT dari master_alat_produktivitas row
 // ============================================================================
 export function buildInputFromAlat(alat: AlatProduktivitasRow): Partial<ProduktivitasInput> {
+  // NOTE: pakai `||` bukan `??` karena 0 = invalid untuk field di bawah
+  // (kecuali overlap_width yang secara logika 0 = valid)
   return {
     kategori: alat.kategori,
-    efisiensi: alat.efisiensi_default ?? 0.83,
-    kapasitas_bucket: alat.kapasitas_bucket ?? 0,
-    fill_factor: alat.fill_factor_default ?? 0.8,
-    cycle_time_menit: alat.cycle_time_menit ?? (alat.cycle_time_detik / 60),
-    dump_volume: alat.kapasitas_bucket ?? 0,
+    efisiensi: alat.efisiensi_default || 0.83,
+    kapasitas_bucket: alat.kapasitas_bucket || 0.8,
+    fill_factor: alat.fill_factor_default || 0.8,
+    cycle_time_menit: alat.cycle_time_menit || (alat.cycle_time_detik / 60) || 0.42,
+    dump_volume: alat.kapasitas_bucket || 5,
     density: 1.5,
-    blade_height: alat.blade_height ?? 1.1,
-    blade_length: alat.blade_length ?? 3.5,
+    blade_height: alat.blade_height || 1.1,
+    blade_length: alat.blade_length || 3.5,
     blade_factor: 0.8,
-    roller_width: alat.roller_width ?? 2.1,
-    roller_speed: alat.roller_speed ?? 4.0,
-    layer_thickness: alat.layer_thickness ?? 0.2,
-    n_passes: alat.n_passes ?? 6,
-    grader_speed: alat.grader_speed ?? 4.0,
-    effective_width: alat.effective_width ?? 3.1,
-    overlap_width: alat.overlap_width ?? 0.3,
-    pump_debit: alat.pump_debit ?? 0.5,
+    roller_width: alat.roller_width || 2.1,
+    roller_speed: alat.roller_speed || 4.0,
+    layer_thickness: alat.layer_thickness || 0.2,
+    n_passes: alat.n_passes || 6,
+    grader_speed: alat.grader_speed || 4.0,
+    effective_width: alat.effective_width || 3.1,
+    overlap_width: alat.overlap_width || 0.3,
+    pump_debit: alat.pump_debit || 0.5,
   };
 }
 
