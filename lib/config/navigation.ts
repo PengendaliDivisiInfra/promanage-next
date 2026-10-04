@@ -5,6 +5,7 @@ import {
   Users,
   Calculator,
   Wrench,
+  Droplet,
   TrendingUp,
   CalendarRange,
   DollarSign,
@@ -70,6 +71,7 @@ export const navigation: NavGroup[] = [
       { title: 'S-Curve', href: '/scurve', icon: TrendingUp },
       { title: 'Lookahead', href: '/lookahead', icon: CalendarRange },
       { title: 'EVM Dashboard', href: '/evm', icon: BarChart3 },
+      { title: 'Simulator Pompa', href: '/reports/pompa', icon: Droplet },
     ],
   },
   {
