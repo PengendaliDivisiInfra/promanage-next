@@ -50,6 +50,11 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** Ã¢â€ â€�
 | **Billing** | ~~Stripe~~ Ã¢â€ â€™ **Free Multi-User** | Ã¢Å“â€¦ |
 | **Email** | Resend (opsional, tidak dipakai) | Ã¢Å¡Âª |
 
+
+> **📝 Update Session 13 (2026-10-05):** Migrations `013a`–`017` sudah
+> di-commit ke `supabase/migrations/`. Semua SQL pakai `IF NOT EXISTS` +
+> `DROP POLICY IF EXISTS` (idempotent). Lihat `MIGRATION_LOG.md` →
+> "Session 13" untuk detail.
 ### Perubahan dari Rencana Awal
 
 | Aspek | Rencana Awal | Realisasi |

@@ -1,3 +1,94 @@
+## 2026-10-05 - Session 13: Commit Migrations 013a-017 ke Repo
+
+**Durasi:** ~1.5 jam
+**Fokus:** Commit 6 file migration SQL (HSD Alat, Produktivitas, Pompa) yang sudah applied ke production tapi belum tercatat di repo.
+**Status Akhir:** Migration 013a-017 = committed. Fase 8 = 100% (13/13) + migrations tracked.
+
+### Goals
+1. Commit SQL 013a-017 ke `supabase/migrations/`
+2. Reconstruct SQL dari query `information_schema` production
+3. Fix BOM di `.env.local` (bonus)
+4. Update docs Session 13
+
+### Yang Dikerjakan
+
+**Fix BOM `.env.local`:**
+- Deteksi BOM UTF-8 (`EF BB BF`) di byte 0-2
+- Rewrite pakai `[System.IO.File]::WriteAllText` + `UTF8Encoding $false`
+- Verify: `First 5 bytes: 35 32 61 61 61` (`# ===`)
+- Bonus: normalisasi CRLF -> LF
+
+**Reconstruct 6 file migration dari production:**
+- Query `information_schema.columns` (5 tabel)
+- Query `pg_indexes` (indexes)
+- Query `pg_policies` (RLS)
+- Query `master_alat_produktivitas` (seed 15 alat)
+- Query `master_faktor_alat` (seed 24 faktor, sudah ada di screenshot)
+
+**File yang dibuat:**
+- `supabase/migrations/013a_hsd_alat_detail_extend.sql` (2128 B)
+  - 18 kolom baru: harga_pokok, nilai_sisa_pct, faktor_angsuran, rate_asuransi_pct, harga_bahan_bakar, konsumsi_bahan_bakar, dst.
+- `supabase/migrations/013b_project_hsd_alat_overrides.sql` (2953 B)
+  - Table + 3 index + 4 RLS policy + trigger updated_at
+- `supabase/migrations/014_master_alat_produktivitas.sql` (4984 B)
+  - Table + 2 index + 2 RLS policy + seed 15 alat
+- `supabase/migrations/015_master_faktor_alat.sql` (5377 B)
+  - Table + 1 index + 2 RLS policy + seed 24 faktor (Fa/Fb/Fd/D)
+- `supabase/migrations/016_extend_kolom_alat.sql` (1315 B)
+  - 11 kolom baru: cycle_time_menit, blade_height, roller_width, pump_debit, dst.
+- `supabase/migrations/017_pompa_simulasi.sql` (2461 B)
+  - Table + 1 index + 4 RLS policy + trigger updated_at
+
+**Idempotency patterns (WAJIB untuk re-run):**
+- `CREATE TABLE IF NOT EXISTS`
+- `CREATE INDEX IF NOT EXISTS`
+- `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`
+- `DROP POLICY IF EXISTS ...; CREATE POLICY ...`
+- `DROP TRIGGER IF EXISTS ...; CREATE TRIGGER ...`
+
+### Build Failures & Fixes
+1. Supabase CLI `db pull` gagal: "migration history mismatch"
+   -> Remote tracking table tidak sinkron dengan local (013-017 applied manual via SQL Editor)
+   -> Fix: skip `db pull`, reconstruct dari `information_schema` query
+2. BOM di `.env.local` bikin Supabase CLI parse error
+   -> Fix: rewrite UTF-8 no-BOM
+3. Warning `/onboarding` dynamic server usage (non-fatal)
+   -> Backlog: tambah `export const dynamic = 'force-dynamic'`
+
+### Hasil Akhir
+
+**Commits:**
+- `a5ba97f` — chore(db): commit migrations 013a-017 (Session 12 - Fase 8 complete)
+  - 6 files changed, 343 insertions(+)
+
+**Production Supabase:**
+- All 6 migrations already applied (via SQL Editor) — now tracked in repo
+- Re-run aman karena pakai `IF NOT EXISTS` + `DROP POLICY IF EXISTS`
+
+**Files baru:**
+- 6 migration files
+
+**Files modified:**
+- `.env.local` (BOM removed, backup di `.env.local.bak`)
+
+### Catatan untuk Sesi Berikutnya
+- Migration 013a-017 committed ✅
+- Fix `/onboarding` warning (tambah `force-dynamic`)
+- Optional: 8.b.2 (fetch 89 missing HSD Lampiran I)
+- Optional: fitur baru (report pompa PDF, multi-pompa comparison)
+- Optional: audit apakah migration 004-007 juga perlu di-commit (gap di numbering)
+
+### Lesson Learned
+1. BOM UTF-8 (`EF BB BF`) di `.env.local` bikin Deno-based parser fail
+   -> selalu tulis pakai `[System.IO.File]::WriteAllText` + `UTF8Encoding $false`
+2. `supabase db pull` butuh history tracking yang sinkron
+   -> kalau migration applied manual via SQL Editor, skip `db pull`, pakai `information_schema`
+3. Supabase SQL Editor hanya tampilkan hasil query TERAKHIR
+   -> jalankan satu query per paste, copy sebelum yang berikutnya
+4. Idempotency di migration = WAJIB
+   -> `IF NOT EXISTS` + `DROP POLICY IF EXISTS` supaya re-run aman di production
+
+---
 ## 2026-10-05 - Session 12: 8.m + 8.i + 8.h DONE (FASE 8 = 100%)
 
 **Durasi:** ~8 jam

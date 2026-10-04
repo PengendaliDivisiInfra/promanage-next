@@ -721,3 +721,41 @@ Sub-fase selesai: 8.a, 8.b (partial), 8.c, 8.d, 8.e, 8.f, 8.g, 8.h, 8.i, 8.j, 8.
 Optional pending (low priority): 8.b.2 - Fetch 89 missing HSD dari Lampiran I.
 
 ---
+---
+
+## Session 13 - 2026-10-05 - Commit Migrations 013a-017
+
+**Status:** Fase 8 = 100% (13/13) + migrations tracked di repo
+
+### Yang Dikerjakan
+- [x] Fix BOM `.env.local` (UTF-8 no-BOM, backup ke `.env.local.bak`)
+- [x] Reconstruct SQL dari `information_schema` (bypass `db pull` mismatch)
+- [x] Commit 6 file migration: `013a`, `013b`, `014`, `015`, `016`, `017`
+- [x] Commit: `a5ba97f` (6 files, 343 insertions)
+
+### Migrations Committed
+| File | Isi | Size |
+|------|-----|------|
+| `013a_hsd_alat_detail_extend.sql` | 18 kolom formula Tabel II.1 | 2128 B |
+| `013b_project_hsd_alat_overrides.sql` | Table + RLS + trigger | 2953 B |
+| `014_master_alat_produktivitas.sql` | Table + seed 15 alat | 4984 B |
+| `015_master_faktor_alat.sql` | Table + seed 24 faktor | 5377 B |
+| `016_extend_kolom_alat.sql` | 11 kolom blade/roller/pump | 1315 B |
+| `017_pompa_simulasi.sql` | Table + RLS + trigger | 2461 B |
+
+### Idempotency Pattern
+Semua file migration menggunakan:
+- `CREATE TABLE IF NOT EXISTS`
+- `CREATE INDEX IF NOT EXISTS`
+- `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`
+- `DROP POLICY IF EXISTS ... ; CREATE POLICY ...`
+- `DROP TRIGGER IF EXISTS ... ; CREATE TRIGGER ...`
+
+Aman di-replay tanpa error di production.
+
+### Catatan untuk Sesi Berikutnya
+- Audit migration 004-007 (gap numbering)
+- Optional: 8.b.2 (fetch 89 missing HSD Lampiran I)
+- Optional: fitur baru (report pompa PDF)
+
+---

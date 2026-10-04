@@ -915,3 +915,56 @@ Log kronologis 3 task engineering penutup Fase 8. Semua deployed ke production.
 4. Migration future: jangan hardcode email, pakai `WHERE role='owner'`
 
 ---
+---
+
+## 2026-10-05 - Session 13: Commit Migrations 013a-017 ke Repo
+
+Log kronologis commit 6 file migration SQL yang sudah applied ke production
+tapi belum tercatat di repo.
+
+### Yang Dikerjakan
+
+**Diagnostic BOM `.env.local`:**
+- Deteksi BOM UTF-8 di byte 0-2: `239 187 191` (= `EF BB BF`)
+- Root cause: file diedit pakai editor yang auto-tambah BOM
+- Fix: rewrite pakai `UTF8Encoding $false` (no-BOM) + normalisasi CRLF -> LF
+- Verify: byte 0-4 berubah jadi `35 32 61 61 61` (`# ===`)
+
+**Reconstruct SQL dari production:**
+- Skip `supabase db pull` (migration history mismatch)
+- Ambil schema via `information_schema.columns`, `pg_indexes`, `pg_policies`
+- Ambil seed via `SELECT` pada `master_alat_produktivitas` + `master_faktor_alat`
+
+**File yang dibuat (6):**
+- `013a_hsd_alat_detail_extend.sql` — 18 kolom baru untuk formula Tabel II.1
+- `013b_project_hsd_alat_overrides.sql` — table + 3 index + 4 RLS + trigger
+- `014_master_alat_produktivitas.sql` — table + 2 index + 2 RLS + seed 15 alat
+- `015_master_faktor_alat.sql` — table + 1 index + 2 RLS + seed 24 faktor
+- `016_extend_kolom_alat.sql` — 11 kolom baru (blade/roller/grader/pump)
+- `017_pompa_simulasi.sql` — table + 1 index + 4 RLS + trigger
+
+**Idempotency:**
+Semua SQL pakai `IF NOT EXISTS` + `DROP POLICY IF EXISTS` supaya aman kalau di-replay.
+
+**Commit:** `a5ba97f` — 6 files changed, 343 insertions(+)
+
+### Hasil Akhir
+
+| Metrik | Nilai |
+|--------|-------|
+| Files baru | 6 |
+| Total lines | 343 |
+| Build | SUCCESS (1438ms) |
+| Push | 40e9437 -> a5ba97f |
+
+### Lesson Learned
+1. BOM UTF-8 di `.env.local` bikin Supabase CLI (Deno-based) parse error
+2. `supabase db pull` butuh history sinkron; kalau migration applied manual via SQL Editor, skip `db pull` dan reconstruct dari `information_schema`
+3. Supabase SQL Editor hanya tampilkan hasil query terakhir — jalankan 1 query per paste
+
+### Catatan untuk Sesi Berikutnya
+- Fix `/onboarding` warning (tambah `force-dynamic`)
+- Audit migration 004-007 (gap numbering, kemungkinan belum commit)
+- Optional: 8.b.2 fetch 89 missing HSD
+
+---
