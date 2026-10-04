@@ -1,8 +1,9 @@
-﻿import { redirect } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { getCurrentOrganization, getCurrentProfile } from '@/lib/supabase/queries';
 import { OrganizationForm } from '@/components/settings/organization-form';
 import { OrganizationMembers } from '@/components/settings/organization-members';
 import { getOrganizationMembers } from '@/lib/org/members';
+import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default async function OrganizationSettingsPage() {
@@ -11,32 +12,41 @@ export default async function OrganizationSettingsPage() {
     getCurrentProfile(),
   ]);
 
-  // Server-side guard: member tidak boleh akses
   if (profile?.role === 'member') {
     redirect('/dashboard');
   }
 
   if (!org) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Organisasi tidak ditemukan</CardTitle>
-          <CardDescription>Anda belum tergabung dalam organisasi</CardDescription>
-        </CardHeader>
-      </Card>
+      <div className="container mx-auto max-w-3xl px-4 py-6">
+        <PageHeader
+          title="Organisasi"
+          description="Kelola informasi organisasi / perusahaan Anda"
+        />
+        <Card>
+          <CardHeader>
+            <CardTitle>Organisasi tidak ditemukan</CardTitle>
+            <CardDescription>Anda belum tergabung dalam organisasi</CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
     );
   }
 
-  // Admin read-only: hanya owner yang bisa edit org profile
   const canEdit = profile?.role === 'owner';
   const canManageMembers = profile?.role === 'owner';
   const members = await getOrganizationMembers();
 
   return (
-    <div className="space-y-6">
+    <div className="container mx-auto max-w-3xl px-4 py-6 space-y-6">
+      <PageHeader
+        title="Organisasi"
+        description="Kelola informasi organisasi / perusahaan Anda"
+      />
+
       <Card>
         <CardHeader>
-          <CardTitle>Organisasi</CardTitle>
+          <CardTitle>Informasi Organisasi</CardTitle>
           <CardDescription>
             Informasi organisasi / perusahaan Anda
             {profile?.role === 'admin' && (

@@ -37,7 +37,7 @@ export default async function CalculatorPage() {
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-7xl">
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Calculator AHSP</h1>
+          <h1 className="text-2xl font-bold">AHSP</h1>
           <p className="text-sm text-muted-foreground">
             Analisa Harga Satuan Pekerjaan sesuai SE DJBK No. 47/SE/Dk/2026
           </p>
