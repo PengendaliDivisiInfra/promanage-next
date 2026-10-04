@@ -1,3 +1,97 @@
+## 2026-10-05 - Session 15: Multi-Project Switcher + Gantt Drag-Drop + Mojibake Fix
+
+**Durasi:** ~3 jam
+**Fokus:** (1) Fix mojibake docs, (2) Gantt drag-drop, (3) Project Switcher cookie-based
+**Status Akhir:** Multi-project ACTIVE - semua tab sync ke project yang dipilih
+
+### Goals
+1. C - Fix mojibake di 4 markdown docs
+2. A1 - Gantt drag-drop task bar
+3. A2.1 - Dependency utils prep (SS/FF/SF)
+4. Fase A - Project Switcher di Topbar
+
+### Yang Dikerjakan
+
+**Task C - Mojibake Fix:**
+- Bulk replace 20+ pattern (em-dash, arrow, quotes, dll) di 4 file
+- Backup: docs-backup-20261005-024331/
+- Commit: 68a6e6c (5 files, 622 ins, 618 del)
+
+**Task A1 - Gantt Drag-Drop:**
+- Rewrite components/gantt/GanttChart.tsx
+- Drag handler: mousedown/mousemove/mouseup + Escape cancel
+- Cursor state: grab/grabbing
+- Threshold 3px sebelum dianggap drag (bukan klik)
+- Snap ke grid (1 hari/kolom)
+- Summary task tidak bisa di-drag (sesuai MS Project)
+- Milestone bisa di-drag
+- Save via updateTask + schedule_mode='manual'
+- Auto-trigger CPM setelah save
+- Toast konfirmasi (task digeser +N/-N hari)
+- Removed emoji (avoid mojibake)
+- Commit: 852b092 (1 file, 229 ins, 31 del)
+
+**Task A2.1 - Dependency Utils:**
+- NEW: lib/gantt/dependency-utils.ts
+  - parseDependency / serializeDependency / parseDependencyList
+  - DEP_LABEL / DEP_COLOR maps
+  - Format baru: 'T5' (FS default) atau 'T5:SS'/'T5:FF'/'T5:SF'
+  - Backward compatible dengan format lama
+- UPDATE: lib/cpm/types.ts (append CPMDependencyType + CPMDependency)
+- Commit: 3323e7f (2 files, 89 ins)
+
+**Fase A - Project Switcher:**
+- Backend:
+  - REWRITE: lib/supabase/project.ts (cookie-aware getCurrentProject)
+  - NEW: app/actions/project.ts (setCurrentProject + getProjectsForSwitcher)
+- Frontend:
+  - NEW: components/layout/ProjectSwitcher.tsx (dropdown dengan grouping Aktif/Archived)
+  - PATCH: components/layout/Topbar.tsx (integrate switcher)
+- Page sync:
+  - REWRITE: gantt/page.tsx, scurve/page.tsx
+  - PATCH: actions/evm.ts, actions/calculator.ts
+- Cookie: pm_current_project (1 tahun, path=/)
+- Setiap ganti project -> revalidatePath('/', 'layout') -> semua tab refresh
+- Commit: 6ed9d13 (8 files, 418 ins, 92 del)
+
+### Build Failures & Fixes
+1. S-Curve import salah (`SCurveClient` -> `SCurveChart`)
+   -> Fixed dengan cek actual component file, bukan asumsi nama
+2. Dev server zombie (PID 30492)
+   -> taskkill /PID 30492 /F
+
+### Hasil Akhir
+
+**Commits Session 15:**
+- 68a6e6c - fix(docs): bulk fix mojibake
+- 852b092 - feat(gantt): drag-drop task bar
+- 3323e7f - feat(deps): dependency-utils + CPMDependency
+- 6ed9d13 - feat(project-switcher): cookie-based multi-project
+
+**Total: 4 commits, 16 files, 1358 ins, 741 del**
+
+### Fitur Baru Working
+- ✅ Gantt drag-drop task bar
+- ✅ Project Switcher di Topbar (dropdown)
+- ✅ Cookie-based project selection (persist 1 tahun)
+- ✅ Semua tab sync (gantt, scurve, tasks, resources, evm)
+- ✅ Mojibake bersih di docs
+
+### Catatan untuk Sesi Berikutnya
+- A2.2: Scheduler rewrite untuk support SS/FF/SF actual (butuh test CPM)
+- A2.3: Gantt SVG arrow per dependency type
+- Fase B: Resource Assignment (MS Project style, 4-6 jam)
+- Fase C: Live RAB integration (3 jam)
+- Tracking/Baseline/Lookahead: masih EmptyState (feature dev)
+
+### Lesson Learned
+1. SELALU cek file actual sebelum import - jangan asumsi nama component
+2. Cookie-based state = clean untuk multi-tab sync (Server Component friendly)
+3. revalidatePath('/', 'layout') = effective untuk refresh semua page
+4. Test manual di browser wajib setelah rewrite page (build pass != runtime pass)
+5. PowerShell here-string: `@'` harus di baris sendiri, content di baris berikutnya
+
+---
 ## 2026-10-05 - Session 14: Backfill Migrations 004-007 (Migration History Lengkap)
 
 **Durasi:** ~2 jam
