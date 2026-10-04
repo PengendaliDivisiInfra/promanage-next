@@ -21,6 +21,7 @@ import { TaskResourcesDialog } from './TaskResourcesDialog';
 import { DeleteConfirmDialog } from './DeleteConfirmDialog';
 import { ExportMenu } from './ExportMenu';
 import { ImportDialog } from './ImportDialog';
+import { RABImportDialog } from '@/components/import/RABImportDialog';
 import { getVisibleTasks, hasChildren } from '@/lib/tasks-hierarchy';
 import { useRealtimeTasks } from '@/hooks/useRealtimeTasks';
 import type { Task } from '@/lib/supabase/tasks';
@@ -28,6 +29,7 @@ import type { Task } from '@/lib/supabase/tasks';
 interface TaskSheetProps {
   tasks: Task[];
   projectId: string;
+  masterAHSP?: { id: string; ahsp_code: string; description: string }[];
 }
 
 const LS_KEY = 'promanage.tasks.collapsed.v1';
@@ -45,7 +47,7 @@ function fmtCurrency(n: number | null) {
   return 'Rp ' + Number(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
 }
 
-export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
+export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps) {
   const router = useRouter();
   const [sorting, setSorting] = useState<SortingState>([]);
   const [globalFilter, setGlobalFilter] = useState('');
@@ -321,6 +323,11 @@ export function TaskSheet({ tasks, projectId }: TaskSheetProps) {
             <Upload className="h-4 w-4" /> Import
           </button>
           <ExportMenu tasks={tasks} projectName="ProManage" />
+          <RABImportDialog
+            projectId={projectId}
+            masterAHSP={masterAHSP}
+            onSuccess={handleSuccess}
+          />
           <Button variant="outline" size="sm" onClick={handleRecalculate} disabled={isCalculating}>
             {isCalculating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Calculator className="mr-2 h-4 w-4" />}
             Hitung CPM

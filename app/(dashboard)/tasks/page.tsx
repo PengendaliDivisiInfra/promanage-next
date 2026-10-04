@@ -2,8 +2,10 @@ import { redirect } from 'next/navigation';
 import { ListTodo } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
 import { TaskSheet } from '@/components/tasks/TaskSheet';
+import { RABImportDialog } from '@/components/import/RABImportDialog';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { getTasksByProject } from '@/lib/supabase/tasks';
+import { getMasterAHSPForMatching } from '@/app/actions/import-rab';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +16,12 @@ export default async function TasksPage() {
     redirect('/onboarding');
   }
 
-  const tasks = await getTasksByProject(project.id);
+  const [tasks, masterAHSPRes] = await Promise.all([
+    getTasksByProject(project.id),
+    getMasterAHSPForMatching(),
+  ]);
+
+  const masterAHSP = masterAHSPRes.ok ? masterAHSPRes.data : [];
 
   return (
     <div className="space-y-6">
@@ -24,7 +31,11 @@ export default async function TasksPage() {
         icon={ListTodo}
       />
 
-      <TaskSheet tasks={tasks} projectId={project.id} />
+      <TaskSheet
+        tasks={tasks}
+        projectId={project.id}
+        masterAHSP={masterAHSP}
+      />
     </div>
   );
 }
