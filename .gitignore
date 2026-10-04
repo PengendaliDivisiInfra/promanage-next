@@ -63,3 +63,8 @@ context-*.txt
 scripts/data/*.pdf
 scripts/data/*.txt
 scripts/data/*.xlsx
+
+# Git backup folders
+.git-backup-*/
+*.bak
+
