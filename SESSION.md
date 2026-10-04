@@ -390,3 +390,7 @@ Next session: Pilih prioritas dari Fase 8 â€” lihat `MIGRATION_PHASES.md`
 Pilih prioritas dari Fase 8: 8.b, 8.c, 8.a
 
 **Last commit:** `aebb28a`
+## ?? Gotcha — PowerShell Here-String
+
+Saat WriteAllText here-string besar (>500 baris), verify dulu dengan `Select-String` + `LastWriteTime` SEBELUM commit. Kalau tidak match ? blok gagal, ulang dengan backup.
+
