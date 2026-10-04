@@ -4,6 +4,7 @@ import {
   ListTodo,
   Users,
   Calculator,
+  Wrench,
   TrendingUp,
   CalendarRange,
   DollarSign,
@@ -59,6 +60,7 @@ export const navigation: NavGroup[] = [
     title: 'Cost & Estimation',
     items: [
       { title: 'AHSP', href: '/calculator', icon: Calculator },
+      { title: 'Kalkulator Alat', href: '/calculator/alat', icon: Wrench },
       { title: 'Daftar HSD', href: '/hsd', icon: DollarSign },
     ],
   },
