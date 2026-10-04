@@ -446,7 +446,7 @@ Tidak ada. Build compiled successfully 1287ms.
 4. git status bisa stale - refresh dengan git update-index --refresh
 
 ---
-# ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¸Ãƒâ€šÃ‚Â SESSION LOG ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ProManage v2
+# ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬aâ‚¬ÂÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¸Ãƒâ€šÃ‚Â SESSION LOG ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â ProManage v2
 
 Catatan ringkas per sesi kerja. Setiap sesi mencatat: goals, hasil, isu yang di-resolve, dan catatan untuk sesi berikutnya.
 
@@ -455,13 +455,13 @@ Catatan ringkas per sesi kerja. Setiap sesi mencatat: goals, hasil, isu yang di-
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ Template Sesi Baru
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒÂ¢aâ€šÂ¬Ã‚Â¦ Template Sesi Baru
 
 Gunakan template ini untuk setiap sesi baru.
 
 - **Durasi:** X jam
 - **Fokus:** ...
-- **Status Akhir:** Fase X ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Y%
+- **Status Akhir:** Fase X ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ Y%
 
 **Goals:**
 1. ...
@@ -470,8 +470,8 @@ Gunakan template ini untuk setiap sesi baru.
 - ...
 
 **Build Failures & Fixes:**
-- Build A ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Fix A
-- Build B ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Fix B
+- Build A ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ Fix A
+- Build B ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ Fix B
 
 **Hasil Akhir:**
 - DB state: ...
@@ -483,7 +483,7 @@ Gunakan template ini untuk setiap sesi baru.
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ 2026-10-04 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Session 5: Fase 8.g DONE (Print/PDF RAB + UI Cleanup)
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒÂ¢aâ€šÂ¬Ã‚Â¦ 2026-10-04 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Session 5: Fase 8.g DONE (Print/PDF RAB + UI Cleanup)
 
 **Durasi:** ~4 jam
 **Fokus:** Menyelesaikan Fase 8.g (PDF RAB dengan logo) + UI cleanup menyeluruh.
@@ -494,40 +494,40 @@ Gunakan template ini untuk setiap sesi baru.
 1. Implementasi upload logo ke Supabase Storage
 2. PDF generator dengan header perusahaan (logo + kontraktor + proyek)
 3. Halaman `/reports/rab/[projectId]` dengan Print Preview + Download
-4. Rename "Calculator AHSP" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ "AHSP"
+4. Rename "Calculator AHSP" ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ "AHSP"
 5. Fix duplikasi header "Settings" + tabs di halaman sub-settings
 6. Topbar per-user (nama + initials dari `full_name`)
 
 ### Yang Dikerjakan
 
-**Fase 8.g ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Supabase Storage:**
+**Fase 8.g ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Supabase Storage:**
 - Bucket `company-logos` (public, 2 MB limit) + RLS policies
 - Server action `uploadCompanyLogo()` + `deleteCompanyLogo()`
 - Client component `CompanyLogoUpload` di `/settings/projects/[id]`
 - Integrasi dengan Supabase Storage API
 
-**Fase 8.g ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â PDF Generator:**
-- `lib/rab/types.ts` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Type definitions (RabData, RabItem, ResourceItem, PdfOptions)
-- `lib/rab/pdf-template.ts` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â jsPDF + autotable layout:
+**Fase 8.g ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â PDF Generator:**
+- `lib/rab/types.ts` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Type definitions (RabData, RabItem, ResourceItem, PdfOptions)
+- `lib/rab/pdf-template.ts` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â jsPDF + autotable layout:
   - Cover page (logo + proyek + total)
   - RAB table (WBS + volume + harga)
   - Rekap resources (Upah/Bahan/Alat)
   - Lembar pengesahan (signature)
-- `lib/rab/generate-rab.ts` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Server-side data fetch + build RabData
-- `components/reports/RabPreviewClient.tsx` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Client component dengan tombol
+- `lib/rab/generate-rab.ts` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Server-side data fetch + build RabData
+- `components/reports/RabPreviewClient.tsx` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Client component dengan tombol
 
-**Fase 8.g ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Halaman `/reports/rab/[projectId]`:**
+**Fase 8.g ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Halaman `/reports/rab/[projectId]`:**
 - Stat cards (Total Pekerjaan, Overhead, SMKK, Grand Total)
 - Resource cards (Upah, Bahan, Alat)
 - Tombol **Print Preview** (buka PDF di tab baru)
 - Tombol **Download PDF** (langsung download)
 
 **UI Cleanup (Bonus):**
-- Sidebar: "Calculator AHSP" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ **"AHSP"**
-- Header `/calculator`: "Calculator AHSP" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ **"AHSP"**
+- Sidebar: "Calculator AHSP" ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ **"AHSP"**
+- Header `/calculator`: "Calculator AHSP" ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ **"AHSP"**
 - Hapus duplikasi header "Settings" + tabs di `settings/layout.tsx`
 - Tambah PageHeader di `settings/profile` + `settings/organization`
-- Sidebar: "Settings" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ **"Profile"** item
+- Sidebar: "Settings" ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ **"Profile"** item
 - **Topbar per-user:** display name + initials dari `full_name` (bukan email prefix)
 - Topbar: hapus menu "Settings" duplikat di dropdown
 
@@ -569,22 +569,22 @@ Gunakan template ini untuk setiap sesi baru.
 - `MIGRATION.md`, `MIGRATION_PHASES.md`, `MIGRATION_LOG.md`, `SESSION.md` (docs)
 
 **Commits:**
-- `a14238a` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â 8.g: Print/PDF RAB dengan logo perusahaan
-- `1c9c80b` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â 8.g: Print/PDF RAB + UI cleanup
-- `87e1e63` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â 8.g: UI cleanup (settings layout, page headers, topbar)
+- `a14238a` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â 8.g: Print/PDF RAB dengan logo perusahaan
+- `1c9c80b` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â 8.g: Print/PDF RAB + UI cleanup
+- `87e1e63` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â 8.g: UI cleanup (settings layout, page headers, topbar)
 
 ### Catatan untuk Sesi Berikutnya
 
 **Prioritas berikutnya:**
-1. **8.c.2** (1 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Patch `AHSPImportDialog` untuk import data v6 (jika belum)
-2. **8.b.2** (1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Fetch 89 missing HSD dari Lampiran I PDF
-3. **8.f** (3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Import RAB dari Excel (parser RAB lama ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Task + AHSP)
-4. **8.j** (2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â UI Audit Log AHSP viewer
+1. **8.c.2** (1 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Patch `AHSPImportDialog` untuk import data v6 (jika belum)
+2. **8.b.2** (1ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Fetch 89 missing HSD dari Lampiran I PDF
+3. **8.f** (3ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ4 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Import RAB dari Excel (parser RAB lama ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ Task + AHSP)
+4. **8.j** (2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â UI Audit Log AHSP viewer
 
 **Known issues belum di-fix:**
-- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ backlog 8.b.2
-- 153 komponen di-skip saat import v6 (HSD missing) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ akan auto-fix setelah 8.b.2
-- `/onboarding` dynamic server usage warning (Next.js prerender) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â bisa di-fix lain waktu
+- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ backlog 8.b.2
+- 153 komponen di-skip saat import v6 (HSD missing) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ akan auto-fix setelah 8.b.2
+- `/onboarding` dynamic server usage warning (Next.js prerender) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â bisa di-fix lain waktu
 - Cloudflare Dashboard API 403 (bug dashboard, tidak fatal)
 
 **Reminder setup:**
@@ -596,18 +596,18 @@ Gunakan template ini untuk setiap sesi baru.
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ 2026-10-04 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Session 4: Fase 8.c.2 DONE (Import v6 508 AHSP)
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒÂ¢aâ€šÂ¬Ã‚Â¦ 2026-10-04 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Session 4: Fase 8.c.2 DONE (Import v6 508 AHSP)
 
 **Durasi:** ~3 jam
-**Fokus:** Menyelesaikan Fase 8.c.2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â import AHSP tanpa komponen + audit trail `estimated`/`estimated_from`.
+**Fokus:** Menyelesaikan Fase 8.c.2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â import AHSP tanpa komponen + audit trail `estimated`/`estimated_from`.
 **Status Akhir:** Fase 8 = 46% (6/13 DONE)
 
 ### Goals
 
-1. Patch `AHSPImportDialog.tsx` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â terima baris tanpa komponen (INFORMATIONAL)
-2. Patch `ahsp-import.ts` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â simpan flag `estimated` & `estimated_from`
-3. Migrasi DB ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â tambah 2 kolom baru di `master_ahsp`
-4. Import full v6 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â coverage 507+ AHSP
+1. Patch `AHSPImportDialog.tsx` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â terima baris tanpa komponen (INFORMATIONAL)
+2. Patch `ahsp-import.ts` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â simpan flag `estimated` & `estimated_from`
+3. Migrasi DB ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â tambah 2 kolom baru di `master_ahsp`
+4. Import full v6 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â coverage 507+ AHSP
 
 ### Yang Dikerjakan
 
@@ -615,7 +615,7 @@ Gunakan template ini untuk setiap sesi baru.
 - `ALTER TABLE master_ahsp ADD COLUMN estimated BOOLEAN NOT NULL DEFAULT FALSE`
 - `ALTER TABLE master_ahsp ADD COLUMN estimated_from TEXT`
 - Index partial `idx_master_ahsp_estimated`
-- Apply via Supabase SQL Editor ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ verified 2 rows
+- Apply via Supabase SQL Editor ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ verified 2 rows
 - Simpan file ke `supabase/migrations/008_ahsp_estimated_flag.sql`
 
 **Server action patch (`app/actions/ahsp-import.ts`):**
@@ -632,30 +632,30 @@ Gunakan template ini untuk setiap sesi baru.
 - Badge header: Verified / Estimated / Tanpa Komponen
 - Badge per-item: `Verified` / `Est.` + Sparkles icon
 - Subtitle tampilkan `estimated_from`
-- Toast breakdown: `X AHSP baru ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· Y komponen ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· Z verified ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· W estimated`
+- Toast breakdown: `X AHSP baru ÃƒÆ’aâ‚¬Å¡Ãƒâ€šÃ‚Â· Y komponen ÃƒÆ’aâ‚¬Å¡Ãƒâ€šÃ‚Â· Z verified ÃƒÆ’aâ‚¬Å¡Ãƒâ€šÃ‚Â· W estimated`
 
 **Test subset:**
 - CSV test 6 AHSP (4 verified + 2 estimated + 8 komponen)
-- Upload via dialog ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ badge + toast sesuai ekspektasi ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦
-- Verify DB: flag `estimated` & `estimated_from` tersimpan benar ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦
+- Upload via dialog ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ badge + toast sesuai ekspektasi ÃƒÆ’Ã‚Â¢Ãƒ...aâ‚¬Å“ÃƒÂ¢aâ€šÂ¬Ã‚Â¦
+- Verify DB: flag `estimated` & `estimated_from` tersimpan benar ÃƒÆ’Ã‚Â¢Ãƒ...aâ‚¬Å“ÃƒÂ¢aâ€šÂ¬Ã‚Â¦
 - Cleanup test data
 
 **Full import v6:**
 - Backup DB: `master_ahsp_backup_20261004` (122 rows)
 - Upload `scripts/data/ahsp-se47-2026-v6.csv` (2499 lines)
-- Dialog preview: 507 AHSP ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 2498 Komponen ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 316 Verified ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 191 Estimated
-- Klik Import ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ toast: `Import selesai dengan error` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â `[A.2.02.2a.1] HSD "E.19.a" tidak ditemukan (+153 error lain)` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â **expected**
+- Dialog preview: 507 AHSP ÃƒÆ’aâ‚¬Å¡Ãƒâ€šÃ‚Â· 2498 Komponen ÃƒÆ’aâ‚¬Å¡Ãƒâ€šÃ‚Â· 316 Verified ÃƒÆ’aâ‚¬Å¡Ãƒâ€šÃ‚Â· 191 Estimated
+- Klik Import ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ toast: `Import selesai dengan error` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â `[A.2.02.2a.1] HSD "E.19.a" tidak ditemukan (+153 error lain)` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â **expected**
 
 **Hasil DB akhir:**
 - Total: **508 AHSP** (317 verified + 191 estimated)
 - Komponen: **2347**
 - No duplicate
-- Sample `estimated=true` rows: `A.1.02.4a.1.b` dari `A.1.02.4a.1.a` ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦
+- Sample `estimated=true` rows: `A.1.02.4a.1.b` dari `A.1.02.4a.1.a` ÃƒÆ’Ã‚Â¢Ãƒ...aâ‚¬Å“ÃƒÂ¢aâ€šÂ¬Ã‚Â¦
 
 ### Hasil Akhir
 
 **DB state:**
-- Migrations applied: 001ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ008
+- Migrations applied: 001ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ008
 - `master_ahsp`: 508 rows (317 verified + 191 estimated)
 - `ahsp_components`: 2347 rows
 - Backup table: `master_ahsp_backup_20261004`
@@ -672,23 +672,23 @@ Gunakan template ini untuk setiap sesi baru.
 - `SESSION.md`
 
 **Commit:**
-- `7066278` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â 8.c.2: import AHSP tanpa komponen + flag estimated/verified
+- `7066278` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â 8.c.2: import AHSP tanpa komponen + flag estimated/verified
 
 ### Catatan untuk Sesi Berikutnya
 
 **Prioritas berikutnya:**
-1. **8.b.2** (1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Fetch 89 missing HSD dari Lampiran I PDF ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ coverage 95%+
-2. **8.f** (3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Import RAB dari Excel (parser lama ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Task + AHSP)
-3. **8.g** (2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Print/PDF RAB dengan logo perusahaan
-4. **8.j** (2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â UI Audit Log AHSP viewer
+1. **8.b.2** (1ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Fetch 89 missing HSD dari Lampiran I PDF ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ coverage 95%+
+2. **8.f** (3ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ4 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Import RAB dari Excel (parser lama ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ Task + AHSP)
+3. **8.g** (2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Print/PDF RAB dengan logo perusahaan
+4. **8.j** (2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â UI Audit Log AHSP viewer
 
 **Known issues belum di-fix:**
-- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ backlog 8.b.2
-- 153 komponen di-skip saat import v6 (HSD missing) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ akan auto-fix setelah 8.b.2
-- 382 AHSP kosong dari 507 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ **RESOLVED** di 8.c
+- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ backlog 8.b.2
+- 153 komponen di-skip saat import v6 (HSD missing) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ akan auto-fix setelah 8.b.2
+- 382 AHSP kosong dari 507 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ **RESOLVED** di 8.c
 
 **Reminder setup:**
-- Backup table `master_ahsp_backup_20261004` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â bisa di-drop setelah puas dengan hasil import
+- Backup table `master_ahsp_backup_20261004` ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â bisa di-drop setelah puas dengan hasil import
 - Selalu `pnpm build` lokal sebelum `git push`
 - Dynamic route `[id]`: pakai `[System.IO.Directory]::CreateDirectory()`
 - Kolom baru Supabase: cast `supabase: any` kalau types belum regen
@@ -696,11 +696,11 @@ Gunakan template ini untuk setiap sesi baru.
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ 2026-10-03 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Fase 5 (tuntaskan), 6 (extend), 7 (semua sub-fase), 8.a/b/d/e
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒÂ¢aâ€šÂ¬Ã‚Â¦ 2026-10-03 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Fase 5 (tuntaskan), 6 (extend), 7 (semua sub-fase), 8.a/b/d/e
 
 **Durasi:** ~14 jam (multi-session)
 **Fokus:** Menuntaskan Fase 5, extend Fase 6, menyelesaikan Fase 7, dan sebagian Fase 8.
-**Status Akhir:** Fase 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ7 = 100% DONE; Fase 8 = 38% DONE
+**Status Akhir:** Fase 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ7 = 100% DONE; Fase 8 = 38% DONE
 
 ### Goals
 
@@ -712,18 +712,18 @@ Gunakan template ini untuk setiap sesi baru.
 
 ### Yang Dikerjakan
 
-**Fase 5 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â AHSP & Calculator (100%):**
-- Batch import optimization (785 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 10 query, 3 menit ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 10 detik)
-- Cleanup konflik HSD (U1 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ L.01, M1 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ M.05.a, A1 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ E.11.a)
+**Fase 5 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â AHSP & Calculator (100%):**
+- Batch import optimization (785 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ 10 query, 3 menit ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ 10 detik)
+- Cleanup konflik HSD (U1 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ L.01, M1 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ M.05.a, A1 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ E.11.a)
 - Seed 89 HSD placeholder + 21 existing = 110 kode
-- Parse AHSP_SDA_2026_SE47_LENGKAP.xlsx ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ CSV (1042 baris)
+- Parse AHSP_SDA_2026_SE47_LENGKAP.xlsx ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ CSV (1042 baris)
 - Import 125 AHSP + 660 komponen ke DB
 - Fix is_normative: 79 A.1 Normatif, 17 A.2 Normatif, 30 A.3 Informatif
 - P0-1 guard is_normative di server actions
 - P0-2 badge "Tidak Patuh" di AHSPCard
 - Working copy architecture (parent_ahsp_id, is_master)
 
-**Fase 6 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Multi-Project + Access Control (100%):**
+**Fase 6 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Multi-Project + Access Control (100%):**
 - Extended project fields (13 kolom baru)
 - Project CRUD UI (`/settings/projects`, `/new`, `/[id]`)
 - Sidebar menu Projects di section Configuration
@@ -731,42 +731,42 @@ Gunakan template ini untuk setiap sesi baru.
 - Access control guards (assertProjectAccess, listUserProjectIds)
 - Semua server action di-guard
 
-**Fase 7 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Resource Explosion (100%):**
+**Fase 7 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Resource Explosion (100%):**
 - Tables: project_hsd_overrides, master_unit_conversion, project_unit_conversion_overrides, task_resources
 - Extend tasks: ahsp_id, volume, volume_unit, resource_exploded_at
 - lib/ahsp/project-hsd.ts, lib/ahsp/resource-explosion.ts
 - Task UI: section "AHSP & Volume", kolom AHSP + VOL, tombol Resources
-- /resources ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Resource Sheet rollup
-- /settings/projects/[id]/hsd ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HSD Book per project
-- /settings/projects/[id]/units ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Density config per project
+- /resources ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Resource Sheet rollup
+- /settings/projects/[id]/hsd ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â HSD Book per project
+- /settings/projects/[id]/units ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Density config per project
 
-**Fase 8.a ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Multi-User Invite + RBAC:**
-- Migrations 003ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ007
+**Fase 8.a ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Multi-User Invite + RBAC:**
+- Migrations 003ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ007
 - Role hierarchy owner/admin/member
 - Self-register via Google OAuth
-- Approval flow (admin invite ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ owner approve)
+- Approval flow (admin invite ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ owner approve)
 - Owner settings UI: promote/demote/remove user
 - Role-aware sidebar + server-side guards
 - Project archive + audit log
 
-**Fase 8.b ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HSD Enrichment (PARTIAL 78.8%):**
+**Fase 8.b ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â HSD Enrichment (PARTIAL 78.8%):**
 - Parser v4.2 dari PDF Lampiran IV (4903 rows)
 - 211 unique HSD, coverage 1969/2498 rows
 - Formula OK 90.4%
 - Backlog 8.b.2: fetch 89 missing HSD
 
-**Fase 8.d ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Chunk Error Auto-Reload:**
+**Fase 8.d ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Chunk Error Auto-Reload:**
 - `app/error.tsx` + `app/global-error.tsx` patch
 - Cache-Control header untuk JS chunks
 
-**Fase 8.e ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Force Dynamic 5 Route:**
+**Fase 8.e ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Force Dynamic 5 Route:**
 - `/baseline`, `/tracking`, `/lookahead`, `/evm`, `/settings`
 
 ### Build Failures & Fixes
 
 | Build | Root Cause | Fix |
 |---|---|---|
-| 2fc1169 | is_normative belum di types | Cast as any ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ proper type di MasterAHP |
+| 2fc1169 | is_normative belum di types | Cast as any ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ proper type di MasterAHP |
 | 6ca0e3e | { ok: true, ...result } duplicate key | Explicit fields |
 | bd7f7b19 | TaskUpdate type incomplete | Cast supabase: any di semua action |
 | 0a470d7 | PowerShell New-Item wildcard [id] | Pakai [System.IO.Directory]::CreateDirectory() |
@@ -778,23 +778,23 @@ Build success rate: 87% (26/30)
 ### Catatan untuk Sesi Berikutnya
 
 **Prioritas:**
-1. 8.c ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Import 382 AHSP kosong (1 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â coverage 507/507
-2. 8.b.2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Fetch 89 missing HSD (1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â coverage 95%+
-3. 8.f ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Import RAB dari Excel (3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4 jam)
-4. 8.g ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Print/PDF RAB dengan logo (2 jam)
+1. 8.c ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Import 382 AHSP kosong (1 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â coverage 507/507
+2. 8.b.2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Fetch 89 missing HSD (1ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ2 jam) ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â coverage 95%+
+3. 8.f ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Import RAB dari Excel (3ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ4 jam)
+4. 8.g ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Print/PDF RAB dengan logo (2 jam)
 
 **Known issues:**
-- 89 HSD codes tanpa harga ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ backlog 8.b.2
-- 382 AHSP kosong ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ akan di-fix di 8.c
+- 89 HSD codes tanpa harga ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ backlog 8.b.2
+- 382 AHSP kosong ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ akan di-fix di 8.c
 - Cloudflare Dashboard API 403 (bug dashboard, tidak fatal)
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ 2026-10-02 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Foundation (Fase 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4 + Fase 5/6 partial)
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒÂ¢aâ€šÂ¬Ã‚Â¦ 2026-10-02 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Foundation (Fase 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ4 + Fase 5/6 partial)
 
 **Durasi:** ~24 jam (multi-session)
 **Fokus:** Setup foundation + migrate core features dari Google Apps Script.
-**Status Akhir:** Fase 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4 = DONE; Fase 5ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ6 = Partial
+**Status Akhir:** Fase 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ4 = DONE; Fase 5ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ6 = Partial
 
 ### Goals
 
@@ -807,44 +807,44 @@ Build success rate: 87% (26/30)
 
 ### Yang Dikerjakan
 
-**Fase 0 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Persiapan:**
+**Fase 0 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Persiapan:**
 - Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui di `D:\promanage-next`
 - Supabase project (Singapore, 15 tabel, 16 RLS policies)
 - Cloudflare Workers deploy via OpenNext
 - CI/CD pipeline (GitHub Actions + Cloudflare Git)
 - Sentry monitoring aktif
 
-**Fase 1 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Auth + Layout:**
+**Fase 1 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Auth + Layout:**
 - Google OAuth E2E
 - Dashboard layout (Sidebar + Topbar)
 - 11 placeholder pages
 - Organization + Profile settings
 - Onboarding wizard
 
-**Fase 2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Task Management:**
+**Fase 2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Task Management:**
 - 51 tasks migrated dari Google Sheets (0 failed)
 - TanStack Table v8 (downgrade dari v9 alpha)
 - CRUD + Import/Export CSV/XLSX/TSV
 - WBS hierarchy + collapse + persist
 - Realtime sync (Supabase Realtime) + Live indicator
 
-**Fase 3 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â CPM Scheduler:**
-- Port dari scheduler.gs ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ lib/cpm/scheduler.ts
+**Fase 3 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â CPM Scheduler:**
+- Port dari scheduler.gs ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ€šÂ¬Ã‚ ÃƒÂ¢aâ€šÂ¬aâ€žÂ¢ lib/cpm/scheduler.ts
 - 7 constraint types (ASAP, MSO, MFO, SNET, SNLT, FNET, FNLT)
 - 17 unit tests passing dengan Vitest
 
-**Fase 4 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Gantt Chart:**
+**Fase 4 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Gantt Chart:**
 - Custom implementation (React + SVG)
 - 3 zoom levels + today line + progress bar
 - Dependencies (FS) + arrow markers
 
-**Fase 5 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â AHSP & Calculator (partial):**
+**Fase 5 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â AHSP & Calculator (partial):**
 - Kategori SDA CRUD (SDA-01 s.d. SDA-10)
 - Template CSV SE DJBK 47/2026 + seed HSD
 - UI Import CSV dialog
 - Compliance validation SMKK
 
-**Fase 6 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Reports & Analytics (partial):**
+**Fase 6 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Reports & Analytics (partial):**
 - S-Curve (Chart.js)
 - EVM Dashboard (SPI, CPI, EAC, VAC)
 - Lookahead view
@@ -862,7 +862,7 @@ Build success rate: 87% (26/30)
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒâ€¦Ã‚Â  Rekap Progress Keseluruhan
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒ...Ã‚  Rekap Progress Keseluruhan
 
 | Fase | Nama | Mulai | Selesai | Status |
 |:----:|------|:-----:|:-------:|:------:|
@@ -874,14 +874,14 @@ Build success rate: 87% (26/30)
 | 5 | AHSP & Calculator | 2026-10-02 | 2026-10-03 | DONE |
 | 6 | Reports + Multi-Project + Access | 2026-10-02 | 2026-10-03 | DONE |
 | 7 | Resource Explosion + HSD Override | 2026-10-03 | 2026-10-03 | DONE |
-| 8 | Backlog (Multi-User, Fitur Baru) | 2026-10-03 | ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â | IN PROGRESS (54%, 7/13) |
+| 8 | Backlog (Multi-User, Fitur Baru) | 2026-10-03 | ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â | IN PROGRESS (54%, 7/13) |
 
 Total: 8 fase, 7 selesai, 1 in progress (54%)
 Timeline: 3 hari (target awal 4 bulan)
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€šÃ‚Â´ Resolved Issues ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Konsolidasi
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã‚ÂÃƒâ€šÃ‚Â´ Resolved Issues ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Konsolidasi
 
 | # | Issue | Sesi | Fix |
 |---|---|---|---|
@@ -904,32 +904,32 @@ Timeline: 3 hari (target awal 4 bulan)
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸Ãƒâ€¦Ã‚Â½Ãƒâ€šÃ‚Â¯ Known Issues (Backlog)
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸Ãƒ...Ã‚Â½Ãƒâ€šÃ‚Â¯ Known Issues (Backlog)
 
 | # | Issue | Severity | Fix (Fase 8) |
 |---|---|---|---|
 | 1 | 89 HSD codes tanpa harga | Low | 8.b.2 Fetch Lampiran I |
-| 2 | 153 komponen di-skip saat import v6 (HSD missing) | Low | 8.b.2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â auto-fix setelah HSD dilengkapi |
+| 2 | 153 komponen di-skip saat import v6 (HSD missing) | Low | 8.b.2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â auto-fix setelah HSD dilengkapi |
 | 3 | Drag-drop Gantt | Low | Backlog fitur |
-| 4 | `/onboarding` dynamic server usage warning | Low | Next.js prerender ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â bisa di-fix lain waktu |
-| 5 | ~~382 AHSP kosong~~ | ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â | ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ RESOLVED di 8.c |
+| 4 | `/onboarding` dynamic server usage warning | Low | Next.js prerender ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â bisa di-fix lain waktu |
+| 5 | ~~382 AHSP kosong~~ | ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â | ÃƒÆ’Ã‚Â¢Ãƒ...aâ‚¬Å“ÃƒÂ¢aâ€šÂ¬Ã‚Â¦ RESOLVED di 8.c |
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒâ€¦Ã‚Â½ File Referensi di Repo
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒ...Ã‚Â½ File Referensi di Repo
 
 | File | Isi |
 |---|---|
 | README.md | Onboarding + consolidated documentation |
-| MIGRATION.md | Master plan ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â objective, principle, milestone |
-| MIGRATION_PHASES.md | Checklist detail Fase 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ8 |
+| MIGRATION.md | Master plan ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â objective, principle, milestone |
+| MIGRATION_PHASES.md | Checklist detail Fase 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã…â€œ8 |
 | MIGRATION_LOG.md | Commit log chronological |
-| SESSION_LOG.md | File ini ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ringkasan per sesi |
+| SESSION_LOG.md | File ini ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â ringkasan per sesi |
 
 ---
 
 Last updated: 2026-10-04
-Next session: Pilih prioritas dari Fase 8 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â lihat `MIGRATION_PHASES.md`
+Next session: Pilih prioritas dari Fase 8 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â lihat `MIGRATION_PHASES.md`
 
 ---
 
@@ -938,12 +938,12 @@ Next session: Pilih prioritas dari Fase 8 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬�
 **Fokus:** Fase 8.d (chunk error) + 8.e (force-dynamic)
 
 ### Done
-- ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ 8.e Force-dynamic 5 route ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â commit `f76ba10`
-- ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ 8.d Cache-Control + chunk error auto-reload ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â commit `aebb28a`
+- ÃƒÆ’Ã‚Â¢Ãƒ...aâ‚¬Å“ÃƒÂ¢aâ€šÂ¬Ã‚Â¦ 8.e Force-dynamic 5 route ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â commit `f76ba10`
+- ÃƒÆ’Ã‚Â¢Ãƒ...aâ‚¬Å“ÃƒÂ¢aâ€šÂ¬Ã‚Â¦ 8.d Cache-Control + chunk error auto-reload ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â commit `aebb28a`
 
 ### Known Issues Resolved
-- ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ 600+ console errors setelah rapid deploy ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â 8.d handler
-- ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ Static route butuh cookies tapi render static ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â 8.e force-dynamic
+- ÃƒÆ’Ã‚Â¢Ãƒ...aâ‚¬Å“ÃƒÂ¢aâ€šÂ¬Ã‚Â¦ 600+ console errors setelah rapid deploy ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â 8.d handler
+- ÃƒÆ’Ã‚Â¢Ãƒ...aâ‚¬Å“ÃƒÂ¢aâ€šÂ¬Ã‚Â¦ Static route butuh cookies tapi render static ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â 8.e force-dynamic
 
 ### Next Session
 Pilih prioritas dari Fase 8: 8.b, 8.c, 8.a
@@ -952,7 +952,7 @@ Pilih prioritas dari Fase 8: 8.b, 8.c, 8.a
 
 ---
 
-## ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ 2026-10-03 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Session 3: Fase 8.a + 8.b + 8.c
+## ÃƒÆ’Ã‚degÃƒ...Ã‚Â¸ÃƒÂ¢aâ€šÂ¬Ã…â€œÃƒÂ¢aâ€šÂ¬Ã‚Â¦ 2026-10-03 ÃƒÆ’Ã‚Â¢ÃƒÂ¢aâ‚¬Å¡Ã‚Â¬ÃƒÂ¢aâ€šÂ¬Ã‚Â Session 3: Fase 8.a + 8.b + 8.c
 
 **Durasi:** ~8 jam
 **Fokus:** Menyelesaikan 8.a (Multi-User), 8.b (HSD Enrichment), 8.c (AHSP Coverage)

@@ -107,3 +107,7 @@ scripts/dev/_output_*
 # PDF parser debug dumps
 *_debug_pdf.txt
 *lampiran_*.txt
+
+# Local backups
+docs-backup-*/
+.env.local.bak

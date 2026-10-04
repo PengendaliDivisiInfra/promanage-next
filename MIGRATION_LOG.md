@@ -1,4 +1,4 @@
-# Ã°Å¸â€œÅ“ MIGRATION LOG Ã¢â‚¬â€ ProManage v2
+# Ã°Å¸â€œÅ“ MIGRATION LOG aâ‚¬" ProManage v2
 
 Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue yang di-resolve, verifikasi, dan next step.
 
@@ -8,21 +8,21 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 ---
 
-## Ã°Å¸â€œâ€˜ Daftar Isi
+## Ã°Å¸â€œ' Daftar Isi
 
 - [Milestone Legend](#-milestone-legend)
-- [Fase 0 Ã¢â‚¬â€ Persiapan](#-fase-0--persiapan)
-- [Fase 1 Ã¢â‚¬â€ Auth + Layout](#-fase-1--auth--layout)
-- [Fase 2 Ã¢â‚¬â€ Task Management](#-fase-2--task-management)
-- [Fase 3 Ã¢â‚¬â€ CPM Scheduler](#-fase-3--cpm-scheduler)
-- [Fase 4 Ã¢â‚¬â€ Gantt Chart](#-fase-4--gantt-chart)
-- [Fase 5 Ã¢â‚¬â€ AHSP & Calculator](#-fase-5--ahsp--calculator)
-- [Fase 6 Ã¢â‚¬â€ Reports + Multi-Project](#-fase-6--reports--multi-project)
-- [Fase 7 Ã¢â‚¬â€ Resource Explosion](#-fase-7--resource-explosion)
-- [Fase 8.a Ã¢â‚¬â€ Multi-User](#-fase-8a--multi-user)
-- [Fase 8.b Ã¢â‚¬â€ HSD Enrichment](#-fase-8b--hsd-enrichment)
-- [Fase 8.c Ã¢â‚¬â€ AHSP Coverage](#-fase-8c--ahsp-coverage)
-- [Fase 8.g Ã¢â‚¬â€ Print/PDF RAB](#-fase-8g--printpdf-rab)
+- [Fase 0 aâ‚¬" Persiapan](#-fase-0--persiapan)
+- [Fase 1 aâ‚¬" Auth + Layout](#-fase-1--auth--layout)
+- [Fase 2 aâ‚¬" Task Management](#-fase-2--task-management)
+- [Fase 3 aâ‚¬" CPM Scheduler](#-fase-3--cpm-scheduler)
+- [Fase 4 aâ‚¬" Gantt Chart](#-fase-4--gantt-chart)
+- [Fase 5 aâ‚¬" AHSP & Calculator](#-fase-5--ahsp--calculator)
+- [Fase 6 aâ‚¬" Reports + Multi-Project](#-fase-6--reports--multi-project)
+- [Fase 7 aâ‚¬" Resource Explosion](#-fase-7--resource-explosion)
+- [Fase 8.a aâ‚¬" Multi-User](#-fase-8a--multi-user)
+- [Fase 8.b aâ‚¬" HSD Enrichment](#-fase-8b--hsd-enrichment)
+- [Fase 8.c aâ‚¬" AHSP Coverage](#-fase-8c--ahsp-coverage)
+- [Fase 8.g aâ‚¬" Print/PDF RAB](#-fase-8g--printpdf-rab)
 - [Build Failures & Fixes](#-build-failures--fixes)
 - [Statistik Keseluruhan](#-statistik-keseluruhan)
 
@@ -32,57 +32,57 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 | Icon | Arti |
 |:---:|---|
-| Ã¢Å“â€¦ | Complete Ã¢â‚¬â€ milestone tercapai |
-| Ã°Å¸Å¸Â¡ | In Progress Ã¢â‚¬â€ sedang dikerjakan |
-| Ã¢Å¡Â Ã¯Â¸Â | Issue Ã¢â‚¬â€ ada masalah di-resolve |
-| Ã¢ÂÅ’ | Build Failed Ã¢â‚¬â€ perlu fix |
-| Ã°Å¸Å½Â¯ | Deliverable Ã¢â‚¬â€ fitur utama |
-| Ã°Å¸Ââ€  | Major Milestone Ã¢â‚¬â€ pencapaian penting |
+| aÅ“... | Complete aâ‚¬" milestone tercapai |
+| Ã°Å¸Å¸Â¡ | In Progress aâ‚¬" sedang dikerjakan |
+| aÅ¡ Ã¯Â¸Â | Issue aâ‚¬" ada masalah di-resolve |
+| aÂÅ’ | Build Failed aâ‚¬" perlu fix |
+| Ã°Å¸Å½Â¯ | Deliverable aâ‚¬" fitur utama |
+| Ã°Å¸Ââ€  | Major Milestone aâ‚¬" pencapaian penting |
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 0 Ã¢â‚¬â€ Persiapan
+## Ã°Å¸Å½Â¯ FASE 0 aâ‚¬" Persiapan
 
-### 2026-10-02 09:00 Ã¢â‚¬â€ Fase 0.1Ã¢â‚¬â€œ0.3 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 09:00 aâ‚¬" Fase 0.1aâ‚¬â€œ0.3 COMPLETE aÅ“...
 
 **Milestone:** Setup project dasar + akun services.
 
 **What was built:**
 - Next.js 16.3.8 + TypeScript + Tailwind v4 di `D:\promanage-next`
-- shadcn/ui (preset Nova, base Base UI) Ã¢â‚¬â€ 21 komponen installed
+- shadcn/ui (preset Nova, base Base UI) aâ‚¬" 21 komponen installed
 - Dependencies: Supabase, Chart.js, Zustand, TanStack Table, react-hook-form, zod, sonner, next-themes
 - File config: `.env.local`, `.gitignore`, `.prettierrc`, `.vscode/settings.json`
 
 **Verification:**
-- Ã¢Å“â€¦ `pnpm dev` Ã¢â€ â€™ localhost:3000 render sukses
-- Ã¢Å“â€¦ Folder struktur siap
+- aÅ“... `pnpm dev` aâ€ ' localhost:3000 render sukses
+- aÅ“... Folder struktur siap
 
 **Next:** Setup Supabase project.
 
 ---
 
-### 2026-10-02 11:00 Ã¢â‚¬â€ Fase 0.4 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 11:00 aâ‚¬" Fase 0.4 COMPLETE aÅ“...
 
 **Milestone:** Supabase project ter-setup + schema + RLS.
 
 **What was built:**
 - Supabase project region Singapore (`ap-southeast-1`)
-- Schema SQL `001_initial_schema.sql` Ã¢â‚¬â€ **15 tabel**
-- RLS policies `002_rls_policies.sql` Ã¢â‚¬â€ **16 policies**
+- Schema SQL `001_initial_schema.sql` aâ‚¬" **15 tabel**
+- RLS policies `002_rls_policies.sql` aâ‚¬" **16 policies**
 - Helper function `public.user_org_id()`
 - TypeScript types generated
 - Supabase clients: `client.ts`, `server.ts`, `middleware.ts`
 - API endpoint `/api/health`
 
 **Verification:**
-- Ã¢Å“â€¦ Test query dari Next.js Ã¢â€ â€™ `{ ok: true }`
-- Ã¢Å“â€¦ Next.js Ã¢â€ â€ Supabase LIVE
+- aÅ“... Test query dari Next.js aâ€ ' `{ ok: true }`
+- aÅ“... Next.js aâ€ " Supabase LIVE
 
 **Next:** Setup Cloudflare Workers.
 
 ---
 
-### 2026-10-02 14:00 Ã¢â‚¬â€ Fase 0.5Ã¢â‚¬â€œ0.7 COMPLETE Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-02 14:00 aâ‚¬" Fase 0.5aâ‚¬â€œ0.7 COMPLETE aÅ“... Ã°Å¸Ââ€ 
 
 **Milestone:** Cloudflare Workers production deploy + CI/CD.
 
@@ -96,63 +96,63 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Auto-deploy via Cloudflare Git Integration
 
 **Verification:**
-- Ã¢Å“â€¦ Production URL: `promanage-next.engineringf.workers.dev`
-- Ã¢Å“â€¦ `/api/health` di production Ã¢â€ â€™ `{ ok: true }`
-- Ã¢Å“â€¦ Push commit Ã¢â€ â€™ CI jalan Ã¢â€ â€™ auto-deploy
+- aÅ“... Production URL: `promanage-next.engineringf.workers.dev`
+- aÅ“... `/api/health` di production aâ€ ' `{ ok: true }`
+- aÅ“... Push commit aâ€ ' CI jalan aâ€ ' auto-deploy
 
 **Ã°Å¸Å½Â¯ Deliverable:** Project Next.js jalan lokal + terhubung Supabase + auto-deploy Cloudflare.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 1 Ã¢â‚¬â€ Auth + Layout
+## Ã°Å¸Å½Â¯ FASE 1 aâ‚¬" Auth + Layout
 
-### 2026-10-02 16:00 Ã¢â‚¬â€ Fase 1.1 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 16:00 aâ‚¬" Fase 1.1 COMPLETE aÅ“...
 
 **Milestone:** Google OAuth working end-to-end.
 
 **What was built:**
 - Google Cloud project + OAuth consent screen
 - Supabase Google provider enabled
-- `lib/supabase/auth.ts` Ã¢â‚¬â€ helpers
-- `app/auth/callback/route.ts` Ã¢â‚¬â€ OAuth handler
-- `app/auth/signout/route.ts` Ã¢â‚¬â€ logout
-- `middleware.ts` Ã¢â‚¬â€ route protection
-- `app/login/page.tsx` Ã¢â‚¬â€ UI login (Suspense-wrapped)
+- `lib/supabase/auth.ts` aâ‚¬" helpers
+- `app/auth/callback/route.ts` aâ‚¬" OAuth handler
+- `app/auth/signout/route.ts` aâ‚¬" logout
+- `middleware.ts` aâ‚¬" route protection
+- `app/login/page.tsx` aâ‚¬" UI login (Suspense-wrapped)
 
 **Verification:**
-- Ã¢Å“â€¦ Login flow E2E bekerja
-- Ã¢Å“â€¦ User `engineeringf@gmail.com` muncul di Supabase Auth Users
-- Ã¢Å“â€¦ User ID: `f9e14c00-d618-4727-af7e-5d20003d1261`
+- aÅ“... Login flow E2E bekerja
+- aÅ“... User `engineeringf@gmail.com` muncul di Supabase Auth Users
+- aÅ“... User ID: `f9e14c00-d618-4727-af7e-5d20003d1261`
 
 **Next:** Dashboard layout.
 
 ---
 
-### 2026-10-02 18:00 Ã¢â‚¬â€ Fase 1.2Ã¢â‚¬â€œ1.3 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 18:00 aâ‚¬" Fase 1.2aâ‚¬â€œ1.3 COMPLETE aÅ“...
 
 **Milestone:** Dashboard layout + 11 placeholder pages.
 
 **What was built:**
-- `lib/config/navigation.ts` Ã¢â‚¬â€ 6 groups, 11 menu items
-- `components/layout/Sidebar.tsx` Ã¢â‚¬â€ collapsible + persist localStorage
-- `components/layout/Topbar.tsx` Ã¢â‚¬â€ user menu + dropdown
-- `app/(dashboard)/layout.tsx` Ã¢â‚¬â€ route group wrapper
+- `lib/config/navigation.ts` aâ‚¬" 6 groups, 11 menu items
+- `components/layout/Sidebar.tsx` aâ‚¬" collapsible + persist localStorage
+- `components/layout/Topbar.tsx` aâ‚¬" user menu + dropdown
+- `app/(dashboard)/layout.tsx` aâ‚¬" route group wrapper
 - `components/shared/page-header.tsx` + `empty-state.tsx`
 - 11 placeholder pages: `/gantt`, `/tasks`, `/tracking`, `/baseline`, `/resources`, `/calculator`, `/hsd`, `/scurve`, `/lookahead`, `/evm`, `/settings`
 
 **Verification:**
-- Ã¢Å“â€¦ Build sukses (20/20 static pages)
-- Ã¢Å“â€¦ Semua route accessible (no 404)
-- Ã¢Å“â€¦ Sidebar responsive (desktop + mobile)
+- aÅ“... Build sukses (20/20 static pages)
+- aÅ“... Semua route accessible (no 404)
+- aÅ“... Sidebar responsive (desktop + mobile)
 
 ---
 
-### 2026-10-02 20:00 Ã¢â‚¬â€ Fase 1.4 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 20:00 aâ‚¬" Fase 1.4 COMPLETE aÅ“...
 
 **Milestone:** Organization + Profile settings.
 
 **What was built:**
-- SQL trigger `handle_new_user()` Ã¢â‚¬â€ auto-create profile
+- SQL trigger `handle_new_user()` aâ‚¬" auto-create profile
 - Split RLS policy `profiles` (own + org)
 - RLS INSERT policy `organizations`
 - `lib/supabase/queries.ts` + `admin.ts`
@@ -160,161 +160,161 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Pages: `/onboarding`, `/settings/profile`, `/settings/organization`
 
 **Verification:**
-- Ã¢Å“â€¦ Onboarding Ã¢â€ â€™ Create org Ã¢â€ â€™ Redirect dashboard
-- Ã¢Å“â€¦ Settings update berhasil
-- Ã¢Å“â€¦ Profile org_id + role = owner tersimpan
+- aÅ“... Onboarding aâ€ ' Create org aâ€ ' Redirect dashboard
+- aÅ“... Settings update berhasil
+- aÅ“... Profile org_id + role = owner tersimpan
 
 ---
 
-### 2026-10-03 09:00 Ã¢â‚¬â€ Fase 1.5Ã¢â‚¬â€œ1.6 COMPLETE Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-03 09:00 aâ‚¬" Fase 1.5aâ‚¬â€œ1.6 COMPLETE aÅ“... Ã°Å¸Ââ€ 
 
 **Milestone:** Deployment + E2E test.
 
 **What was built:**
-- Rename `middleware.ts` Ã¢â€ â€™ `proxy.ts` (fix Next.js 16 warning)
+- Rename `middleware.ts` aâ€ ' `proxy.ts` (fix Next.js 16 warning)
 - Custom error boundary `app/error.tsx`
 - Custom 404 `app/not-found.tsx`
 - Loading skeleton `app/(dashboard)/loading.tsx`
-- Replace Base UI Sheet Ã¢â€ â€™ native drawer
-- Replace Base UI DropdownMenu Ã¢â€ â€™ native HTML
+- Replace Base UI Sheet aâ€ ' native drawer
+- Replace Base UI DropdownMenu aâ€ ' native HTML
 - Disable prefetch sidebar (fix 503 Cloudflare edge)
 
 **Verification:**
-- Ã¢Å“â€¦ Production deploy sukses
-- Ã¢Å“â€¦ Login Google OAuth working
-- Ã¢Å“â€¦ 11 placeholder pages accessible
-- Ã¢Å“â€¦ Settings profile + organization working
+- aÅ“... Production deploy sukses
+- aÅ“... Login Google OAuth working
+- aÅ“... 11 placeholder pages accessible
+- aÅ“... Settings profile + organization working
 
 **Ã°Å¸Å½Â¯ Deliverable:** Login/logout, layout dashboard, deploy production.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 2 Ã¢â‚¬â€ Task Management
+## Ã°Å¸Å½Â¯ FASE 2 aâ‚¬" Task Management
 
-### 2026-10-02 14:00 Ã¢â‚¬â€ Fase 2.1 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 14:00 aâ‚¬" Fase 2.1 COMPLETE aÅ“...
 
-**Milestone:** Data migration Sheets Ã¢â€ â€™ Supabase (51 tasks).
+**Milestone:** Data migration Sheets aâ€ ' Supabase (51 tasks).
 
 **What was built:**
 - Default project `DJS-2026` di Supabase
 - Export Tasks tab sebagai TSV
-- `scripts/import-tasks.mjs` Ã¢â‚¬â€ parser
+- `scripts/import-tasks.mjs` aâ‚¬" parser
 - Handle Indonesian format (`54450000,00`, `337.482.700.000`)
 - WBS hierarchy preserved
 
 **Verification:**
-- Ã¢Å“â€¦ **51 tasks** imported (50 batch 1 + 1 batch 2)
-- Ã¢Å“â€¦ 0 failed
-- Ã¢Å“â€¦ Data sample T1: `Rehabilitasi Kantong Lumpur D.I Saddang`, 228d, 2026-04-27 Ã¢â€ â€™ 2026-12-10
+- aÅ“... **51 tasks** imported (50 batch 1 + 1 batch 2)
+- aÅ“... 0 failed
+- aÅ“... Data sample T1: `Rehabilitasi Kantong Lumpur D.I Saddang`, 228d, 2026-04-27 aâ€ ' 2026-12-10
 
 **Next:** Task Sheet view.
 
 ---
 
-### 2026-10-02 16:00 Ã¢â‚¬â€ Fase 2.2 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 16:00 aâ‚¬" Fase 2.2 COMPLETE aÅ“...
 
 **Milestone:** Task Sheet view dengan TanStack Table v8.
 
 **What was built:**
-- `lib/supabase/project.ts` Ã¢â‚¬â€ `getCurrentProject()`
-- `lib/supabase/tasks.ts` Ã¢â‚¬â€ `getTasksByProject()`, `getTaskById()`
-- `components/tasks/TaskSheet.tsx` Ã¢â‚¬â€ TanStack Table v8
+- `lib/supabase/project.ts` aâ‚¬" `getCurrentProject()`
+- `lib/supabase/tasks.ts` aâ‚¬" `getTasksByProject()`, `getTaskById()`
+- `components/tasks/TaskSheet.tsx` aâ‚¬" TanStack Table v8
 - Kolom: ID, WBS, Name, DUR, START, FINISH, %, PRI, ASSIGNEE, COST
 - Sorting + global search
-- WBS hierarchy indent (outline_level Ãƒâ€” 16px)
+- WBS hierarchy indent (outline_level Ãƒ- 16px)
 - Summary/critical row styling + priority badges + progress bar
 
 **Issues resolved:**
-- Ã¢Å¡Â Ã¯Â¸Â **TanStack Table v9 (alpha) breaking changes** Ã¢â€ â€™ Downgrade ke `v8.21.3`
+- aÅ¡ Ã¯Â¸Â **TanStack Table v9 (alpha) breaking changes** aâ€ ' Downgrade ke `v8.21.3`
 
 **Verification:**
-- Ã¢Å“â€¦ 51 tasks render sempurna
+- aÅ“... 51 tasks render sempurna
 
 ---
 
-### 2026-10-02 18:00 Ã¢â‚¬â€ Fase 2.3Ã¢â‚¬â€œ2.4 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 18:00 aâ‚¬" Fase 2.3aâ‚¬â€œ2.4 COMPLETE aÅ“...
 
 **Milestone:** CRUD Tasks + WBS Hierarchy.
 
 **What was built:**
-- `app/actions/tasks.ts` Ã¢â‚¬â€ create/update/delete/updateProgress
-- `components/tasks/TaskFormDialog.tsx` Ã¢â‚¬â€ modal form 11 fields
+- `app/actions/tasks.ts` aâ‚¬" create/update/delete/updateProgress
+- `components/tasks/TaskFormDialog.tsx` aâ‚¬" modal form 11 fields
 - `components/tasks/DeleteConfirmDialog.tsx`
-- `lib/tasks-hierarchy.ts` Ã¢â‚¬â€ `getVisibleTasks()`, `hasChildren()`, `countDescendants()`
+- `lib/tasks-hierarchy.ts` aâ‚¬" `getVisibleTasks()`, `hasChildren()`, `countDescendants()`
 - Chevron toggle collapse + toolbar Collapse/Expand All
 - Persist collapsed state di localStorage
 
 **Verification:**
-- Ã¢Å“â€¦ Create task "T100 Test" Ã¢â€ â€™ delete berhasil
-- Ã¢Å“â€¦ Collapse 9 sections, 8 tasks visible
+- aÅ“... Create task "T100 Test" aâ€ ' delete berhasil
+- aÅ“... Collapse 9 sections, 8 tasks visible
 
 ---
 
-### 2026-10-02 20:00 Ã¢â‚¬â€ Fase 2.5 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 20:00 aâ‚¬" Fase 2.5 COMPLETE aÅ“...
 
 **Milestone:** Real-time sync + Live indicator.
 
 **What was built:**
 - Enable Realtime di Supabase (`ALTER PUBLICATION supabase_realtime ADD TABLE public.tasks`)
-- `hooks/useRealtimeTasks.ts` Ã¢â‚¬â€ custom hook
+- `hooks/useRealtimeTasks.ts` aâ‚¬" custom hook
 - Auto-reconnect exponential backoff (max 30s)
-- Live indicator (`Ã¢â€”Â LIVE` / `Ã¢â€”â€¹ OFFLINE`)
+- Live indicator (`a-Â LIVE` / `a-â€¹ OFFLINE`)
 - Debounced refresh (300ms)
 - Toast info saat perubahan dari user lain
 - Skip toast kalau sendiri yang trigger (`skipToastRef`)
 
 **Verification:**
-- Ã¢Å“â€¦ Multi-browser test verified
-- Ã¢Å“â€¦ RLS applied Ã¢â‚¬â€ hanya changes di org user yang diterima
+- aÅ“... Multi-browser test verified
+- aÅ“... RLS applied aâ‚¬" hanya changes di org user yang diterima
 
 ---
 
-### 2026-10-02 16:00 Ã¢â‚¬â€ Fase 2.6 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 16:00 aâ‚¬" Fase 2.6 COMPLETE aÅ“...
 
 **Milestone:** Import/Export CSV/Excel/TSV fully working.
 
 **What was built:**
-- `components/tasks/ExportMenu.tsx` Ã¢â‚¬â€ Export CSV, XLSX, TSV
-- `components/tasks/ImportDialog.tsx` Ã¢â‚¬â€ Upload + preview + validasi
-- `app/actions/tasks-import.ts` Ã¢â‚¬â€ Server action bulk upsert (batch 100)
-- `lib/tasks-io.ts` Ã¢â‚¬â€ Column mapping & validasi tipe data
+- `components/tasks/ExportMenu.tsx` aâ‚¬" Export CSV, XLSX, TSV
+- `components/tasks/ImportDialog.tsx` aâ‚¬" Upload + preview + validasi
+- `app/actions/tasks-import.ts` aâ‚¬" Server action bulk upsert (batch 100)
+- `lib/tasks-io.ts` aâ‚¬" Column mapping & validasi tipe data
 
 **Key issues resolved:**
-- Ã¢Å¡Â Ã¯Â¸Â PowerShell `-replace` merusak newline & emoji Ã¢â€ â€™ ganti ke `[System.IO.File]::WriteAllText` dengan UTF8Encoding
-- Ã¢Å¡Â Ã¯Â¸Â Import perlu handle `onConflict` di Supabase Ã¢â€ â€™ gunakan `upsert` dengan `onConflict: 'project_id,task_code'`
-- Ã¢Å¡Â Ã¯Â¸Â File `tasks-import.ts` corrupt karena `\n` literal Ã¢â€ â€™ timpa dengan here-string yang benar
+- aÅ¡ Ã¯Â¸Â PowerShell `-replace` merusak newline & emoji aâ€ ' ganti ke `[System.IO.File]::WriteAllText` dengan UTF8Encoding
+- aÅ¡ Ã¯Â¸Â Import perlu handle `onConflict` di Supabase aâ€ ' gunakan `upsert` dengan `onConflict: 'project_id,task_code'`
+- aÅ¡ Ã¯Â¸Â File `tasks-import.ts` corrupt karena `\n` literal aâ€ ' timpa dengan here-string yang benar
 
 **Verification:**
-- Ã¢Å“â€¦ Export 51 tasks ke CSV
-- Ã¢Å“â€¦ Import kembali CSV tersebut (51 rows)
-- Ã¢Å“â€¦ Preview data muncul di dialog sebelum import
-- Ã¢Å“â€¦ Toast notification sukses/gagal
-- Ã¢Å“â€¦ Build sukses
+- aÅ“... Export 51 tasks ke CSV
+- aÅ“... Import kembali CSV tersebut (51 rows)
+- aÅ“... Preview data muncul di dialog sebelum import
+- aÅ“... Toast notification sukses/gagal
+- aÅ“... Build sukses
 
 **Ã°Å¸Å½Â¯ Deliverable:** Task Sheet + CRUD + WBS + Realtime + Import/Export.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 3 Ã¢â‚¬â€ CPM Scheduler
+## Ã°Å¸Å½Â¯ FASE 3 aâ‚¬" CPM Scheduler
 
-### 2026-10-02 22:00 Ã¢â‚¬â€ Fase 3.1Ã¢â‚¬â€œ3.2 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 22:00 aâ‚¬" Fase 3.1aâ‚¬â€œ3.2 COMPLETE aÅ“...
 
 **Milestone:** Port CPM logic + 17 unit tests.
 
 **What was built:**
-- `lib/cpm/scheduler.ts` Ã¢â‚¬â€ port dari `scheduler.gs`
-- `lib/cpm/types.ts` Ã¢â‚¬â€ `ConstraintType` definitions
+- `lib/cpm/scheduler.ts` aâ‚¬" port dari `scheduler.gs`
+- `lib/cpm/types.ts` aâ‚¬" `ConstraintType` definitions
 - 7 constraint types: ASAP, MSO, MFO, SNET, SNLT, FNET, FNLT
 - 17 unit tests dengan Vitest
 
 **Verification:**
-- Ã¢Å“â€¦ **17 unit tests passing**
-- Ã¢Å“â€¦ Test forward pass, backward pass, constraint handling
-- Ã¢Å“â€¦ Test cycle detection, error handling, critical path
+- aÅ“... **17 unit tests passing**
+- aÅ“... Test forward pass, backward pass, constraint handling
+- aÅ“... Test cycle detection, error handling, critical path
 
 ---
 
-### 2026-10-03 08:00 Ã¢â‚¬â€ Fase 3.3Ã¢â‚¬â€œ3.4 COMPLETE Ã¢Å“â€¦
+### 2026-10-03 08:00 aâ‚¬" Fase 3.3aâ‚¬â€œ3.4 COMPLETE aÅ“...
 
 **Milestone:** Integration + verification.
 
@@ -324,16 +324,16 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Manual trigger dari UI + loading state
 
 **Verification:**
-- Ã¢Å“â€¦ Import 51 tasks dari GAS
-- Ã¢Å“â€¦ Hasil konsisten (unit tests passed)
+- aÅ“... Import 51 tasks dari GAS
+- aÅ“... Hasil konsisten (unit tests passed)
 
 **Ã°Å¸Å½Â¯ Deliverable:** CPM backend full functional.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 4 Ã¢â‚¬â€ Gantt Chart
+## Ã°Å¸Å½Â¯ FASE 4 aâ‚¬" Gantt Chart
 
-### 2026-10-03 10:00 Ã¢â‚¬â€ Fase 4.1Ã¢â‚¬â€œ4.5 COMPLETE Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-03 10:00 aâ‚¬" Fase 4.1aâ‚¬â€œ4.5 COMPLETE aÅ“... Ã°Å¸Ââ€ 
 
 **Milestone:** Gantt Chart interactive.
 
@@ -348,42 +348,42 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Memoization, rendering < 1s untuk 51 task
 
 **Deferred:**
-- Ã¢ÂÂ¸Ã¯Â¸Â Drag-drop
-- Ã¢ÂÂ¸Ã¯Â¸Â SS, FF, SF dependencies
+- aÂÂ¸Ã¯Â¸Â Drag-drop
+- aÂÂ¸Ã¯Â¸Â SS, FF, SF dependencies
 
 **Ã°Å¸Å½Â¯ Deliverable:** Gantt Chart interactive.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 5 Ã¢â‚¬â€ AHSP & Calculator
+## Ã°Å¸Å½Â¯ FASE 5 aâ‚¬" AHSP & Calculator
 
-### 2026-10-03 11:00 Ã¢â‚¬â€ Fase 5.aÃ¢â‚¬â€œ5.b COMPLETE Ã¢Å“â€¦
+### 2026-10-03 11:00 aâ‚¬" Fase 5.aaâ‚¬â€œ5.b COMPLETE aÅ“...
 
-**Milestone:** Parse Excel Ã¢â€ â€™ CSV Ã¢â€ â€™ import 125 AHSP.
+**Milestone:** Parse Excel aâ€ ' CSV aâ€ ' import 125 AHSP.
 
 **What was built:**
-- `scripts/xlsx-to-csv.ts` Ã¢â‚¬â€ konverter Excel Ã¢â€ â€™ CSV
-- Parse `AHSP_SDA_2026_SE47_LENGKAP.xlsx` Ã¢â€ â€™ CSV (1042 baris)
-- Batch import optimization (785 Ã¢â€ â€™ 10 query)
-- Optimize: 3 menit Ã¢â€ â€™ 10 detik
+- `scripts/xlsx-to-csv.ts` aâ‚¬" konverter Excel aâ€ ' CSV
+- Parse `AHSP_SDA_2026_SE47_LENGKAP.xlsx` aâ€ ' CSV (1042 baris)
+- Batch import optimization (785 aâ€ ' 10 query)
+- Optimize: 3 menit aâ€ ' 10 detik
 - **125 AHSP + 660 komponen** ter-import
 
 **Verification:**
-- Ã¢Å“â€¦ Import selesai dalam ~10 detik
-- Ã¢Å“â€¦ Total AHSP = 126 (10 existing + 116 baru + 9 overlap)
-- Ã¢Å“â€¦ Total komponen = 663
+- aÅ“... Import selesai dalam ~10 detik
+- aÅ“... Total AHSP = 126 (10 existing + 116 baru + 9 overlap)
+- aÅ“... Total komponen = 663
 
 ---
 
-### 2026-10-03 12:00 Ã¢â‚¬â€ Fase 5.cÃ¢â‚¬â€œ5.d COMPLETE Ã¢Å“â€¦
+### 2026-10-03 12:00 aâ‚¬" Fase 5.caâ‚¬â€œ5.d COMPLETE aÅ“...
 
 **Milestone:** Coverage + cleanup HSD.
 
 **What was built:**
 - Cleanup konflik HSD:
-  - `U1` Ã¢â€ â€™ dihapus, referensi dialihkan ke `L.01`
-  - `M1` Ã¢â€ â€™ `M.05.a` (Pasir Beton)
-  - `A1` Ã¢â€ â€™ `E.11.a` (Excavator)
+  - `U1` aâ€ ' dihapus, referensi dialihkan ke `L.01`
+  - `M1` aâ€ ' `M.05.a` (Pasir Beton)
+  - `A1` aâ€ ' `E.11.a` (Excavator)
 - Fix `is_normative`:
   - 79 A.1 Normatif (`is_normative=true`)
   - 17 A.2 Normatif (`is_normative=true`)
@@ -392,12 +392,12 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Rename `(placeholder)` di names
 
 **Verification:**
-- Ã¢Å“â€¦ Total HSD = 110 kode
-- Ã¢Å“â€¦ Distribusi is_normative correct
+- aÅ“... Total HSD = 110 kode
+- aÅ“... Distribusi is_normative correct
 
 ---
 
-### 2026-10-03 13:00 Ã¢â‚¬â€ Fase 5.eÃ¢â‚¬â€œ5.f COMPLETE Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-03 13:00 aâ‚¬" Fase 5.eaâ‚¬â€œ5.f COMPLETE aÅ“... Ã°Å¸Ââ€ 
 
 **Milestone:** P0 Compliance + Working Copy Architecture.
 
@@ -410,17 +410,17 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
   - UI tab Master/Working + tombol Duplikat + filter proyek
 
 **Build failures resolved:**
-- Ã¢ÂÅ’ `2fc1169` Ã¢â‚¬â€ `is_normative` type missing Ã¢â€ â€™ cast `as any` Ã¢â€ â€™ proper type
-- Ã¢ÂÅ’ `6ca0e3e` Ã¢â‚¬â€ duplicate `ok` key Ã¢â€ â€™ explicit fields
-- Ã¢ÂÅ’ `bd7f7b19` Ã¢â‚¬â€ `TaskUpdate` type incomplete Ã¢â€ â€™ cast `supabase: any`
+- aÂÅ’ `2fc1169` aâ‚¬" `is_normative` type missing aâ€ ' cast `as any` aâ€ ' proper type
+- aÂÅ’ `6ca0e3e` aâ‚¬" duplicate `ok` key aâ€ ' explicit fields
+- aÂÅ’ `bd7f7b19` aâ‚¬" `TaskUpdate` type incomplete aâ€ ' cast `supabase: any`
 
 **Ã°Å¸Å½Â¯ Deliverable:** AHSP system lengkap sesuai SE 47/2026.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 6 Ã¢â‚¬â€ Reports + Multi-Project
+## Ã°Å¸Å½Â¯ FASE 6 aâ‚¬" Reports + Multi-Project
 
-### 2026-10-02 23:00 Ã¢â‚¬â€ Fase 6.1 COMPLETE Ã¢Å“â€¦
+### 2026-10-02 23:00 aâ‚¬" Fase 6.1 COMPLETE aÅ“...
 
 **Milestone:** Reports & Analytics.
 
@@ -435,14 +435,14 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Print layout (`@media print`)
 
 **Issues resolved:**
-- Ã¢Å¡Â Ã¯Â¸Â **Redirect loop ke `/onboarding`** Ã¢â€ â€™ server actions + `createAdminClient()`
-- Ã¢Å¡Â Ã¯Â¸Â **`supabaseKey is required`** Ã¢â€ â€™ pindahkan ke server action
-- Ã¢Å¡Â Ã¯Â¸Â **Type error `jspdf-autotable`** Ã¢â€ â€™ cast `rows` ke `any[]`
-- Ã¢Å¡Â Ã¯Â¸Â **Deploy error EPERM symlink** Ã¢â€ â€™ deploy via GitHub push
+- aÅ¡ Ã¯Â¸Â **Redirect loop ke `/onboarding`** aâ€ ' server actions + `createAdminClient()`
+- aÅ¡ Ã¯Â¸Â **`supabaseKey is required`** aâ€ ' pindahkan ke server action
+- aÅ¡ Ã¯Â¸Â **Type error `jspdf-autotable`** aâ€ ' cast `rows` ke `any[]`
+- aÅ¡ Ã¯Â¸Â **Deploy error EPERM symlink** aâ€ ' deploy via GitHub push
 
 ---
 
-### 2026-10-03 14:00 Ã¢â‚¬â€ Fase 6.2Ã¢â‚¬â€œ6.4 COMPLETE Ã¢Å“â€¦
+### 2026-10-03 14:00 aâ‚¬" Fase 6.2aâ‚¬â€œ6.4 COMPLETE aÅ“...
 
 **Milestone:** Multi-project + Access Control.
 
@@ -453,24 +453,24 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
   - `company_name`, `company_address`, `company_phone`, `company_email`, `company_logo_url`
   - `notes`, `created_by`
 - `project_members` table + auto-assign creator as owner
-- `components/settings/ProjectForm.tsx` Ã¢â‚¬â€ full form dengan sections
+- `components/settings/ProjectForm.tsx` aâ‚¬" full form dengan sections
 - Pages: `/settings/projects`, `/new`, `/[id]`
-- `lib/auth/project-access.ts` Ã¢â‚¬â€ `assertProjectAccess()`, `listUserProjectIds()`
+- `lib/auth/project-access.ts` aâ‚¬" `assertProjectAccess()`, `listUserProjectIds()`
 - Guard di semua server actions
 - Sidebar menu "Projects"
 
 **Verification:**
-- Ã¢Å“â€¦ Project CRUD works
-- Ã¢Å“â€¦ Multi-project isolation verified
-- Ã¢Å“â€¦ Access control enforced (member-only list, owner-only edit)
+- aÅ“... Project CRUD works
+- aÅ“... Multi-project isolation verified
+- aÅ“... Access control enforced (member-only list, owner-only edit)
 
 **Ã°Å¸Å½Â¯ Deliverable:** Reports + Multi-Project + Access Control.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 7 Ã¢â‚¬â€ Resource Explosion
+## Ã°Å¸Å½Â¯ FASE 7 aâ‚¬" Resource Explosion
 
-### 2026-10-03 15:00 Ã¢â‚¬â€ Fase 7.aÃ¢â‚¬â€œ7.b COMPLETE Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-03 15:00 aâ‚¬" Fase 7.aaâ‚¬â€œ7.b COMPLETE aÅ“... Ã°Å¸Ââ€ 
 
 **Milestone:** Resource Explosion Engine.
 
@@ -481,21 +481,21 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
   - `project_unit_conversion_overrides` (density override)
   - `task_resources` (hasil explosi)
 - Extend `tasks`: `ahsp_id`, `volume`, `volume_unit`, `resource_exploded_at`
-- `lib/ahsp/project-hsd.ts` Ã¢â‚¬â€ HSD reference + override + density
-- `lib/ahsp/resource-explosion.ts` Ã¢â‚¬â€ Engine volume Ãƒâ€” koefisien + rollup
-- `app/actions/project-hsd.ts` Ã¢â‚¬â€ Server actions override
-- `app/actions/task-resources.ts` Ã¢â‚¬â€ Explosion + rollup
+- `lib/ahsp/project-hsd.ts` aâ‚¬" HSD reference + override + density
+- `lib/ahsp/resource-explosion.ts` aâ‚¬" Engine volume Ãƒ- koefisien + rollup
+- `app/actions/project-hsd.ts` aâ‚¬" Server actions override
+- `app/actions/task-resources.ts` aâ‚¬" Explosion + rollup
 
 **Verification:**
-- Ã¢Å“â€¦ Resource explosion: T32 (323 mÃ‚Â³ Ãƒâ€” A.1.01.b1.3)
-  - L.01 = 323 Ãƒâ€” 4.125 = 1,332.38 OH
-  - L.04 = 323 Ãƒâ€” 0.413 = 133.4 OH
+- aÅ“... Resource explosion: T32 (323 mÃ‚Â³ Ãƒ- A.1.01.b1.3)
+  - L.01 = 323 Ãƒ- 4.125 = 1,332.38 OH
+  - L.04 = 323 Ãƒ- 0.413 = 133.4 OH
 
 **Next:** Task UI integration.
 
 ---
 
-### 2026-10-03 16:00 Ã¢â‚¬â€ Fase 7.cÃ¢â‚¬â€œ7.c.1 COMPLETE Ã¢Å“â€¦
+### 2026-10-03 16:00 aâ‚¬" Fase 7.caâ‚¬â€œ7.c.1 COMPLETE aÅ“...
 
 **Milestone:** Task AHSP + Volume integration + Recalc Resource button.
 
@@ -506,41 +506,41 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Recalc Resource button (batch explode semua task)
 
 **Verification:**
-- Ã¢Å“â€¦ Task dengan AHSP + Volume Ã¢â€ â€™ auto-explode
-- Ã¢Å“â€¦ Recalc Resource button works
+- aÅ“... Task dengan AHSP + Volume aâ€ ' auto-explode
+- aÅ“... Recalc Resource button works
 
 ---
 
-### 2026-10-03 17:00 Ã¢â‚¬â€ Fase 7.dÃ¢â‚¬â€œ7.f COMPLETE Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-03 17:00 aâ‚¬" Fase 7.daâ‚¬â€œ7.f COMPLETE aÅ“... Ã°Å¸Ââ€ 
 
 **Milestone:** HSD Book + Resource Sheet + Density Config UI.
 
 **What was built:**
-- `/settings/projects/[id]/hsd` Ã¢â‚¬â€ HSD Book per project (3 tab)
+- `/settings/projects/[id]/hsd` aâ‚¬" HSD Book per project (3 tab)
   - `components/settings/ProjectHSDBook.tsx`
   - Inline edit + badge OVR + tombol Reset + Export CSV
-- `/resources` Ã¢â‚¬â€ Resource Sheet rollup
+- `/resources` aâ‚¬" Resource Sheet rollup
   - `components/resources/ResourceSheetClient.tsx`
   - Stat cards + filter tabs + Export CSV
-- `/settings/projects/[id]/units` Ã¢â‚¬â€ Density config per project
+- `/settings/projects/[id]/units` aâ‚¬" Density config per project
   - `components/settings/ProjectDensityConfig.tsx`
   - Edit factor + label density + badge OVR
 
 **Issues resolved:**
-- Ã¢ÂÅ’ `0a470d7` Ã¢â‚¬â€ PowerShell `New-Item` wildcard `[id]` error Ã¢â€ â€™ `[System.IO.Directory]::CreateDirectory()`
+- aÂÅ’ `0a470d7` aâ‚¬" PowerShell `New-Item` wildcard `[id]` error aâ€ ' `[System.IO.Directory]::CreateDirectory()`
 
 **Verification:**
-- Ã¢Å“â€¦ HSD Book UI live
-- Ã¢Å“â€¦ Resource Sheet rollup verified (4 resources: L.01, L.02, L.04, E.15.e)
-- Ã¢Å“â€¦ Density config works + isolasi antar project terbukti
+- aÅ“... HSD Book UI live
+- aÅ“... Resource Sheet rollup verified (4 resources: L.01, L.02, L.04, E.15.e)
+- aÅ“... Density config works + isolasi antar project terbukti
 
 **Ã°Å¸Å½Â¯ Deliverable:** Resource Explosion + override system lengkap.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 8.a Ã¢â‚¬â€ Multi-User
+## Ã°Å¸Å½Â¯ FASE 8.a aâ‚¬" Multi-User
 
-### 2026-10-03 Ã¢â‚¬â€ Session 3: Multi-User Invite Flow DONE + BONUS Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-03 aâ‚¬" Session 3: Multi-User Invite Flow DONE + BONUS aÅ“... Ã°Å¸Ââ€ 
 
 **What was built:**
 - Migrations 003-007 (project_members, invites, archive, audit, RLS fix)
@@ -548,7 +548,7 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Self-register via Google OAuth (auto-assign org_id + role='member')
 - User isolation via RLS (member hanya lihat own projects)
 - Admin read-only mode (no UPDATE/DELETE policies)
-- Approval flow (admin invite Ã¢â€ â€™ pending_approval Ã¢â€ â€™ owner approve)
+- Approval flow (admin invite aâ€ ' pending_approval aâ€ ' owner approve)
 - Owner settings UI: promote/demote/remove user
 - Role-aware sidebar + server-side guards
 - Project archive (archived_at/deleted_at) + audit log
@@ -556,24 +556,24 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 **Commits:** 4da4b5c, 7be9601, cc6450d, 58742a4, 05d0455, 85f8f7f, 1de7f19
 
 **Issues resolved:**
-- RLS infinite recursion (projects <-> project_members) Ã¢â€ â€™ SECURITY DEFINER helpers
-- auth/callback missing profile auto-create Ã¢â€ â€™ patch + admin client
-- `next/headers` in Client Component Ã¢â€ â€™ split members.ts (queries) vs members-actions.ts
-- PowerShell wildcard `[id]` in path Ã¢â€ â€™ pakai -LiteralPath
-- Supabase schema cache stale Ã¢â€ â€™ NOTIFY pgrst + split query (no join)
-- Supabase `.eq('email', ...)` silent fail Ã¢â€ â€™ filter by UUID instead
-- Git push 57MB PDF timeout Ã¢â€ â€™ rewrite history via filter-branch + gc
+- RLS infinite recursion (projects <-> project_members) aâ€ ' SECURITY DEFINER helpers
+- auth/callback missing profile auto-create aâ€ ' patch + admin client
+- `next/headers` in Client Component aâ€ ' split members.ts (queries) vs members-actions.ts
+- PowerShell wildcard `[id]` in path aâ€ ' pakai -LiteralPath
+- Supabase schema cache stale aâ€ ' NOTIFY pgrst + split query (no join)
+- Supabase `.eq('email', ...)` silent fail aâ€ ' filter by UUID instead
+- Git push 57MB PDF timeout aâ€ ' rewrite history via filter-branch + gc
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 8.b Ã¢â‚¬â€ HSD Enrichment
+## Ã°Å¸Å½Â¯ FASE 8.b aâ‚¬" HSD Enrichment
 
-### 2026-10-03 Ã¢â‚¬â€ Session 3: HSD Data Enrichment PARTIAL (78.8%) Ã°Å¸Å¸Â¡
+### 2026-10-03 aâ‚¬" Session 3: HSD Data Enrichment PARTIAL (78.8%) Ã°Å¸Å¸Â¡
 
 **What was built:**
-- Parser v4.2 (parse_lampiran_iv_v5.py) Ã¢â‚¬â€ 4903 rows dari PDF
+- Parser v4.2 (parse_lampiran_iv_v5.py) aâ‚¬" 4903 rows dari PDF
 - Extract hsd_description + hsd_unit + harga_satuan + jumlah_harga
-- HSD master builder (build_hsd_master.py) Ã¢â‚¬â€ 211 unique HSD
+- HSD master builder (build_hsd_master.py) aâ‚¬" 211 unique HSD
 - Formula validation: koef x harga = jumlah_harga (90.4% pass)
 
 **Coverage:**
@@ -583,15 +583,15 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 **Commits:** e084add, 9fd304c
 
 **Bug fixes:**
-- RE_AHSP.search() Ã¢â€ â€™ .match() + anchor (false-positive HSD as AHSP)
+- RE_AHSP.search() aâ€ ' .match() + anchor (false-positive HSD as AHSP)
 - [LMET]o? prefix (handle To.X)
 - Multi-line component merge via pending buffer
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 8.c Ã¢â‚¬â€ AHSP Coverage
+## Ã°Å¸Å½Â¯ FASE 8.c aâ‚¬" AHSP Coverage
 
-### 2026-10-04 Ã¢â‚¬â€ Session 4: Import v6 (508 AHSP) DONE Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-04 aâ‚¬" Session 4: Import v6 (508 AHSP) DONE aÅ“... Ã°Å¸Ââ€ 
 
 **Milestone:** App-side import + audit trail untuk AHSP hasil sintesis.
 
@@ -613,13 +613,13 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 **Client patch (`AHSPImportDialog.tsx`):**
 - `VALID_COMPONENT_TYPES` tambah `INFORMATIONAL`
 - Parser terima baris informational (dengan `component_type: 'INFORMATIONAL'`, `coefficient: 0`)
-- Parse flag `estimated` dari CSV string (`"True"`/`"False"` Ã¢â€ â€™ boolean)
+- Parse flag `estimated` dari CSV string (`"True"`/`"False"` aâ€ ' boolean)
 - Badge header: `X Verified` (hijau) / `Y Estimated` (kuning + Sparkles) / `Z Tanpa Komponen` (abu)
 - Badge per-item: `Verified` vs `Est.` + tampilkan `estimated_from` di subtitle
 - Toast breakdown: `X AHSP baru Ã‚Â· Y komponen Ã‚Â· Z verified Ã‚Â· W estimated`
 
 **Test:**
-- Subset 6 AHSP: 4 verified + 2 estimated + 8 komponen Ã¢â€ â€™ **PASSED**
+- Subset 6 AHSP: 4 verified + 2 estimated + 8 komponen aâ€ ' **PASSED**
 - Verifikasi DB: flag `estimated` & `estimated_from` tersimpan benar
 - Badge visual di preview sesuai ekspektasi
 - Toast breakdown akurat
@@ -631,13 +631,13 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 **Commit:** `7066278`
 
-**Value:** Coverage 100% Ã¢â‚¬â€ semua AHSP tersedia dengan audit trail.
+**Value:** Coverage 100% aâ‚¬" semua AHSP tersedia dengan audit trail.
 
 ---
 
-## Ã°Å¸Å½Â¯ FASE 8.g Ã¢â‚¬â€ Print/PDF RAB
+## Ã°Å¸Å½Â¯ FASE 8.g aâ‚¬" Print/PDF RAB
 
-### 2026-10-04 Ã¢â‚¬â€ Session 5: Print/PDF RAB dengan Logo + UI Cleanup DONE Ã¢Å“â€¦ Ã°Å¸Ââ€ 
+### 2026-10-04 aâ‚¬" Session 5: Print/PDF RAB dengan Logo + UI Cleanup DONE aÅ“... Ã°Å¸Ââ€ 
 
 **Milestone:** Output PDF profesional dengan header perusahaan + UI cleanup menyeluruh.
 
@@ -650,14 +650,14 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Client component `CompanyLogoUpload` di `/settings/projects/[id]`
 
 **PDF Generator:**
-- `lib/rab/types.ts` Ã¢â‚¬â€ Type definitions (`RabData`, `RabItem`, `ResourceItem`, `PdfOptions`)
-- `lib/rab/pdf-template.ts` Ã¢â‚¬â€ jsPDF + autotable layout:
+- `lib/rab/types.ts` aâ‚¬" Type definitions (`RabData`, `RabItem`, `ResourceItem`, `PdfOptions`)
+- `lib/rab/pdf-template.ts` aâ‚¬" jsPDF + autotable layout:
   - Cover page (logo + proyek + total)
   - RAB table (WBS + volume + harga)
   - Rekap resources (Upah/Bahan/Alat)
   - Lembar pengesahan (signature)
-- `lib/rab/generate-rab.ts` Ã¢â‚¬â€ Server-side data fetch + build
-- `components/reports/RabPreviewClient.tsx` Ã¢â‚¬â€ Client component dengan tombol
+- `lib/rab/generate-rab.ts` aâ‚¬" Server-side data fetch + build
+- `components/reports/RabPreviewClient.tsx` aâ‚¬" Client component dengan tombol
 
 **Halaman `/reports/rab/[projectId]`:**
 - Stat cards (Total Pekerjaan, Overhead, SMKK, Grand Total)
@@ -666,34 +666,34 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - Tombol **Download PDF** (langsung download)
 
 **UI Cleanup (Bonus):**
-- Sidebar: "Calculator AHSP" Ã¢â€ â€™ **"AHSP"**
-- Header `/calculator`: "Calculator AHSP" Ã¢â€ â€™ **"AHSP"**
+- Sidebar: "Calculator AHSP" aâ€ ' **"AHSP"**
+- Header `/calculator`: "Calculator AHSP" aâ€ ' **"AHSP"**
 - Hapus duplikasi header "Settings" + tabs di `settings/layout.tsx`
 - Tambah PageHeader di `settings/profile` + `settings/organization`
-- Sidebar: "Settings" Ã¢â€ â€™ **"Profile"** item
+- Sidebar: "Settings" aâ€ ' **"Profile"** item
 - **Topbar per-user:** display name + initials dari `full_name` (bukan email prefix)
 - Topbar: hapus menu "Settings" duplikat di dropdown
 
 **Issues resolved:**
-- `getBucket('company-logo')` Ã¢â€ â€™ Bucket not found. Fix: bucket name singular vs plural.
-- PowerShell parsing error pada path `(dashboard)` Ã¢â€ â€™ pakai single quote `'app/(dashboard)/...'`
-- `git add` dengan path `(dashboard)` Ã¢â€ â€™ PowerShell menganggap `dashboard` sebagai command
-- Topbar display name pakai email prefix Ã¢â€ â€™ patch untuk pakai `user_metadata.full_name`
+- `getBucket('company-logo')` aâ€ ' Bucket not found. Fix: bucket name singular vs plural.
+- PowerShell parsing error pada path `(dashboard)` aâ€ ' pakai single quote `'app/(dashboard)/...'`
+- `git add` dengan path `(dashboard)` aâ€ ' PowerShell menganggap `dashboard` sebagai command
+- Topbar display name pakai email prefix aâ€ ' patch untuk pakai `user_metadata.full_name`
 
 **Commits:**
-- `a14238a` Ã¢â‚¬â€ 8.g: Print/PDF RAB dengan logo perusahaan
-- `1c9c80b` Ã¢â‚¬â€ 8.g: Print/PDF RAB + UI cleanup
-- `87e1e63` Ã¢â‚¬â€ 8.g: UI cleanup (settings layout, page headers, topbar)
+- `a14238a` aâ‚¬" 8.g: Print/PDF RAB dengan logo perusahaan
+- `1c9c80b` aâ‚¬" 8.g: Print/PDF RAB + UI cleanup
+- `87e1e63` aâ‚¬" 8.g: UI cleanup (settings layout, page headers, topbar)
 
-**Value:** Output PDF profesional + UI konsisten per-user Ã¢Å“â€¦
+**Value:** Output PDF profesional + UI konsisten per-user aÅ“...
 
 ---
 
-## Ã¢ÂÅ’ Build Failures & Fixes
+## aÂÅ’ Build Failures & Fixes
 
 | # | Commit | Error | Fix | Commit Fix |
 |---|---|---|---|---|
-| 1 | `2fc1169` | `is_normative` type missing | Cast `as any` Ã¢â€ â€™ proper type | `e443578` + `bce6aec` |
+| 1 | `2fc1169` | `is_normative` type missing | Cast `as any` aâ€ ' proper type | `e443578` + `bce6aec` |
 | 2 | `6ca0e3e` | Duplicate `ok` key di return | Explicit fields | `d5aa78b` |
 | 3 | `bd7f7b19` | `TaskUpdate` type incomplete | Cast `supabase: any` | `9e6f410` + `3d12223` |
 | 4 | `0a470d7` | PowerShell wildcard `[id]` | Pakai .NET API | `856cbb5` |
@@ -728,7 +728,7 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 | Metrik | Nilai |
 |---|---|
-| Total Fase | 8 (0Ã¢â‚¬â€œ7 DONE, 8 = 54% DONE) |
+| Total Fase | 8 (0aâ‚¬â€œ7 DONE, 8 = 54% DONE) |
 | Total Commit | ~44 |
 | Build Failures | 4 |
 | Build Success Rate | 87% |
@@ -746,9 +746,9 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 | File | Isi |
 |---|---|
 | `README.md` | Onboarding + consolidated documentation |
-| `MIGRATION.md` | Master plan Ã¢â‚¬â€ objective, principle, milestone |
-| `MIGRATION_PHASES.md` | Checklist detail Fase 0Ã¢â‚¬â€œ8 |
-| `MIGRATION_LOG.md` | File ini Ã¢â‚¬â€ log kronologis per milestone |
+| `MIGRATION.md` | Master plan aâ‚¬" objective, principle, milestone |
+| `MIGRATION_PHASES.md` | Checklist detail Fase 0aâ‚¬â€œ8 |
+| `MIGRATION_LOG.md` | File ini aâ‚¬" log kronologis per milestone |
 | `SESSION.md` | Ringkasan per sesi kerja |
 
 ---
@@ -758,14 +758,14 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 ---
 
-## 2026-10-03 Ã¢â‚¬â€ Fase 8.d & 8.e DONE
+## 2026-10-03 aâ‚¬" Fase 8.d & 8.e DONE
 
 ### 8.e: Force-dynamic 5 route (Medium priority)
 - **Problem:** `/baseline`, `/tracking`, `/lookahead`, `/evm`, `/settings` render static padahal butuh cookies (via `getCurrentProject()`)
 - **Fix:**
   - `export const dynamic = 'force-dynamic'` di `baseline/page.tsx`, `tracking/page.tsx`, `lookahead/page.tsx`, `settings/page.tsx`
-  - `evm/page.tsx` adalah Client Component Ã¢â€ â€™ pakai `evm/layout.tsx` dengan `dynamic` export
-- **Commit:** `f76ba10` Ã¢â‚¬â€ 6 files changed, 31 insertions(+), 2 deletions(-)
+  - `evm/page.tsx` adalah Client Component aâ€ ' pakai `evm/layout.tsx` dengan `dynamic` export
+- **Commit:** `f76ba10` aâ‚¬" 6 files changed, 31 insertions(+), 2 deletions(-)
 - **Verified:** Build output semua 5 route jadi `f` (Dynamic)
 
 ### 8.d: Chunk error auto-reload (Low priority, 600+ console errors)
@@ -773,26 +773,26 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
   - **Alasan gagal:** OpenNext for Cloudflare serve HTML via ASSETS binding, bukan Worker runtime. `headers()` config tidak apply ke static assets.
   - **Temuan bonus:** Cache-Control **BERHASIL** untuk `_next/static/chunks/*.js` (verified via F12 Network)
 - **Attempt 2 (SUKSES):** Client-side chunk error handler
-  - `app/error.tsx` di-patch: deteksi `ChunkLoadError` patterns (`Loading chunk`, `Failed to fetch dynamically imported module`, dll) Ã¢â€ â€™ auto-reload dengan safeguard 10 detik via `sessionStorage` (hindari loop)
+  - `app/error.tsx` di-patch: deteksi `ChunkLoadError` patterns (`Loading chunk`, `Failed to fetch dynamically imported module`, dll) aâ€ ' auto-reload dengan safeguard 10 detik via `sessionStorage` (hindari loop)
   - `app/global-error.tsx` dibuat baru: handle error di root layout level
   - UI existing dipertahankan: "Coba Lagi" + "Ke Dashboard"
-- **Commit:** `aebb28a` Ã¢â‚¬â€ 2 files changed, 174 insertions(+), 3 deletions(-)
+- **Commit:** `aebb28a` aâ‚¬" 2 files changed, 174 insertions(+), 3 deletions(-)
 
 ### Infrastructure Notes
-- Cloudflare Dashboard API error 403 (`access.api.error.not_enabled`) Ã¢â‚¬â€ bug dashboard, tidak mempengaruhi production
-- Env var `CLOUDFLARE_API_TOKEN` expired di session PowerShell (dari Apps Script lama) Ã¢â‚¬â€ sudah di-clean
+- Cloudflare Dashboard API error 403 (`access.api.error.not_enabled`) aâ‚¬" bug dashboard, tidak mempengaruhi production
+- Env var `CLOUDFLARE_API_TOKEN` expired di session PowerShell (dari Apps Script lama) aâ‚¬" sudah di-clean
 - Auto-deploy Git Integration kembali berfungsi setelah trigger empty commit + re-save GitHub App permission
 - Version `93e436a1` aktif di production
 
 ### Files Modified
 next.config.ts (Cache-Control header)
 app/error.tsx (chunk handler)
-app/global-error.tsx (new Ã¢â‚¬â€ global boundary)
+app/global-error.tsx (new aâ‚¬" global boundary)
 app/(dashboard)/baseline/page.tsx (force-dynamic)
 app/(dashboard)/tracking/page.tsx (force-dynamic)
 app/(dashboard)/lookahead/page.tsx (force-dynamic)
 app/(dashboard)/settings/page.tsx (force-dynamic)
-app/(dashboard)/evm/layout.tsx (new Ã¢â‚¬â€ force-dynamic via layout)
+app/(dashboard)/evm/layout.tsx (new aâ‚¬" force-dynamic via layout)
 
 ### Next Session
 Pilih dari Fase 8 sisa: 8.b (enrich HSD), 8.c (import 382 AHSP), atau 8.a (multi-user invite).

@@ -1,14 +1,14 @@
-# ProManage v27 ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Next.js + Supabase + Cloudflare Workers
+# ProManage v27 ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ Next.js + Supabase + Cloudflare Workers
 
 **Migration Master Plan & Progress Tracker**
 
 **Started:** 2026-10-02
 **Completed:** 2026-10-03
-**Status:** ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ **COMPLETE** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Production Ready
+**Status:** ÃƒÂ¢Ã…â€œaâ‚¬Â¦ **COMPLETE** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Production Ready
 
 ---
 
-## ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Ëœ Daftar Isi
+## ÃƒdegÃ…Â¸aâ‚¬Å“aâ‚¬Ëœ Daftar Isi
 
 1. [Objective](#1-objective)
 2. [Target Architecture](#2-target-architecture)
@@ -23,15 +23,15 @@
 
 ## 1. Objective
 
-Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ **Tier 3 Decoupled Architecture** (production-grade, scalable).
+Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ **Tier 3 Decoupled Architecture** (production-grade, scalable).
 
 **Alasan migrasi:**
-- ÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ Performance ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Edge deployment global, response < 100ms
-- ÃƒÂ°Ã…Â¸Ã…Â½Ã‚Â¨ UI/UX modern ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â React 19 + Tailwind v4 (bukan Apps Script HTML)
-- ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â Security ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Row Level Security di database
-- ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â° Biaya ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Rp 0/bulan (Free Tier, scalable sampai ribuan user)
-- ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â Multi-tenant ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Siap untuk multi-org & multi-project
-- ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¦ Maintainability ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Type-safe, modular, testable
+- ÃƒdegÃ…Â¸Ã…Â¡aâ€šÂ¬ Performance ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Edge deployment global, response < 100ms
+- ÃƒdegÃ…Â¸Ã…Â½Ã‚Â¨ UI/UX modern ÃƒÂ¢aâ€šÂ¬aâ‚¬Â React 19 + Tailwind v4 (bukan Apps Script HTML)
+- ÃƒdegÃ…Â¸aâ‚¬ÂÃ‚Â Security ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Row Level Security di database
+- ÃƒdegÃ…Â¸aâ‚¬â„¢Ã‚deg Biaya ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Rp 0/bulan (Free Tier, scalable sampai ribuan user)
+- ÃƒdegÃ…Â¸Ã…'Ã‚Â Multi-tenant ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Siap untuk multi-org & multi-project
+- ÃƒdegÃ…Â¸aâ‚¬Å“Ã‚Â¦ Maintainability ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Type-safe, modular, testable
 
 ---
 
@@ -41,13 +41,13 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢Ã¢â‚
 
 | Layer | Target | Status |
 |-------|--------|:------:|
-| **Frontend** | Next.js 16.3.8 + Tailwind v4 + shadcn/ui | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ |
-| **Deployment** | Cloudflare Workers (via OpenNext) | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ |
-| **Backend** | Supabase (PostgreSQL + Auth + Realtime) | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ |
-| **Database** | PostgreSQL (dari Google Sheets) | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ |
-| **Auth** | Supabase Auth (Google OAuth) | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ |
-| **Monitoring** | Sentry | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ |
-| **Billing** | ~~Stripe~~ ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ **Free Multi-User** | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ |
+| **Frontend** | Next.js 16.3.8 + Tailwind v4 + shadcn/ui | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
+| **Deployment** | Cloudflare Workers (via OpenNext) | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
+| **Backend** | Supabase (PostgreSQL + Auth + Realtime) | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
+| **Database** | PostgreSQL (dari Google Sheets) | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
+| **Auth** | Supabase Auth (Google OAuth) | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
+| **Monitoring** | Sentry | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
+| **Billing** | ~~Stripe~~ ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ **Free Multi-User** | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
 | **Email** | Resend (opsional, tidak dipakai) | ÃƒÂ¢Ã…Â¡Ã‚Âª |
 
 
@@ -73,28 +73,28 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢Ã¢â‚
 
 ## 3. Progress Overview
 
-### ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Fase 0ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“7 = 100% DONE ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦
+### ÃƒdegÃ…Â¸aâ‚¬Å“Ã…  Fase 0ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“7 = 100% DONE ÃƒÂ¢Ã…â€œaâ‚¬Â¦
 
 | Fase | Nama | Mulai | Selesai | Status | Progress |
 |:----:|------|:-----:|:-------:|:------:|:--------:|
-| 0 | Persiapan + CI/CD | 2026-10-02 | 2026-10-02 | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ DONE | 100% |
-| 1 | Auth + Layout + Multi-Tenant | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ DONE | 100% |
-| 2 | Task Management | 2026-10-02 | 2026-10-02 | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ DONE | 100% |
-| 3 | CPM Scheduler | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ DONE | 100% |
-| 4 | Gantt Chart | 2026-10-03 | 2026-10-03 | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ DONE | 100% |
-| 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ DONE | 100% |
-| 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ DONE | 100% |
-| 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ DONE | 100% |
+| 0 | Persiapan + CI/CD | 2026-10-02 | 2026-10-02 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
+| 1 | Auth + Layout + Multi-Tenant | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
+| 2 | Task Management | 2026-10-02 | 2026-10-02 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
+| 3 | CPM Scheduler | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
+| 4 | Gantt Chart | 2026-10-03 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
+| 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
+| 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
+| 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
 | **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | 2026-10-05 | DONE | **100% (13/13)** |
 
-**Legend:** ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Done Ãƒâ€šÃ‚Â· ÃƒÂ°Ã…Â¸Ã…Â¸Ã‚Â¡ In Progress/Pending Ãƒâ€šÃ‚Â· ÃƒÂ¢Ã…Â¡Ã‚Âª Not Started Ãƒâ€šÃ‚Â· ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â´ Blocked
+**Legend:** ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Done Ãƒâ€šÃ‚Â· ÃƒdegÃ…Â¸Ã…Â¸Ã‚Â¡ In Progress/Pending Ãƒâ€šÃ‚Â· ÃƒÂ¢Ã…Â¡Ã‚Âª Not Started Ãƒâ€šÃ‚Â· ÃƒdegÃ…Â¸aâ‚¬ÂÃ‚Â´ Blocked
 
-### ÃƒÂ°Ã…Â¸Ã‚ÂÃ¢â‚¬Â  Milestone Tercapai
+### ÃƒdegÃ…Â¸Ã‚Âaâ‚¬  Milestone Tercapai
 
 | Milestone | Tanggal | Bukti |
 |---|---|---|
 | First deploy Cloudflare Workers | 2026-10-02 | `promanage-next.engineringf.workers.dev` |
-| Google OAuth working | 2026-10-02 | Login flow E2E ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ |
+| Google OAuth working | 2026-10-02 | Login flow E2E ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
 | 51 tasks migrated dari Sheets | 2026-10-02 | Supabase `tasks` table |
 | CPM Scheduler 17 unit tests | 2026-10-03 | Vitest passing |
 | 125 AHSP + 660 komponen imported | 2026-10-03 | Batch import 10 detik |
@@ -116,99 +116,99 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢Ã¢â‚
 
 ## 4. Roadmap Detail
 
-### ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Fase 0 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Persiapan + CI/CD
+### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 0 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Persiapan + CI/CD
 
 **Deliverable:** Project Next.js jalan lokal, terhubung Supabase, auto-deploy Cloudflare.
 
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Supabase project (Singapore, 15 tabel, 16 RLS policies)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ GitHub repo + Cloudflare Workers auto-deploy
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ CI/CD pipeline (GitHub Actions + Cloudflare Git Integration)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Sentry monitoring
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Supabase project (Singapore, 15 tabel, 16 RLS policies)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ GitHub repo + Cloudflare Workers auto-deploy
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ CI/CD pipeline (GitHub Actions + Cloudflare Git Integration)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Sentry monitoring
 
-### ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Fase 1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Auth + Layout + Multi-Tenant
+### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 1 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Auth + Layout + Multi-Tenant
 
 **Deliverable:** Login/logout, layout dashboard, deploy production.
 
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Google OAuth E2E
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Sidebar + Topbar responsive
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 11 placeholder pages
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Organization + Profile settings
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Onboarding flow
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Google OAuth E2E
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Sidebar + Topbar responsive
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 11 placeholder pages
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Organization + Profile settings
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Onboarding flow
 
-### ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Fase 2 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Task Management
+### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 2 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Task Management
 
 **Deliverable:** Task Sheet + CRUD + WBS + Realtime.
 
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 51 tasks migrated dari Google Sheets
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ TanStack Table v8
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ CRUD + Import/Export CSV/XLSX/TSV
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ WBS hierarchy + collapse
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Realtime sync + toast
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 51 tasks migrated dari Google Sheets
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ TanStack Table v8
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ CRUD + Import/Export CSV/XLSX/TSV
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ WBS hierarchy + collapse
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Realtime sync + toast
 
-### ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Fase 3 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â CPM Scheduler
+### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 3 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â CPM Scheduler
 
 **Deliverable:** Backend CPM dengan 17 unit tests passing.
 
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Port dari `scheduler.gs`
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 7 constraint types
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Auto-trigger saat task CRUD
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Port dari `scheduler.gs`
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 7 constraint types
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Auto-trigger saat task CRUD
 
-### ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Fase 4 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Gantt Chart
+### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 4 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Gantt Chart
 
 **Deliverable:** Gantt Chart interactive.
 
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Custom implementation (React + SVG)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 3 zoom levels + today line
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Dependencies (FS) + arrow markers
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Custom implementation (React + SVG)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 3 zoom levels + today line
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Dependencies (FS) + arrow markers
 
-### ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Fase 5 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AHSP & Calculator (SE 47/2026)
+### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 5 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â AHSP & Calculator (SE 47/2026)
 
 **Deliverable:** AHSP system lengkap sesuai SE 47/2026.
 
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 507 AHSP (125 dengan komponen)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Batch import optimization (785 ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ 10 query)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 110 kode HSD (L/M/E/To)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ P0 Compliance: guard `is_normative` + badge "Tidak Patuh"
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Working copy architecture
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 10 kategori SDA
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 507 AHSP (125 dengan komponen)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Batch import optimization (785 ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ 10 query)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 110 kode HSD (L/M/E/To)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ P0 Compliance: guard `is_normative` + badge "Tidak Patuh"
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Working copy architecture
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 10 kategori SDA
 
-### ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Fase 6 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Reports + Multi-Project + Access Control
+### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 6 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Reports + Multi-Project + Access Control
 
 **Deliverable:** Reports + multi-project + role-based access.
 
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ S-Curve, EVM, Lookahead
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Export PDF/Excel
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Extended project fields (kontrak, owner, logo)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Project CRUD UI + Sidebar menu
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ `project_members` + `assertProjectAccess`
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ S-Curve, EVM, Lookahead
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Export PDF/Excel
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Extended project fields (kontrak, owner, logo)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Project CRUD UI + Sidebar menu
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ `project_members` + `assertProjectAccess`
 
-### ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Fase 7 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Resource Explosion + HSD Override + Density
+### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 7 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Resource Explosion + HSD Override + Density
 
 **Deliverable:** Auto-hitung resource + override per project.
 
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Resource Explosion Engine (volume ÃƒÆ’Ã¢â‚¬â€ koefisien)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Auto-convert satuan (JamÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢OH, kgÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢mÃƒâ€šÃ‚Â³)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Project HSD Book UI (3 tab)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Density Config UI per project
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Resource Sheet rollup + export CSV
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Isolasi antar project verified
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Resource Explosion Engine (volume ÃƒÆ’aâ‚¬" koefisien)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Auto-convert satuan (JamÃƒÂ¢aâ‚¬ aâ‚¬â„¢OH, kgÃƒÂ¢aâ‚¬ aâ‚¬â„¢mÃƒâ€šÃ‚Â³)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Project HSD Book UI (3 tab)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Density Config UI per project
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Resource Sheet rollup + export CSV
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Isolasi antar project verified
 
-### ÃƒÂ°Ã…Â¸Ã…Â¸Ã‚Â¡ Fase 8 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Backlog (IN PROGRESS ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 7/13 DONE)
+### ÃƒdegÃ…Â¸Ã…Â¸Ã‚Â¡ Fase 8 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Backlog (IN PROGRESS ÃƒÂ¢aâ€šÂ¬aâ‚¬Â 7/13 DONE)
 
-**Deliverable:** Bervariasi ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â quick wins + fitur lanjutan.
+**Deliverable:** Bervariasi ÃƒÂ¢aâ€šÂ¬aâ‚¬Â quick wins + fitur lanjutan.
 
-**Quick Wins (1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“2 jam):**
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 8.d Cache busting (DONE 2026-10-03)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 8.e Fix static route (DONE 2026-10-03)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 8.b Enrich HSD names dari PUPR (PARTIAL ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 78.8% coverage)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 8.c Import 382 AHSP kosong (DONE 2026-10-04)
+**Quick Wins (1ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“2 jam):**
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.d Cache busting (DONE 2026-10-03)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.e Fix static route (DONE 2026-10-03)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.b Enrich HSD names dari PUPR (PARTIAL ÃƒÂ¢aâ€šÂ¬aâ‚¬Â 78.8% coverage)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.c Import 382 AHSP kosong (DONE 2026-10-04)
 
-**Medium (2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“6 jam):**
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 8.a Multi-user invite flow (DONE 2026-10-03)
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 8.g Print/PDF RAB dengan logo (DONE 2026-10-04)
+**Medium (2ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“6 jam):**
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.a Multi-user invite flow (DONE 2026-10-03)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.g Print/PDF RAB dengan logo (DONE 2026-10-04)
 - 8.f Import RAB dari Excel
-- ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ 8.j UI Audit Log AHSP (DONE 2026-10-04)
+- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.j UI Audit Log AHSP (DONE 2026-10-04)
 - 8.l Master faktor referensi
 
 **Large (6+ jam):**
@@ -216,7 +216,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢Ã¢â‚
 - 8.i Kalkulator produktivitas alat
 - 8.k Generator AHSP baru
 
-ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â½ **Detail lengkap:** Lihat `MIGRATION_PHASES.md` ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Section "FASE 8 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Backlog"
+ÃƒdegÃ…Â¸aâ‚¬Å“Ã…Â½ **Detail lengkap:** Lihat `MIGRATION_PHASES.md` ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ Section "FASE 8 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Backlog"
 
 ---
 
@@ -227,7 +227,7 @@ Prinsip yang dipegang selama migrasi (untuk reference future projects):
 | # | Prinsip | Penerapan |
 |---|---|---|
 | 1 | **Dual-Run** | GAS tetap production, Next.js staging selama migrasi |
-| 2 | **Data First** | Backup Sheets ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ CSV sebelum migrasi |
+| 2 | **Data First** | Backup Sheets ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ CSV sebelum migrasi |
 | 3 | **Vertical Slices** | Migrasi per fitur, bukan per layer |
 | 4 | **Zero Downtime** | User tidak boleh tahu ada migrasi |
 | 5 | **Rollback Ready** | Bisa balik ke GAS 3 bulan pertama |
@@ -237,12 +237,12 @@ Prinsip yang dipegang selama migrasi (untuk reference future projects):
 | # | Lesson | Detail |
 |---|---|---|
 | 1 | **Batch > Sequential** | 785 sequential queries timeout di Cloudflare Workers (30 detik limit). Batch jadi 10 queries, selesai 10 detik. |
-| 2 | **Reference + Override** | Jangan duplikasi data (110 HSD ÃƒÆ’Ã¢â‚¬â€ 10 project = 1100 baris). Pakai reference + override per project. |
+| 2 | **Reference + Override** | Jangan duplikasi data (110 HSD ÃƒÆ’aâ‚¬" 10 project = 1100 baris). Pakai reference + override per project. |
 | 3 | **Master vs Working** | Data master (SE 47/2026) harus immutable. Working copy per project untuk custom. |
 | 4 | **Guard di Server** | Client-side UI hide tidak cukup. Butuh server-side guard (`assertProjectAccess`). |
-| 5 | **Type Cast Strategy** | Kolom baru Supabase sebelum regenerate types ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ cast `supabase: any` di server action. |
+| 5 | **Type Cast Strategy** | Kolom baru Supabase sebelum regenerate types ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ cast `supabase: any` di server action. |
 | 6 | **PowerShell Bracket Trap** | Path `[id]` di `New-Item` dianggap character class. Pakai `[System.IO.Directory]::CreateDirectory()`. |
-| 7 | **Upsert by Composite Key** | Re-import AHSP by `(org_id, ahsp_code)` ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ update, bukan duplicate. Komponen di-delete + re-insert untuk hindari orphan. |
+| 7 | **Upsert by Composite Key** | Re-import AHSP by `(org_id, ahsp_code)` ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ update, bukan duplicate. Komponen di-delete + re-insert untuk hindari orphan. |
 | 8 | **PowerShell Paren Trap** | Path `(dashboard)` di `git add` dianggap command grouping. Pakai single quote `'app/(dashboard)/...'`. |
 
 ---
@@ -257,13 +257,13 @@ Prinsip yang dipegang selama migrasi (untuk reference future projects):
 | **Supabase** | Free | 500 MB DB, 2 GB bandwidth | Rp 0 |
 | **GitHub** | Free | Unlimited private repos | Rp 0 |
 | **Sentry** | Free | 5k errors/bulan | Rp 0 |
-| **TOTAL** | ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â | ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â | **Rp 0/bulan** |
+| **TOTAL** | ÃƒÂ¢aâ€šÂ¬aâ‚¬Â | ÃƒÂ¢aâ€šÂ¬aâ‚¬Â | **Rp 0/bulan** |
 
 ### Model Bisnis
 
-- **Free Multi-User Platform** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Gratis untuk semua
-- **Tanpa Stripe** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Tidak ada payment gateway (dihapus dari rencana awal)
-- **Siap launch publik** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Begitu fitur stabil
+- **Free Multi-User Platform** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Gratis untuk semua
+- **Tanpa Stripe** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Tidak ada payment gateway (dihapus dari rencana awal)
+- **Siap launch publik** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Begitu fitur stabil
 
 ### Kapasitas
 
@@ -280,17 +280,17 @@ Dengan Free Tier, aplikasi bisa handle:
 | File | Fungsi | Untuk Siapa |
 |---|---|---|
 | **`README.md`** | Onboarding + semua dokumentasi (consolidated) | Developer baru & Bapak |
-| **`MIGRATION_PHASES.md`** | Checklist detail per sub-fase (Fase 0ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“8) | Project manager |
-| **`MIGRATION.md`** | Master plan (file ini) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Objective, principle, milestone | Stakeholder |
+| **`MIGRATION_PHASES.md`** | Checklist detail per sub-fase (Fase 0ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“8) | Project manager |
+| **`MIGRATION.md`** | Master plan (file ini) ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Objective, principle, milestone | Stakeholder |
 | **`MIGRATION_LOG.md`** | Log commit chronological per sesi | Audit & traceability |
 
 **Hierarki dokumentasi:**
 MIGRATION.md (file ini)
-ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“ (high-level overview, principle, milestone)
+ÃƒÂ¢aâ‚¬ aâ‚¬Å“ (high-level overview, principle, milestone)
 MIGRATION_PHASES.md
-ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“ (detail checklist per fase)
+ÃƒÂ¢aâ‚¬ aâ‚¬Å“ (detail checklist per fase)
 MIGRATION_LOG.md
-ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“ (per-commit traceability)
+ÃƒÂ¢aâ‚¬ aâ‚¬Å“ (per-commit traceability)
 README.md
 (complete documentation, gabungan semua)
 
@@ -303,10 +303,10 @@ README.md
 
 | Resource | URL |
 |---|---|
-| ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â **Production** | https://promanage-next.engineringf.workers.dev |
-| ÃƒÂ°Ã…Â¸Ã¢â‚¬â€Ã¢â‚¬Å¾ÃƒÂ¯Ã‚Â¸Ã‚Â **Supabase Dashboard** | https://supabase.com/dashboard/project/zhcfwpkwbwarlzgqcsua |
-| ÃƒÂ¢Ã‹Å“Ã‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â **Cloudflare Dashboard** | https://dash.cloudflare.com (Workers & Pages ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ `promanage-next`) |
-| ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¦ **GitHub Repo** | https://github.com/PengendaliDivisiInfra/promanage-next |
+| ÃƒdegÃ…Â¸Ã…'Ã‚Â **Production** | https://promanage-next.engineringf.workers.dev |
+| ÃƒdegÃ…Â¸aâ‚¬"aâ‚¬Å¾ÃƒÂ¯Ã‚Â¸Ã‚Â **Supabase Dashboard** | https://supabase.com/dashboard/project/zhcfwpkwbwarlzgqcsua |
+| ÃƒÂ¢Ã‹Å“Ã‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â **Cloudflare Dashboard** | https://dash.cloudflare.com (Workers & Pages ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ `promanage-next`) |
+| ÃƒdegÃ…Â¸aâ‚¬Å“Ã‚Â¦ **GitHub Repo** | https://github.com/PengendaliDivisiInfra/promanage-next |
 
 ### IDs
 
@@ -319,20 +319,20 @@ README.md
 
 ### Referensi
 
-- **SE DJBK No. 47/SE/Dk/2026** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AHSP SDA (compliance utama)
-- **Next.js 16** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â https://nextjs.org/docs
-- **Supabase** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â https://supabase.com/docs
-- **Cloudflare Workers** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â https://developers.cloudflare.com/workers
-- **OpenNext** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â https://opennext.js.org/cloudflare
+- **SE DJBK No. 47/SE/Dk/2026** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â AHSP SDA (compliance utama)
+- **Next.js 16** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â https://nextjs.org/docs
+- **Supabase** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â https://supabase.com/docs
+- **Cloudflare Workers** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â https://developers.cloudflare.com/workers
+- **OpenNext** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â https://opennext.js.org/cloudflare
 
 ---
 
-## ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…â€™ Status Akhir
+## ÃƒdegÃ…Â¸aâ‚¬Å“Ã…' Status Akhir
 
 <div align="center">
 
-**Fase 0ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“7 = 100% DONE** ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦
-**Fase 8 = 100% (13/13)** DONE ÃƒÂ°Ã…Â¸Ã…Â¸Ã‚Â¡
+**Fase 0ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“7 = 100% DONE** ÃƒÂ¢Ã…â€œaâ‚¬Â¦
+**Fase 8 = 100% (13/13)** DONE ÃƒdegÃ…Â¸Ã…Â¸Ã‚Â¡
 
 **Production URL:** https://promanage-next.engineringf.workers.dev
 **Biaya:** Rp 0/bulan
