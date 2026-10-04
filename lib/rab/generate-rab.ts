@@ -38,16 +38,53 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
   const ahspIds = Array.from(new Set(taskList.map((t: any) => t.ahsp_id).filter(Boolean)));
   const ahspMap: Record<string, any> = {};
   if (ahspIds.length > 0) {
-    // Fetch ALL master_ahsp untuk org ini, lalu filter di JS
-    const { data: allAhsp, error: ahspErr } = await (admin.from('master_ahsp') as any)
-      .select('id, ahsp_code, description, unit, org_id');
-    if (ahspErr) console.error('[buildRabData] ahsp fetch err:', ahspErr.message);
-
     const idSet = new Set(ahspIds);
-    (allAhsp || []).forEach((a: any) => {
-      if (idSet.has(a.id)) ahspMap[a.id] = a;
-    });
-    console.log('[buildRabData] ahsp total:', (allAhsp || []).length, '| matched:', Object.keys(ahspMap).length, '| needed:', ahspIds.length);
+
+    // Attempt 1: admin client + .in('id', ids)
+    const { data: ahspA, error: errA } = await (admin.from('master_ahsp') as any)
+      .select('id, ahsp_code, description, unit, org_id')
+      .in('id', ahspIds);
+    console.log('[buildRabData] Attempt A (admin .in):', (ahspA || []).length, 'rows, err:', errA?.message || 'none');
+    if (ahspA && ahspA.length > 0) {
+      ahspA.forEach((a: any) => { ahspMap[a.id] = a; });
+    }
+
+    // Attempt 2: user context + .in('id', ids)
+    if (Object.keys(ahspMap).length === 0) {
+      const { data: ahspB, error: errB } = await (supabase.from('master_ahsp') as any)
+        .select('id, ahsp_code, description, unit, org_id')
+        .in('id', ahspIds);
+      console.log('[buildRabData] Attempt B (user .in):', (ahspB || []).length, 'rows, err:', errB?.message || 'none');
+      if (ahspB && ahspB.length > 0) {
+        ahspB.forEach((a: any) => { ahspMap[a.id] = a; });
+      }
+    }
+
+    // Attempt 3: fetch ALL master_ahsp + filter JS (admin)
+    if (Object.keys(ahspMap).length === 0) {
+      const { data: ahspC, error: errC } = await (admin.from('master_ahsp') as any)
+        .select('id, ahsp_code, description, unit, org_id');
+      console.log('[buildRabData] Attempt C (admin ALL):', (ahspC || []).length, 'rows, err:', errC?.message || 'none');
+      if (ahspC && ahspC.length > 0) {
+        ahspC.forEach((a: any) => {
+          if (idSet.has(a.id)) ahspMap[a.id] = a;
+        });
+      }
+    }
+
+    // Attempt 4: fetch ALL + filter JS (user context)
+    if (Object.keys(ahspMap).length === 0) {
+      const { data: ahspD, error: errD } = await (supabase.from('master_ahsp') as any)
+        .select('id, ahsp_code, description, unit, org_id');
+      console.log('[buildRabData] Attempt D (user ALL):', (ahspD || []).length, 'rows, err:', errD?.message || 'none');
+      if (ahspD && ahspD.length > 0) {
+        ahspD.forEach((a: any) => {
+          if (idSet.has(a.id)) ahspMap[a.id] = a;
+        });
+      }
+    }
+
+    console.log('[buildRabData] FINAL: needed', ahspIds.length, '| matched', Object.keys(ahspMap).length);
   }
 
   // 4. Assignments + resources
@@ -191,7 +228,7 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
   resourceSummary.grand_total_actual = resourceSummary.total_upah_actual + resourceSummary.total_bahan_actual + resourceSummary.total_alat_actual;
 
   // 9. AHSP Recap — HANYA task dengan ahsp_id valid
-  const ahspMap2: Record<string, { code: string; desc: string | null; unit: string | null; task_count: number; total_volume: number; total_cost: number }> = {};
+  const ahspMap2: Record<string, { ahsp_code: string; ahsp_description: string | null; unit: string | null; task_count: number; total_volume: number; total_cost: number }> = {};
 
   taskList.forEach((t: any) => {
     if (t.is_summary) return;
@@ -202,8 +239,8 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
     const key = ahsp.ahsp_code;
     if (!ahspMap2[key]) {
       ahspMap2[key] = {
-        code: key,
-        desc: ahsp.description || null,
+        ahsp_code: key,
+        ahsp_description: ahsp.description || null,
         unit: ahsp.unit || null,
         task_count: 0,
         total_volume: 0,
@@ -216,7 +253,7 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
     ahspMap2[key].total_volume += Number(t.volume) || 0;
     ahspMap2[key].total_cost += plan;
   });
-  const ahspSummary = Object.values(ahspMap2).sort((a, b) => a.code.localeCompare(b.code));
+  const ahspSummary = Object.values(ahspMap2).sort((a, b) => a.ahsp_code.localeCompare(b.ahsp_code));
 
   // 10. Overhead + Grand Total
   const overheadPct = 10;
