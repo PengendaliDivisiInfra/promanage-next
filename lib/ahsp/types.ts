@@ -199,3 +199,24 @@ export interface AHSPImportRow {
   hsd_code: string;
   coefficient: number;
 }
+// ============================================================================
+// DRAFT COMPONENT (Fase 8.k — Generator AHSP Baru)
+// ============================================================================
+export interface DraftComponent {
+  tempId: string;
+  hsd_id: string;
+  hsd_code: string;
+  hsd_name: string;
+  hsd_unit: string;
+  component_type: ComponentType;
+  coefficient: number;
+  base_price: number;
+  actual_price: number;
+}
+
+// Label PUPR untuk section header A/B/C
+export const COMPONENT_SECTION: Record<ComponentType, { code: string; label: string }> = {
+  'Upah': { code: 'A', label: 'TENAGA' },
+  'Bahan': { code: 'B', label: 'BAHAN' },
+  'Alat': { code: 'C', label: 'PERALATAN' },
+};

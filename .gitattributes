@@ -1,21 +1,27 @@
-﻿# Auto-detect text, normalize to LF
+# Default: normalize all text files to LF in repo
 * text=auto eol=lf
 
-# Windows-specific scripts use CRLF
-*.ps1 text eol=crlf
-*.bat text eol=crlf
-*.cmd text eol=crlf
+# Explicit per extension
+*.ts    text eol=lf
+*.tsx   text eol=lf
+*.js    text eol=lf
+*.jsx   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.sql   text eol=lf
+*.css   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
 
-# Binary files (no text conversion)
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.gif binary
-*.pdf binary
-*.xlsx binary
-*.xls binary
-*.zip binary
-
-# Large generated data - already handled by .gitignore if needed
-*.csv text eol=lf
-*.tsv text eol=lf
+# Binary files: no conversion
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.xlsx  binary
+*.xls   binary
+*.zip   binary
+*.woff  binary
+*.woff2 binary

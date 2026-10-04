@@ -68,3 +68,42 @@ scripts/data/*.xlsx
 .git-backup-*/
 *.bak
 
+
+# === Backup files ===
+*.bak
+*.bak2
+*.bak-*
+*.pre-fix
+*.backup
+
+# === Local notes/prompts (jangan commit) ===
+# *.txt        # uncomment kalau tidak butuh txt di repo
+*.local.txt
+*PASTE.txt
+Handoff*.txt
+cd*.txt
+clasp clone*.txt
+
+# === Test artifacts ===
+scripts/data/test-*.csv
+scripts/dev/_test_*
+scripts/sample-*.xlsx
+
+# === UUID files (kemungkinan user/org ID) ===
+[fF][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}.txt
+
+# === PDF parser debug outputs (Fase 8.b/8.k) ===
+# Root-level
+/p[0-9]*.txt
+/page[0-9]*.txt
+/sample_page_*.txt
+
+# Scripts debug outputs
+scripts/data/_debug_*.txt
+scripts/data/_output_*.txt
+scripts/dev/_debug_*
+scripts/dev/_output_*
+
+# PDF parser debug dumps
+*_debug_pdf.txt
+*lampiran_*.txt
