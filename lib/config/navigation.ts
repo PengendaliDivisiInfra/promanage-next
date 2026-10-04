@@ -13,6 +13,7 @@ import {
   Building2,
   Tags,
   User,
+  History,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -74,6 +75,7 @@ export const navigation: NavGroup[] = [
       { title: 'Projects', href: '/settings/projects', icon: FolderKanban },
       { title: 'Profile', href: '/settings/profile', icon: User },
       { title: 'Kategori SDA', href: '/settings/kategori-sda', icon: Tags, roles: ['owner', 'admin'] },
+      { title: 'Audit Log AHSP', href: '/settings/audit/ahsp', icon: History, roles: ['owner', 'admin'] },
       { title: 'Organisasi', href: '/settings/organization', icon: Building2, roles: ['owner', 'admin'] },
     ],
   },
