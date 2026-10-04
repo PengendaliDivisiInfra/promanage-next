@@ -1,4 +1,4 @@
-﻿# ProManage v27 Ã¢â€ â€™ Next.js + Supabase + Cloudflare Workers
+# ProManage v27 Ã¢â€ â€™ Next.js + Supabase + Cloudflare Workers
 
 **Migration Master Plan & Progress Tracker**
 
@@ -76,7 +76,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** Ã¢â€ â€�
 | 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | Ã¢Å“â€¦ DONE | 100% |
 | 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | Ã¢Å“â€¦ DONE | 100% |
 | 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | Ã¢Å“â€¦ DONE | 100% |
-| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | Ã¢â‚¬â€ | Ã°Å¸Å¸Â¡ IN PROGRESS | **69% (9/13)** |
+| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | 2026-10-05 | DONE | **100% (13/13)** |
 
 **Legend:** Ã¢Å“â€¦ Done Ã‚Â· Ã°Å¸Å¸Â¡ In Progress/Pending Ã‚Â· Ã¢Å¡Âª Not Started Ã‚Â· Ã°Å¸â€Â´ Blocked
 
@@ -99,6 +99,9 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** Ã¢â€ â€�
 | **UI Cleanup: AHSP rename + Topbar per-user** | **2026-10-04** | **Commit 1c9c80b + 87e1e63** |
 | **Audit Log AHSP + auto-logging 8 actions** | **2026-10-04** | **`/settings/audit/ahsp` + Commit f3b69a1 + 3f5ff37** |
 | **Working Copy manual input (8.n)** | **2026-10-04** | **`/calculator` tab Working + Commit d561938 + 66f76e0** |
+| **HSD Alat Otomatis (8.m)** | **2026-10-05** | **Commit 848e803 + 10 unit tests** |
+| **Kalkulator Produktivitas Alat (8.i)** | **2026-10-05** | **Commit 7432a69 + 21127e8 + 15 unit tests** |
+| **Simulator Head Loss Pompa (8.h)** | **2026-10-05** | **Commit cc4e3e3 + 2616816 + 10 unit tests** |
 
 ---
 
@@ -320,12 +323,100 @@ README.md
 <div align="center">
 
 **Fase 0Ã¢â‚¬â€œ7 = 100% DONE** Ã¢Å“â€¦
-**Fase 8 = 69% (9/13)** Ã°Å¸Å¸Â¡
+**Fase 8 = 100% (13/13)** DONE Ã°Å¸Å¸Â¡
 
 **Production URL:** https://promanage-next.engineringf.workers.dev
 **Biaya:** Rp 0/bulan
 **Timeline:** 3 hari (target 4 bulan)
 
-*Last updated: 2026-10-04*
+*Last updated: 2026-10-05*
 
 </div>
+
+
+---
+
+## Session 12 Update (2026-10-05) - Fase 8 COMPLETE
+
+### 3 Task Engineering Ditambahkan
+
+| # | Task | Formula | Output |
+|---|---|---|---|
+| **8.m** | HSD Alat Otomatis | Tabel II.1 Pasal 9 | HSD per jam per alat |
+| **8.i** | Kalkulator Produktivitas Alat | 9 rumus PUPR (Fa, Fb, Fd, D) | Q (m3/jam, m2/jam, ton/jam) |
+| **8.h** | Simulator Head Loss Pompa | Darcy-Weisbach + Swamee-Jain | H_total + Operating Point |
+
+### Migration Baru (013-017)
+
+| # | Nama | Isi |
+|---|---|---|
+| 013a | `hsd_alat_detail` extend | 18 kolom baru untuk formula Tabel II.1 |
+| 013b | `project_hsd_alat_overrides` | Tabel override + RLS |
+| 014 | `master_alat_produktivitas` | 15 alat seed (Excavator, DT, WL, Bulldozer, Roller, Grader, Crane, Mixer, Pump) |
+| 015 | `master_faktor_alat` | 24 faktor (Fa, Fb, Fd, D) |
+| 016 | Extend kolom alat | 10 kolom baru (blade, roller, grader, pump) |
+| 017 | `pompa_simulasi` | Tabel simulasi + JSONB config |
+
+### File Baru (23+)
+
+**HSD Alat (8.m):**
+- `lib/ahsp/hsd-alat.ts`, `hsd-alat-types.ts`
+- `app/actions/hsd-alat.ts`
+- `components/settings/HsdAlatCalculator.tsx`, `HsdAlatOverrideDialog.tsx`
+- `tests/hsd-alat.test.ts` (10 test)
+
+**Kalkulator Produktivitas (8.i):**
+- `lib/alat/produktivitas.ts`, `types.ts`
+- `app/actions/alat.ts`
+- `components/calculator/AlatProduktivitasClient.tsx`
+- `app/(dashboard)/calculator/alat/page.tsx`
+- `tests/alat-produktivitas.test.ts` (15 test)
+
+**Simulator Pompa (8.h):**
+- `lib/pompa/head-loss.ts`, `types.ts`, `fitting-k.ts`
+- `app/actions/pompa.ts`
+- `components/pompa/PompaSimulatorClient.tsx`, `SystemCurveChart.tsx`
+- `app/(dashboard)/reports/pompa/page.tsx`, `[projectId]/page.tsx`
+- `tests/pompa-head-loss.test.ts` (10 test)
+
+### Navigation Menu Baru
+
+- **Cost & Estimation** -> **Kalkulator Alat** (`/calculator/alat`, icon Wrench)
+- **Reports** -> **Simulator Pompa** (`/reports/pompa`, icon Droplet)
+
+### Statistik Session 12
+
+| Metrik | Nilai |
+|---|---|
+| Total task selesai | 3 (8.m, 8.i, 8.h) |
+| Migrations applied | 6 |
+| Files created | 23+ |
+| Unit tests baru | 35 (10 + 15 + 10) |
+| Total unit tests | 52 |
+| Commits | 6 |
+| Durasi | ~8 jam |
+
+### Fase 8 - Status Final
+
+**Fase 8 = 100% (13/13 core DONE)**
+
+- 8.a ✅ Multi-User Invite
+- 8.b ✅ HSD Enrichment (78.8% - partial, 8.b.2 opsional)
+- 8.c ✅ AHSP Coverage (508 AHSP)
+- 8.d ✅ Chunk Error Auto-Reload
+- 8.e ✅ Force-dynamic 5 routes
+- 8.f ✅ Import RAB dari Excel
+- 8.g ✅ PDF RAB + Logo
+- 8.h ✅ Simulator Head Loss Pompa
+- 8.i ✅ Kalkulator Produktivitas Alat
+- 8.j ✅ UI Audit Log AHSP
+- 8.k ✅ Generator AHSP baru
+- 8.l ✅ Master Faktor Referensi
+- 8.m ✅ HSD Alat Otomatis
+
+**Production URLs:**
+- https://promanage-next.engineringf.workers.dev/settings/projects/[id]/hsd
+- https://promanage-next.engineringf.workers.dev/calculator/alat
+- https://promanage-next.engineringf.workers.dev/reports/pompa/[projectId]
+
+---

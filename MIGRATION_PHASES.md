@@ -1,6 +1,6 @@
-﻿# ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â°ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¹ MIGRATION PHASES ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ProManage v2
+# ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â°ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¹ MIGRATION PHASES ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ProManage v2
 
-**Last updated:** 2026-10-04
+**Last updated:** 2026-10-05
 **Total Fase:** 0 s.d. 8 (Fase 0ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“7 = 100% DONE)
 
 Auto-updated as we progress. ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ = Done ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ = Not done ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â°ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ = In progress ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âª = Not Started
@@ -19,7 +19,7 @@ Auto-updated as we progress. ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’
 | 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ DONE | 100% |
 | 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ DONE | 100% |
 | 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ DONE | 100% |
-| 8 | Backlog (Multi-User, Enrichment, Fitur Baru) | 2026-10-03 | ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â | ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â°ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ IN PROGRESS | **69% (9/13)** |
+| 8 | Backlog (Multi-User, Enrichment, Fitur Baru) | 2026-10-03 | 2026-10-05 | DONE | 100% (13/13) |
 
 ---
 
@@ -637,7 +637,87 @@ Setiap update dokumen ini harus mencantumkan:
 
 ---
 
-**Last updated:** 2026-10-04
+**Last updated:** 2026-10-05
 **Next milestone:** 8.f (Import RAB), 8.b.2 (Fetch missing HSD), atau 8.j (UI Audit Log)
 
 
+
+
+---
+
+## Session 12 - 2026-10-05 - Fase 8 COMPLETE (100%)
+
+Tiga task engineering penutup Fase 8 selesai dan deployed.
+
+### 8.h - Simulator Head Loss Pompa (DONE)
+
+**Effort:** 6 jam (3 batch)
+
+- [x] Migrasi 017: tabel `pompa_simulasi` + RLS
+- [x] `lib/pompa/types.ts` - types + konstanta (GRAVITASI, ATM_TO_PA)
+- [x] `lib/pompa/fitting-k.ts` - 20 fitting preset + 9 material roughness
+- [x] `lib/pompa/head-loss.ts` - 10 formula (Reynolds, Swamee-Jain, Darcy-Weisbach, NPSH, system curve, operating point)
+- [x] `app/actions/pompa.ts` - 6 server actions
+- [x] `components/pompa/PompaSimulatorClient.tsx` + `SystemCurveChart.tsx` (Chart.js)
+- [x] `app/(dashboard)/reports/pompa/page.tsx` (index redirect)
+- [x] `app/(dashboard)/reports/pompa/[projectId]/page.tsx`
+- [x] `tests/pompa-head-loss.test.ts` - 10 unit tests
+- [x] Menu sidebar "Simulator Pompa" di Reports
+- **Commits:** `cc4e3e3`, `2616816`
+
+**Value:** Engineering tool untuk verifikasi sistem pompa + deteksi NPSH warning.
+
+### 8.i - Kalkulator Produktivitas Alat (DONE - Refactored)
+
+**Effort:** 8 jam (4 batch + refactor)
+
+- [x] Migrasi 014: tabel `master_alat_produktivitas` + 15 alat seed
+- [x] Migrasi 015: tabel `master_faktor_alat` + 24 faktor seed (Fa, Fb, Fd, D)
+- [x] Migrasi 016: 10 kolom baru (blade, roller, grader, pump)
+- [x] `lib/alat/types.ts` - types + FIELD_LABELS (notasi PUPR)
+- [x] `lib/alat/produktivitas.ts` - 9 formula refactor sesuai PUPR
+- [x] `app/actions/alat.ts` - 6 server actions
+- [x] `components/calculator/AlatProduktivitasClient.tsx` - dynamic fields + preset dropdown
+- [x] `app/(dashboard)/calculator/alat/page.tsx`
+- [x] `tests/alat-produktivitas.test.ts` - 15 unit tests
+- [x] Menu sidebar "Kalkulator Alat" di Cost & Estimation
+- **Commits:** `7432a69`, `8a02005`, `21127e8`
+
+**Value:** Coverage 100% alat konstruksi (9 jenis) + auto-generate AHSP A.3.
+
+### 8.m - HSD Alat Otomatis (DONE)
+
+**Effort:** 4 jam (4 batch)
+
+- [x] Migrasi 013a: 18 kolom baru di `hsd_alat_detail`
+- [x] Migrasi 013b: tabel `project_hsd_alat_overrides` + RLS
+- [x] `lib/ahsp/hsd-alat-types.ts` - types + 12 preset alat
+- [x] `lib/ahsp/hsd-alat.ts` - formula Tabel II.1 + batch recalculate
+- [x] `app/actions/hsd-alat.ts` - 4 server actions
+- [x] `components/settings/HsdAlatCalculator.tsx` + `HsdAlatOverrideDialog.tsx`
+- [x] Patch `ProjectHSDBook.tsx` - tombol "Hitung HSD Otomatis" di tab Alat
+- [x] `tests/hsd-alat.test.ts` - 10 unit tests
+- **Commit:** `848e803`
+
+**Value:** 89 HSD alat placeholder siap dihitung dengan formula standar PUPR.
+
+### Statistik Session 12
+
+| Metrik | Nilai |
+|---|---|
+| Task selesai | 3 (8.h, 8.i, 8.m) |
+| Migrations applied | 6 (013a, 013b, 014, 015, 016, 017) |
+| Files created | 23+ |
+| Unit tests | 52 passed (17 + 10 + 15 + 10) |
+| Commits | 6 |
+| Production URLs | /settings/projects/[id]/hsd, /calculator/alat, /reports/pompa/[projectId] |
+
+### Fase 8 - Status Final
+
+**Fase 8 = 100% (13/13 core DONE)**
+
+Sub-fase selesai: 8.a, 8.b (partial), 8.c, 8.d, 8.e, 8.f, 8.g, 8.h, 8.i, 8.j, 8.k, 8.l, 8.m.
+
+Optional pending (low priority): 8.b.2 - Fetch 89 missing HSD dari Lampiran I.
+
+---

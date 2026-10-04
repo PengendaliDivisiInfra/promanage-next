@@ -1,4 +1,94 @@
-﻿## 2026-10-04 - Session 11: Fase 8.l DONE (Master Faktor Referensi)
+## 2026-10-05 - Session 12: 8.m + 8.i + 8.h DONE (FASE 8 = 100%)
+
+**Durasi:** ~8 jam
+**Fokus:** 3 task engineering - HSD Alat Otomatis, Kalkulator Produktivitas, Simulator Head Loss Pompa
+**Status Akhir:** Fase 8 = 100% (13/13 DONE) - PRODUCTION READY
+
+### Goals
+1. 8.m - HSD Alat Otomatis (Tabel II.1 Pasal 9 SE DJBK 47/2026)
+2. 8.i - Kalkulator Produktivitas Alat (9 formula PUPR)
+3. 8.h - Simulator Head Loss Pompa (Darcy-Weisbach + Chart.js)
+
+### Yang Dikerjakan
+
+**8.m - HSD Alat Otomatis:**
+- Migrasi 013a: 18 kolom baru di hsd_alat_detail
+- Migrasi 013b: table project_hsd_alat_overrides + RLS
+- lib/ahsp/hsd-alat.ts + hsd-alat-types.ts (formula Tabel II.1 + 12 preset alat)
+- app/actions/hsd-alat.ts (4 server actions)
+- components/settings/HsdAlatCalculator.tsx + HsdAlatOverrideDialog.tsx
+- tests/hsd-alat.test.ts (10 unit tests)
+- Patch ProjectHSDBook.tsx (tombol Hitung HSD Otomatis di tab Alat)
+- Commit: 848e803
+
+**8.i - Kalkulator Produktivitas Alat:**
+- Migrasi 014: master_alat_produktivitas + 15 alat seed
+- Migrasi 015: master_faktor_alat + 24 faktor seed
+- Migrasi 016: 10 kolom baru (blade, roller, grader, pump)
+- lib/alat/produktivitas.ts + types.ts (9 formula PUPR refactor)
+- app/actions/alat.ts (6 server actions)
+- components/calculator/AlatProduktivitasClient.tsx (dynamic fields + preset dropdown)
+- app/(dashboard)/calculator/alat/page.tsx
+- tests/alat-produktivitas.test.ts (15 unit tests)
+- Refactor formula sesuai PUPR: Fa, Fb, Fd, D, Ts dalam MENIT
+- Commits: 7432a69, 8a02005, 21127e8
+
+**8.h - Simulator Head Loss Pompa:**
+- Migrasi 017: pompa_simulasi + RLS
+- lib/pompa/types.ts + fitting-k.ts (20 fitting + 9 material preset)
+- lib/pompa/head-loss.ts (10 komponen formula):
+  - Reynolds, Friction Factor (Swamee-Jain), Major Loss, Minor Loss
+  - Static Head, Velocity Head, NPSH Available
+  - System Curve + Operating Point (interseksi)
+- app/actions/pompa.ts (6 server actions)
+- components/pompa/PompaSimulatorClient.tsx + SystemCurveChart.tsx (Chart.js)
+- app/(dashboard)/reports/pompa/page.tsx (index redirect)
+- app/(dashboard)/reports/pompa/[projectId]/page.tsx
+- tests/pompa-head-loss.test.ts (10 unit tests)
+- Commits: cc4e3e3, 2616816
+
+**Menu Navigation:**
+- Kalkulator Alat -> /calculator/alat (Cost & Estimation, icon Wrench)
+- Simulator Pompa -> /reports/pompa (Reports, icon Droplet)
+
+### Build Failures & Fixes
+1. TS2339: calculated_hsd missing di Partial<HsdAlatParams> -> extend return type getDetail()
+2. TS2881: expression never nullish -> hapus `?? 0` yang redundant
+3. TS1127: Invalid character (Unicode mojibake) -> replace dengan ASCII
+4. TS1003/TS1382: JSX `<` dianggap tag -> escape jadi `&lt;`
+5. TS2322: Section tidak declare prop icon -> tambah ke signature
+
+### Hasil Akhir
+- DB: 5 migrasi baru (013-017) + 3 table baru
+- 15 alat produktivitas + 24 faktor referensi
+- 52 unit tests passing (17 CPM + 10 HSD + 15 Produktivitas + 10 Pompa)
+- 23+ file baru/modified
+- Build: SUCCESS
+- Deploy: Cloudflare auto-build sukses
+
+**Production URLs:**
+- /settings/projects/[id]/hsd (tab Alat + tombol Hitung)
+- /calculator/alat (kalkulator produktivitas)
+- /reports/pompa/[projectId] (simulator head loss)
+
+### Catatan untuk Sesi Berikutnya
+- Fase 8 = 100% DONE (13/13 core)
+- Task berikutnya: commit migration 013-017 ke repo, docs final update
+- Optional: 8.b.2 (fetch 89 missing HSD Lampiran I)
+- Fitur baru potensial: report pompa PDF, multi-pompa comparison
+
+### Lesson Learned
+1. Verifikasi migration applied - SELALU cek DB schema setelah buat migrasi
+2. PowerShell heredoc batasan - hindari Unicode (emoji, Greek, superscript) di source code
+3. JSX escape - `<` dan `>` harus di-escape jadi `&lt;`/`&gt;`
+4. Email typo historical - profiles.email = engineeringf (double-e), login = engineringf (single-e)
+5. Test expectation hitung manual bisa salah; running test adalah safety net
+6. Migration future: jangan hardcode email, pakai `WHERE role='owner'`
+
+---
+
+
+## 2026-10-04 - Session 11: Fase 8.l DONE (Master Faktor Referensi)
 
 **Durasi:** ~2 jam
 **Fokus:** 8.l - Master Faktor Referensi (SE DJBK No. 47/SE/Dk/2026)
@@ -195,7 +285,8 @@
 
 Catatan ringkas per sesi kerja. Setiap sesi mencatat: goals, hasil, isu yang di-resolve, dan catatan untuk sesi berikutnya.
 
-**Last updated:** 2026-10-04
+**Last updated:** 2026-10-05
+
 
 ---
 

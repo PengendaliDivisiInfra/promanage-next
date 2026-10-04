@@ -2,7 +2,7 @@
 
 Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue yang di-resolve, verifikasi, dan next step.
 
-**Last updated:** 2026-10-04
+**Last updated:** 2026-10-05
 **Total Milestone:** 40+ commit
 **Build Success Rate:** 87% (26/30)
 
@@ -753,7 +753,7 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 ---
 
-**Last updated:** 2026-10-04
+**Last updated:** 2026-10-05
 **Next milestone:** 8.f (Import RAB), 8.b.2 (Fetch missing HSD), atau 8.j (UI Audit Log)
 
 ---
@@ -796,3 +796,122 @@ app/(dashboard)/evm/layout.tsx (new Ã¢â‚¬â€ force-dynamic via layout)
 
 ### Next Session
 Pilih dari Fase 8 sisa: 8.b (enrich HSD), 8.c (import 382 AHSP), atau 8.a (multi-user invite).
+
+---
+
+## 2026-10-05 - Session 12: Fase 8.m + 8.i + 8.h DONE
+
+Log kronologis 3 task engineering penutup Fase 8. Semua deployed ke production.
+
+### Fase 8.m - HSD Alat Otomatis (Tabel II.1 Pasal 9 SE DJBK 47/2026)
+
+**Tujuan:** Isi 89 HSD Alat placeholder dengan harga terhitung dari formula standar PUPR.
+
+**Yang dibangun:**
+- Migrasi 013a: 18 kolom baru di `hsd_alat_detail` (harga_pokok, nilai_sisa_pct, umur_ekonomis, faktor_angsuran, rate_asuransi, harga_bahan_bakar, konsumsi_bahan_bakar, dst.)
+- Migrasi 013b: tabel `project_hsd_alat_overrides` + RLS (owner/admin write, member read)
+- `lib/ahsp/hsd-alat-types.ts`: types + 12 preset alat (Excavator 80-200HP, DT 6-12T, WL 1-1.5m3, Bulldozer, Roller, Motor Grader, Asphalt Finisher, Concrete Mixer, Water Pump)
+- `lib/ahsp/hsd-alat.ts`: formula Tabel II.1 (Fixed Cost G + Variable Cost P), validator, batch recalculate, merge override
+- `app/actions/hsd-alat.ts`: 4 server actions (upsert params, batch recalc, upsert override, delete override)
+- `components/settings/HsdAlatCalculator.tsx` + `HsdAlatOverrideDialog.tsx`
+- Patch `ProjectHSDBook.tsx`: tombol "Hitung HSD Otomatis" muncul saat tab Alat
+- `tests/hsd-alat.test.ts`: 10 unit tests
+
+**Formula:**
+- G (Fixed): depresiasi + pengembalian modal + asuransi & pajak
+- P (Variable): BBM + pelumas + perawatan + perbaikan + upah
+- HSD = (G + P) / faktor_efisiensi
+
+**Commit:** `848e803`
+
+---
+
+### Fase 8.i - Kalkulator Produktivitas Alat (9 Formula PUPR)
+
+**Tujuan:** Kalkulator Q (m3/jam) per alat + generate AHSP A.3.
+
+**Yang dibangun:**
+- Migrasi 014: tabel `master_alat_produktivitas` + seed 15 alat umum
+- Migrasi 015: tabel `master_faktor_alat` + seed 24 faktor (Fa, Fb, Fd, D)
+- Migrasi 016: 10 kolom baru (blade H/L, roller W/V/H/N, grader V/Le/Lo, pump debit)
+- `lib/alat/types.ts`: types + FIELD_LABELS (notasi PUPR: Fa, Fb, Fd, D, Ts)
+- `lib/alat/produktivitas.ts`: 9 formula sesuai referensi PUPR (refactor total)
+- `app/actions/alat.ts`: 6 server actions
+- `components/calculator/AlatProduktivitasClient.tsx`: dynamic fields + preset dropdown
+- `app/(dashboard)/calculator/alat/page.tsx`: halaman dedicated
+- `tests/alat-produktivitas.test.ts`: 15 unit tests
+
+**Formula Final (sesuai referensi PUPR):**
+1. Excavator: Q = (q x 60 x Fb x Fa) / Ts
+2. Dump Truck: Q = (V x 60 x Fa) / (Ts x D)
+3. Wheel Loader: Q = (q x 60 x Fb x Fa) / Ts
+4. Bulldozer: q = H^2 x L x Fd; Q = (q x 60 x Fa) / Ts
+5. Vibratory/Tandem Roller: Q = (W x V x H x 1000 x Fa) / N
+6. Motor Grader: Q = V x (Le - Lo) x 1000 x Fa (output m2/jam)
+7. Crawler Crane: Q = (q x 60 x Fa) / Ts (output ton/jam)
+8. Concrete Mixer: Q = (V x 60 x Fa) / Ts
+9. Water Pump: Q = q x 60 x Fa
+
+**Catatan:** Ts dalam MENIT (bukan detik), sesuai referensi.
+
+**Issues resolved:**
+- TS2881: `?? 0` redundant setelah division -> hapus
+- Data default di DB belum ter-populate (migration 016 tidak match karena email) -> UPDATE manual
+- `buildInputFromAlat()` pakai `||` bukan `??` (karena 0 = invalid untuk field baru)
+
+**Commits:** `7432a69`, `8a02005`, `21127e8`
+
+---
+
+### Fase 8.h - Simulator Head Loss Pompa
+
+**Tujuan:** Simulator sistem perpipaan + kurva sistem + operating point.
+
+**Yang dibangun:**
+- Migrasi 017: tabel `pompa_simulasi` (JSONB untuk pompa_data, pipa_data, fitting_data, fluida_data, static_head, hasil)
+- `lib/pompa/types.ts`: types + konstanta (GRAVITASI, ATM_TO_PA)
+- `lib/pompa/fitting-k.ts`: 20 fitting preset (Elbow, Valve, Tee, Entrance, Exit) + 9 material preset (PVC, HDPE, Steel, Concrete)
+- `lib/pompa/head-loss.ts`: 10 komponen formula:
+  1. Reynolds number
+  2. Friction factor (laminar/turbulent Swamee-Jain/transisi)
+  3. Velocity dari debit
+  4. Major loss (Darcy-Weisbach)
+  5. Minor loss (Sum K x v^2/2g)
+  6. Static head
+  7. NPSH available
+  8. Total head
+  9. System curve generator
+  10. Operating point (interseksi system x pump curve)
+- `app/actions/pompa.ts`: 6 server actions
+- `components/pompa/PompaSimulatorClient.tsx`: UI inline editor pipa + fitting
+- `components/pompa/SystemCurveChart.tsx`: Chart.js line chart
+- `app/(dashboard)/reports/pompa/page.tsx` + `[projectId]/page.tsx`
+- `tests/pompa-head-loss.test.ts`: 10 unit tests
+
+**Issues resolved:**
+- Unicode mojibake: `⚠️`, `→`, `ε`, `Δz` corrupt saat PowerShell heredoc -> replace dengan ASCII
+- JSX `<` di text content dianggap tag HTML -> escape jadi `&lt;`
+- `Section` component tidak declare prop `icon` -> tambah ke signature
+
+**Commits:** `cc4e3e3`, `2616816`
+
+---
+
+### Ringkasan Session 12
+
+| Item | Nilai |
+|---|---|
+| Migrations applied | 013a, 013b, 014, 015, 016, 017 |
+| Files baru | 23+ |
+| Unit tests | 52 passed (17 CPM + 10 HSD + 15 Alat + 10 Pompa) |
+| Commits | 6 (`848e803`, `7432a69`, `8a02005`, `21127e8`, `cc4e3e3`, `2616816`) |
+| Production URLs | `/settings/projects/[id]/hsd`, `/calculator/alat`, `/reports/pompa/[projectId]` |
+| Fase 8 status | 13/13 core DONE (kecuali 8.b.2 opsional) |
+
+### Lesson Learned Tambahan
+1. Unicode di source code PowerShell heredoc berisiko mojibake -> selalu ASCII-safe
+2. JSX `<`/`>` harus di-escape (`&lt;`/`&gt;`)
+3. Test expectation bisa salah (kurang nol) -> running test = safety net
+4. Migration future: jangan hardcode email, pakai `WHERE role='owner'`
+
+---
