@@ -51,6 +51,8 @@ export interface ResourceItem {
   total_qty: number;
   unit_price: number;
   subtotal: number;
+  unit_price_actual?: number;
+  subtotal_actual?: number;
 }
 
 export interface ResourceSummary {
@@ -60,7 +62,11 @@ export interface ResourceSummary {
   total_upah: number;
   total_bahan: number;
   total_alat: number;
+  total_upah_actual: number;
+  total_bahan_actual: number;
+  total_alat_actual: number;
   grand_total: number;
+  grand_total_actual: number;
 }
 
 // ============================================================
@@ -91,6 +97,11 @@ export interface AhspSummaryItem {
   smkk_pct: number;
   total_overhead: number;
   total_smkk: number;
+  total_actual: number;
+  total_actual_overhead: number;
+  grand_total_actual: number;
+  variance: number;
+  variance_pct: number;
   grand_total: number;
   generated_at: string; // ISO timestamp
 }

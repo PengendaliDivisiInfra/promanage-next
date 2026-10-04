@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'sonner';
 import {
   Loader2, Package, RefreshCw, Plus, Pencil, Trash2,
-  Check, X, Users, Layers, TrendingUp,
+  Check, X, Users, Layers, TrendingUp, Download,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -125,6 +125,33 @@ export function TaskAssignmentPanel({ open, onOpenChange, taskId, taskName, proj
     }
   };
 
+  const handleExportCsv = () => {
+    if (assignments.length === 0) return;
+    const headers = ['Kode', 'Nama', 'Kategori', 'Satuan', 'Rate', 'Units', 'Hours', 'Total Cost', 'Source'];
+    const rows = assignments.map((a) => [
+      a.resource.code || '',
+      a.resource.name,
+      a.resource.category || '',
+      a.resource.unit || '',
+      a.resource.std_rate.toFixed(0),
+      a.units.toFixed(2),
+      a.work_hours.toFixed(1),
+      a.total_cost.toFixed(0),
+      a.source,
+    ]);
+    const csv = [headers, ...rows]
+      .map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
+      .join('\\n');
+    const blob = new Blob(['\\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `assignment-${taskName?.replace(/\\s+/g, '-') || 'task'}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success(`Export ${assignments.length} assignment`);
+  };
+
   const handleReset = async () => {
     if (!taskId) return;
     if (!confirm('Reset semua assignment ke kondisi AHSP otomatis?\n\nSemua perubahan manual akan hilang.')) return;
@@ -238,7 +265,15 @@ export function TaskAssignmentPanel({ open, onOpenChange, taskId, taskName, proj
                   <div key={cat} className="border rounded-md overflow-hidden">
                     <div className="bg-gray-100 px-3 py-2 font-semibold text-sm flex justify-between items-center">
                       <span>{cat}</span>
-                      <span className="text-xs text-gray-500">{items.length} resource</span>
+                      <span className="text-xs text-gray-600 flex items-center gap-3">
+                        <span>{items.length} resource</span>
+                        <span className="font-mono">
+                          {fmtNum(items.reduce((s, a) => s + a.work_hours, 0), 1)} jam
+                        </span>
+                        <span className="font-mono font-semibold text-blue-700">
+                          {fmtRp(items.reduce((s, a) => s + a.total_cost, 0))}
+                        </span>
+                      </span>
                     </div>
                     <table className="w-full text-xs">
                       <thead className="bg-gray-50 border-b">
@@ -382,7 +417,34 @@ export function TaskAssignmentPanel({ open, onOpenChange, taskId, taskName, proj
           </div>
 
           {/* Footer */}
-          <div className="border-t p-4 flex items-center justify-between gap-2 flex-wrap">
+          <div className="border-t p-4 space-y-3">
+            {/* Summary bar */}
+            {summary && summary.count > 0 && (
+              <div className="flex items-center gap-4 flex-wrap text-xs bg-gray-50 rounded-md px-3 py-2 border">
+                <span className="text-gray-500">Total:</span>
+                <span className="font-semibold">{summary.count} resource</span>
+                <span className="text-gray-300">·</span>
+                <span className="font-mono font-semibold text-blue-700">{fmtRp(summary.total)}</span>
+                <span className="text-gray-300">·</span>
+                <span className="font-mono">
+                  {fmtNum(assignments.reduce((s, a) => s + a.work_hours, 0), 1)} jam kerja
+                </span>
+                <span className="text-gray-300">·</span>
+                <span className="text-emerald-700">
+                  {summary.auto_count} auto
+                </span>
+                {summary.manual_count > 0 && (
+                  <>
+                    <span className="text-gray-300">·</span>
+                    <span className="text-amber-700">
+                      {summary.manual_count} manual
+                    </span>
+                  </>
+                )}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
@@ -392,6 +454,16 @@ export function TaskAssignmentPanel({ open, onOpenChange, taskId, taskName, proj
               >
                 <Plus className="h-3.5 w-3.5 mr-1" /> Tambah Resource
               </Button>
+              {assignments.length > 0 && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleExportCsv}
+                  title="Export assignment ke CSV"
+                >
+                  <Download className="h-3.5 w-3.5 mr-1" /> Export
+                </Button>
+              )}
               {assignments.some((a) => a.source === 'manual') && (
                 <Button
                   variant="outline"
@@ -409,6 +481,7 @@ export function TaskAssignmentPanel({ open, onOpenChange, taskId, taskName, proj
             <Button variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
               Tutup
             </Button>
+            </div>
           </div>
         </div>
       </div>

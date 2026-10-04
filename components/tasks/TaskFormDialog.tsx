@@ -35,7 +35,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
     start_date: '', finish_date: '', progress_pct: 0,
     priority: 'medium', assignee: '', tags: [], notes: '', cost: 0,
     constraint_type: 'ASAP', schedule_mode: 'auto', is_milestone: false,
-    ahsp_id: null, volume: null, volume_unit: null,
+    ahsp_id: null, volume: null, volume_unit: null, actual_cost: 0,
   });
   const [tagsInput, setTagsInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -64,6 +64,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
         cost: t.cost || 0, constraint_type: t.constraint_type || 'ASAP',
         schedule_mode: t.schedule_mode || 'auto', is_milestone: t.is_milestone || false,
         ahsp_id: t.ahsp_id || null, volume: t.volume || null, volume_unit: t.volume_unit || null,
+        actual_cost: t.actual_cost || 0,
       });
       setTagsInput((t.tags || []).join(', '));
     } else {
@@ -72,7 +73,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
         start_date: '', finish_date: '', progress_pct: 0,
         priority: 'medium', assignee: '', tags: [], notes: '', cost: 0,
         constraint_type: 'ASAP', schedule_mode: 'auto', is_milestone: false,
-        ahsp_id: null, volume: null, volume_unit: null,
+        ahsp_id: null, volume: null, volume_unit: null, actual_cost: 0,
       });
       setTagsInput('');
     }
@@ -192,8 +193,11 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Cost (Rp)</label>
+            <label className="block text-sm font-medium mb-1">Cost Manual (Rp)</label>
             <input type="number" value={form.cost} onChange={(e) => setForm({ ...form, cost: Number(e.target.value) || 0 })} min={0} step={1000} className={inputCls} disabled={loading} />
+            <div className="text-[10px] text-gray-500 mt-1">
+              Opsional. Aktual cost otomatis dari harga AHSP (Working Copy).
+            </div>
           </div>
 
           {/* === AHSP & Volume (Fase 7) === */}

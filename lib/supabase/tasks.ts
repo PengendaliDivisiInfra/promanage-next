@@ -60,6 +60,7 @@ export interface Task {
   ahsp_unit?: string | null;
   // Enriched dari assignments (Fase C.2)
   total_cost?: number;
+  total_actual_cost?: number;
   cost_breakdown?: { upah: number; bahan: number; alat: number };
   has_children?: boolean;
   is_effective_summary?: boolean;
@@ -68,85 +69,104 @@ export interface Task {
 export async function getTasksByProject(projectId: string): Promise<Task[]> {
   const supabase: any = await createClient();
 
-  const { data, error } = await supabase
+  // 1. Fetch tasks
+  const { data: tasksData, error } = await supabase
     .from('tasks')
-    .select(`
-      *,
-      ahsp:ahsp_id ( ahsp_code, description, unit )
-    `)
+    .select('*')
     .eq('project_id', projectId)
     .order('wbs', { ascending: true })
     .order('task_code', { ascending: true });
 
-  if (error) {
-    console.error('[getTasksByProject]', error.message);
-    const { data: fallback } = await supabase
-      .from('tasks').select('*')
-      .eq('project_id', projectId)
-      .order('wbs', { ascending: true })
-      .order('task_code', { ascending: true });
-    return (fallback || []) as Task[];
+  if (error || !tasksData) {
+    console.error('[getTasksByProject]', error?.message);
+    return [];
   }
 
-  const tasks = (data || []).map((row: any) => ({
-    ...row,
-    ahsp_code: row.ahsp?.ahsp_code || null,
-    ahsp_description: row.ahsp?.description || null,
-    ahsp_unit: row.ahsp?.unit || null,
-  })) as Task[];
-
+  const tasks = tasksData as Task[];
   if (tasks.length === 0) return tasks;
 
-  // ============================================================
-  // ENRICH COST — hierarchical rollup (MS Project style)
-  // ============================================================
-  // Hierarchy:
-  //   - Leaf task        = SUM assignments (fallback manual cost)
-  //   - Summary task     = SUM semua descendant (recursive)
-  //   - Milestone        = leaf dengan durasi 0
-  // ============================================================
+  // 2. Fetch master_ahsp
+  const ahspIds = Array.from(new Set(tasks.map((t: any) => t.ahsp_id).filter(Boolean)));
+  const ahspMap: Record<string, any> = {};
+  if (ahspIds.length > 0) {
+    const { data } = await supabase
+      .from('master_ahsp')
+      .select('id, ahsp_code, description, unit')
+      .in('id', ahspIds);
+    (data || []).forEach((a: any) => { ahspMap[a.id] = a; });
+  }
 
-  // 1. Query assignments untuk semua task
+  // 3. Fetch assignments + resources
   const taskIds = tasks.map((t) => t.id);
   const { data: assigns } = await supabase
     .from('assignments')
     .select(`
       task_id, units,
-      resource:resources (category, std_rate)
+      resource:resources (id, hsd_id, category, std_rate)
     `)
     .in('task_id', taskIds);
 
-  const costMap: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+  // 4. Fetch master_hsd prices (base + actual)
+  const hsdIds = Array.from(new Set((assigns || [])
+    .map((a: any) => a.resource?.hsd_id)
+    .filter(Boolean)));
+  const hsdPriceMap: Record<string, { base: number; actual: number }> = {};
+  if (hsdIds.length > 0) {
+    const { data: hsdData } = await supabase
+      .from('master_hsd')
+      .select('id, base_price, actual_price')
+      .in('id', hsdIds);
+    (hsdData || []).forEach((h: any) => {
+      hsdPriceMap[h.id] = {
+        base: Number(h.base_price) || 0,
+        actual: Number(h.actual_price) || 0,
+      };
+    });
+  }
+
+  // 5. Compute per-task plan + actual
+  const costMap: Record<string, { plan: number; actual: number; upah: number; bahan: number; alat: number }> = {};
   (assigns || []).forEach((a: any) => {
     const r = a.resource;
     if (!r) return;
-    const cost = (Number(a.units) || 0) * (Number(r.std_rate) || 0);
-    if (!costMap[a.task_id]) costMap[a.task_id] = { total: 0, upah: 0, bahan: 0, alat: 0 };
-    costMap[a.task_id].total += cost;
-    if (r.category === 'Upah') costMap[a.task_id].upah += cost;
-    else if (r.category === 'Bahan') costMap[a.task_id].bahan += cost;
-    else if (r.category === 'Alat') costMap[a.task_id].alat += cost;
+    const units = Number(a.units) || 0;
+    const hsd = r.hsd_id ? hsdPriceMap[r.hsd_id] : null;
+
+    // Plan: base_price (fallback std_rate)
+    const basePrice = (hsd?.base && hsd.base > 0) ? hsd.base : (Number(r.std_rate) || 0);
+    // Actual: actual_price > 0 ? actual_price : base_price
+    const actualPrice = (hsd?.actual && hsd.actual > 0) ? hsd.actual : basePrice;
+
+    const planCost = units * basePrice;
+    const actualCost = units * actualPrice;
+
+    if (!costMap[a.task_id]) {
+      costMap[a.task_id] = { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+    }
+    costMap[a.task_id].plan += planCost;
+    costMap[a.task_id].actual += actualCost;
+    if (r.category === 'Upah') costMap[a.task_id].upah += planCost;
+    else if (r.category === 'Bahan') costMap[a.task_id].bahan += planCost;
+    else if (r.category === 'Alat') costMap[a.task_id].alat += planCost;
   });
 
-  // 2. Build parent -> children map (berdasarkan parent_task_id ATAU WBS prefix)
+  // 6. Build hierarchy (parent_task_id + WBS fallback)
   const childrenMap: Record<string, string[]> = {};
   const taskById: Record<string, any> = {};
+  tasks.forEach((t) => { taskById[t.id] = t; });
+
   tasks.forEach((t) => {
-    taskById[t.id] = t;
     if (t.parent_task_id) {
       if (!childrenMap[t.parent_task_id]) childrenMap[t.parent_task_id] = [];
       childrenMap[t.parent_task_id].push(t.id);
     }
   });
 
-  // Fallback: kalau parent_task_id kosong, derive dari WBS
   tasks.forEach((t) => {
-    if (t.parent_task_id) return;
-    if (!t.wbs) return;
-    const wbsParts = String(t.wbs).split('.');
-    if (wbsParts.length <= 1) return;
-    // Cari parent dengan WBS prefix
-    const parentWbs = wbsParts.slice(0, -1).join('.');
+    if (t.parent_task_id || !t.wbs) return;
+    const parts = String(t.wbs).split('.');
+    if (parts.length <= 1) return;
+    const parentWbs = parts.slice(0, -1).join('.');
     const parent = tasks.find((p) => p.wbs === parentWbs);
     if (parent) {
       if (!childrenMap[parent.id]) childrenMap[parent.id] = [];
@@ -156,65 +176,66 @@ export async function getTasksByProject(projectId: string): Promise<Task[]> {
     }
   });
 
-  // 3. Leaf cost (dari assignments, fallback manual)
-  const leafCost: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+  // 7. Leaf cost (fallback manual cost)
+  const leafCost: Record<string, { plan: number; actual: number; upah: number; bahan: number; alat: number }> = {};
   tasks.forEach((t) => {
     const hasKids = (childrenMap[t.id] || []).length > 0;
-    // Kalau task punya children → summary, skip leaf logic
     if (hasKids || t.is_summary) return;
 
     const c = costMap[t.id];
-    const manual = Number(t.cost) || 0;
-    if (c && c.total > 0) {
+    if (c && c.plan > 0) {
       leafCost[t.id] = c;
-    } else if (manual > 0) {
-      leafCost[t.id] = { total: manual, upah: 0, bahan: 0, alat: 0 };
+    } else if (Number(t.cost) > 0) {
+      const manual = Number(t.cost);
+      leafCost[t.id] = { plan: manual, actual: manual, upah: 0, bahan: 0, alat: 0 };
     }
   });
 
-  // 4. Recursive rollup untuk summary
-  const rollupCache: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+  // 8. Recursive rollup (plan + actual)
+  const rollupCache: Record<string, { plan: number; actual: number; upah: number; bahan: number; alat: number }> = {};
 
-  function rollup(taskId: string, visited: Set<string> = new Set()): { total: number; upah: number; bahan: number; alat: number } {
-    if (rollupCache[taskId]) return rollupCache[taskId];
-    if (visited.has(taskId)) return { total: 0, upah: 0, bahan: 0, alat: 0 };
-    visited.add(taskId);
+  function rollup(id: string, visited: Set<string> = new Set()): { plan: number; actual: number; upah: number; bahan: number; alat: number } {
+    if (rollupCache[id]) return rollupCache[id];
+    if (visited.has(id)) return { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+    visited.add(id);
 
-    const t = taskById[taskId];
-    if (!t) return { total: 0, upah: 0, bahan: 0, alat: 0 };
+    const t = taskById[id];
+    if (!t) return { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
 
-    const hasKids = (childrenMap[taskId] || []).length > 0;
-    const isSummary = hasKids || t.is_summary;
+    const hasKids = (childrenMap[id] || []).length > 0;
+    const isSum = hasKids || t.is_summary;
 
-    if (!isSummary) {
-      const cost = leafCost[taskId] || { total: 0, upah: 0, bahan: 0, alat: 0 };
-      rollupCache[taskId] = cost;
-      return cost;
+    if (!isSum) {
+      const c = leafCost[id] || { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+      rollupCache[id] = c;
+      return c;
     }
 
-    const children = childrenMap[taskId] || [];
-    const result = { total: 0, upah: 0, bahan: 0, alat: 0 };
-    children.forEach((childId) => {
-      const childCost = rollup(childId, visited);
-      result.total += childCost.total;
-      result.upah += childCost.upah;
-      result.bahan += childCost.bahan;
-      result.alat += childCost.alat;
+    const result = { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+    (childrenMap[id] || []).forEach((cid) => {
+      const cc = rollup(cid, visited);
+      result.plan += cc.plan;
+      result.actual += cc.actual;
+      result.upah += cc.upah;
+      result.bahan += cc.bahan;
+      result.alat += cc.alat;
     });
-    rollupCache[taskId] = result;
+    rollupCache[id] = result;
     return result;
   }
 
-  // 5. Map hasil ke tasks
+  // 9. Map results
   return tasks.map((t) => {
     const cost = rollup(t.id);
-    const hasKids = (childrenMap[t.id] || []).length > 0;
+    const ahsp = t.ahsp_id ? ahspMap[t.ahsp_id] : null;
     return {
       ...t,
-      total_cost: cost.total,
-      cost_breakdown: cost.total > 0 ? cost : undefined,
-      has_children: hasKids,
-      is_effective_summary: !!t.is_summary || hasKids,
+      ahsp_code: ahsp?.ahsp_code || null,
+      ahsp_description: ahsp?.description || null,
+      ahsp_unit: ahsp?.unit || null,
+      total_cost: cost.plan,
+      total_actual_cost: cost.actual,
+      cost_breakdown: cost.plan > 0 ? { upah: cost.upah, bahan: cost.bahan, alat: cost.alat } : undefined,
     };
   });
 }

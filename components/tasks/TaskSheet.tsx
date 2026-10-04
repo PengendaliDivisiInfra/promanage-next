@@ -256,12 +256,10 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      accessorKey: 'total_cost', header: 'COST', size: 120,
+      accessorKey: 'total_cost', header: 'COST', size: 110,
       cell: (info) => {
         const task = info.row.original;
         const total = Number((task as any).total_cost) || 0;
-        // NOTE: untuk summary, total_cost sudah = SUM descendant (dari query layer)
-        // Untuk leaf tanpa assignment, fallback ke manual cost
         const manual = !task.is_summary ? Number(task.cost) || 0 : 0;
         const value = total > 0 ? total : manual;
         const breakdown = (task as any).cost_breakdown;
@@ -281,23 +279,45 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      id: 'variance', header: 'VAR', size: 60,
+      accessorKey: 'total_actual_cost', header: 'ACTUAL', size: 110,
+      cell: (info) => {
+        const task = info.row.original;
+        const actual = Number((task as any).total_actual_cost) || 0;
+        const plan = Number((task as any).total_cost) || 0;
+        if (actual === 0) {
+          return <span className="block text-right font-mono text-[10px] text-gray-300">-</span>;
+        }
+        const isOver = actual > plan && plan > 0;
+        const isUnder = actual < plan && plan > 0;
+        return (
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setCostTask(task); }}
+            className={`block w-full text-right font-mono text-[11px] hover:underline cursor-pointer ${
+              isOver ? 'text-red-700' : isUnder ? 'text-emerald-700' : 'text-slate-700'
+            }`}
+            title="Cost actual dari harga AHSP (Working Copy)"
+          >
+            {fmtCurrency(actual)}
+          </button>
+        );
+      },
+    },
+    {
+      id: 'var_cost', header: 'VAR', size: 70,
       cell: (info) => {
         const task = info.row.original as any;
-        if (task.is_summary) return <span className="text-gray-300 text-[10px] text-center block">—</span>;
-        const start = task.start_date ? new Date(task.start_date) : null;
-        const finish = task.finish_date ? new Date(task.finish_date) : null;
-        if (!start || !finish) return <span className="text-gray-300 text-[10px] text-center block">—</span>;
-        const today = new Date(); today.setHours(0, 0, 0, 0);
-        const totalDays = Math.max(1, Math.round((finish.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1);
-        const elapsed = Math.max(0, Math.min(totalDays, Math.round((today.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1));
-        const expected = Math.round((elapsed / totalDays) * 100);
-        const actual = Number(task.progress_pct) || 0;
-        const variance = actual - expected;
-        const color = variance < -10 ? 'text-red-600' : variance < 0 ? 'text-orange-600' : 'text-emerald-600';
+        const plan = Number(task.total_cost) || 0;
+        const actual = Number(task.total_actual_cost) || 0;
+        if (plan === 0 || actual === 0) {
+          return <span className="text-gray-300 text-[10px] text-center block">—</span>;
+        }
+        const variancePct = ((plan - actual) / plan) * 100;
+        const isOver = actual > plan;
+        const color = isOver ? 'text-red-600' : 'text-emerald-600';
         return (
-          <span className={`text-center block font-mono text-[10px] font-semibold ${color}`}>
-            {variance > 0 ? '+' : ''}{variance}%
+          <span className={`text-center block font-mono text-[10px] font-semibold ${color}`} title={`Plan: ${fmtCurrency(plan)} | Actual: ${fmtCurrency(actual)}`}>
+            {isOver ? '+' : ''}{(-variancePct).toFixed(1)}%
           </span>
         );
       },

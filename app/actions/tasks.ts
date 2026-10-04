@@ -28,6 +28,8 @@ export interface TaskFormData {
   ahsp_id?: string | null;
   volume?: number | null;
   volume_unit?: string | null;
+  // Fase C: Actual Cost
+  actual_cost?: number | null;
 }
 
 // ============================================================
@@ -99,6 +101,8 @@ export async function createTask(projectId: string, data: TaskFormData) {
       ahsp_id: data.ahsp_id || null,
       volume: data.volume ? Number(data.volume) : null,
       volume_unit: data.volume_unit || null,
+      // Fase C
+      actual_cost: data.actual_cost ? Number(data.actual_cost) : 0,
     })
     .select('id, task_code')
     .single();
@@ -164,6 +168,8 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
   if (data.ahsp_id !== undefined) updates.ahsp_id = data.ahsp_id || null;
   if (data.volume !== undefined) updates.volume = data.volume ? Number(data.volume) : null;
   if (data.volume_unit !== undefined) updates.volume_unit = data.volume_unit || null;
+  // Fase C
+  if (data.actual_cost !== undefined) updates.actual_cost = data.actual_cost ? Number(data.actual_cost) : 0;
 
   const { error } = await supabase
     .from('tasks')
