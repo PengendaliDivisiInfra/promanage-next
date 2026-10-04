@@ -1,9 +1,12 @@
 'use client';
 
-import { useMemo, useState, useRef, useEffect } from 'react';
-import { ZoomIn, ZoomOut, Calendar as CalendarIcon } from 'lucide-react';
+import { useMemo, useState, useRef, useEffect, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import { ZoomIn, ZoomOut, Calendar as CalendarIcon, Folder, Diamond } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { toast } from 'sonner';
+import { updateTask } from '@/app/actions/tasks';
 import {
   getDatesInRange,
   daysBetween,
@@ -37,7 +40,17 @@ interface GanttChartProps {
   projectStartDate: string;
 }
 
+interface DragState {
+  taskId: string;
+  startX: number;
+  deltaDays: number;
+  origStart: string;
+  origFinish: string;
+  isDragging: boolean;
+}
+
 const ROW_HEIGHT = 40;
+const DRAG_THRESHOLD = 3; // px sebelum dianggap drag (bukan klik)
 
 // ============================================================================
 // MAIN COMPONENT
@@ -45,7 +58,10 @@ const ROW_HEIGHT = 40;
 export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
   const [zoom, setZoom] = useState<ZoomLevel>('day');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [dragState, setDragState] = useState<DragState | null>(null);
+  const [savingIds, setSavingIds] = useState<Set<string>>(new Set());
   const scrollRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   const { dayWidth } = ZOOM_CONFIG[zoom];
 
@@ -87,9 +103,113 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // ==========================================================================
+  // DRAG HANDLERS (Fase 4.A1)
+  // ==========================================================================
+  const handleBarMouseDown = useCallback(
+    (e: React.MouseEvent, task: GanttTask) => {
+      // Summary task tidak bisa di-drag
+      if (task.is_summary) return;
+      if (!task.start_date || !task.finish_date) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      setDragState({
+        taskId: task.id,
+        startX: e.clientX,
+        deltaDays: 0,
+        origStart: task.start_date,
+        origFinish: task.finish_date,
+        isDragging: false,
+      });
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (!dragState) return;
+
+    const onMove = (e: MouseEvent) => {
+      const dx = e.clientX - dragState.startX;
+      const days = Math.round(dx / dayWidth);
+      const isDragging = Math.abs(dx) > DRAG_THRESHOLD;
+      setDragState((prev) =>
+        prev ? { ...prev, deltaDays: days, isDragging } : null
+      );
+    };
+
+    const onUp = async () => {
+      const current = dragState;
+      setDragState(null);
+
+      // Kalau bukan drag (klik biasa) -> skip save
+      if (!current.isDragging || current.deltaDays === 0) return;
+
+      // Compute new dates
+      const origStart = new Date(current.origStart);
+      const origFinish = new Date(current.origFinish);
+      const newStart = new Date(origStart);
+      newStart.setDate(newStart.getDate() + current.deltaDays);
+      const newFinish = new Date(origFinish);
+      newFinish.setDate(newFinish.getDate() + current.deltaDays);
+
+      const newStartStr = newStart.toISOString().split('T')[0];
+      const newFinishStr = newFinish.toISOString().split('T')[0];
+
+      setSavingIds((prev) => new Set(prev).add(current.taskId));
+
+      try {
+        const res = await updateTask(current.taskId, {
+          start_date: newStartStr,
+          finish_date: newFinishStr,
+          schedule_mode: 'manual',
+        });
+
+        if (res.ok) {
+          const sign = current.deltaDays > 0 ? '+' : '';
+          toast.success(
+            `Task digeser ${sign}${current.deltaDays} hari (mode: manual)`
+          );
+          router.refresh();
+        } else {
+          toast.error(`Gagal menyimpan: ${res.error}`);
+        }
+      } catch (err) {
+        console.error('[drag-save]', err);
+        toast.error('Gagal menyimpan perubahan');
+      } finally {
+        setSavingIds((prev) => {
+          const next = new Set(prev);
+          next.delete(current.taskId);
+          return next;
+        });
+      }
+    };
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDragState(null);
+        toast.info('Drag dibatalkan');
+      }
+    };
+
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [dragState, dayWidth, router]);
+
   const scrollToToday = () => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({ left: Math.max(0, todayX - 300), behavior: 'smooth' });
+      scrollRef.current.scrollTo({
+        left: Math.max(0, todayX - 300),
+        behavior: 'smooth',
+      });
     }
   };
 
@@ -132,8 +252,13 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
         </div>
 
         <div className="flex items-center gap-3">
+          {/* Drag hint */}
+          <span className="hidden md:inline text-[10px] text-gray-400 italic">
+            Klik &amp; drag task bar untuk menggeser tanggal
+          </span>
+
           {/* Legend */}
-          <div className="hidden md:flex items-center gap-3 text-[10px] text-gray-600">
+          <div className="hidden lg:flex items-center gap-3 text-[10px] text-gray-600">
             <span className="flex items-center gap-1">
               <span className="w-3 h-3 rounded bg-blue-500"></span> Summary
             </span>
@@ -144,7 +269,8 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
               <span className="w-3 h-3 rounded bg-red-500"></span> Kritis
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-3 h-3 rounded bg-purple-500 rotate-45"></span> Milestone
+              <span className="w-3 h-3 rounded bg-purple-500 rotate-45"></span>{' '}
+              Milestone
             </span>
           </div>
 
@@ -200,23 +326,35 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
                   const isSum = task.is_summary;
                   const isCrit = task.is_critical && !isSum;
                   const isSelected = selectedId === task.id;
+                  const isBeingDragged =
+                    dragState?.taskId === task.id && dragState.isDragging;
+                  const isSaving = savingIds.has(task.id);
+
                   return (
                     <div
                       key={task.id}
-                      onClick={() => setSelectedId(task.id === selectedId ? null : task.id)}
+                      onClick={() =>
+                        setSelectedId(task.id === selectedId ? null : task.id)
+                      }
                       className={cn(
                         'h-10 border-b flex items-center px-2 text-[11px] gap-1 cursor-pointer transition-colors',
                         isSum && 'font-semibold bg-blue-50/60',
                         isCrit && 'text-red-700 bg-red-50/40',
-                        isSelected && 'ring-2 ring-blue-400 ring-inset'
+                        isSelected && 'ring-2 ring-blue-400 ring-inset',
+                        isBeingDragged && 'bg-yellow-100/60',
+                        isSaving && 'opacity-50'
                       )}
                       style={{
                         paddingLeft: `${((task.outline_level || 1) - 1) * 8 + 8}px`,
                       }}
                       title={task.name}
                     >
-                      {isSum && <span className="text-xs">📁</span>}
-                      {task.is_milestone && <span className="text-xs">💎</span>}
+                      {isSum && (
+                        <Folder className="w-3 h-3 text-blue-600 flex-shrink-0" />
+                      )}
+                      {task.is_milestone && (
+                        <Diamond className="w-3 h-3 text-purple-600 flex-shrink-0" />
+                      )}
                       <span className="font-mono text-[10px] text-blue-600 flex-shrink-0">
                         {task.task_code}
                       </span>
@@ -231,7 +369,8 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
                 {/* Grid vertical lines */}
                 <div className="absolute inset-0 flex pointer-events-none">
                   {dates.map((date, i) => {
-                    const isToday = new Date().toDateString() === date.toDateString();
+                    const isToday =
+                      new Date().toDateString() === date.toDateString();
                     return (
                       <div
                         key={i}
@@ -251,6 +390,13 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
                   const isCrit = task.is_critical && !isSum;
                   const isMilestone = task.is_milestone;
                   const isSelected = selectedId === task.id;
+                  const isBeingDragged =
+                    dragState?.taskId === task.id && dragState.isDragging;
+                  const isSaving = savingIds.has(task.id);
+
+                  const dragOffsetPx = isBeingDragged
+                    ? dragState!.deltaDays * dayWidth
+                    : 0;
 
                   let barColor = 'bg-green-500';
                   if (isSum) barColor = 'bg-blue-500';
@@ -262,7 +408,8 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
                       key={task.id}
                       className={cn(
                         'h-10 border-b relative',
-                        isSelected && 'bg-blue-50/30'
+                        isSelected && 'bg-blue-50/30',
+                        isBeingDragged && 'bg-yellow-50/40'
                       )}
                     >
                       {task.start_date && task.finish_date && (
@@ -274,9 +421,22 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
                           barColor={barColor}
                           progress={task.progress_pct || 0}
                           isMilestone={isMilestone}
+                          isSummary={isSum}
                           isSelected={isSelected}
-                          tooltip={`${task.task_code} — ${task.name}\n${formatTooltipDate(new Date(task.start_date!))} → ${formatTooltipDate(new Date(task.finish_date))} (${task.duration_days}d)`}
-                          onClick={() => setSelectedId(task.id === selectedId ? null : task.id)}
+                          isDragging={isBeingDragged}
+                          isSaving={isSaving}
+                          dragOffsetPx={dragOffsetPx}
+                          tooltip={`${task.task_code} - ${task.name}\n${formatTooltipDate(
+                            new Date(task.start_date!)
+                          )} -> ${formatTooltipDate(
+                            new Date(task.finish_date)
+                          )} (${task.duration_days}d)`}
+                          onMouseDown={(e) => handleBarMouseDown(e, task)}
+                          onClick={() =>
+                            setSelectedId(
+                              task.id === selectedId ? null : task.id
+                            )
+                          }
                         />
                       )}
                     </div>
@@ -304,19 +464,30 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
                     </marker>
                   </defs>
                   {tasks.map((task, idx) => {
-                    if (!task.dependencies || task.dependencies.length === 0) return null;
+                    if (!task.dependencies || task.dependencies.length === 0)
+                      return null;
                     if (!task.start_date) return null;
+                    // Sembunyikan dependency lines saat task ini sedang di-drag
+                    if (dragState?.taskId === task.id && dragState.isDragging)
+                      return null;
 
                     return task.dependencies.map((depCode) => {
-                      const depIdx = tasks.findIndex((t) => t.task_code === depCode);
+                      const depIdx = tasks.findIndex(
+                        (t) => t.task_code === depCode
+                      );
                       if (depIdx === -1) return null;
                       const dep = tasks[depIdx];
                       if (!dep.finish_date) return null;
 
                       // FS dependency: dari finish(dep) ke start(task)
-                      const fromX = daysBetween(minDate, new Date(dep.finish_date!)) * dayWidth + dayWidth;
+                      const fromX =
+                        daysBetween(minDate, new Date(dep.finish_date!)) *
+                          dayWidth +
+                        dayWidth;
                       const fromY = depIdx * ROW_HEIGHT + ROW_HEIGHT / 2;
-                      const toX = daysBetween(minDate, new Date(task.start_date!)) * dayWidth;
+                      const toX =
+                        daysBetween(minDate, new Date(task.start_date!)) *
+                        dayWidth;
                       const toY = idx * ROW_HEIGHT + ROW_HEIGHT / 2;
 
                       // Elbow path
@@ -360,7 +531,7 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
         <div className="border rounded-lg bg-blue-50 p-4 text-sm space-y-1">
           <div className="flex items-center justify-between">
             <div className="font-semibold text-blue-900">
-              {selectedTask.task_code} — {selectedTask.name}
+              {selectedTask.task_code} - {selectedTask.name}
             </div>
             <button
               type="button"
@@ -377,7 +548,9 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
             </div>
             <div>
               <span className="text-gray-500">Durasi:</span>{' '}
-              <span className="font-mono">{selectedTask.duration_days || 0}d</span>
+              <span className="font-mono">
+                {selectedTask.duration_days || 0}d
+              </span>
             </div>
             <div>
               <span className="text-gray-500">Start:</span>{' '}
@@ -397,7 +570,9 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
             </div>
             <div>
               <span className="text-gray-500">Progress:</span>{' '}
-              <span className="font-mono">{selectedTask.progress_pct || 0}%</span>
+              <span className="font-mono">
+                {selectedTask.progress_pct || 0}%
+              </span>
             </div>
             <div>
               <span className="text-gray-500">Kritis:</span>{' '}
@@ -413,7 +588,8 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
             <div className="col-span-2">
               <span className="text-gray-500">Dependencies:</span>{' '}
               <span className="font-mono">
-                {selectedTask.dependencies && selectedTask.dependencies.length > 0
+                {selectedTask.dependencies &&
+                selectedTask.dependencies.length > 0
                   ? selectedTask.dependencies.join(', ')
                   : '-'}
               </span>
@@ -436,8 +612,13 @@ interface TaskBarProps {
   barColor: string;
   progress: number;
   isMilestone: boolean | null;
+  isSummary: boolean | null;
   isSelected: boolean;
+  isDragging: boolean;
+  isSaving: boolean;
+  dragOffsetPx: number;
   tooltip: string;
+  onMouseDown: (e: React.MouseEvent) => void;
   onClick: () => void;
 }
 
@@ -449,8 +630,13 @@ function TaskBar({
   barColor,
   progress,
   isMilestone,
+  isSummary,
   isSelected,
+  isDragging,
+  isSaving,
+  dragOffsetPx,
   tooltip,
+  onMouseDown,
   onClick,
 }: TaskBarProps) {
   const start = new Date(startDate);
@@ -461,26 +647,31 @@ function TaskBar({
   const left = startOffset * dayWidth;
   const width = duration * dayWidth;
 
+  // Cursor: grab default, grabbing saat drag, not-allowed untuk summary
+  const cursor = isSummary ? 'not-allowed' : isDragging ? 'grabbing' : 'grab';
+
   // Milestone: render sebagai diamond
   if (isMilestone) {
     const size = 14;
     return (
       <div
         title={tooltip}
+        onMouseDown={onMouseDown}
         onClick={onClick}
         className={cn(
-          'absolute top-1/2 cursor-pointer transition-transform hover:scale-110',
-          isSelected && 'ring-2 ring-blue-400 rounded'
+          'absolute top-1/2 transition-transform hover:scale-110',
+          isSelected && 'ring-2 ring-blue-400 rounded',
+          isDragging && 'shadow-2xl',
+          isSaving && 'opacity-50'
         )}
         style={{
-          left: left - size / 2,
+          left: left - size / 2 + dragOffsetPx,
           top: '50%',
           transform: 'translateY(-50%) rotate(45deg)',
           width: size,
           height: size,
-          backgroundColor: barColor.replace('bg-', '').includes('purple')
-            ? '#a855f7'
-            : '#a855f7',
+          backgroundColor: '#a855f7',
+          cursor,
         }}
       />
     );
@@ -489,13 +680,20 @@ function TaskBar({
   return (
     <div
       title={tooltip}
+      onMouseDown={onMouseDown}
       onClick={onClick}
       className={cn(
-        'absolute top-1/2 -translate-y-1/2 h-5 rounded cursor-pointer transition-all hover:brightness-110',
+        'absolute top-1/2 -translate-y-1/2 h-5 rounded transition-all hover:brightness-110',
         barColor,
-        isSelected && 'ring-2 ring-blue-400 shadow-lg'
+        isSelected && 'ring-2 ring-blue-400',
+        isDragging && 'shadow-2xl z-30 opacity-90',
+        isSaving && 'opacity-50'
       )}
-      style={{ left, width: Math.max(width, dayWidth) }}
+      style={{
+        left: left + dragOffsetPx,
+        width: Math.max(width, dayWidth),
+        cursor,
+      }}
     >
       {/* Progress overlay */}
       <div
@@ -504,7 +702,7 @@ function TaskBar({
       />
       {/* Label jika cukup lebar */}
       {width >= 60 && (
-        <span className="absolute inset-0 flex items-center px-2 text-[10px] font-semibold text-white truncate">
+        <span className="absolute inset-0 flex items-center px-2 text-[10px] font-semibold text-white truncate pointer-events-none">
           {progress > 0 ? `${progress}%` : ''}
         </span>
       )}
