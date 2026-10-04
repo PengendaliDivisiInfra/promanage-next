@@ -33,3 +33,20 @@ export interface CPMResult {
   critical_path: string[];
   error?: string;
 }
+// ============================================================================
+// DEPENDENCY TYPES (Fase 4.A2)
+// Dependency di CPMInputTask.dependencies tetap string[] dengan format:
+//   "T5"     -> FS (default, backward compatible)
+//   "T5:SS"  -> Start-to-Start
+//   "T5:FF"  -> Finish-to-Finish
+//   "T5:SF"  -> Start-to-Finish
+// Parsing dilakukan via lib/gantt/dependency-utils.ts
+// ============================================================================
+
+export type CPMDependencyType = 'FS' | 'SS' | 'FF' | 'SF';
+
+export interface CPMDependency {
+  code: string;
+  type: CPMDependencyType;
+  lag_days: number;
+}
