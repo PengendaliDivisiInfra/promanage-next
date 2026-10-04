@@ -845,3 +845,90 @@ Saat audit, ditemukan gap 004-007 (files tidak ada di repo tapi schema sudah di 
 Fokus: Layer 6 (Tracking) + Layer 4 (Resource Sheet) - analytics
 
 ---
+
+---
+
+## Session 21 — Plan (Layer 6 + Layer 4 → 100%)
+
+**Status:** 🟡 PLANNED (belum dikerjakan)
+**Focus:** Analytics layer (tracking historical + resource management)
+**Estimated:** 2.5 jam
+
+### Layer 6 — Tracking (70% → 100%)
+
+**Gap analysis:**
+- ❌ Historical progress snapshot (per hari/minggu)
+- ❌ Milestone tracker (actual vs planned)
+- ❌ Delay analysis (finish_date > deadline)
+- ❌ Input progress UI (quick update)
+
+**Implementation plan:**
+- [ ] Migration 022: `progress_history` table (task_id, progress_pct, recorded_at, recorded_by, notes)
+- [ ] Auto-log trigger saat progress berubah
+- [ ] `TrackingChart.tsx` — timeline progress (Chart.js line)
+- [ ] `MilestoneTracker.tsx` — list milestone + compare
+- [ ] `ProgressInputDialog.tsx` — quick update + notes
+- [ ] Delay analysis page section
+
+### Layer 4 — Resource Sheet (85% → 100%)
+
+**Gap analysis:**
+- ❌ Add manual resource (non-AHSP: sewa, jasa)
+- ❌ Detail drawer per resource (assignments breakdown)
+- ❌ Bulk delete multi-select
+
+**Implementation plan:**
+- [ ] `AddResourceDialog.tsx` (settings) — form manual
+- [ ] `ResourceDetailDrawer.tsx` — slide from right, assignments list
+- [ ] Multi-select checkbox + bulk delete
+- [ ] Cost rollup export ke format RAB
+
+### Design Decisions (untuk konfirmasi saat mulai)
+
+| Q | Opsi | Default |
+|:-:|------|:-------:|
+| Q1 — Progress input | A. Inline / B. Dialog + notes / C. Form existing | **A** |
+| Q2 — Timeline chart | A. Chart.js / B. SVG / C. Tabel | **A** |
+| Q3 — Add resource | A. Form dialog / B. Inline / C. Wizard | **A** |
+| Q4 — Detail resource | A. Drawer / B. Modal / C. Expanded row | **A** |
+
+### Commit Planning
+
+- `feat(tracking)` — historical + milestone + delay
+- `feat(resources)` — add manual + detail drawer + bulk delete
+- `docs(session-21)` — update docs
+
+---
+
+## Session 22 — Plan (Layer 3, 7, 8)
+
+**Focus:** Advanced scheduling + comparison
+**Estimated:** 4.5 jam
+
+### Layer 3 — Gantt Chart (92% → 100%)
+- [ ] SS/FF/SF dependencies scheduler
+- [ ] SVG arrow per type (warna beda)
+- [ ] Edit dependency dialog
+
+### Layer 7 — Baseline (60% → 100%)
+- [ ] Baseline compare UI (variance view)
+- [ ] Snapshot diff dialog
+- [ ] Export comparison PDF
+
+### Layer 8 — Lookahead (70% → 100%)
+- [ ] Editable readiness inline (checkbox)
+- [ ] Weekly grouping (7-day view)
+- [ ] Export CSV lookahead
+
+---
+
+## Session 23 — Final Verification
+
+**Estimated:** 30 min
+
+- [ ] Final QA semua layer
+- [ ] Update docs final
+- [ ] Mark Vision 100% COMPLETE
+- [ ] Production smoke test
+
+---
