@@ -19,7 +19,7 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 | 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
-| 8 | Backlog (Multi-User, Enrichment, Fitur Baru) | 2026-10-03 | — | 🟡 IN PROGRESS | **46% (6/13)** |
+| 8 | Backlog (Multi-User, Enrichment, Fitur Baru) | 2026-10-03 | — | 🟡 IN PROGRESS | **54% (7/13)** |
 
 ---
 
@@ -460,12 +460,12 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 
 ---
 
-## 🎯 FASE 8 — Backlog 🟡 IN PROGRESS (46% — 6/13 DONE)
+## 🎯 FASE 8 — Backlog 🟡 IN PROGRESS (54% — 7/13 DONE)
 
-**Status:** 🟡 IN PROGRESS (6/13 done — 8.a, 8.b partial, 8.c, 8.d, 8.e, 8.a-bonus)
-**Prioritas:** Data completeness + fitur medium selesai. Berikutnya: 8.f, 8.g
+**Status:** 🟡 IN PROGRESS (7/13 done — 8.a, 8.b partial, 8.c, 8.d, 8.e, 8.g, 8.a-bonus)
+**Prioritas:** Data completeness + fitur medium selesai. Berikutnya: 8.f, 8.b.2
 
-### 🟢 Prioritas Tinggi (Quick Wins) — 4/4 DONE
+### 🟢 Prioritas Tinggi (Quick Wins) — 5/5 DONE
 
 #### 8.a — ✅ DONE — Multi-User Invite Flow
 **Effort:** 4–6 jam (aktual: ~8 jam dengan 10 bonus fitur)
@@ -525,6 +525,23 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 - [x] Verify tidak di-render static — build output semua `ƒ` (Dynamic)
 **Value:** Halaman dengan cookies render benar. Commit: `f76ba10`
 
+#### 8.g — ✅ DONE — Print/PDF RAB dengan Logo
+**Effort:** 2 jam (aktual: ~3 jam termasuk UI cleanup)
+- [x] Supabase Storage bucket `company-logos` + RLS policies
+- [x] Upload logo UI di `/settings/projects/[id]` (`CompanyLogoUpload`)
+- [x] Server action `uploadCompanyLogo()` + `deleteCompanyLogo()`
+- [x] PDF generator (jsPDF + autotable):
+  - Cover page (logo + proyek + total)
+  - RAB table (WBS + volume + harga)
+  - Rekap resources (Upah/Bahan/Alat)
+  - Lembar pengesahan
+- [x] Halaman `/reports/rab/[projectId]`
+- [x] Tombol Print Preview + Download PDF
+- [x] **Bonus UI cleanup:** rename "Calculator AHSP" → "AHSP", hapus duplikasi header "Settings" + tabs, Topbar per-user (nama + initials dari `full_name`), sidebar "Settings" → "Profile"
+- **Commits:** a14238a, 1c9c80b, 87e1e63
+
+**Value:** Output PDF profesional dengan header perusahaan ✅
+
 ### 🟡 Prioritas Sedang — 0/3 DONE
 
 #### 8.f — Import RAB dari Excel
@@ -534,14 +551,6 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 - [ ] Preview + confirm dialog
 
 **Value:** Migrasi data dari sistem lama lebih cepat
-
-#### 8.g — Print/PDF RAB dengan Logo
-**Effort:** 2 jam
-- [ ] Upload logo ke Supabase Storage
-- [ ] Template print header (logo, nama, alamat, proyek)
-- [ ] Export PDF dengan header perusahaan
-
-**Value:** Output profesional untuk klien
 
 #### 8.h — Simulator Head Loss Pompa (P3-1)
 **Effort:** 6 jam
@@ -591,10 +600,11 @@ Auto-updated as we progress. ✅ = Done · ⬜ = Not done · 🟡 = In progress 
 1. ✅ **8.d + 8.e** (DONE 2026-10-03) — Quick wins
 2. ✅ **8.a** (DONE 2026-10-03) — Multi-user invite
 3. ✅ **8.b partial + 8.c** (DONE 2026-10-04) — Data completeness
-4. **8.f + 8.g** (5–6 jam) — Output profesional
-5. **8.h + 8.i** (12 jam) — Fitur engineering lanjutan
-6. **8.b.2** (1–2 jam) — Fetch 89 missing HSD
-7. **8.j–8.m** (16 jam) — Prioritas rendah
+4. ✅ **8.g** (DONE 2026-10-04) — PDF RAB dengan logo + UI cleanup
+5. **8.f + 8.g** (5–6 jam) — Output profesional
+6. **8.h + 8.i** (12 jam) — Fitur engineering lanjutan
+7. **8.b.2** (1–2 jam) — Fetch 89 missing HSD
+8. **8.j–8.m** (16 jam) — Prioritas rendah
 
 ---
 
@@ -628,4 +638,4 @@ Setiap update dokumen ini harus mencantumkan:
 ---
 
 **Last updated:** 2026-10-04
-**Next milestone:** 8.f (Import RAB), 8.g (Print/PDF Logo), atau 8.b.2 (Fetch missing HSD)
+**Next milestone:** 8.f (Import RAB), 8.b.2 (Fetch missing HSD), atau 8.j (UI Audit Log)

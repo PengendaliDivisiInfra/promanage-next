@@ -58,7 +58,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 | **Billing** | Stripe subscription | **Free Multi-User** (tanpa payment) |
 | **Monitoring** | Sentry + PostHog | **Sentry saja** (PostHog tidak dipakai) |
 | **Email** | Resend transaksional | Tidak dipakai (OAuth cukup) |
-| **Timeline** | 4 bulan | **2 hari** (aktual) |
+| **Timeline** | 4 bulan | **3 hari** (aktual) |
 
 ---
 
@@ -76,7 +76,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 | 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ✅ DONE | 100% |
 | 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ✅ DONE | 100% |
-| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | — | 🟡 IN PROGRESS | **46% (6/13)** |
+| **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | — | 🟡 IN PROGRESS | **54% (7/13)** |
 
 **Legend:** ✅ Done · 🟡 In Progress/Pending · ⚪ Not Started · 🔴 Blocked
 
@@ -93,8 +93,10 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 | Resource Explosion verified | 2026-10-03 | L.01 = 1,332.38 OH |
 | Multi-project isolation | 2026-10-03 | `assertProjectAccess` |
 | HSD Book + Density UI | 2026-10-03 | `/settings/projects/[id]/hsd` + `/units` |
-| **AHSP v6 import (508 AHSP)** | **2026-10-04** | **317 verified + 191 estimated** |
-| **Multi-user invite + RBAC** | **2026-10-03** | **Owner/Admin/Member hierarchy** |
+| AHSP v6 import (508 AHSP) | 2026-10-04 | 317 verified + 191 estimated |
+| Multi-user invite + RBAC | 2026-10-03 | Owner/Admin/Member hierarchy |
+| **PDF RAB dengan logo perusahaan** | **2026-10-04** | **`/reports/rab/[projectId]`** |
+| **UI Cleanup: AHSP rename + Topbar per-user** | **2026-10-04** | **Commit 1c9c80b + 87e1e63** |
 
 ---
 
@@ -178,7 +180,7 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 - ✅ Resource Sheet rollup + export CSV
 - ✅ Isolasi antar project verified
 
-### 🟡 Fase 8 — Backlog (IN PROGRESS — 6/13 DONE)
+### 🟡 Fase 8 — Backlog (IN PROGRESS — 7/13 DONE)
 
 **Deliverable:** Bervariasi — quick wins + fitur lanjutan.
 
@@ -190,8 +192,8 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** → **Tier 3 Deco
 
 **Medium (2–6 jam):**
 - ✅ 8.a Multi-user invite flow (DONE 2026-10-03)
+- ✅ 8.g Print/PDF RAB dengan logo (DONE 2026-10-04)
 - 8.f Import RAB dari Excel
-- 8.g Print/PDF RAB dengan logo
 - 8.j UI Audit Log AHSP
 - 8.l Master faktor referensi
 
@@ -227,6 +229,7 @@ Prinsip yang dipegang selama migrasi (untuk reference future projects):
 | 5 | **Type Cast Strategy** | Kolom baru Supabase sebelum regenerate types → cast `supabase: any` di server action. |
 | 6 | **PowerShell Bracket Trap** | Path `[id]` di `New-Item` dianggap character class. Pakai `[System.IO.Directory]::CreateDirectory()`. |
 | 7 | **Upsert by Composite Key** | Re-import AHSP by `(org_id, ahsp_code)` → update, bukan duplicate. Komponen di-delete + re-insert untuk hindari orphan. |
+| 8 | **PowerShell Paren Trap** | Path `(dashboard)` di `git add` dianggap command grouping. Pakai single quote `'app/(dashboard)/...'`. |
 
 ---
 
@@ -315,7 +318,7 @@ README.md
 <div align="center">
 
 **Fase 0–7 = 100% DONE** ✅
-**Fase 8 = 46% (6/13)** 🟡
+**Fase 8 = 54% (7/13)** 🟡
 
 **Production URL:** https://promanage-next.engineringf.workers.dev
 **Biaya:** Rp 0/bulan

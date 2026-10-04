@@ -3,7 +3,7 @@
 Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue yang di-resolve, verifikasi, dan next step.
 
 **Last updated:** 2026-10-04
-**Total Milestone:** 35+ commit
+**Total Milestone:** 40+ commit
 **Build Success Rate:** 87% (26/30)
 
 ---
@@ -22,6 +22,7 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - [Fase 8.a — Multi-User](#-fase-8a--multi-user)
 - [Fase 8.b — HSD Enrichment](#-fase-8b--hsd-enrichment)
 - [Fase 8.c — AHSP Coverage](#-fase-8c--ahsp-coverage)
+- [Fase 8.g — Print/PDF RAB](#-fase-8g--printpdf-rab)
 - [Build Failures & Fixes](#-build-failures--fixes)
 - [Statistik Keseluruhan](#-statistik-keseluruhan)
 
@@ -628,13 +629,63 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 - 153 error HSD missing (expected, backlog 8.b.2)
 - No duplicate (upsert by `org_id, ahsp_code` bekerja sempurna)
 
-**Issues resolved:**
-- Baris informational-only yang sebelumnya di-skip parser → sekarang tetap di-import (AHSP tanpa komponen)
-- Flag `estimated` dari synthesizer 8.c → sekarang tersimpan sebagai audit trail
-
 **Commit:** `7066278`
 
 **Value:** Coverage 100% — semua AHSP tersedia dengan audit trail.
+
+---
+
+## 🎯 FASE 8.g — Print/PDF RAB
+
+### 2026-10-04 — Session 5: Print/PDF RAB dengan Logo + UI Cleanup DONE ✅ 🏆
+
+**Milestone:** Output PDF profesional dengan header perusahaan + UI cleanup menyeluruh.
+
+**What was built:**
+
+**Supabase Storage:**
+- Bucket `company-logos` (public, 2 MB limit)
+- RLS policies: upload/update/delete ke own org folder + public read
+- Server action `uploadCompanyLogo()` + `deleteCompanyLogo()`
+- Client component `CompanyLogoUpload` di `/settings/projects/[id]`
+
+**PDF Generator:**
+- `lib/rab/types.ts` — Type definitions (`RabData`, `RabItem`, `ResourceItem`, `PdfOptions`)
+- `lib/rab/pdf-template.ts` — jsPDF + autotable layout:
+  - Cover page (logo + proyek + total)
+  - RAB table (WBS + volume + harga)
+  - Rekap resources (Upah/Bahan/Alat)
+  - Lembar pengesahan (signature)
+- `lib/rab/generate-rab.ts` — Server-side data fetch + build
+- `components/reports/RabPreviewClient.tsx` — Client component dengan tombol
+
+**Halaman `/reports/rab/[projectId]`:**
+- Stat cards (Total Pekerjaan, Overhead, SMKK, Grand Total)
+- Resource cards (Upah, Bahan, Alat)
+- Tombol **Print Preview** (buka PDF di tab baru)
+- Tombol **Download PDF** (langsung download)
+
+**UI Cleanup (Bonus):**
+- Sidebar: "Calculator AHSP" → **"AHSP"**
+- Header `/calculator`: "Calculator AHSP" → **"AHSP"**
+- Hapus duplikasi header "Settings" + tabs di `settings/layout.tsx`
+- Tambah PageHeader di `settings/profile` + `settings/organization`
+- Sidebar: "Settings" → **"Profile"** item
+- **Topbar per-user:** display name + initials dari `full_name` (bukan email prefix)
+- Topbar: hapus menu "Settings" duplikat di dropdown
+
+**Issues resolved:**
+- `getBucket('company-logo')` → Bucket not found. Fix: bucket name singular vs plural.
+- PowerShell parsing error pada path `(dashboard)` → pakai single quote `'app/(dashboard)/...'`
+- `git add` dengan path `(dashboard)` → PowerShell menganggap `dashboard` sebagai command
+- Topbar display name pakai email prefix → patch untuk pakai `user_metadata.full_name`
+
+**Commits:**
+- `a14238a` — 8.g: Print/PDF RAB dengan logo perusahaan
+- `1c9c80b` — 8.g: Print/PDF RAB + UI cleanup
+- `87e1e63` — 8.g: UI cleanup (settings layout, page headers, topbar)
+
+**Value:** Output PDF profesional + UI konsisten per-user ✅
 
 ---
 
@@ -665,7 +716,9 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 | Multi-project isolation | 2026-10-03 | `assertProjectAccess` |
 | HSD Book + Density UI | 2026-10-03 | `/settings/projects/[id]/hsd` + `/units` |
 | Multi-user invite + RBAC | 2026-10-03 | Owner/Admin/Member hierarchy |
-| **AHSP v6 import (508 AHSP)** | **2026-10-04** | **317 verified + 191 estimated** |
+| AHSP v6 import (508 AHSP) | 2026-10-04 | 317 verified + 191 estimated |
+| **PDF RAB dengan logo** | **2026-10-04** | `/reports/rab/[projectId]` |
+| **Topbar per-user + UI cleanup** | **2026-10-04** | Commit 1c9c80b + 87e1e63 |
 
 ---
 
@@ -673,15 +726,15 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 
 | Metrik | Nilai |
 |---|---|
-| Total Fase | 8 (0–7 DONE, 8 = 46% DONE) |
-| Total Commit | ~35 |
+| Total Fase | 8 (0–7 DONE, 8 = 54% DONE) |
+| Total Commit | ~40 |
 | Build Failures | 4 |
 | Build Success Rate | 87% |
-| Line Insertions | ~3000+ |
-| Line Deletions | ~600+ |
-| Files Created | 30+ |
-| Files Modified | 25+ |
-| Total Deploys | 35+ |
+| Line Insertions | ~3500+ |
+| Line Deletions | ~700+ |
+| Files Created | 35+ |
+| Files Modified | 30+ |
+| Total Deploys | 40+ |
 | Timeline | 3 hari (target awal 4 bulan) |
 
 ---
@@ -699,7 +752,7 @@ Log kronologis per milestone. Setiap entry mencatat: apa yang dibangun, issue ya
 ---
 
 **Last updated:** 2026-10-04
-**Next milestone:** Fase 8.f (Import RAB), 8.g (Print/PDF), atau 8.b.2 (Fetch missing HSD)
+**Next milestone:** 8.f (Import RAB), 8.b.2 (Fetch missing HSD), atau 8.j (UI Audit Log)
 
 ---
 

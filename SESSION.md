@@ -34,6 +34,119 @@ Gunakan template ini untuk setiap sesi baru.
 
 ---
 
+## 📅 2026-10-04 — Session 5: Fase 8.g DONE (Print/PDF RAB + UI Cleanup)
+
+**Durasi:** ~4 jam
+**Fokus:** Menyelesaikan Fase 8.g (PDF RAB dengan logo) + UI cleanup menyeluruh.
+**Status Akhir:** Fase 8 = 54% (7/13 DONE)
+
+### Goals
+
+1. Implementasi upload logo ke Supabase Storage
+2. PDF generator dengan header perusahaan (logo + kontraktor + proyek)
+3. Halaman `/reports/rab/[projectId]` dengan Print Preview + Download
+4. Rename "Calculator AHSP" → "AHSP"
+5. Fix duplikasi header "Settings" + tabs di halaman sub-settings
+6. Topbar per-user (nama + initials dari `full_name`)
+
+### Yang Dikerjakan
+
+**Fase 8.g — Supabase Storage:**
+- Bucket `company-logos` (public, 2 MB limit) + RLS policies
+- Server action `uploadCompanyLogo()` + `deleteCompanyLogo()`
+- Client component `CompanyLogoUpload` di `/settings/projects/[id]`
+- Integrasi dengan Supabase Storage API
+
+**Fase 8.g — PDF Generator:**
+- `lib/rab/types.ts` — Type definitions (RabData, RabItem, ResourceItem, PdfOptions)
+- `lib/rab/pdf-template.ts` — jsPDF + autotable layout:
+  - Cover page (logo + proyek + total)
+  - RAB table (WBS + volume + harga)
+  - Rekap resources (Upah/Bahan/Alat)
+  - Lembar pengesahan (signature)
+- `lib/rab/generate-rab.ts` — Server-side data fetch + build RabData
+- `components/reports/RabPreviewClient.tsx` — Client component dengan tombol
+
+**Fase 8.g — Halaman `/reports/rab/[projectId]`:**
+- Stat cards (Total Pekerjaan, Overhead, SMKK, Grand Total)
+- Resource cards (Upah, Bahan, Alat)
+- Tombol **Print Preview** (buka PDF di tab baru)
+- Tombol **Download PDF** (langsung download)
+
+**UI Cleanup (Bonus):**
+- Sidebar: "Calculator AHSP" → **"AHSP"**
+- Header `/calculator`: "Calculator AHSP" → **"AHSP"**
+- Hapus duplikasi header "Settings" + tabs di `settings/layout.tsx`
+- Tambah PageHeader di `settings/profile` + `settings/organization`
+- Sidebar: "Settings" → **"Profile"** item
+- **Topbar per-user:** display name + initials dari `full_name` (bukan email prefix)
+- Topbar: hapus menu "Settings" duplikat di dropdown
+
+### Build Failures & Fixes
+
+| Build | Root Cause | Fix |
+|---|---|---|
+| `getBucket('company-logo')` | Bucket name singular vs plural | Fix constant `'company-logos'` |
+| PowerShell parse error pada `(dashboard)` | Kurung dianggap command grouping | Pakai single quote `'app/(dashboard)/...'` |
+| Git add `(dashboard)` gagal | Sama seperti di atas | Single quote |
+| Topbar display name pakai email prefix | Tidak ada fallback ke `full_name` | Patch untuk pakai `user_metadata.full_name` |
+
+### Hasil Akhir
+
+**DB state:**
+- Supabase Storage bucket: `company-logos` (public) + 4 RLS policies
+- `projects.company_logo_url` terisi untuk 1 project (DJS-2026)
+- 2 user di org: `engineeringf@gmail.com` (owner) + `member-test@example.com` (member)
+
+**Files baru:**
+- `supabase/migrations/008_ahsp_estimated_flag.sql` (dari sesi 4)
+- `lib/storage/company-logo.ts`
+- `lib/rab/types.ts`
+- `lib/rab/pdf-template.ts`
+- `lib/rab/generate-rab.ts`
+- `components/settings/CompanyLogoUpload.tsx`
+- `components/reports/RabPreviewClient.tsx`
+- `app/(dashboard)/reports/rab/[projectId]/page.tsx`
+- `app/api/debug/storage/route.ts`
+
+**Files dimodifikasi:**
+- `app/(dashboard)/settings/projects/[id]/page.tsx` (inject CompanyLogoUpload)
+- `app/(dashboard)/settings/layout.tsx` (hapus header Settings + tabs)
+- `app/(dashboard)/settings/profile/page.tsx` (tambah PageHeader)
+- `app/(dashboard)/settings/organization/page.tsx` (tambah PageHeader)
+- `app/(dashboard)/calculator/page.tsx` (rename title)
+- `components/layout/Topbar.tsx` (per-user name + initials)
+- `lib/config/navigation.ts` (AHSP rename + Profile rename)
+- `MIGRATION.md`, `MIGRATION_PHASES.md`, `MIGRATION_LOG.md`, `SESSION.md` (docs)
+
+**Commits:**
+- `a14238a` — 8.g: Print/PDF RAB dengan logo perusahaan
+- `1c9c80b` — 8.g: Print/PDF RAB + UI cleanup
+- `87e1e63` — 8.g: UI cleanup (settings layout, page headers, topbar)
+
+### Catatan untuk Sesi Berikutnya
+
+**Prioritas berikutnya:**
+1. **8.c.2** (1 jam) — Patch `AHSPImportDialog` untuk import data v6 (jika belum)
+2. **8.b.2** (1–2 jam) — Fetch 89 missing HSD dari Lampiran I PDF
+3. **8.f** (3–4 jam) — Import RAB dari Excel (parser RAB lama → Task + AHSP)
+4. **8.j** (2 jam) — UI Audit Log AHSP viewer
+
+**Known issues belum di-fix:**
+- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) → backlog 8.b.2
+- 153 komponen di-skip saat import v6 (HSD missing) → akan auto-fix setelah 8.b.2
+- `/onboarding` dynamic server usage warning (Next.js prerender) — bisa di-fix lain waktu
+- Cloudflare Dashboard API 403 (bug dashboard, tidak fatal)
+
+**Reminder setup:**
+- Selalu `pnpm build` lokal sebelum `git push`
+- Path dengan `[id]`: pakai `[System.IO.Directory]::CreateDirectory()` atau `-LiteralPath`
+- Path dengan `(dashboard)`: pakai single quote `'app/(dashboard)/...'`
+- Kolom baru Supabase: cast `supabase: any` kalau types belum regen
+- User: `engineeringf@gmail.com` (role owner), Org: `fbeeaae6-...`
+
+---
+
 ## 📅 2026-10-04 — Session 4: Fase 8.c.2 DONE (Import v6 508 AHSP)
 
 **Durasi:** ~3 jam
@@ -90,12 +203,6 @@ Gunakan template ini untuk setiap sesi baru.
 - No duplicate
 - Sample `estimated=true` rows: `A.1.02.4a.1.b` dari `A.1.02.4a.1.a` ✅
 
-### Build Failures & Fixes
-
-| Build | Root Cause | Fix |
-|---|---|---|
-| (tidak ada) | — | Build pertama langsung sukses |
-
 ### Hasil Akhir
 
 **DB state:**
@@ -129,7 +236,7 @@ Gunakan template ini untuk setiap sesi baru.
 **Known issues belum di-fix:**
 - 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a) → backlog 8.b.2
 - 153 komponen di-skip saat import v6 (HSD missing) → akan auto-fix setelah 8.b.2
-- 382 AHSP kosong dari 507 → **RESOLVED** di 8.c (ini bukan 382 kosong, ini informational-only yang memang tanpa komponen)
+- 382 AHSP kosong dari 507 → **RESOLVED** di 8.c
 
 **Reminder setup:**
 - Backup table `master_ahsp_backup_20261004` — bisa di-drop setelah puas dengan hasil import
@@ -318,9 +425,9 @@ Build success rate: 87% (26/30)
 | 5 | AHSP & Calculator | 2026-10-02 | 2026-10-03 | DONE |
 | 6 | Reports + Multi-Project + Access | 2026-10-02 | 2026-10-03 | DONE |
 | 7 | Resource Explosion + HSD Override | 2026-10-03 | 2026-10-03 | DONE |
-| 8 | Backlog (Multi-User, Fitur Baru) | 2026-10-03 | — | IN PROGRESS (46%, 6/13) |
+| 8 | Backlog (Multi-User, Fitur Baru) | 2026-10-03 | — | IN PROGRESS (54%, 7/13) |
 
-Total: 8 fase, 7 selesai, 1 in progress (46%)
+Total: 8 fase, 7 selesai, 1 in progress (54%)
 Timeline: 3 hari (target awal 4 bulan)
 
 ---
@@ -341,7 +448,10 @@ Timeline: 3 hari (target awal 4 bulan)
 | 10 | DuplicateAHSPDialog asChild error | 2026-10-03 | Kontrol manual via useState |
 | 11 | RLS infinite recursion | 2026-10-03 | SECURITY DEFINER helpers |
 | 12 | Git push 57MB PDF timeout | 2026-10-03 | filter-branch + gc |
-| **13** | **AHSP tanpa komponen tidak ter-import** | **2026-10-04** | **Parser terima INFORMATIONAL + migrasi 008** |
+| 13 | AHSP tanpa komponen tidak ter-import | 2026-10-04 | Parser terima INFORMATIONAL + migrasi 008 |
+| 14 | Bucket name singular vs plural | 2026-10-04 | Fix constant 'company-logos' |
+| 15 | PowerShell parse (dashboard) | 2026-10-04 | Single quote di git add |
+| 16 | Topbar display name email prefix | 2026-10-04 | Pakai user_metadata.full_name |
 
 ---
 
@@ -390,7 +500,82 @@ Next session: Pilih prioritas dari Fase 8 — lihat `MIGRATION_PHASES.md`
 Pilih prioritas dari Fase 8: 8.b, 8.c, 8.a
 
 **Last commit:** `aebb28a`
-## ?? Gotcha � PowerShell Here-String
 
-Saat WriteAllText here-string besar (>500 baris), verify dulu dengan `Select-String` + `LastWriteTime` SEBELUM commit. Kalau tidak match ? blok gagal, ulang dengan backup.
+---
 
+## 📅 2026-10-03 — Session 3: Fase 8.a + 8.b + 8.c
+
+**Durasi:** ~8 jam
+**Fokus:** Menyelesaikan 8.a (Multi-User), 8.b (HSD Enrichment), 8.c (AHSP Coverage)
+**Status Akhir:** Fase 8 = 38% (5/13 DONE)
+
+### Goals
+1. 8.a: Multi-User Invite Flow + Role-Based Access
+2. 8.b: Enrich HSD Data dari Lampiran IV PDF
+3. 8.c: Coverage 507/507 AHSP
+
+### Yang Dikerjakan
+
+**8.a - Multi-User Invite Flow (DONE + 10 BONUS):**
+- Migrations 003-007: project_members, project_invites, project_audit_log, RLS fix
+- Multi-tenant role hierarchy: owner / admin / member
+- Self-register via Google OAuth (auto-assign org_id + role)
+- User isolation via RLS (member hanya lihat own projects)
+- Admin read-only mode
+- Approval flow (admin invite -> owner approve)
+- Owner settings UI: promote/demote/remove user
+- Role-aware sidebar + server guards
+- Commits: 4da4b5c, 7be9601, cc6450d, 58742a4, 05d0455, 85f8f7f
+
+**8.b - HSD Data Enrichment (PARTIAL - 78.8%):**
+- Parser v4.2 (scripts/parse_lampiran_iv_v5.py)
+- Extract hsd_description + hsd_unit + harga_satuan + jumlah_harga
+- 211 unique HSD, coverage 1969/2498 rows (78.8%)
+- Formula OK 90.4%
+- Bug fixes: RE_AHSP anchor, To.X prefix, multi-line merge
+- Commits: e084add, 9fd304c
+- Backlog 8.b.2: fetch Lampiran I (89 missing HSD)
+
+**8.c - AHSP Coverage (PARTIAL - data-side 507/507):**
+- Coverage 507/507 (316 verified + 191 synthesized)
+- Audit trail: kolom estimated + estimated_from
+- Scripts: parse_lampiran_iv_v5.py, synthesize_missing.py
+- Data: ahsp-se47-2026-{v2,v3,v6}.csv
+- Commits: a603599, e3be347
+- Backlog 8.c.2: patch AHSPImportDialog untuk app import
+
+**Housekeeping:**
+- Git history rewrite (remove 54MB PDF + 3MB TXT)
+- Repo size: 57MB -> 1.10 MB
+- Backup branch: backup-2026-10-03-pre-rewrite
+- .gitattributes + .gitignore untuk large files
+- Scripts organized: production di scripts/, dev di scripts/dev/
+
+### DB State
+- Migrations applied: 001-007
+- Tables baru: project_members, project_invites, project_audit_log
+- Kolom baru: projects.{archived_at, deleted_at}, project_invites.{status, approved_by, approved_at}
+- RLS helpers: is_admin_or_owner, is_project_member, is_project_creator, user_project_role
+
+### Files Created (15+)
+- lib/invites/{schema,token,actions,queries}.ts
+- lib/org/{default,members,members-actions}.ts
+- lib/projects/queries.ts
+- components/invites/{invite-dialog,invite-list,member-list}.tsx
+- components/dashboard/{project-grid,role-banner}.tsx
+- components/settings/organization-members.tsx
+- app/invite/[token]/{page,accept-button}.tsx
+- app/(dashboard)/settings/projects/[id]/members/page.tsx
+
+### Backlog Sesi Berikutnya
+1. 8.c.2 (1 jam): Patch AHSPImportDialog -> import v6 ke DB
+2. 8.b.2 (1-2 jam): Fetch Lampiran I untuk 89 missing HSD
+3. 8.g (2 jam): Print/PDF dengan logo
+4. Test E2E invite flow (butuh akun Google kedua)
+
+### Known Issues
+- 89 HSD codes tanpa harga (M.77.d, M.04.a.3, M.52.d, M.73.a)
+- AHSPImportDialog belum patch untuk terima row tanpa komponen
+- Cloudflare Workers deploy belum test dengan RBAC baru
+
+**Last commit:** `1de7f19` - chore: gitignore large data files
