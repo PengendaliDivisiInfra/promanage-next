@@ -49,6 +49,7 @@ export const navigation: NavGroup[] = [
       { title: 'Gantt Chart', href: '/gantt', icon: GanttChart },
       { title: 'Task Sheet', href: '/tasks', icon: ListTodo },
       { title: 'Tracking', href: '/tracking', icon: BarChart3 },
+    { title: 'Daily Target', href: '/tracking/daily', icon: CalendarRange },
       { title: 'Baseline', href: '/baseline', icon: GitBranch },
     ],
   },
