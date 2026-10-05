@@ -55,11 +55,23 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
 
   // Date range + width
   const { minDate, totalWidth, todayX } = useMemo(() => {
-    let min = new Date(projectStartDate);
-    let max = new Date(projectStartDate);
+    // Parse explicit local date (hindari timezone shift)
+    function parseLocalDate(s: string | null | undefined): Date | null {
+      if (!s) return null;
+      const iso = String(s).slice(0, 10);
+      const [y, m, d] = iso.split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
+    }
+
+    let min = parseLocalDate(projectStartDate) || new Date();
+    let max = parseLocalDate(projectStartDate) || new Date();
+
     tasks.forEach((t) => {
-      if (t.start_date && new Date(t.start_date) < min) min = new Date(t.start_date);
-      if (t.finish_date && new Date(t.finish_date) > max) max = new Date(t.finish_date);
+      const ts = parseLocalDate(t.start_date);
+      const tf = parseLocalDate(t.finish_date);
+      if (ts && ts < min) min = ts;
+      if (tf && tf > max) max = tf;
     });
     min.setDate(min.getDate() - 3);
     max.setDate(max.getDate() + 7);

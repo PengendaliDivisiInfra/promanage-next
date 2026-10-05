@@ -24,6 +24,18 @@ function fmtDate(d: string | null): string {
   return dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: '2-digit' });
 }
 
+function getDisplayDuration(task: GanttTask, allTasks: GanttTask[]): number {
+  if (!task.is_summary) return task.duration_days || 0;
+  if (task.start_date && task.finish_date) {
+    const [sy, sm, sd] = String(task.start_date).slice(0, 10).split('-').map(Number);
+    const [fy, fm, fd] = String(task.finish_date).slice(0, 10).split('-').map(Number);
+    const s = Date.UTC(sy, sm - 1, sd);
+    const f = Date.UTC(fy, fm - 1, fd);
+    return Math.max(1, Math.round((f - s) / 86400000) + 1);
+  }
+  return task.duration_days || 0;
+}
+
 export function GanttTable({
   tasks, allTasks, collapsedIds, onToggleCollapse, selectedId, onSelect,
   scrollTop, showResources,
@@ -111,7 +123,7 @@ export function GanttTable({
 
               {/* Duration */}
               <div className="px-2 text-right font-mono" style={{ width: 40 }}>
-                {task.duration_days || 0}d
+                {getDisplayDuration(task, allTasks)}d
               </div>
 
               {/* Start */}

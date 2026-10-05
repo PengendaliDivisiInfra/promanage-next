@@ -32,7 +32,9 @@ export default async function GanttPage() {
       <GanttChart
         tasks={tasks as any}
         projectStartDate={
-          project.start_date || new Date().toISOString().split('T')[0]
+          (project as any).project_start ||
+          project.start_date ||
+          new Date().toISOString().split('T')[0]
         }
       />
     </div>
