@@ -273,9 +273,9 @@ async function drawRabTable(doc: jsPDF, data: RabData, logoBase64: string | null
         }
 
         // Color VAR column (index 8)
-        if (dataCell.column.index === 8 && !item?.is_summary) {
-          const subRab = Number(item.subtotal) || 0;
-          const subRap = Number(item.subtotal_actual || item.subtotal) || 0;
+        if (dataCell.column.index === 8) {
+          const subRab = Number(item?.subtotal) || 0;
+          const subRap = Number(item?.subtotal_actual || item?.subtotal) || 0;
           const varPct = subRab > 0 ? ((subRab - subRap) / subRab) * 100 : 0;
           if (Math.abs(varPct) < 0.01) {
             dataCell.cell.styles.textColor = COLORS.muted;

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { TaskFormDialog } from './TaskFormDialog';
+import { InlineDateCell } from './InlineDateCell';
 import { TaskAssignmentPanel } from './TaskAssignmentPanel';
 import { TaskCostDetailDialog } from './TaskCostDetailDialog';
 import { DeleteConfirmDialog } from './DeleteConfirmDialog';
@@ -236,12 +237,24 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      accessorKey: 'start_date', header: 'START', size: 95,
-      cell: (info) => <span className="font-mono text-[11px]">{fmtDate(info.getValue() as string)}</span>,
+      accessorKey: 'start_date', header: 'START', size: 110,
+      cell: (info) => (
+        <InlineDateCell
+          value={info.getValue() as string}
+          taskId={(info.row.original as any).id}
+          fieldName="start_date"
+        />
+      ),
     },
     {
-      accessorKey: 'finish_date', header: 'FINISH', size: 95,
-      cell: (info) => <span className="font-mono text-[11px]">{fmtDate(info.getValue() as string)}</span>,
+      accessorKey: 'finish_date', header: 'FINISH', size: 110,
+      cell: (info) => (
+        <InlineDateCell
+          value={info.getValue() as string}
+          taskId={(info.row.original as any).id}
+          fieldName="finish_date"
+        />
+      ),
     },
     {
       accessorKey: 'progress_pct', header: '%', size: 70,
@@ -335,9 +348,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         const task = info.row.original as any;
         const plan = Number(task.total_cost) || 0;
         const actual = Number(task.total_actual_cost) || 0;
-        if (plan === 0 || actual === 0) {
-          return <span className="text-gray-300 text-[10px] text-center block">—</span>;
-        }
+        if (plan === 0) { return <span className="text-gray-300 text-[10px] text-center block">-</span>; }
         // VAR = (Cost - Actual) / Cost x 100
         // Positive = HEMAT (favorable/hijau), Negative = BOROS (unfavorable/merah)
         const variancePct = plan > 0 ? ((plan - actual) / plan) * 100 : 0;
