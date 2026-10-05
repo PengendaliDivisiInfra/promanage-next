@@ -1255,3 +1255,46 @@ Backfill: 62 rows di progress_history.
 - 104aab5: hierarchy + volume + summary rollup
 
 ---
+
+---
+
+## 2026-10-05 - Session 21.8: Daily Target (Advanced) COMPLETE
+
+**Status:** Feature live. All 4 modes verified.
+
+### Migrations Applied
+- 025: projects.work_hours_per_day, efficiency_factor, work_days_pattern
+- 026: project_calendar + RLS
+- 027: daily_targets + RLS
+- 028: Fix RLS - split per command + SECURITY DEFINER helper
+
+### Verified di Production
+| Mode | Hasil |
+|------|-------|
+| Baseline | 3.59/hari uniform (323 m3 / 90 hari) |
+| Capacity | 4.19 muncul di hari kerja spesifik |
+| Weighted | 4.19 (bedakan Jumat 3.59) |
+| Recovery | 11.54 -> 21.53 (burn-down) |
+
+### Commits
+- 6e327d5: Batch 1 (migration + lib + tests)
+- e5757a8: Batch 2 (server actions + UI)
+- 1dd6a98: fix JSX escape
+- 1a63033: nav menu
+- ef8ea06: fix RLS migration 028
+
+### Lessons Learned
+1. **RLS FOR ALL without WITH CHECK tidak cukup untuk INSERT/UPSERT**
+   - Butuh split per command (SELECT/INSERT/UPDATE/DELETE)
+   - Pakai SECURITY DEFINER helper untuk hindari recursion
+2. **toISOString().slice(0,10) timezone shift di WIB**
+   - Pakai local ISO date manual: y-m-d dari getFullYear/getMonth/getDate
+3. **JSX text escape**: > jadi &gt;, < jadi &lt;
+4. **PowerShell $lines array trap**: untuk file .tsx dengan className="..." pakai here-string @'...'@
+
+### Next: Session 22
+- Layer 3 Gantt (92%): SS/FF/SF
+- Layer 7 Baseline (60%): compare UI
+- Layer 8 Lookahead (70%): editable readiness
+
+---
