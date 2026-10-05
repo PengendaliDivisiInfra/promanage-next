@@ -167,6 +167,86 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
     };
   }, [dragState, dayWidth, router]);
 
+  const handleResizeStart = useCallback(
+    (e: React.MouseEvent, task: GanttTask, side: 'left' | 'right') => {
+      if (task.is_summary) return;
+      if (!task.start_date || !task.finish_date) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setResizeState({
+        taskId: task.id,
+        side,
+        startX: e.clientX,
+        deltaDays: 0,
+        origStart: task.start_date,
+        origFinish: task.finish_date,
+        isResizing: false,
+      });
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (!resizeState) return;
+    const onMove = (e: MouseEvent) => {
+      const dx = e.clientX - resizeState.startX;
+      const days = Math.round(dx / dayWidth);
+      setResizeState((prev) =>
+        prev ? { ...prev, deltaDays: days, isResizing: Math.abs(dx) > DRAG_THRESHOLD } : null,
+      );
+    };
+    const onUp = async () => {
+      const cur = resizeState;
+      setResizeState(null);
+      if (!cur.isResizing || cur.deltaDays === 0) return;
+
+      let nss = cur.origStart;
+      let nfs = cur.origFinish;
+      if (cur.side === 'left') {
+        const s = new Date(cur.origStart);
+        s.setDate(s.getDate() + cur.deltaDays);
+        nss = s.toISOString().split('T')[0];
+      } else {
+        const f = new Date(cur.origFinish);
+        f.setDate(f.getDate() + cur.deltaDays);
+        nfs = f.toISOString().split('T')[0];
+      }
+
+      setSavingIds((p) => new Set(p).add(cur.taskId));
+      try {
+        const res = await updateTask(cur.taskId, {
+          start_date: nss,
+          finish_date: nfs,
+          schedule_mode: 'manual',
+        });
+        if (res.ok) {
+          toast.success('Durasi diubah (' + (cur.side === 'left' ? 'start' : 'finish') + ')');
+          router.refresh();
+        } else {
+          toast.error('Gagal: ' + res.error);
+        }
+      } finally {
+        setSavingIds((p) => { const n = new Set(p); n.delete(cur.taskId); return n; });
+      }
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setResizeState(null); toast.info('Resize dibatalkan'); }
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('keydown', onEsc);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('keydown', onEsc);
+    };
+  }, [resizeState, dayWidth, router]);
+
+  const handleContextMenu = useCallback((e: React.MouseEvent, task: GanttTask) => {
+    e.preventDefault();
+    setCtxMenu({ x: e.clientX, y: e.clientY, task });
+  }, []);
+
   const toggleCollapse = useCallback((id: string) => {
     setCollapsedIds((prev) => {
       const n = new Set(prev);
