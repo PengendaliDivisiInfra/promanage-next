@@ -1,7 +1,7 @@
 # HANDOFF - ProManage Session 21+
 
 **Last updated:** 2026-10-05 (Session 21 close)
-**Status:** Vision ~92% (6 layer 100%)
+**Status:** Vision ~93% (6 layer 100%, EVM upgraded)
 
 ---
 
@@ -13,7 +13,7 @@
 | Vision 10 layer | **~92%** |
 | Layer 100% | 2, 4, 5, 6, 9, 10 |
 | Build | Sukses, 52 tests passing |
-| Migrations | 23 files (001-023) |
+| Migrations | 24 files (001-024) |
 | Production | promanage-next.engineringf.workers.dev |
 | Biaya | Rp 0/bulan |
 
@@ -116,7 +116,7 @@ Path dengan bracket [id] atau (dashboard):
 | 3 | Gantt Chart | 92% | SS/FF/SF pending |
 | 4 | Resource Sheet | 100% | Add manual + drawer + bulk delete |
 | 5 | Assignment | 100% | Export + summary bar |
-| 6 | Tracking | 100% | History + milestone + delay |
+| 6 | Tracking | 100% | EVM + history + milestone + delay + volume |
 | 7 | Baseline | 60% | Compare UI |
 | 8 | Lookahead | 70% | Editable readiness |
 | 9 | Live RAB + RAP | 100% | Plan vs actual + variance |

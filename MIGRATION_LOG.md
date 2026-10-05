@@ -1209,3 +1209,49 @@ Backfill: 62 rows di progress_history.
 - Layer 8 Lookahead (70%): editable readiness
 
 ---
+
+---
+
+## 2026-10-05 - Session 21.5-21.7: EVM + Volume Input + Hierarchy
+
+**Status:** Layer 6 upgrade ke standar EVM PMBOK.
+
+### Migration 024
+- progress_history.volume_actual + volume_target
+- Backfill dari tasks.volume
+
+### EVM (Session 21.5)
+- W_i = volume x unit_price / total x 100
+- Fallback durasi kalau cost=0 (Session 21.6)
+- PV = sum(W x expected/100), EV = sum(W x actual/100)
+- SV = EV - PV, SPI = EV / PV
+- Decision matrix 4 kuadrant: SEHAT / KRITIS / IN-EFISIEN / HATI-HATI
+
+### Volume Input (Session 21.6)
+- ProgressInputDialog dual mode: slider % + input volume aktual (sinkron)
+- Task tanpa volume target: warning amber + disable input volume
+- recordProgress terima volumeActual
+
+### Hierarchy + Summary Rollup (Session 21.7)
+- Summary task di-include dengan rollup weight/PV/EV dari descendant
+- Rollup via WBS parent chain (walk-up)
+- Kolom Volume baru
+- Sort WBS numeric + indentasi outline_level
+- Summary row: bold + bg abu-abu, tidak clickable
+
+### Files
+- supabase/migrations/024_progress_volume.sql
+- lib/tracking/evm.ts (rewrite: summary rollup)
+- app/actions/tracking.ts (accept volumeActual)
+- components/tracking/EvmSummaryCards.tsx
+- components/tracking/DecisionMatrix.tsx
+- components/tracking/ProgressInputDialog.tsx (dual mode)
+- components/tracking/TrackingTable.tsx (hierarchy + volume)
+- app/(dashboard)/tracking/page.tsx
+
+### Commits
+- f290498: EVM upgrade
+- 315b7d3: EVM fallback durasi + volume dual mode
+- 104aab5: hierarchy + volume + summary rollup
+
+---
