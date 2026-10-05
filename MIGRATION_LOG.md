@@ -1340,3 +1340,49 @@ Backfill: 62 rows di progress_history.
 - Layer 8 Lookahead (70%): editable readiness + weekly
 
 ---
+
+---
+
+## 2026-10-05 - Session 21.9: FINAL CLOSE (RAB + Sample Project + VAR)
+
+**Status:** Session 21 fully closed. Vision ~96%.
+
+### Sample Project Bendung Way Sekampung
+- 58 task (28 summary + 30 leaf)
+- Semua 30 leaf punya AHSP (verified)
+- 10 AHSP Working Copy + 20 komponen
+- 30 task_resources + 30 assignments
+- Contract value: Rp 11.35 M
+
+### Fix Audit PUPR
+| # | Issue | Fix |
+|:-:|-------|-----|
+| 1 | Summary durasi 0d | UTC date diff (15 Apr -> 15 Des = 245d) |
+| 2 | Summary volume = 1 | Tampil '-' (kosong) |
+| 3 | VAR sign terbalik | (Cost - Actual)/Cost x 100 |
+| 4 | Progress 0% hijau | 0%=abu, 1-99%=biru, 100%=hijau |
+| 5 | Task name truncate | Auto wrap |
+| 6 | PDF summary rollup | Sum descendants via WBS prefix |
+| 7 | PDF column width | Uraian +20%, auto wrap |
+
+### Files
+- lib/rab/generate-rab.ts (rollup summary)
+- lib/rab/pdf-template.ts (VAR % + sign + coloring + column widths)
+- components/tasks/TaskSheet.tsx (durasi UTC, VAR sign, progress color, wrap)
+- components/settings/ProjectForm.tsx (module scope refactor)
+- components/ui/DateField.tsx (custom date picker)
+- app/actions/project-delete.ts (soft + hard delete)
+- supabase/migrations/025-031
+
+### Session 21 Aggregate
+- Vision: 90% -> 96%
+- Layer 6 Tracking: 70% -> 100% (EVM + Daily Target + Weather)
+- Layer 4 Resource Sheet: 85% -> 100%
+- 7 migrations baru (022-031)
+
+### Next: Session 22
+- Layer 3 Gantt (92%): SS/FF/SF dependencies
+- Layer 7 Baseline (60%): compare UI
+- Layer 8 Lookahead (70%): editable readiness
+
+---
