@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Loader2, Save } from 'lucide-react';
 import { createProject, updateProject } from '@/app/actions/projects';
+import { DateField } from '@/components/ui/DateField';
 
 interface Props {
   mode: 'create' | 'edit';
@@ -79,13 +80,21 @@ export function ProjectForm({ mode, projectId, initial = {} }: Props) {
   const Field = ({ label, k, type = 'text', full = false, placeholder = '' }: any) => (
     <div className={full ? 'md:col-span-2' : ''}>
       <label className="block text-xs font-medium mb-1 text-gray-600">{label}</label>
-      <input
-        type={type}
-        value={form[k] ?? ''}
-        onChange={e => set(k, e.target.value)}
-        placeholder={placeholder}
-        className="w-full flex h-9 rounded-md border border-input bg-white px-2 text-sm"
-      />
+      {type === 'date' ? (
+        <DateField
+          value={form[k] || null}
+          onChange={(v) => set(k, v || '')}
+          placeholder={placeholder || 'Pilih tanggal'}
+        />
+      ) : (
+        <input
+          type={type}
+          value={form[k] ?? ''}
+          onChange={(e) => set(k, e.target.value)}
+          placeholder={placeholder}
+          className="w-full flex h-9 rounded-md border border-input bg-white px-2 text-sm"
+        />
+      )}
     </div>
   );
 
