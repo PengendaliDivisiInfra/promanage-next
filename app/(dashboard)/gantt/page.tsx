@@ -31,6 +31,7 @@ export default async function GanttPage() {
 
       <GanttChart
         tasks={tasks as any}
+        projectId={project.id}
         projectStartDate={
           (project as any).project_start ||
           project.start_date ||

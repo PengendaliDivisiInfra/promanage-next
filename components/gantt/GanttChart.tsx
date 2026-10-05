@@ -21,6 +21,7 @@ import { ROW_HEIGHT, TABLE_WIDTH, ZOOM_CONFIG } from '@/lib/gantt/types';
 
 interface GanttChartProps {
   tasks: GanttTask[];
+  projectId: string;
   projectStartDate: string;
 }
 
@@ -35,7 +36,7 @@ interface DragState {
 
 const DRAG_THRESHOLD = 3;
 
-export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
+export function GanttChart({ tasks, projectId, projectStartDate }: GanttChartProps) {
   const router = useRouter();
   const [zoom, setZoom] = useState<ZoomLevel>('week');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -269,10 +270,25 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
   }, []);
 
   const handleExportPng = useCallback(async () => {
-    const el = scrollRef.current?.querySelector('[data-gantt-export]') as HTMLElement | null;
+    const scrollEl = scrollRef.current;
+    if (!scrollEl) { toast.error('Container scroll tidak ditemukan'); return; }
+    const el = scrollEl.querySelector('[data-gantt-export]') as HTMLElement | null;
     if (!el) { toast.error('Elemen Gantt tidak ditemukan'); return; }
+
     setIsExporting(true);
+    const savedL = scrollEl.scrollLeft;
+    const savedT = scrollEl.scrollTop;
+    const contentW = TABLE_WIDTH + totalWidth;
+
     try {
+      // Fix: set explicit width supaya tidak stretch ke min-width: 100%
+      el.style.width = contentW + 'px';
+      el.style.minWidth = contentW + 'px';
+      el.style.background = '#ffffff';
+      scrollEl.scrollTo(0, 0);
+      await new Promise((r) => requestAnimationFrame(() => r(null)));
+      await new Promise((r) => setTimeout(r, 80));
+
       await exportGanttPng(el, {
         fileName: 'Gantt-' + (projectStartDate || 'export'),
         projectName: 'ProManage',
@@ -282,15 +298,33 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
       console.error('[exportPng]', e);
       toast.error('Gagal export PNG: ' + (e?.message || e));
     } finally {
+      el.style.width = '';
+      el.style.minWidth = '';
+      scrollEl.scrollLeft = savedL;
+      scrollEl.scrollTop = savedT;
       setIsExporting(false);
     }
-  }, [projectStartDate]);
+  }, [projectStartDate, totalWidth]);
 
   const handleExportPdf = useCallback(async () => {
-    const el = scrollRef.current?.querySelector('[data-gantt-export]') as HTMLElement | null;
+    const scrollEl = scrollRef.current;
+    if (!scrollEl) { toast.error('Container scroll tidak ditemukan'); return; }
+    const el = scrollEl.querySelector('[data-gantt-export]') as HTMLElement | null;
     if (!el) { toast.error('Elemen Gantt tidak ditemukan'); return; }
+
     setIsExporting(true);
+    const savedL = scrollEl.scrollLeft;
+    const savedT = scrollEl.scrollTop;
+    const contentW = TABLE_WIDTH + totalWidth;
+
     try {
+      el.style.width = contentW + 'px';
+      el.style.minWidth = contentW + 'px';
+      el.style.background = '#ffffff';
+      scrollEl.scrollTo(0, 0);
+      await new Promise((r) => requestAnimationFrame(() => r(null)));
+      await new Promise((r) => setTimeout(r, 80));
+
       await exportGanttPdf(el, {
         fileName: 'Gantt-' + (projectStartDate || 'export'),
         projectName: 'ProManage',
@@ -301,9 +335,13 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
       console.error('[exportPdf]', e);
       toast.error('Gagal export PDF: ' + (e?.message || e));
     } finally {
+      el.style.width = '';
+      el.style.minWidth = '';
+      scrollEl.scrollLeft = savedL;
+      scrollEl.scrollTop = savedT;
       setIsExporting(false);
     }
-  }, [projectStartDate]);
+  }, [projectStartDate, totalWidth]);
 
   const handleBarDoubleClick = useCallback((task: GanttTask) => {
     setEditingTaskId(task.id);
