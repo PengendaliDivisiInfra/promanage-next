@@ -1,11 +1,14 @@
-import { BarChart3 } from 'lucide-react';
+import { BarChart3, AlertTriangle, Flag } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { getTasksByProject } from '@/lib/supabase/tasks';
 import { PageHeader } from '@/components/shared/page-header';
+import { TrackingTable } from '@/components/tracking/TrackingTable';
+import { MilestoneTracker } from '@/components/tracking/MilestoneTracker';
+import type { MilestoneRow } from '@/lib/tracking/types';
 
 export const dynamic = 'force-dynamic';
 
-function today() {
+function todayStart() {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
   return d;
@@ -27,14 +30,13 @@ export default async function TrackingPage() {
   }
 
   const tasks = await getTasksByProject(project.id);
-  const t = today();
+  const t = todayStart();
 
   const rows = tasks.map((task: any) => {
     const start = task.start_date ? new Date(task.start_date) : null;
     const finish = task.finish_date ? new Date(task.finish_date) : null;
     const pct = Number(task.progress_pct || 0);
 
-    // Expected progress sampai hari ini (simple linear)
     let expected = 0;
     if (start && finish && finish > start) {
       const total = diffDays(finish, start) + 1;
@@ -61,13 +63,7 @@ export default async function TrackingPage() {
       statusColor = 'bg-red-100 text-red-700';
     }
 
-    return {
-      ...task,
-      expected,
-      variance,
-      status,
-      statusColor,
-    };
+    return { ...task, expected, variance, status, statusColor };
   });
 
   const stats = {
@@ -78,15 +74,51 @@ export default async function TrackingPage() {
     late: rows.filter((r: any) => r.status === 'Terlambat' || r.status === 'Overdue').length,
   };
 
-  const avgProgress = rows.length > 0
-    ? Math.round(rows.reduce((s: number, r: any) => s + Number(r.progress_pct || 0), 0) / rows.length)
-    : 0;
+  const avgProgress =
+    rows.length > 0
+      ? Math.round(rows.reduce((s: number, r: any) => s + Number(r.progress_pct || 0), 0) / rows.length)
+      : 0;
+
+  const delays = rows
+    .filter((r: any) => r.finish_date && new Date(r.finish_date) < t && Number(r.progress_pct || 0) < 100)
+    .map((r: any) => ({
+      id: r.id,
+      task_code: r.task_code,
+      name: r.name,
+      finish_date: r.finish_date as string,
+      delay_days: Math.abs(diffDays(t, new Date(r.finish_date))),
+      progress_pct: Number(r.progress_pct || 0),
+    }))
+    .sort((a, b) => b.delay_days - a.delay_days);
+
+  const milestones: MilestoneRow[] = rows
+    .filter((r: any) => Number(r.duration_days || 0) === 0)
+    .map((r: any) => {
+      const pct = Number(r.progress_pct || 0);
+      const finish = r.finish_date ? new Date(r.finish_date) : null;
+      let st: MilestoneRow['status'] = 'planned';
+      if (pct >= 100) st = 'done';
+      else if (finish && finish < t) st = 'late';
+      else if (pct > 0) st = 'in_progress';
+      const variance_days = finish ? diffDays(finish, t) : 0;
+      return {
+        id: r.id,
+        task_code: r.task_code,
+        name: r.name,
+        wbs: r.wbs ?? r.task_code,
+        start_date: r.start_date ?? null,
+        finish_date: r.finish_date ?? null,
+        progress_pct: pct,
+        status: st,
+        variance_days,
+      };
+    });
 
   return (
     <div className="p-6 space-y-6">
       <PageHeader
         title="Tracking"
-        description={`Pantau progress aktual vs baseline: ${project.name}`}
+        description={'Pantau progress aktual vs baseline: ' + project.name}
         icon={BarChart3}
       />
 
@@ -104,60 +136,60 @@ export default async function TrackingPage() {
           <span className="text-2xl font-bold text-blue-700">{avgProgress}%</span>
         </div>
         <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-blue-500 transition-all"
-            style={{ width: `${avgProgress}%` }}
-          />
+          <div className="h-full bg-blue-500 transition-all" style={{ width: avgProgress + '%' }} />
         </div>
       </div>
 
-      <div className="border rounded-md overflow-hidden bg-white">
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs">
-            <thead className="bg-gray-50 border-b">
-              <tr>
-                <th className="text-left px-3 py-2 font-semibold w-20">Kode</th>
-                <th className="text-left px-3 py-2 font-semibold">Nama Task</th>
-                <th className="text-left px-3 py-2 font-semibold w-24">Start</th>
-                <th className="text-left px-3 py-2 font-semibold w-24">Finish</th>
-                <th className="text-right px-3 py-2 font-semibold w-16">Durasi</th>
-                <th className="text-right px-3 py-2 font-semibold w-16">Plan</th>
-                <th className="text-right px-3 py-2 font-semibold w-16">Actual</th>
-                <th className="text-right px-3 py-2 font-semibold w-20">Variance</th>
-                <th className="text-left px-3 py-2 font-semibold w-24">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.length === 0 ? (
+      {delays.length > 0 && (
+        <div className="border border-red-200 rounded-lg overflow-hidden bg-white">
+          <div className="bg-red-50 px-4 py-2 flex items-center gap-2 border-b border-red-200">
+            <AlertTriangle className="h-4 w-4 text-red-600" />
+            <span className="font-semibold text-sm text-red-800">
+              Delay Analysis - {delays.length} task melewati deadline
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead className="bg-red-50/50 border-b border-red-100">
                 <tr>
-                  <td colSpan={9} className="text-center py-10 text-gray-400">
-                    Belum ada task di project ini
-                  </td>
+                  <th className="text-left px-3 py-2 font-semibold w-24">Kode</th>
+                  <th className="text-left px-3 py-2 font-semibold">Nama</th>
+                  <th className="text-left px-3 py-2 font-semibold w-28">Deadline</th>
+                  <th className="text-right px-3 py-2 font-semibold w-24">Delay</th>
+                  <th className="text-right px-3 py-2 font-semibold w-20">Progress</th>
                 </tr>
-              ) : (
-                rows.map((r: any) => (
-                  <tr key={r.id} className="border-b last:border-0 hover:bg-blue-50/40">
-                    <td className="px-3 py-2 font-mono text-[10px] text-blue-600">{r.task_code}</td>
-                    <td className="px-3 py-2 truncate max-w-xs" title={r.name}>{r.name}</td>
-                    <td className="px-3 py-2 text-gray-600">{r.start_date || '-'}</td>
-                    <td className="px-3 py-2 text-gray-600">{r.finish_date || '-'}</td>
-                    <td className="px-3 py-2 text-right font-mono">{r.duration_days || 0}d</td>
-                    <td className="px-3 py-2 text-right font-mono text-gray-500">{r.expected}%</td>
-                    <td className="px-3 py-2 text-right font-mono font-semibold">{r.progress_pct || 0}%</td>
-                    <td className={`px-3 py-2 text-right font-mono font-semibold ${r.variance < 0 ? 'text-red-600' : r.variance > 0 ? 'text-emerald-600' : 'text-gray-500'}`}>
-                      {r.variance > 0 ? '+' : ''}{r.variance}%
+              </thead>
+              <tbody>
+                {delays.map((d) => (
+                  <tr key={d.id} className="border-b last:border-0">
+                    <td className="px-3 py-2 font-mono text-[10px] text-red-600">{d.task_code}</td>
+                    <td className="px-3 py-2 truncate max-w-xs">{d.name}</td>
+                    <td className="px-3 py-2 text-red-700">{d.finish_date}</td>
+                    <td className="px-3 py-2 text-right font-mono font-semibold text-red-700">
+                      +{d.delay_days}d
                     </td>
-                    <td className="px-3 py-2">
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${r.statusColor}`}>
-                        {r.status}
-                      </span>
-                    </td>
+                    <td className="px-3 py-2 text-right font-mono">{d.progress_pct}%</td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
+      )}
+
+      {milestones.length > 0 && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <Flag className="h-4 w-4 text-violet-600" />
+            <h3 className="font-semibold text-sm">Milestone Tracker</h3>
+          </div>
+          <MilestoneTracker milestones={milestones} />
+        </div>
+      )}
+
+      <div className="space-y-2">
+        <h3 className="font-semibold text-sm">Progress per Task</h3>
+        <TrackingTable rows={rows} />
       </div>
     </div>
   );
@@ -171,7 +203,7 @@ function StatCard({ label, value, color }: { label: string; value: number; color
     red: 'bg-red-50 text-red-700 border-red-200',
   };
   return (
-    <div className={`border rounded-lg p-3 ${colors[color] || colors.gray}`}>
+    <div className={'border rounded-lg p-3 ' + (colors[color] || colors.gray)}>
       <div className="text-[10px] uppercase tracking-wider opacity-80">{label}</div>
       <div className="text-2xl font-bold">{value}</div>
     </div>
