@@ -17,22 +17,30 @@ interface Props {
   workingList: any[];
   hsdList: any[];
   projects: ProjectOpt[];
+  defaultProjectId?: string | null;
 }
 
-export function AHSPTabsSwitcher({ masterList, workingList, hsdList, projects }: Props) {
-  const [tab, setTab] = useState<'master' | 'working'>('master');
-  const [projectFilter, setProjectFilter] = useState<string>('');
+export function AHSPTabsSwitcher({
+  masterList,
+  workingList,
+  hsdList,
+  projects,
+  defaultProjectId,
+}: Props) {
+  // Kalau ada project aktif di cookie, default ke tab Working + filter project
+  const initialTab: 'master' | 'working' = defaultProjectId ? 'working' : 'master';
+  const [tab, setTab] = useState<'master' | 'working'>(initialTab);
+  const [projectFilter, setProjectFilter] = useState<string>(defaultProjectId || '');
 
   const filteredWorking = useMemo(() => {
     if (!projectFilter) return workingList;
-    return workingList.filter(w => w.project_id === projectFilter);
+    return workingList.filter((w) => w.project_id === projectFilter);
   }, [workingList, projectFilter]);
 
   const displayList = tab === 'master' ? masterList : filteredWorking;
 
   return (
     <div className="space-y-4">
-      {/* Tabs */}
       <div className="flex items-center gap-2 border-b">
         <button
           type="button"
@@ -54,68 +62,46 @@ export function AHSPTabsSwitcher({ masterList, workingList, hsdList, projects }:
         </button>
       </div>
 
-      {/* Project filter (khusus tab Working) */}
       {tab === 'working' && projects.length > 0 && (
         <div className="flex items-center gap-3 bg-gray-50 p-3 rounded-md border">
           <label className="text-xs font-medium">Filter Proyek:</label>
           <select
             value={projectFilter}
-            onChange={e => setProjectFilter(e.target.value)}
-            className="flex h-8 rounded-md border border-input bg-white px-2 text-xs min-w-[280px]"
+            onChange={(e) => setProjectFilter(e.target.value)}
+            className="text-sm border rounded px-2 py-1 bg-white"
           >
-            <option value="">-- Semua Proyek ({workingList.length}) --</option>
-            {projects.map(p => {
-              const count = workingList.filter(w => w.project_id === p.id).length;
+            <option value="">Semua Proyek ({workingList.length})</option>
+            {projects.map((p) => {
+              const count = workingList.filter((w) => w.project_id === p.id).length;
               return (
                 <option key={p.id} value={p.id}>
-                  [{p.code}] {p.name} -- {count} AHSP
+                  {p.code ? '[' + p.code + '] ' : ''}{p.name} ({count})
                 </option>
               );
             })}
           </select>
+
+          {defaultProjectId && projectFilter === defaultProjectId && (
+            <Badge variant="secondary" className="text-[10px]">
+              Auto dari Project Switcher
+            </Badge>
+          )}
         </div>
       )}
 
-      {/* Info banner */}
-      {tab === 'master' && (
-        <div className="rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-xs text-blue-900">
-          <strong>Master SE 47/2026</strong> -- AHSP referensi nasional. Untuk modifikasi per-proyek, klik <em>Duplikat ke Proyek</em>.
-        </div>
-      )}
-      {tab === 'working' && (
-        <div className="flex flex-wrap items-start justify-between gap-3 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900">
-          <div className="flex-1">
-            <strong>Working Copy</strong> -- editan di sini tidak mengubah master. Aman untuk eksperimen & override.
+      <div className="space-y-2">
+        {displayList.length === 0 ? (
+          <div className="border-2 border-dashed rounded-lg p-8 text-center text-sm text-gray-500">
+            {tab === 'master'
+              ? 'Belum ada AHSP master. Import dulu via tombol Import AHSP.'
+              : 'Belum ada Working Copy. Buat baru via tombol Buat AHSP Baru.'}
           </div>
-          <AHSPFormDialog
-            mode="working"
-            projects={projects}
-            hsdList={hsdList}
-            defaultProjectId={projectFilter}
-          />
-        </div>
-      )}
-
-      {/* List */}
-      {displayList.length === 0 ? (
-        <div className="text-center py-12 border border-dashed rounded-md text-gray-500 text-sm">
-          {tab === 'master'
-            ? 'Belum ada master AHSP. Import dari CSV dulu.'
-            : 'Belum ada working copy. Duplikat master atau buat AHSP baru di atas.'}
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {displayList.map((ahsp: any) => (
-            <AHSPCard
-              key={ahsp.id}
-              ahsp={ahsp}
-              hsdList={hsdList}
-              projects={projects}
-              mode={tab}
-            />
-          ))}
-        </div>
-      )}
+        ) : (
+          displayList.map((a: any) => (
+            <AHSPCard key={a.id} ahsp={a} hsdList={hsdList} />
+          ))
+        )}
+      </div>
     </div>
   );
 }

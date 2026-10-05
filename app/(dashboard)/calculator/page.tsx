@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { listMasterAHSP, listWorkingAHSP } from '@/app/actions/ahsp';
 import { AHSPTabsSwitcher } from '@/components/ahsp/AHSPTabsSwitcher';
 import { AHSPImportDialog } from '@/components/ahsp/AHSPImportDialog';
+import { getCurrentProject } from '@/lib/supabase/project';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,6 +34,10 @@ export default async function CalculatorPage() {
   const hsdList = hsdRes.data || [];
   const projects = projRes.data || [];
 
+  // Project switcher sync: kalau ada project aktif di cookie, filter default ke project ini
+  const currentProject = await getCurrentProject();
+  const defaultProjectId = currentProject?.id || null;
+
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-7xl">
       <div className="flex items-start justify-between flex-wrap gap-3">
@@ -52,6 +57,7 @@ export default async function CalculatorPage() {
         workingList={workingList}
         hsdList={hsdList}
         projects={projects}
+        defaultProjectId={defaultProjectId}
       />
     </div>
   );

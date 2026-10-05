@@ -54,7 +54,14 @@ export function ProjectForm({ mode, projectId, initial = {} }: Props) {
         if (mode === 'create' && (result as any).project?.id) {
           router.push(`/settings/projects/${(result as any).project.id}`);
         } else {
+          // Preserve scroll position (Next.js refresh kadang reset ke atas)
+          const scrollY = typeof window !== 'undefined' ? window.scrollY : 0;
           router.refresh();
+          if (typeof window !== 'undefined') {
+            requestAnimationFrame(() => {
+              window.scrollTo({ top: scrollY, behavior: 'instant' as ScrollBehavior });
+            });
+          }
         }
       } else {
         toast.error(result.error || 'Gagal simpan');
