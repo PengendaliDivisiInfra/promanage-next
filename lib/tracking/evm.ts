@@ -22,6 +22,7 @@ export type EvmTaskOutput = {
   cost_value: number;
   included_in_evm: boolean;
   reason_excluded: string | null;
+  weight_source: 'cost' | 'duration' | 'none';
 };
 
 export type EvmProjectSummary = {
@@ -32,7 +33,10 @@ export type EvmProjectSummary = {
   weight_total: number;
   tasks_counted: number;
   tasks_excluded: number;
+  tasks_costed: number;
+  tasks_duration_fallback: number;
   elapsed_pct: number;
+  mode: 'cost' | 'duration' | 'empty';
 };
 
 export type DecisionQuadrant = 'healthy' | 'critical' | 'inefficient' | 'caution';
@@ -77,9 +81,47 @@ export function calculateEvm(
     };
   });
 
-  const totalCostValue = enriched
-    .filter((t) => !t.is_summary && t.cost_value > 0)
-    .reduce((s, t) => s + t.cost_value, 0);
+  const leafTasks = enriched.filter((t) => !t.is_summary);
+  const costedTasks = leafTasks.filter((t) => t.cost_value > 0);
+  const sumCost = costedTasks.reduce((s, t) => s + t.cost_value, 0);
+  const sumDurCosted = costedTasks.reduce(
+    (s, t) => s + Math.max(0, t.duration_days),
+    0,
+  );
+  const avgCostPerDur = sumDurCosted > 0 ? sumCost / sumDurCosted : 0;
+
+  // Determine mode: 'cost' kalau ada costed task, 'duration' kalau tidak ada sama sekali
+  let mode: 'cost' | 'duration' | 'empty' = 'empty';
+  const perTaskValue = new Map<string, number>();
+  let totalValue = 0;
+
+  if (costedTasks.length > 0 && sumCost > 0) {
+    mode = 'cost';
+    for (const t of leafTasks) {
+      if (t.cost_value > 0) {
+        perTaskValue.set(t.id, t.cost_value);
+      } else if (t.duration_days > 0 && avgCostPerDur > 0) {
+        // Fallback: durasi dikonversi ke cost-equivalent
+        perTaskValue.set(t.id, t.duration_days * avgCostPerDur);
+      } else {
+        perTaskValue.set(t.id, 0);
+      }
+    }
+    totalValue = Array.from(perTaskValue.values()).reduce((s, v) => s + v, 0);
+  } else {
+    // Mode durasi murni (belum ada cost sama sekali)
+    const sumDur = leafTasks.reduce(
+      (s, t) => s + Math.max(0, t.duration_days),
+      0,
+    );
+    if (sumDur > 0) {
+      mode = 'duration';
+      for (const t of leafTasks) {
+        perTaskValue.set(t.id, Math.max(0, t.duration_days));
+      }
+      totalValue = sumDur;
+    }
+  }
 
   const perTask = new Map<string, EvmTaskOutput>();
   let pvTotal = 0;
@@ -87,26 +129,40 @@ export function calculateEvm(
   let weightTotal = 0;
   let tasksCounted = 0;
   let tasksExcluded = 0;
+  let tasksCosted = 0;
+  let tasksDurationFallback = 0;
 
   for (const t of enriched) {
+    let included = false;
     let reason: string | null = null;
-    let included = true;
+    let weight = 0;
+    let weightSource: 'cost' | 'duration' | 'none' = 'none';
 
     if (t.is_summary) {
       reason = 'Summary task (excluded dari EVM)';
-      included = false;
-    } else if (t.cost_value <= 0) {
-      reason = 'Cost = 0 (volume atau unit_price kosong)';
-      included = false;
-    } else if (totalCostValue <= 0) {
-      reason = 'Total proyek = 0';
-      included = false;
+    } else if (totalValue <= 0) {
+      reason = 'Tidak ada bobot (cost & durasi kosong)';
+    } else {
+      const v = perTaskValue.get(t.id) ?? 0;
+      if (v > 0) {
+        weight = (v / totalValue) * 100;
+        included = true;
+        if (mode === 'cost') {
+          if (t.cost_value > 0) {
+            weightSource = 'cost';
+            tasksCosted += 1;
+          } else {
+            weightSource = 'duration';
+            tasksDurationFallback += 1;
+          }
+        } else {
+          weightSource = 'duration';
+          tasksDurationFallback += 1;
+        }
+      } else {
+        reason = mode === 'cost' ? 'Cost & durasi kosong' : 'Durasi kosong';
+      }
     }
-
-    const weight =
-      included && totalCostValue > 0
-        ? (t.cost_value / totalCostValue) * 100
-        : 0;
 
     const expectedPct = computeExpectedPct(
       t.start_date ? new Date(t.start_date) : null,
@@ -128,6 +184,7 @@ export function calculateEvm(
       cost_value: t.cost_value,
       included_in_evm: included,
       reason_excluded: reason,
+      weight_source: weightSource,
     });
 
     if (included) {
@@ -168,7 +225,10 @@ export function calculateEvm(
       weight_total: weightTotal,
       tasks_counted: tasksCounted,
       tasks_excluded: tasksExcluded,
+      tasks_costed: tasksCosted,
+      tasks_duration_fallback: tasksDurationFallback,
       elapsed_pct: elapsedPct,
+      mode,
     },
   };
 }
@@ -180,7 +240,8 @@ export function getDecisionQuadrant(summary: EvmProjectSummary): DecisionResult 
     return {
       quadrant: 'healthy',
       label: 'SEHAT',
-      description: 'EV >= PV dan durasi sesuai. Volume selesai sesuai atau lebih cepat dari jadwal.',
+      description:
+        'EV >= PV dan durasi sesuai. Volume selesai sesuai atau lebih cepat dari jadwal.',
       action: 'Lanjutkan rencana. Tidak perlu intervensi.',
       color: 'emerald',
     };
@@ -190,7 +251,8 @@ export function getDecisionQuadrant(summary: EvmProjectSummary): DecisionResult 
     return {
       quadrant: 'critical',
       label: 'KRITIS',
-      description: 'EV < PV dan durasi terpakai > 50%. Waktu terus berjalan tapi volume tertinggal.',
+      description:
+        'EV < PV dan durasi terpakai > 50%. Waktu terus berjalan tapi volume tertinggal.',
       action: 'Lembur / tambah pekerja. Review bottleneck resource.',
       color: 'red',
     };

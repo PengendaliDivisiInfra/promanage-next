@@ -17,6 +17,8 @@ export type TrackingRow = {
   variance: number;
   status: string;
   statusColor: string;
+  volume: number | null;
+  volume_unit: string | null;
 };
 
 type Props = {
@@ -124,6 +126,8 @@ export function TrackingTable({ rows, evmMap }: Props) {
           taskCode={editing.task_code}
           taskName={editing.name}
           currentPct={editing.progress_pct}
+          taskVolume={editing.volume}
+          volumeUnit={editing.volume_unit}
           onClose={() => setEditing(null)}
         />
       )}
