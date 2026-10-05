@@ -1298,3 +1298,45 @@ Backfill: 62 rows di progress_history.
 - Layer 8 Lookahead (70%): editable readiness
 
 ---
+
+---
+
+## 2026-10-05 - Session 21.9: Daily Target Advanced Features COMPLETE
+
+**Status:** Session 21 CLOSED. Daily Target production-ready.
+
+### Sub-sessions
+| Sub | Deliverable |
+|:---:|-------------|
+| 21.9.1 | Info panel rumus per mode |
+| 21.9.2 | Line chart Dashboard Pemantauan |
+| 21.9.3 | Weather Downtime UI + Resource Drop Alert |
+| 21.9.4 | Actual Volume Input via cell click |
+| 21.9.5 | Sync dari /tracking ke daily_targets (bonus) |
+
+### Verified di Production
+- Dialog ActualVolumeDialog: preset 25/50/75/100%, target info, reset 0
+- Line chart: Target vs Aktual + Daily Variance (2 chart)
+- Weather Downtime: klik tanggal toggle, tersimpan di project_calendar
+- Sync: input via /tracking -> daily_targets.actual_volume
+- Query SQL konfirmasi: 10-06 actual=5.0, 10-07 actual=20.0
+
+### Commits Session 21.9
+- a0b147d: Info panel rumus
+- 31103c7: Line chart dashboard
+- 27ceele: Weather + drop alert
+- 2a44370: Actual input UI
+- d9b462d: Sync /tracking -> daily_targets
+
+### Session 21 Aggregate (21.0 -> 21.9)
+- Vision: 90% -> 95%
+- Layer 6 Tracking: 70% -> 100% (EVM + daily target + weather)
+- Layer 4 Resource Sheet: 85% -> 100%
+- Migrations: 022-028 (7 file baru)
+
+### Next: Session 22
+- Layer 3 Gantt (92%): SS/FF/SF dependencies
+- Layer 7 Baseline (60%): compare UI + snapshot diff
+- Layer 8 Lookahead (70%): editable readiness + weekly
+
+---
