@@ -44,8 +44,8 @@ async function loadImageAsBase64(url: string): Promise<string | null> {
 
 async function drawHeader(doc: jsPDF, data: RabData, title: string, logoBase64: string | null): Promise<number> {
   const pageWidth = doc.internal.pageSize.getWidth();
-  const margin = 12;
-  const headerHeight = 28;
+  const margin = 15;
+  const headerHeight = 32;
 
   doc.setDrawColor(...COLORS.border);
   doc.setLineWidth(0.5);
@@ -183,15 +183,21 @@ async function drawCover(doc: jsPDF, data: RabData, logoBase64: string | null) {
   doc.setTextColor(...COLORS.muted);
   doc.text('TOTAL RAB (Plan)', cx, boxY + 75, { align: 'center' });
 
-  doc.setFontSize(16);
+  doc.setFontSize(18);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...COLORS.accent);
-  doc.text(formatCurrency(data.grand_total), cx, boxY + 85, { align: 'center' });
+  doc.text(formatCurrency(data.grand_total), cx, boxY + 87, { align: 'center' });
 
+  // "Disusun" di paling bawah halaman (hindari overlap)
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...COLORS.muted);
-  doc.text(`Disusun: ${new Date(data.generated_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, cx, pageHeight - 30, { align: 'center' });
+  doc.text(
+    'Disusun: ' + new Date(data.generated_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+    cx,
+    pageHeight - 15,
+    { align: 'center' }
+  );
 }
 
 async function drawRabTable(doc: jsPDF, data: RabData, logoBase64: string | null, startY: number): Promise<number> {
@@ -277,7 +283,7 @@ async function drawRabTable(doc: jsPDF, data: RabData, logoBase64: string | null
         }
       }
     },
-    margin: { left: 10, right: 10, bottom: 15 },
+    margin: { left: 15, right: 15, bottom: 18 },
   });
 
   // Summary box
@@ -399,7 +405,7 @@ function drawResourceSection(doc: jsPDF, title: string, items: any[], total: num
       7: { cellWidth: 22, halign: 'right' },
       8: { cellWidth: 22, halign: 'right' },
     },
-    margin: { left: 12, right: 12, bottom: 15 },
+    margin: { left: 15, right: 15, bottom: 18 },
   });
 
   return (doc as any).lastAutoTable.finalY + 10;
@@ -408,7 +414,7 @@ function drawResourceSection(doc: jsPDF, title: string, items: any[], total: num
 function drawSignature(doc: jsPDF, data: RabData, startY: number) {
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
-  const margin = 12;
+  const margin = 15;
   const colWidth = (pageWidth - 2 * margin) / 3;
   const blockHeight = 45;
 
@@ -443,8 +449,8 @@ function drawSignature(doc: jsPDF, data: RabData, startY: number) {
     doc.setTextColor(...COLORS.text);
     doc.text(sig.label, xCenter, centerY, { align: 'center' });
 
-    // Space untuk tanda tangan (30mm)
-    const lineY = centerY + 30;
+    // Space untuk tanda tangan (35mm)
+    const lineY = centerY + 35;
 
     // Signature line (lebih tebal)
     doc.setDrawColor(0, 0, 0);
