@@ -8,6 +8,8 @@ import {
   getDailyTargetsRange,
   getProjectDailyConfig,
 } from '@/app/actions/daily-target';
+import { DailyTrendChart } from '@/components/tracking/DailyTrendChart';
+import { aggregateDailySeries } from '@/lib/tracking/daily-metrics-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -78,6 +80,14 @@ export default async function DailyTrackingPage() {
   const efficiencyRange =
     targetRange > 0 ? (actualRange / targetRange) * 100 : null;
 
+  const series = aggregateDailySeries(
+    rows.map((r: any) => ({
+      target_date: r.target_date,
+      target_volume: r.target_volume,
+      actual_volume: r.actual_volume,
+    })),
+  );
+
   return (
     <div className="p-6 space-y-6">
       <PageHeader
@@ -104,6 +114,11 @@ export default async function DailyTrackingPage() {
           efficiencyRange,
         }}
       />
+
+      <div className="space-y-2">
+        <h3 className="font-semibold text-sm">Dashboard Pemantauan</h3>
+        <DailyTrendChart series={series} />
+      </div>
 
       <div className="space-y-2">
         <h3 className="font-semibold text-sm">
