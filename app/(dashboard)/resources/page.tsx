@@ -14,7 +14,7 @@ export default async function ResourcesPage() {
 
   const [rollup, resourcesRes] = await Promise.all([
     getProjectResourceRollup(project.id),
-    listProjectResources(project.id),
+    listProjectResources(project.id, { manualOnly: true }),
   ]);
 
   const manualResources = resourcesRes.ok ? resourcesRes.data : [];

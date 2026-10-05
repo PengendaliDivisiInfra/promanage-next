@@ -9,16 +9,23 @@ import { getProjectResources, getProjectCostRollup } from '@/lib/resources/proje
 // ============================================================
 // LIST project resources
 // ============================================================
-export async function listProjectResources(projectId: string) {
+export async function listProjectResources(projectId: string, opts?: { manualOnly?: boolean }) {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false, error: 'Not authenticated', data: [] };
+  let q = (supabase as any)
+    .from('resources')
+    .select('*')
+    .eq('project_id', projectId)
+    .eq('is_active', true);
 
-  const access = await assertProjectAccess(user.id, projectId, 'viewer');
-  if (!access.ok) return { ok: false, error: access.error, data: [] };
+  if (opts?.manualOnly) {
+    // Manual/sewa/jasa = bukan dari AHSP auto-bridge.
+    // Auto-bridge selalu punya hsd_id (dari master_hsd), manual tidak.
+    q = q.is('hsd_id', null);
+  }
 
-  const data = await getProjectResources(projectId);
-  return { ok: true, data };
+  const { data, error } = await q.order('category').order('name');
+  if (error) return { ok: false as const, error: error.message, data: [] };
+  return { ok: true as const, data: data ?? [] };
 }
 
 // ============================================================
@@ -237,5 +244,24 @@ export async function getResourceAssignments(resourceId: string) {
   const { data } = await (supabase as any).from('assignments')
     .select('id, task_id, units, source, tasks(task_code, name)')
     .eq('resource_id', resourceId);
+  return data ?? [];
+}
+
+// ============================================================
+// DETAIL by HSD: untuk resource dari AHSP (rollup)
+// ============================================================
+export async function getAssignmentsByHsdId(projectId: string, hsdId: string) {
+  const supabase = await createClient();
+  const { data: res } = await (supabase as any)
+    .from('resources')
+    .select('id')
+    .eq('project_id', projectId)
+    .eq('hsd_id', hsdId);
+  if (!res?.length) return [];
+  const ids = res.map((r: any) => r.id);
+  const { data } = await (supabase as any)
+    .from('assignments')
+    .select('id, task_id, units, source, tasks(task_code, name)')
+    .in('resource_id', ids);
   return data ?? [];
 }

@@ -1,3 +1,79 @@
+## 2026-10-05 - Session 21: Layer 6 + Layer 4 -> 100%
+
+**Durasi:** ~4 jam (termasuk fix build bug)
+**Fokus:** Analytics layer (tracking historical + resource management)
+**Status Akhir:** 6 layer complete. Vision ~92%
+
+### Goals
+1. Layer 6 Tracking (70% -> 100%): historical progress + milestone + delay
+2. Layer 4 Resource Sheet (85% -> 100%): add manual + detail drawer + bulk delete
+
+### Yang Dikerjakan
+
+**Migration 022 + 023 (Layer 6):**
+- 022_progress_history.sql: table + 2 index + RLS
+- 023_progress_history_trigger.sql: function + trigger AFTER UPDATE OF progress_pct
+- Backfill 62 rows dari tasks existing
+- Split jadi 2 file karena Supabase SQL Editor tidak cocok dengan $$ (pakai $func$ named tag)
+
+**Layer 6 Tracking:**
+- lib/tracking/types.ts
+- app/actions/tracking.ts (recordProgress, getProgressHistory)
+- components/tracking/TrackingChart.tsx
+- components/tracking/ProgressInputDialog.tsx
+- components/tracking/MilestoneTracker.tsx
+- components/tracking/TrackingTable.tsx
+- app/(dashboard)/tracking/page.tsx (rewrite)
+
+**Layer 4 Resource Sheet:**
+- app/actions/resources.ts (append 3 fungsi baru)
+- components/resources/AddResourceDialog.tsx
+- components/resources/ResourceDetailDrawer.tsx
+- components/resources/ResourceSheetClient.tsx (rewrite)
+- app/(dashboard)/resources/page.tsx (rewrite)
+- lib/resources/export-cost-rollup.ts
+
+### Build Failures & Fixes
+1. PowerShell $lines @() parse error di file dengan className="..." -> here-string @'...'@
+2. Supabase SQL Editor $$ error at BEGIN -> split 2 file + $func$ named tag
+3. app/actions/resources.ts ter-overwrite -> git checkout + Add-Content append
+4. PRE-EXISTING: lib/rab/types.ts missing newline 'ahspSummaryexport' (Session 20 bug)
+   -> Replace string dengan newline
+5. PRE-EXISTING: RabItem kurang unit_price_actual + subtotal_actual (Session 20)
+   -> Tambah 2 field optional
+6. Supabase types stale (migration 018-023 belum regen)
+   -> Cast (supabase as any) untuk tabel baru
+7. Type mismatch ProjectResource vs ManualResource
+   -> Cast manualResources as any
+
+### Hasil Akhir
+
+**DB state:**
+- progress_history: 62 rows (backfill)
+- Trigger trg_log_progress_change aktif
+
+**Layer Progress:**
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| 6 Tracking | 70% | 100% |
+| 4 Resource Sheet | 85% | 100% |
+
+**Vision total: ~92%**
+
+### Catatan untuk Session 22
+- Layer 3 Gantt (92%): SS/FF/SF dependencies + arrow
+- Layer 7 Baseline (60%): compare UI variance
+- Layer 8 Lookahead (70%): editable readiness + weekly
+
+### Lesson Learned
+1. PowerShell $lines array of strings TIDAK AMAN untuk file dengan className="..." - selalu pakai here-string @'...'@
+2. Supabase SQL Editor tidak support $$ multi-statement - pakai named tag $func$
+3. Selalu verifikasi konsumen file sebelum overwrite (grep import path)
+4. Split DDL (CREATE TABLE) dan DML (trigger/function) untuk safety apply manual
+5. Bug pre-existing (RabItem, newline) baru ketahuan saat strict CI - selalu jalankan tsc lokal sebelum commit
+6. Supabase types stale setelah migration baru - cast (supabase as any) untuk hotfix
+
+---
 ## 2026-10-05 - Session 21: Layer 6 + Layer 4 -> 100% (Tracking + Resource Manual)
 
 **Durasi:** ~3 jam (multi-batch)

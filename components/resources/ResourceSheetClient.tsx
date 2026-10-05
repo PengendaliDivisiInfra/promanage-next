@@ -45,7 +45,7 @@ export function ResourceSheetClient({ data, manualResources, projectId, projectN
   const [filter, setFilter] = useState<string>('all');
   const [showAdd, setShowAdd] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [detail, setDetail] = useState<{ id: string; name: string } | null>(null);
+  const [detail, setDetail] = useState<{ id?: string; hsdId?: string; name: string } | null>(null);
   const [pending, startTransition] = useTransition();
 
   const grouped = useMemo(() => {
@@ -303,6 +303,7 @@ export function ResourceSheetClient({ data, manualResources, projectId, projectN
                       <th className="text-right px-3 py-2 font-semibold w-28">Total Native</th>
                       <th className="text-right px-3 py-2 font-semibold w-32">Setelah Konversi</th>
                       <th className="text-right px-3 py-2 font-semibold w-20">Dipakai</th>
+                      <th className="text-center px-3 py-2 font-semibold w-16">Aksi</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -325,6 +326,14 @@ export function ResourceSheetClient({ data, manualResources, projectId, projectN
                         </td>
                         <td className="px-3 py-1.5 text-right text-gray-500 text-[10px]">
                           {r.rows_count} task
+                        </td>
+                        <td className="px-3 py-1.5 text-center">
+                          <button
+                            onClick={() => setDetail({ hsdId: r.hsd_id, name: r.name })}
+                            className="text-blue-600 hover:underline text-[11px]"
+                          >
+                            Detail
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -351,6 +360,8 @@ export function ResourceSheetClient({ data, manualResources, projectId, projectN
       {detail && (
         <ResourceDetailDrawer
           resourceId={detail.id}
+          hsdId={detail.hsdId}
+          projectId={projectId}
           resourceName={detail.name}
           onClose={() => setDetail(null)}
         />

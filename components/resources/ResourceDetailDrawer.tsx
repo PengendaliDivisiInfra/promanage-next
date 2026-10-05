@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getResourceAssignments } from '@/app/actions/resources';
+import { getResourceAssignments, getAssignmentsByHsdId } from '@/app/actions/resources';
 
 type Props = {
-  resourceId: string;
+  resourceId?: string;
+  hsdId?: string;
+  projectId: string;
   resourceName: string;
   onClose: () => void;
 };
@@ -25,14 +27,18 @@ function pickTask(a: Assignment) {
   return Array.isArray(a.tasks) ? a.tasks[0] ?? null : a.tasks;
 }
 
-export function ResourceDetailDrawer({ resourceId, resourceName, onClose }: Props) {
+export function ResourceDetailDrawer({ resourceId, hsdId, projectId, resourceName, onClose }: Props) {
   const [rows, setRows] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
     (async () => {
-      const data = await getResourceAssignments(resourceId);
+      const data = resourceId
+        ? await getResourceAssignments(resourceId)
+        : hsdId
+          ? await getAssignmentsByHsdId(projectId, hsdId)
+          : [];
       if (mounted) {
         setRows((data as unknown as Assignment[]) ?? []);
         setLoading(false);
@@ -41,7 +47,7 @@ export function ResourceDetailDrawer({ resourceId, resourceName, onClose }: Prop
     return () => {
       mounted = false;
     };
-  }, [resourceId]);
+  }, [resourceId, hsdId, projectId]);
 
   const totalUnits = rows.reduce((s, r) => s + Number(r.units ?? 0), 0);
 

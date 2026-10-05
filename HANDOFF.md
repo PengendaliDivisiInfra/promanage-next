@@ -87,11 +87,6 @@
 
 ## POLA EDIT FILE (WAJIB)
 
-**Single-line here-string (aman):**
-
-    $content = "single line"
-    [System.IO.File]::WriteAllText($path, $content, (New-Object System.Text.UTF8Encoding $false))
-
 **Multi-line (here-string SINGLE-QUOTED, tidak perlu escape):**
 
     $content = @'
@@ -107,8 +102,8 @@ Path dengan bracket [id] atau (dashboard):
 **Other rules:**
 - Hindari Unicode di source code (emoji, Greek, superscript) -> pakai ASCII
 - JSX: escape < jadi &lt;, > jadi &gt;
-- Commit multi-line: pakai temp file git commit -F
-- Hindari PowerShell $lines = @("...", "...") untuk file .tsx - ganti ke here-string @'...'@
+- JANGAN pakai $lines = @("...", "...") untuk file dengan className="..." -> parse error
+- Cast (supabase as any) untuk tabel baru yang belum di-regen ke types
 
 ---
 

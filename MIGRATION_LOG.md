@@ -1157,3 +1157,55 @@ Backfill: 62 rows di progress_history.
 - Layer 8 Lookahead (70%): editable readiness
 
 ---
+
+---
+
+## 2026-10-05 - Session 21: Layer 6 + Layer 4 = 100%
+
+**Status:** 6 layer complete. Vision ~92%.
+**Commits:** 59cecb4 (feat), d91392e (fix build)
+
+### Migrations Applied
+- 022_progress_history.sql (table + 2 index + 2 RLS policy)
+- 023_progress_history_trigger.sql (function log_progress_change + trigger)
+
+Backfill: 62 rows di progress_history.
+
+### Layer 6 - Tracking (100%)
+- [x] Migration 022 + 023 + backfill
+- [x] lib/tracking/types.ts
+- [x] app/actions/tracking.ts
+- [x] components/tracking/TrackingChart.tsx (Chart.js line)
+- [x] components/tracking/ProgressInputDialog.tsx (slider + notes)
+- [x] components/tracking/MilestoneTracker.tsx
+- [x] components/tracking/TrackingTable.tsx (Update Progress per row)
+- [x] app/(dashboard)/tracking/page.tsx rewrite (delay + milestone + tabel)
+
+### Layer 4 - Resource Sheet (100%)
+- [x] app/actions/resources.ts append 3 fungsi
+- [x] components/resources/AddResourceDialog.tsx
+- [x] components/resources/ResourceDetailDrawer.tsx
+- [x] components/resources/ResourceSheetClient.tsx rewrite (multi-select + Tambah Manual + drawer)
+- [x] app/(dashboard)/resources/page.tsx rewrite
+- [x] lib/resources/export-cost-rollup.ts
+
+### Build Failures & Fixes
+1. PowerShell $lines @() parse error -> here-string @'...'@
+2. Supabase SQL Editor $$ error -> split 2 file + $func$ named tag
+3. resources.ts ter-overwrite -> git checkout + Add-Content
+4. PRE-EXISTING: lib/rab/types.ts missing newline (Session 20)
+5. PRE-EXISTING: RabItem kurang 2 fields (Session 20)
+6. Supabase types stale -> cast (supabase as any)
+
+### Layer Progress
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| 6 Tracking | 70% | 100% |
+| 4 Resource Sheet | 85% | 100% |
+
+### Next Session 22
+- Layer 3 Gantt (92%): SS/FF/SF
+- Layer 7 Baseline (60%): compare UI
+- Layer 8 Lookahead (70%): editable readiness
+
+---
