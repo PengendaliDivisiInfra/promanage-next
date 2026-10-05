@@ -207,23 +207,24 @@ async function drawRabTable(doc: jsPDF, data: RabData, logoBase64: string | null
     const subtotalRap = item.subtotal_actual || item.subtotal;
     const variance = subtotalRab - subtotalRap;
     let varLabel = '';
+    // VAR = RAB - RAP. Positive = HEMAT (favorable), Negative = BOROS
     if (!item.is_summary) {
       if (Math.abs(variance) < 1) {
         varLabel = '-';
       } else {
-        const sign = variance > 0 ? '-' : '+';
+        const sign = variance > 0 ? '+' : '-';
         varLabel = `${sign}${formatCurrency(Math.abs(variance))}`;
       }
     }
     return [
       item.wbs_code,
       indent + item.task_name,
-      item.unit || item.volume_unit || '-',
-      formatNumber(item.volume),
-      item.is_summary ? '' : formatCurrency(item.unit_price),
-      item.is_summary ? '' : formatCurrency(item.unit_price_actual || item.unit_price),
-      item.is_summary ? '' : formatCurrency(subtotalRab),
-      item.is_summary ? '' : formatCurrency(subtotalRap),
+      item.is_summary ? '-' : (item.unit || item.volume_unit || '-'),
+      item.is_summary ? '-' : formatNumber(item.volume),
+      item.is_summary ? '-' : formatCurrency(item.unit_price),
+      item.is_summary ? '-' : formatCurrency(item.unit_price_actual || item.unit_price),
+      formatCurrency(subtotalRab),
+      formatCurrency(subtotalRap),
       varLabel,
     ];
   });
@@ -234,11 +235,12 @@ async function drawRabTable(doc: jsPDF, data: RabData, logoBase64: string | null
     body: rows,
     theme: 'grid',
     styles: {
-      fontSize: 7,
-      cellPadding: 1.5,
+      fontSize: 7.5,
+      cellPadding: 1.8,
       textColor: COLORS.text,
       lineColor: COLORS.border,
       lineWidth: 0.1,
+      overflow: 'linebreak',
     },
     headStyles: {
       fillColor: COLORS.primary,
@@ -248,15 +250,15 @@ async function drawRabTable(doc: jsPDF, data: RabData, logoBase64: string | null
       fontSize: 7,
     },
     columnStyles: {
-      0: { cellWidth: 14, fontStyle: 'bold' },
-      1: { cellWidth: 'auto' },
-      2: { cellWidth: 10, halign: 'center' },
-      3: { cellWidth: 14, halign: 'right' },
-      4: { cellWidth: 20, halign: 'right' },
-      5: { cellWidth: 20, halign: 'right' },
-      6: { cellWidth: 24, halign: 'right' },
-      7: { cellWidth: 24, halign: 'right' },
-      8: { cellWidth: 24, halign: 'right' },
+      0: { cellWidth: 12, fontStyle: 'bold' },
+      1: { cellWidth: 'auto', cellPadding: 2 },
+      2: { cellWidth: 8, halign: 'center' },
+      3: { cellWidth: 12, halign: 'right' },
+      4: { cellWidth: 18, halign: 'right' },
+      5: { cellWidth: 18, halign: 'right' },
+      6: { cellWidth: 22, halign: 'right' },
+      7: { cellWidth: 22, halign: 'right' },
+      8: { cellWidth: 18, halign: 'right' },
     },
     didParseCell: (dataCell) => {
       if (dataCell.section === 'body') {
@@ -359,7 +361,7 @@ function drawResourceSection(doc: jsPDF, title: string, items: any[], total: num
     const variance = subtotalRab - subtotalRap;
     let varLabel = '-';
     if (Math.abs(variance) >= 1) {
-      const sign = variance > 0 ? '-' : '+';
+      const sign = variance > 0 ? '+' : '-';
       varLabel = `${sign}${formatCurrency(Math.abs(variance))}`;
     }
     return [

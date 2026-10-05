@@ -175,6 +175,30 @@ export async function buildRabData(projectId: string): Promise<RabData | null> {
     }
   });
 
+  // 7.5. POST-PROCESS: rollup summary dari descendants
+  // Fix: summary cost = sum leaf descendants (per WBS parent chain)
+  // Volume summary dikosongkan karena unit berbeda-beda per subtask
+  const leafItems = items.filter(i => !i.is_summary);
+  for (const s of items) {
+    if (!s.is_summary) continue;
+    const prefix = s.wbs_code + '.';
+    const desc = leafItems.filter(i => i.wbs_code.startsWith(prefix));
+    if (desc.length === 0) continue;
+
+    const sumRab = desc.reduce((a, d) => a + (d.subtotal || 0), 0);
+    const sumRap = desc.reduce((a, d) => a + (d.subtotal_actual || 0), 0);
+
+    s.subtotal = sumRab;
+    s.subtotal_actual = sumRap;
+
+    // Volume + unit + harga satuan: kosong (per requirement PUPR)
+    s.volume = 0;
+    s.volume_unit = null;
+    s.unit = null;
+    s.unit_price = 0;
+    s.unit_price_actual = 0;
+  }
+
   // 8. Resource rollup (Plan + Actual)
   const resourceMap: Record<string, any> = {};
   (assigns || []).forEach((a: any) => {
