@@ -466,7 +466,16 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       <ImportDialog open={importOpen} onOpenChange={setImportOpen} projectId={projectId} onSuccess={handleSuccess} />
       <DeleteConfirmDialog open={deleteOpen} onOpenChange={setDeleteOpen} task={deletingTask} onSuccess={handleSuccess} />
       <TaskAssignmentPanel open={!!resourcesTask} onOpenChange={(o) => !o && setResourcesTask(null)} taskId={resourcesTask?.id || null} taskName={resourcesTask?.name} projectId={projectId} />
-      <TaskCostDetailDialog open={!!costTask} onOpenChange={(o) => !o && setCostTask(null)} taskId={costTask?.id || null} taskCode={costTask?.task_code} taskName={costTask?.name} />
+      <TaskCostDetailDialog
+          open={!!costTask}
+          onOpenChange={(o) => !o && setCostTask(null)}
+          taskId={costTask?.id || null}
+          taskCode={costTask?.task_code}
+          taskName={costTask?.name}
+          isSummary={costTask?.is_summary || false}
+          manualCost={Number(costTask?.cost) || 0}
+          totalCost={Number((costTask as any)?.total_cost) || 0}
+        />
     </div>
   );
 }
