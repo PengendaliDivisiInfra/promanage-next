@@ -338,12 +338,20 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         if (plan === 0 || actual === 0) {
           return <span className="text-gray-300 text-[10px] text-center block">—</span>;
         }
-        const variancePct = ((plan - actual) / plan) * 100;
-        const isOver = actual > plan;
-        const color = isOver ? 'text-red-600' : 'text-emerald-600';
+        // VAR = (Cost - Actual) / Cost x 100
+        // Positive = HEMAT (favorable/hijau), Negative = BOROS (unfavorable/merah)
+        const variancePct = plan > 0 ? ((plan - actual) / plan) * 100 : 0;
+        const isFavorable = variancePct > 0.01;
+        const isUnfavorable = variancePct < -0.01;
+        const color = isFavorable
+          ? 'text-emerald-600'
+          : isUnfavorable
+            ? 'text-red-600'
+            : 'text-gray-500';
+        const sign = variancePct > 0.01 ? '+' : '';
         return (
           <span className={`text-center block font-mono text-[10px] font-semibold ${color}`} title={`Plan: ${fmtCurrency(plan)} | Actual: ${fmtCurrency(actual)}`}>
-            {isOver ? '+' : ''}{(-variancePct).toFixed(1)}%
+            {sign}{variancePct.toFixed(1)}%
           </span>
         );
       },

@@ -207,13 +207,15 @@ async function drawRabTable(doc: jsPDF, data: RabData, logoBase64: string | null
     const subtotalRap = item.subtotal_actual || item.subtotal;
     const variance = subtotalRab - subtotalRap;
     let varLabel = '';
-    // VAR = RAB - RAP. Positive = HEMAT (favorable), Negative = BOROS
+    // VAR (%) = (Cost - Actual) / Cost x 100
+    // Positive = HEMAT (favorable/hijau), Negative = BOROS (unfavorable/merah)
     if (!item.is_summary) {
-      if (Math.abs(variance) < 1) {
+      const varPct = subtotalRab > 0 ? (variance / subtotalRab) * 100 : 0;
+      if (Math.abs(varPct) < 0.01) {
         varLabel = '-';
       } else {
-        const sign = variance > 0 ? '+' : '-';
-        varLabel = `${sign}${formatCurrency(Math.abs(variance))}`;
+        const sign = varPct > 0 ? '+' : '';
+        varLabel = `${sign}${varPct.toFixed(2)}%`;
       }
     }
     return [
@@ -272,10 +274,12 @@ async function drawRabTable(doc: jsPDF, data: RabData, logoBase64: string | null
 
         // Color VAR column (index 8)
         if (dataCell.column.index === 8 && !item?.is_summary) {
-          const variance = item.subtotal - (item.subtotal_actual || item.subtotal);
-          if (Math.abs(variance) < 1) {
+          const subRab = Number(item.subtotal) || 0;
+          const subRap = Number(item.subtotal_actual || item.subtotal) || 0;
+          const varPct = subRab > 0 ? ((subRab - subRap) / subRab) * 100 : 0;
+          if (Math.abs(varPct) < 0.01) {
             dataCell.cell.styles.textColor = COLORS.muted;
-          } else if (variance > 0) {
+          } else if (varPct > 0) {
             dataCell.cell.styles.textColor = COLORS.emerald;
             dataCell.cell.styles.fontStyle = 'bold';
           } else {
@@ -360,9 +364,10 @@ function drawResourceSection(doc: jsPDF, title: string, items: any[], total: num
     const subtotalRap = r.subtotal_actual || r.subtotal;
     const variance = subtotalRab - subtotalRap;
     let varLabel = '-';
-    if (Math.abs(variance) >= 1) {
-      const sign = variance > 0 ? '+' : '-';
-      varLabel = `${sign}${formatCurrency(Math.abs(variance))}`;
+    const varPct = subtotalRab > 0 ? (variance / subtotalRab) * 100 : 0;
+    if (Math.abs(varPct) >= 0.01) {
+      const sign = varPct > 0 ? '+' : '';
+      varLabel = `${sign}${varPct.toFixed(2)}%`;
     }
     return [
       r.hsd_code,
