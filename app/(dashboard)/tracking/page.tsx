@@ -4,6 +4,9 @@ import { getTasksByProject } from '@/lib/supabase/tasks';
 import { PageHeader } from '@/components/shared/page-header';
 import { TrackingTable } from '@/components/tracking/TrackingTable';
 import { MilestoneTracker } from '@/components/tracking/MilestoneTracker';
+import { EvmSummaryCards } from '@/components/tracking/EvmSummaryCards';
+import { DecisionMatrix } from '@/components/tracking/DecisionMatrix';
+import { calculateEvm, getDecisionQuadrant } from '@/lib/tracking/evm';
 import type { MilestoneRow } from '@/lib/tracking/types';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +18,7 @@ function todayStart() {
 }
 
 function diffDays(a: Date, b: Date) {
-  return Math.round((a.getTime() - b.getTime()) / (1000 * 60 * 60 * 24));
+  return Math.round((a.getTime() - b.getTime()) / 86400000);
 }
 
 export default async function TrackingPage() {
@@ -32,6 +35,31 @@ export default async function TrackingPage() {
   const tasks = await getTasksByProject(project.id);
   const t = todayStart();
 
+  // ==== EVM kalkulasi ====
+  const evmInput = tasks.map((task: any) => {
+    // unit_price efektif: pakai task.unit_price kalau ada,
+    // else derive dari cost / volume (fallback Session 21.5)
+    const vol = Number(task.volume) || 0;
+    const cost = Number(task.cost) || 0;
+    const up = task.unit_price != null
+      ? Number(task.unit_price)
+      : (vol > 0 && cost > 0 ? cost / vol : 0);
+
+    return {
+      id: task.id,
+      volume: task.volume ?? null,
+      unit_price: up || null,
+      duration_days: Number(task.duration_days || 0),
+      progress_pct: Number(task.progress_pct || 0),
+      is_summary: Boolean(task.is_summary),
+      start_date: task.start_date ?? null,
+      finish_date: task.finish_date ?? null,
+    };
+  });
+  const { per_task, summary } = calculateEvm(evmInput, t);
+  const decision = getDecisionQuadrant(summary);
+
+  // ==== Row untuk tabel ====
   const rows = tasks.map((task: any) => {
     const start = task.start_date ? new Date(task.start_date) : null;
     const finish = task.finish_date ? new Date(task.finish_date) : null;
@@ -74,11 +102,6 @@ export default async function TrackingPage() {
     late: rows.filter((r: any) => r.status === 'Terlambat' || r.status === 'Overdue').length,
   };
 
-  const avgProgress =
-    rows.length > 0
-      ? Math.round(rows.reduce((s: number, r: any) => s + Number(r.progress_pct || 0), 0) / rows.length)
-      : 0;
-
   const delays = rows
     .filter((r: any) => r.finish_date && new Date(r.finish_date) < t && Number(r.progress_pct || 0) < 100)
     .map((r: any) => ({
@@ -100,7 +123,6 @@ export default async function TrackingPage() {
       if (pct >= 100) st = 'done';
       else if (finish && finish < t) st = 'late';
       else if (pct > 0) st = 'in_progress';
-      const variance_days = finish ? diffDays(finish, t) : 0;
       return {
         id: r.id,
         task_code: r.task_code,
@@ -110,7 +132,7 @@ export default async function TrackingPage() {
         finish_date: r.finish_date ?? null,
         progress_pct: pct,
         status: st,
-        variance_days,
+        variance_days: finish ? diffDays(finish, t) : 0,
       };
     });
 
@@ -118,7 +140,7 @@ export default async function TrackingPage() {
     <div className="p-6 space-y-6">
       <PageHeader
         title="Tracking"
-        description={'Pantau progress aktual vs baseline: ' + project.name}
+        description={'EVM Analysis - ' + project.name}
         icon={BarChart3}
       />
 
@@ -130,15 +152,9 @@ export default async function TrackingPage() {
         <StatCard label="Terlambat" value={stats.late} color="red" />
       </div>
 
-      <div className="border rounded-lg p-4 bg-white">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold uppercase text-gray-600">Progress Keseluruhan</span>
-          <span className="text-2xl font-bold text-blue-700">{avgProgress}%</span>
-        </div>
-        <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
-          <div className="h-full bg-blue-500 transition-all" style={{ width: avgProgress + '%' }} />
-        </div>
-      </div>
+      <EvmSummaryCards summary={summary} />
+
+      <DecisionMatrix decision={decision} />
 
       {delays.length > 0 && (
         <div className="border border-red-200 rounded-lg overflow-hidden bg-white">
@@ -188,8 +204,8 @@ export default async function TrackingPage() {
       )}
 
       <div className="space-y-2">
-        <h3 className="font-semibold text-sm">Progress per Task</h3>
-        <TrackingTable rows={rows} />
+        <h3 className="font-semibold text-sm">Progress per Task (EVM)</h3>
+        <TrackingTable rows={rows} evmMap={per_task} />
       </div>
     </div>
   );
