@@ -25,6 +25,7 @@ type Props = {
   onBarMouseDown: (e: React.MouseEvent, task: GanttTask) => void;
   onResizeStart?: (e: React.MouseEvent, task: GanttTask, side: 'left' | 'right') => void;
   onContextMenu?: (e: React.MouseEvent, task: GanttTask) => void;
+  onBarDoubleClick?: (task: GanttTask) => void;
 };
 
 function isWeekend(d: Date): boolean {
@@ -39,7 +40,7 @@ function isMonthFirst(d: Date): boolean {
 export function GanttTimeline({
   tasks, minDate, totalWidth, todayX, dayWidth, zoom,
   selectedId, onSelect, scrollTop, dragState, savingIds,
-  showCritical, showBaseline, onBarMouseDown, onResizeStart, onContextMenu,
+  showCritical, showBaseline, onBarMouseDown, onResizeStart, onContextMenu, onBarDoubleClick,
 }: Props) {
   const dates = useMemo(() => {
     const end = new Date(minDate);
@@ -193,6 +194,7 @@ export function GanttTimeline({
                   onResizeStart={onResizeStart ? (e, side) => onResizeStart(e, task, side) : undefined}
                   onContextMenu={onContextMenu ? (e) => onContextMenu(e, task) : undefined}
                   onClick={() => onSelect(task.id)}
+                  onDoubleClick={onBarDoubleClick ? () => onBarDoubleClick(task) : undefined}
                 />
               )}
             </div>

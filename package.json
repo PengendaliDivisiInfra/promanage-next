@@ -28,6 +28,7 @@
     "cn": "^0.4.0",
     "date-fns": "^4.4.0",
     "exceljs": "^4.4.0",
+    "html2canvas-pro": "^2.5.1",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
     "lucide-react": "^0.554.0",

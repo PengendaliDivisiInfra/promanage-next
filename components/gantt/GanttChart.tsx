@@ -8,6 +8,8 @@ import { GanttToolbar } from './GanttToolbar';
 import { GanttTable } from './GanttTable';
 import { GanttTimeline } from './GanttTimeline';
 import { GanttContextMenu } from './GanttContextMenu';
+import { exportGanttPng, exportGanttPdf } from '@/lib/gantt/export-utils';
+import { TaskFormDialog } from '@/components/tasks/TaskFormDialog';
 import { getVisibleTasks } from '@/lib/gantt/hierarchy';
 import {
   getDatesInRange,
@@ -44,6 +46,9 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
   const [showCritical, setShowCritical] = useState(false);
   const [showBaseline, setShowBaseline] = useState(false);
   const [showResources, setShowResources] = useState(false);
+  const [priorityFilter, setPriorityFilter] = useState<string>('all');
+  const [isExporting, setIsExporting] = useState(false);
+  const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number; task: GanttTask } | null>(null);
   const [resizeState, setResizeState] = useState<{
@@ -54,9 +59,14 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
   const { dayWidth } = ZOOM_CONFIG[zoom];
 
   // Visible tasks (respect collapse)
+  const priorityFilteredTasks = useMemo(() => {
+    if (priorityFilter === 'all') return tasks;
+    return tasks.filter((t) => (t as any).priority === priorityFilter);
+  }, [tasks, priorityFilter]);
+
   const visibleTasks = useMemo(
-    () => getVisibleTasks(tasks, collapsedIds),
-    [tasks, collapsedIds],
+    () => getVisibleTasks(priorityFilteredTasks, collapsedIds),
+    [priorityFilteredTasks, collapsedIds],
   );
 
   // Date range + width
@@ -258,6 +268,47 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
     setCtxMenu({ x: e.clientX, y: e.clientY, task });
   }, []);
 
+  const handleExportPng = useCallback(async () => {
+    const el = scrollRef.current?.querySelector('[data-gantt-export]') as HTMLElement | null;
+    if (!el) { toast.error('Elemen Gantt tidak ditemukan'); return; }
+    setIsExporting(true);
+    try {
+      await exportGanttPng(el, {
+        fileName: 'Gantt-' + (projectStartDate || 'export'),
+        projectName: 'ProManage',
+      });
+      toast.success('PNG berhasil di-download');
+    } catch (e: any) {
+      console.error('[exportPng]', e);
+      toast.error('Gagal export PNG: ' + (e?.message || e));
+    } finally {
+      setIsExporting(false);
+    }
+  }, [projectStartDate]);
+
+  const handleExportPdf = useCallback(async () => {
+    const el = scrollRef.current?.querySelector('[data-gantt-export]') as HTMLElement | null;
+    if (!el) { toast.error('Elemen Gantt tidak ditemukan'); return; }
+    setIsExporting(true);
+    try {
+      await exportGanttPdf(el, {
+        fileName: 'Gantt-' + (projectStartDate || 'export'),
+        projectName: 'ProManage',
+        orientation: 'landscape',
+      });
+      toast.success('PDF berhasil di-download');
+    } catch (e: any) {
+      console.error('[exportPdf]', e);
+      toast.error('Gagal export PDF: ' + (e?.message || e));
+    } finally {
+      setIsExporting(false);
+    }
+  }, [projectStartDate]);
+
+  const handleBarDoubleClick = useCallback((task: GanttTask) => {
+    setEditingTaskId(task.id);
+  }, []);
+
   const toggleCollapse = useCallback((id: string) => {
     setCollapsedIds((prev) => {
       const n = new Set(prev);
@@ -315,6 +366,11 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
         showResources={showResources}
         onToggleResources={() => setShowResources((v) => !v)}
         hasBaseline={hasBaseline}
+        priorityFilter={priorityFilter}
+        onPriorityFilterChange={setPriorityFilter}
+        onExportPng={handleExportPng}
+        onExportPdf={handleExportPdf}
+        isExporting={isExporting}
       />
 
       <div className="border rounded-lg overflow-hidden bg-white shadow-sm">
@@ -324,7 +380,7 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
           style={{ maxHeight: 'calc(100vh - 240px)' }}
           onScroll={handleScroll}
         >
-          <div className="flex" style={{ minWidth: TABLE_WIDTH + totalWidth }}>
+          <div data-gantt-export className="flex bg-white" style={{ minWidth: TABLE_WIDTH + totalWidth }}>
             <GanttTable
               tasks={visibleTasks}
               allTasks={tasks}
@@ -352,6 +408,7 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
               onBarMouseDown={handleBarMouseDown}
               onResizeStart={handleResizeStart}
               onContextMenu={handleContextMenu}
+              onBarDoubleClick={handleBarDoubleClick}
             />
           </div>
         </div>

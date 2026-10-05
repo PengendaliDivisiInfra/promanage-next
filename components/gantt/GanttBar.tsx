@@ -21,12 +21,13 @@ type Props = {
   onResizeStart?: (e: React.MouseEvent, side: 'left' | 'right') => void;
   onClick?: () => void;
   onContextMenu?: (e: React.MouseEvent) => void;
+  onDoubleClick?: () => void;
 };
 
 export function GanttBar({
   leftPx, widthPx, progress, isSummary, isCritical, isMilestone, isSelected,
   isDragging, isSaving, baselineLeftPx, baselineWidthPx, label, showLabel,
-  onMouseDown, onResizeStart, onClick, onContextMenu,
+  onMouseDown, onResizeStart, onClick, onContextMenu, onDoubleClick,
 }: Props) {
   // Milestone: diamond
   if (isMilestone) {
@@ -36,6 +37,7 @@ export function GanttBar({
         onMouseDown={onMouseDown}
         onContextMenu={onContextMenu}
         onClick={onClick}
+        onDoubleClick={onDoubleClick}
         className={cn(
           'absolute transition-transform hover:scale-125 z-20',
           isSelected && 'ring-2 ring-blue-400',
@@ -64,6 +66,7 @@ export function GanttBar({
         onMouseDown={onMouseDown}
         onContextMenu={onContextMenu}
         onClick={onClick}
+        onDoubleClick={onDoubleClick}
         className={cn(
           'absolute z-20',
           isSelected && 'ring-2 ring-blue-400 ring-offset-1',
@@ -151,6 +154,7 @@ export function GanttBar({
         onMouseDown={onMouseDown}
         onContextMenu={onContextMenu}
         onClick={onClick}
+        onDoubleClick={onDoubleClick}
         className={cn(
           'absolute z-20 rounded-sm transition-all hover:brightness-110',
           isSelected && 'ring-2 ring-blue-400',

@@ -1,6 +1,6 @@
 'use client';
 
-import { Calendar as CalendarIcon, ZoomIn, ZoomOut, Maximize2, Eye, EyeOff, Filter } from 'lucide-react';
+import { Calendar as CalendarIcon, ZoomIn, ZoomOut, Maximize2, Eye, EyeOff, Filter, FileImage, FileText, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { ZoomLevel } from '@/lib/gantt/types';
@@ -18,6 +18,11 @@ type Props = {
   showResources: boolean;
   onToggleResources: () => void;
   hasBaseline: boolean;
+  priorityFilter: string;
+  onPriorityFilterChange: (v: string) => void;
+  onExportPng: () => void;
+  onExportPdf: () => void;
+  isExporting: boolean;
 };
 
 export function GanttToolbar({
@@ -26,6 +31,11 @@ export function GanttToolbar({
   showBaseline, onToggleBaseline,
   showResources, onToggleResources,
   hasBaseline,
+  priorityFilter,
+  onPriorityFilterChange,
+  onExportPng,
+  onExportPdf,
+  isExporting,
 }: Props) {
   const levels: ZoomLevel[] = ['day', 'week', 'month', 'quarter'];
 
@@ -96,6 +106,44 @@ export function GanttToolbar({
         >
           {showResources ? <Eye className="h-3.5 w-3.5 mr-1" /> : <EyeOff className="h-3.5 w-3.5 mr-1" />}
           Resource
+        </Button>
+
+        <div className="border-l mx-1 h-6" />
+
+        {/* Priority filter */}
+        <select
+          value={priorityFilter}
+          onChange={(e) => onPriorityFilterChange(e.target.value)}
+          className="text-xs border rounded px-2 py-1.5 bg-white"
+          title="Filter prioritas"
+        >
+          <option value="all">Semua Prioritas</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+
+        {/* Export */}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onExportPng}
+          disabled={isExporting}
+          title="Export PNG"
+        >
+          {isExporting ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <FileImage className="h-3.5 w-3.5 mr-1" />}
+          PNG
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onExportPdf}
+          disabled={isExporting}
+          title="Export PDF (A3 landscape)"
+        >
+          {isExporting ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <FileText className="h-3.5 w-3.5 mr-1" />}
+          PDF
         </Button>
       </div>
     </div>
