@@ -24,8 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <!-- build-version: 20261005-124655 -->
-      <html lang="en">
+<html lang="en">
       <body className="min-h-full flex flex-col antialiased">
         {children}
         <Toaster richColors position="top-right" />
