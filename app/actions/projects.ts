@@ -117,7 +117,8 @@ export async function updateProject(id: string, input: any) {
     const admin = createAdminClient();
     const payload: any = { updated_at: new Date().toISOString() };
 
-    const textFields = ['name','description','location','contract_number','owner_name','owner_address','owner_contact','company_name','company_address','company_phone','company_email','company_logo_url','notes','status'];
+    // company_logo_url EXCLUDED - dikelola via upload/delete logo terpisah
+    const textFields = ['name','description','location','contract_number','owner_name','owner_address','owner_contact','company_name','company_address','company_phone','company_email','notes','status'];
     for (const f of textFields) {
       if (input[f] !== undefined) payload[f] = input[f]?.trim?.() || null;
     }

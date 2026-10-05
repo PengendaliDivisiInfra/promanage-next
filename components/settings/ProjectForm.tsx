@@ -35,8 +35,7 @@ export function ProjectForm({ mode, projectId, initial = {} }: Props) {
     company_address: initial.company_address || '',
     company_phone: initial.company_phone || '',
     company_email: initial.company_email || '',
-    company_logo_url: initial.company_logo_url || '',
-    notes: initial.notes || '',
+      notes: initial.notes || '',
   });
 
   const set = (k: string, v: any) => setForm((p: any) => ({ ...p, [k]: v }));
@@ -125,7 +124,6 @@ export function ProjectForm({ mode, projectId, initial = {} }: Props) {
         <Field label="Telepon" k="company_phone" />
         <Field label="Email" k="company_email" type="email" />
         <Field label="Alamat" k="company_address" full />
-        <Field label="Logo URL" k="company_logo_url" full placeholder="https://..." />
       </Section>
 
       <Section title="Catatan">
