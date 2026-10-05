@@ -452,6 +452,24 @@ export function GanttChart({ tasks, projectId, projectStartDate }: GanttChartPro
         </div>
       </div>
 
+      {/* Edit Task Dialog */}
+      {editingTaskId && (() => {
+        const editingTask = tasks.find((t) => t.id === editingTaskId);
+        if (!editingTask) return null;
+        return (
+          <TaskFormDialog
+            open={!!editingTaskId}
+            onOpenChange={(o) => !o && setEditingTaskId(null)}
+            projectId={projectId}
+            task={editingTask as any}
+            onSuccess={() => {
+              setEditingTaskId(null);
+              router.refresh();
+            }}
+          />
+        );
+      })()}
+
       {/* Context Menu */}
       {ctxMenu && (
         <GanttContextMenu
