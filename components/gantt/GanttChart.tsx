@@ -129,12 +129,18 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
       setDragState(null);
       if (!cur.isDragging || cur.deltaDays === 0) return;
 
-      const os = new Date(cur.origStart);
-      const of = new Date(cur.origFinish);
-      const ns = new Date(os); ns.setDate(ns.getDate() + cur.deltaDays);
-      const nf = new Date(of); nf.setDate(nf.getDate() + cur.deltaDays);
-      const nss = ns.toISOString().split('T')[0];
-      const nfs = nf.toISOString().split('T')[0];
+      // Parse explicit local date (hindari timezone shift WIB)
+      function addDaysIso(iso: string, days: number): string {
+        const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        dt.setUTCDate(dt.getUTCDate() + days);
+        const yy = dt.getUTCFullYear();
+        const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getUTCDate()).padStart(2, '0');
+        return yy + '-' + mm + '-' + dd;
+      }
+      const nss = addDaysIso(cur.origStart, cur.deltaDays);
+      const nfs = addDaysIso(cur.origFinish, cur.deltaDays);
 
       setSavingIds((p) => new Set(p).add(cur.taskId));
       try {
@@ -202,14 +208,19 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
 
       let nss = cur.origStart;
       let nfs = cur.origFinish;
+      function addDaysIso2(iso: string, days: number): string {
+        const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        dt.setUTCDate(dt.getUTCDate() + days);
+        const yy = dt.getUTCFullYear();
+        const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getUTCDate()).padStart(2, '0');
+        return yy + '-' + mm + '-' + dd;
+      }
       if (cur.side === 'left') {
-        const s = new Date(cur.origStart);
-        s.setDate(s.getDate() + cur.deltaDays);
-        nss = s.toISOString().split('T')[0];
+        nss = addDaysIso2(cur.origStart, cur.deltaDays);
       } else {
-        const f = new Date(cur.origFinish);
-        f.setDate(f.getDate() + cur.deltaDays);
-        nfs = f.toISOString().split('T')[0];
+        nfs = addDaysIso2(cur.origFinish, cur.deltaDays);
       }
 
       setSavingIds((p) => new Set(p).add(cur.taskId));
