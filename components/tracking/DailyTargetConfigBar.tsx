@@ -8,6 +8,7 @@ import {
   updateProjectDailyConfig,
 } from '@/app/actions/daily-target';
 import type { DailyTargetMode, WorkDaysPattern } from '@/lib/tracking/daily-target-types';
+import { getModeMeta } from '@/lib/tracking/daily-target-modes';
 
 type Props = {
   projectId: string;
@@ -114,6 +115,28 @@ export function DailyTargetConfigBar({
           </button>
         </div>
       </div>
+
+      {/* Formula info untuk mode aktif */}
+      {(() => {
+        const meta = getModeMeta(mode);
+        return (
+          <div className="rounded border border-blue-100 bg-blue-50 px-3 py-2 text-[11px] text-blue-900">
+            <div className="flex items-center gap-2">
+              <span className="font-semibold">{meta.label}</span>
+              <span className="text-[10px] opacity-70">- {meta.short}</span>
+            </div>
+            <div className="mt-1 font-mono text-[11px] bg-white rounded px-2 py-1 border border-blue-100">
+              {meta.formula}
+            </div>
+            <div className="mt-1 text-[10px] opacity-80">
+              <span className="font-medium">Variabel:</span> {meta.variables}
+            </div>
+            <div className="mt-0.5 text-[10px] opacity-80">
+              <span className="font-medium">Kapan dipakai:</span> {meta.when}
+            </div>
+          </div>
+        );
+      })()}
 
       {showConfig && (
         <div className="border-t pt-3 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
