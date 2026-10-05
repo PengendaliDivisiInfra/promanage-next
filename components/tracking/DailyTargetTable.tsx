@@ -128,7 +128,7 @@ export function DailyTargetTable({ rows }: Props) {
         </table>
       </div>
       <div className="border-t bg-blue-50 px-3 py-2 text-[11px] text-blue-700 font-medium">
-        Angka atas = target. Angka bawah = aktual. Warna: hijau >=100%, kuning 80-99%, merah {'<'}80%.
+        Angka atas = target. Angka bawah = aktual. Warna: hijau &gt;=100%, kuning 80-99%, merah &lt;80%.
       </div>
     </div>
   );
