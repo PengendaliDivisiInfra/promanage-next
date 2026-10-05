@@ -13,11 +13,33 @@ type ExportOptions = {
 async function captureElement(el: HTMLElement) {
   const mod = await import('html2canvas-pro');
   const html2canvas = mod.default;
+
+  // Ambil dimensi aktual element (bukan viewport)
+  const rect = el.getBoundingClientRect();
+  const w = Math.ceil(rect.width);
+  const h = Math.ceil(rect.height);
+
+  console.log('[html2canvas] capture dims:', {
+    offsetW: el.offsetWidth,
+    offsetH: el.offsetHeight,
+    scrollW: el.scrollWidth,
+    scrollH: el.scrollHeight,
+    rectW: w,
+    rectH: h,
+  });
+
   return html2canvas(el, {
     backgroundColor: '#ffffff',
     scale: 2,
     logging: false,
     useCORS: true,
+    // Force capture dimensions to element size (bukan viewport)
+    width: w,
+    height: h,
+    windowWidth: w,
+    windowHeight: h,
+    scrollX: 0,
+    scrollY: 0,
   });
 }
 
