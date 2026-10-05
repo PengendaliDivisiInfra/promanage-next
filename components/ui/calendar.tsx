@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
@@ -28,6 +28,10 @@ function Calendar({
   const defaultClassNames = getDefaultClassNames()
 
   return (
+    <div
+      onPointerDown={(e) => e.stopPropagation()}
+      onMouseDown={(e) => e.stopPropagation()}
+    >
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
@@ -177,6 +181,7 @@ function Calendar({
       }}
       {...props}
     />
+    </div>
   )
 }
 
