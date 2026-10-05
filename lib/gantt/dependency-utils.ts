@@ -1,72 +1,82 @@
-// ============================================================================
-// DEPENDENCY UTILITIES (Fase 4.A2)
-// Parse string dependencies dengan format baru: "T5" (FS) atau "T5:SS", "T5:FF", "T5:SF"
-// ============================================================================
+import type { GanttTask, DependencyType } from './types';
 
-export type DependencyType = 'FS' | 'SS' | 'FF' | 'SF';
-
-export interface ParsedDependency {
-  code: string;
-  type: DependencyType;
-}
-
-const DEP_REGEX = /^([A-Za-z0-9._-]+)(?::(FS|SS|FF|SF))?$/;
-
-/**
- * Parse dependency string.
- * - "T5"     -> { code: "T5", type: "FS" } (default FS, backward compatible)
- * - "T5:SS"  -> { code: "T5", type: "SS" }
- * - "T5:FF"  -> { code: "T5", type: "FF" }
- * - "T5:SF"  -> { code: "T5", type: "SF" }
- */
-export function parseDependency(raw: string): ParsedDependency | null {
-  if (!raw) return null;
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  const match = trimmed.match(DEP_REGEX);
-  if (!match) return null;
-  return {
-    code: match[1],
-    type: (match[2] as DependencyType) || 'FS',
-  };
-}
-
-/**
- * Serialize dependency kembali ke string untuk disimpan di tasks.dependencies
- */
-export function serializeDependency(dep: ParsedDependency): string {
-  return dep.type === 'FS' ? dep.code : `${dep.code}:${dep.type}`;
-}
-
-/**
- * Parse array dependencies (untuk scheduler / Gantt rendering)
- */
-export function parseDependencyList(raw: string[] | null | undefined): ParsedDependency[] {
-  if (!raw || raw.length === 0) return [];
-  const result: ParsedDependency[] = [];
-  for (const r of raw) {
-    const parsed = parseDependency(r);
-    if (parsed) result.push(parsed);
+// Parse dependency string: "T5" | "T5:SS" | "T5:FF" | "T5:SF" | "T5:FS"
+export function parseDependency(dep: string): { taskCode: string; type: DependencyType; lag: number } {
+  const parts = String(dep).split(':');
+  const taskCode = parts[0];
+  let type: DependencyType = 'FS';
+  let lag = 0;
+  if (parts[1]) {
+    const t = parts[1].toUpperCase();
+    if (t === 'SS' || t === 'FF' || t === 'SF' || t === 'FS') type = t;
+    else {
+      const n = parseInt(t, 10);
+      if (!isNaN(n)) lag = n;
+    }
   }
-  return result;
+  if (parts[2]) {
+    const n = parseInt(parts[2], 10);
+    if (!isNaN(n)) lag = n;
+  }
+  return { taskCode, type, lag };
 }
 
-/**
- * Label human-readable untuk legend / tooltip
- */
-export const DEP_LABEL: Record<DependencyType, string> = {
-  FS: 'Finish to Start',
-  SS: 'Start to Start',
-  FF: 'Finish to Finish',
-  SF: 'Start to Finish',
+export const DEP_COLORS: Record<DependencyType, string> = {
+  FS: '#3b82f6', // biru
+  SS: '#10b981', // hijau
+  FF: '#f59e0b', // kuning
+  SF: '#a855f7', // ungu
 };
 
-/**
- * Warna stroke SVG untuk dependency line
- */
-export const DEP_COLOR: Record<DependencyType, string> = {
-  FS: '#94a3b8',  // slate-400
-  SS: '#3b82f6',  // blue-500
-  FF: '#10b981',  // emerald-500
-  SF: '#f59e0b',  // amber-500
+export const DEP_LABELS: Record<DependencyType, string> = {
+  FS: 'Finish-to-Start',
+  SS: 'Start-to-Start',
+  FF: 'Finish-to-Finish',
+  SF: 'Start-to-Finish',
 };
+
+// Hitung titik anchor & path per dependency type
+export type ArrowPoint = {
+  fromX: number;
+  fromY: number;
+  toX: number;
+  toY: number;
+  color: string;
+  isCritical: boolean;
+  type: DependencyType;
+};
+
+export function computeArrowPath(
+  from: { startX: number; endX: number; y: number },
+  to: { startX: number; endX: number; y: number },
+  type: DependencyType,
+  depCritical: boolean,
+  taskCritical: boolean,
+): { path: string; color: string } {
+  const color = depCritical && taskCritical ? '#dc2626' : DEP_COLORS[type];
+
+  let fromX = from.endX;
+  let toX = to.startX;
+
+  if (type === 'SS') { fromX = from.startX; toX = to.startX; }
+  else if (type === 'FF') { fromX = from.endX; toX = to.endX; }
+  else if (type === 'SF') { fromX = from.startX; toX = to.endX; }
+
+  const fromY = from.y;
+  const toY = to.y;
+  const offset = 12;
+
+  let path: string;
+  if (Math.abs(toY - fromY) < 4) {
+    // Same row: horizontal arrow
+    path = `M ${fromX} ${fromY} L ${toX} ${toY}`;
+  } else if (toX > fromX + offset) {
+    // Down-right: elbow
+    path = `M ${fromX} ${fromY} L ${fromX + offset} ${fromY} L ${fromX + offset} ${toY - 6} L ${toX - 4} ${toY - 6} L ${toX - 4} ${toY}`;
+  } else {
+    // Back-loop
+    path = `M ${fromX} ${fromY} L ${fromX + offset} ${fromY} L ${fromX + offset} ${toY - 6} L ${toX} ${toY - 6} L ${toX} ${toY}`;
+  }
+
+  return { path, color };
+}

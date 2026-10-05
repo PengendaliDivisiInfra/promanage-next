@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import { GanttBar } from './GanttBar';
+import { GanttArrows } from './GanttArrows';
 import type { GanttTask, ZoomLevel } from '@/lib/gantt/types';
 import { ROW_HEIGHT, ZOOM_CONFIG, BAR_COLORS } from '@/lib/gantt/types';
 import { getDatesInRange, daysBetween, formatDateLabel } from '@/lib/gantt/date-utils';
@@ -22,6 +23,8 @@ type Props = {
   showCritical: boolean;
   showBaseline: boolean;
   onBarMouseDown: (e: React.MouseEvent, task: GanttTask) => void;
+  onResizeStart?: (e: React.MouseEvent, task: GanttTask, side: 'left' | 'right') => void;
+  onContextMenu?: (e: React.MouseEvent, task: GanttTask) => void;
 };
 
 function isWeekend(d: Date): boolean {
@@ -36,7 +39,7 @@ function isMonthFirst(d: Date): boolean {
 export function GanttTimeline({
   tasks, minDate, totalWidth, todayX, dayWidth, zoom,
   selectedId, onSelect, scrollTop, dragState, savingIds,
-  showCritical, showBaseline, onBarMouseDown,
+  showCritical, showBaseline, onBarMouseDown, onResizeStart, onContextMenu,
 }: Props) {
   const dates = useMemo(() => {
     const end = new Date(minDate);
@@ -187,6 +190,8 @@ export function GanttTimeline({
                   label={task.name}
                   showLabel={zoom === 'day' || zoom === 'week'}
                   onMouseDown={(e) => onBarMouseDown(e, task)}
+                  onResizeStart={onResizeStart ? (e, side) => onResizeStart(e, task, side) : undefined}
+                  onContextMenu={onContextMenu ? (e) => onContextMenu(e, task) : undefined}
                   onClick={() => onSelect(task.id)}
                 />
               )}
@@ -194,6 +199,15 @@ export function GanttTimeline({
           );
         })}
       </div>
+
+      {/* Dependency Arrows */}
+      <GanttArrows
+        tasks={tasks}
+        minDate={minDate}
+        dayWidth={dayWidth}
+        totalWidth={totalWidth}
+        totalHeight={tasks.length * ROW_HEIGHT}
+      />
 
       {/* Today line */}
       {todayX >= 0 && todayX <= totalWidth && (

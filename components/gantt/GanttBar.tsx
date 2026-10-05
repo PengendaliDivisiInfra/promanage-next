@@ -18,13 +18,15 @@ type Props = {
   label?: string;
   showLabel: boolean;
   onMouseDown?: (e: React.MouseEvent) => void;
+  onResizeStart?: (e: React.MouseEvent, side: 'left' | 'right') => void;
   onClick?: () => void;
+  onContextMenu?: (e: React.MouseEvent) => void;
 };
 
 export function GanttBar({
   leftPx, widthPx, progress, isSummary, isCritical, isMilestone, isSelected,
   isDragging, isSaving, baselineLeftPx, baselineWidthPx, label, showLabel,
-  onMouseDown, onClick,
+  onMouseDown, onResizeStart, onClick, onContextMenu,
 }: Props) {
   // Milestone: diamond
   if (isMilestone) {
@@ -32,6 +34,7 @@ export function GanttBar({
     return (
       <div
         onMouseDown={onMouseDown}
+        onContextMenu={onContextMenu}
         onClick={onClick}
         className={cn(
           'absolute transition-transform hover:scale-125 z-20',
@@ -59,6 +62,7 @@ export function GanttBar({
     return (
       <div
         onMouseDown={onMouseDown}
+        onContextMenu={onContextMenu}
         onClick={onClick}
         className={cn(
           'absolute z-20',
@@ -145,6 +149,7 @@ export function GanttBar({
 
       <div
         onMouseDown={onMouseDown}
+        onContextMenu={onContextMenu}
         onClick={onClick}
         className={cn(
           'absolute z-20 rounded-sm transition-all hover:brightness-110',
@@ -176,8 +181,16 @@ export function GanttBar({
           </span>
         )}
         {/* Resize handles */}
-        <div className="absolute left-0 top-0 bottom-0 w-1.5 cursor-ew-resize hover:bg-white/30" />
-        <div className="absolute right-0 top-0 bottom-0 w-1.5 cursor-ew-resize hover:bg-white/30" />
+        <div
+          className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 z-30"
+          onMouseDown={(e) => { e.stopPropagation(); onResizeStart?.(e, 'left'); }}
+          title="Drag untuk ubah tanggal mulai"
+        />
+        <div
+          className="absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 z-30"
+          onMouseDown={(e) => { e.stopPropagation(); onResizeStart?.(e, 'right'); }}
+          title="Drag untuk ubah tanggal selesai"
+        />
       </div>
     </>
   );

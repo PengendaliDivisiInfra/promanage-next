@@ -7,6 +7,7 @@ import { updateTask } from '@/app/actions/tasks';
 import { GanttToolbar } from './GanttToolbar';
 import { GanttTable } from './GanttTable';
 import { GanttTimeline } from './GanttTimeline';
+import { GanttContextMenu } from './GanttContextMenu';
 import { getVisibleTasks } from '@/lib/gantt/hierarchy';
 import {
   getDatesInRange,
@@ -44,6 +45,11 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
   const [showBaseline, setShowBaseline] = useState(false);
   const [showResources, setShowResources] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number; task: GanttTask } | null>(null);
+  const [resizeState, setResizeState] = useState<{
+    taskId: string; side: 'left' | 'right'; startX: number;
+    deltaDays: number; origStart: string; origFinish: string; isResizing: boolean;
+  } | null>(null);
 
   const { dayWidth } = ZOOM_CONFIG[zoom];
 
@@ -253,10 +259,26 @@ export function GanttChart({ tasks, projectStartDate }: GanttChartProps) {
               showCritical={showCritical}
               showBaseline={showBaseline}
               onBarMouseDown={handleBarMouseDown}
+              onResizeStart={handleResizeStart}
+              onContextMenu={handleContextMenu}
             />
           </div>
         </div>
       </div>
+
+      {/* Context Menu */}
+      {ctxMenu && (
+        <GanttContextMenu
+          x={ctxMenu.x}
+          y={ctxMenu.y}
+          taskName={ctxMenu.task.name}
+          onEdit={() => toast.info('Buka edit: ' + ctxMenu.task.task_code)}
+          onDelete={() => toast.info('Delete: ' + ctxMenu.task.task_code)}
+          onAddPredecessor={() => toast.info('Add Predecessor: ' + ctxMenu.task.task_code)}
+          onSetConstraint={() => toast.info('Set Constraint: ' + ctxMenu.task.task_code)}
+          onClose={() => setCtxMenu(null)}
+        />
+      )}
 
       {/* Selected detail */}
       {selectedTask && (
