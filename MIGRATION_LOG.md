@@ -1106,3 +1106,54 @@ Wrap-up 4 layer: task cost, assignment polish, live RAB/RAP, resource graph.
 - Layer 3 Gantt (92%): SS/FF/SF dependencies
 
 ---
+
+---
+
+## 2026-10-05 - Session 21: Layer 6 + Layer 4 = 100% (Tracking + Resource Manual)
+
+**Status:** 6 layer complete. Vision ~92%.
+
+### Migrations Applied
+- 022_progress_history.sql (table + 2 index + 2 RLS policy)
+- 023_progress_history_trigger.sql (function log_progress_change + trigger)
+
+Backfill: 62 rows di progress_history.
+
+### Layer 6 - Tracking (100%)
+- [x] Migration 022 + 023 + backfill
+- [x] lib/tracking/types.ts (ProgressSnapshot, MilestoneRow, DelayRow)
+- [x] app/actions/tracking.ts (recordProgress, getProgressHistory, getProjectProgressHistory)
+- [x] components/tracking/TrackingChart.tsx (Chart.js line)
+- [x] components/tracking/ProgressInputDialog.tsx (slider + notes)
+- [x] components/tracking/MilestoneTracker.tsx (table status)
+- [x] components/tracking/TrackingTable.tsx (Update Progress per row)
+- [x] app/(dashboard)/tracking/page.tsx rewrite (delay analysis + milestone + tabel)
+
+### Layer 4 - Resource Sheet (100%)
+- [x] app/actions/resources.ts append 3 fungsi (addManualResource, bulkDeleteResources, getResourceAssignments)
+- [x] components/resources/AddResourceDialog.tsx
+- [x] components/resources/ResourceDetailDrawer.tsx
+- [x] components/resources/ResourceSheetClient.tsx rewrite (multi-select + Tambah Manual + drawer)
+- [x] app/(dashboard)/resources/page.tsx rewrite (fetch manual resources)
+- [x] lib/resources/export-cost-rollup.ts
+
+### Build Failures & Fixes
+1. PowerShell $lines @() parse error untuk file dengan className="..."
+   -> here-string @'...'@
+2. Supabase SQL Editor $$ dollar-quote error at BEGIN
+   -> split 2 file + $func$ named tag
+3. app/actions/resources.ts ter-overwrite (5 fungsi hilang)
+   -> git checkout + Add-Content append
+
+### Layer Progress
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| 6 Tracking | 70% | 100% |
+| 4 Resource Sheet | 85% | 100% |
+
+### Next Session 22
+- Layer 3 Gantt (92%): SS/FF/SF
+- Layer 7 Baseline (60%): compare UI
+- Layer 8 Lookahead (70%): editable readiness
+
+---

@@ -185,3 +185,59 @@ export async function updateResourceCapacity(
     return { ok: false, error: err.message };
   }
 }
+// ============================================================
+// ADD MANUAL: resource non-AHSP (sewa, jasa, manual)
+// ============================================================
+export async function addManualResource(input: {
+  projectId: string;
+  name: string;
+  category: 'upah' | 'bahan' | 'alat';
+  unit: string;
+  stdRate: number;
+  source: 'manual' | 'sewa' | 'jasa';
+}) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: 'Not authenticated' };
+
+  const { error } = await supabase.from('resources').insert({
+    project_id: input.projectId,
+    name: input.name,
+    category: input.category,
+    unit: input.unit,
+    std_rate: input.stdRate,
+    source: input.source,
+    is_active: true,
+  });
+  if (error) return { ok: false, error: error.message };
+
+  revalidatePath('/resources');
+  return { ok: true };
+}
+
+// ============================================================
+// BULK DELETE (soft) — multi-select
+// ============================================================
+export async function bulkDeleteResources(resourceIds: string[]) {
+  if (!resourceIds.length) return { ok: true, deleted: 0 };
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from('resources')
+    .update({ is_active: false })
+    .in('id', resourceIds);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath('/resources');
+  return { ok: true, deleted: resourceIds.length };
+}
+
+// ============================================================
+// DETAIL: assignments breakdown per resource
+// ============================================================
+export async function getResourceAssignments(resourceId: string) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from('assignments')
+    .select('id, task_id, units, source, tasks(task_code, name)')
+    .eq('resource_id', resourceId);
+  return data ?? [];
+}

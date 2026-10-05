@@ -1,3 +1,93 @@
+## 2026-10-05 - Session 21: Layer 6 + Layer 4 -> 100% (Tracking + Resource Manual)
+
+**Durasi:** ~3 jam (multi-batch)
+**Fokus:** Analytics layer (tracking historical + resource management)
+**Status Akhir:** 6 layer complete. Vision ~92%
+
+### Goals
+1. Layer 6 Tracking (70% -> 100%): historical progress + milestone + delay
+2. Layer 4 Resource Sheet (85% -> 100%): add manual + detail drawer + bulk delete
+
+### Yang Dikerjakan
+
+**Migration 022 + 023 (Layer 6):**
+- 022_progress_history.sql: table progress_history + 2 index + RLS (SELECT/INSERT by project_members)
+- 023_progress_history_trigger.sql: function log_progress_change() + trigger AFTER UPDATE OF progress_pct
+- Backfill 62 rows dari tasks existing
+- Split jadi 2 file karena Supabase SQL Editor tidak cocok dengan dollar-quote $$ (pakai $func$ named tag)
+
+**Layer 6 Tracking:**
+- lib/tracking/types.ts (ProgressSnapshot, MilestoneRow, DelayRow)
+- app/actions/tracking.ts: recordProgress + getProgressHistory + getProjectProgressHistory
+- components/tracking/TrackingChart.tsx (Chart.js line)
+- components/tracking/ProgressInputDialog.tsx (slider + notes)
+- components/tracking/MilestoneTracker.tsx (table status planned/in_progress/done/late)
+- components/tracking/TrackingTable.tsx (tabel + tombol Update Progress per row)
+- app/(dashboard)/tracking/page.tsx (rewrite: stat cards + delay analysis + milestone + table)
+
+**Layer 4 Resource Sheet:**
+- app/actions/resources.ts: append 3 fungsi baru (addManualResource, bulkDeleteResources, getResourceAssignments)
+- components/resources/AddResourceDialog.tsx (form non-AHSP: sewa/jasa/manual)
+- components/resources/ResourceDetailDrawer.tsx (slide dari kanan, assignment breakdown)
+- components/resources/ResourceSheetClient.tsx (rewrite: multi-select checkbox + tombol Tambah Manual + Hapus + klik baris buka drawer)
+- app/(dashboard)/resources/page.tsx (rewrite: fetch listProjectResources + getProjectResourceRollup)
+- lib/resources/export-cost-rollup.ts (helper CSV)
+
+### Build Failures & Fixes
+1. PowerShell $lines = @("...", "...") gagal di file .tsx dengan className="..." (parse error).
+   -> Fix: ganti ke here-string single-quoted @'...'@ (literal, no escape).
+2. Supabase SQL Editor error syntax at "BEGIN" pada dollar-quote $$.
+   -> Fix: split jadi 2 file + pakai $func$ named tag + LANGUAGE plpgsql SEBELUM AS $func$.
+3. app/actions/resources.ts ter-overwrite saat append 3 fungsi baru (5 fungsi lama hilang).
+   -> Fix: git checkout restore + Add-Content append dengan here-string.
+
+### Hasil Akhir
+
+**Files baru:**
+- supabase/migrations/022_progress_history.sql
+- supabase/migrations/023_progress_history_trigger.sql
+- lib/tracking/types.ts
+- lib/resources/export-cost-rollup.ts
+- app/actions/tracking.ts
+- components/tracking/TrackingChart.tsx
+- components/tracking/ProgressInputDialog.tsx
+- components/tracking/MilestoneTracker.tsx
+- components/tracking/TrackingTable.tsx
+- components/resources/AddResourceDialog.tsx
+- components/resources/ResourceDetailDrawer.tsx
+
+**Files dimodifikasi:**
+- app/actions/resources.ts (append 3 fungsi)
+- components/resources/ResourceSheetClient.tsx (rewrite)
+- app/(dashboard)/resources/page.tsx (rewrite)
+- app/(dashboard)/tracking/page.tsx (rewrite)
+- HANDOFF.md
+- SESSION.md
+
+**DB state:**
+- progress_history: 62 rows (backfill)
+- Trigger trg_log_progress_change aktif
+
+### Layer Progress
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| 6 Tracking | 70% | 100% |
+| 4 Resource Sheet | 85% | 100% |
+
+**Vision total: ~92%**
+
+### Catatan untuk Session 22
+- Layer 3 Gantt (92%): SS/FF/SF dependencies + arrow color
+- Layer 7 Baseline (60%): compare UI variance
+- Layer 8 Lookahead (70%): editable readiness + weekly grouping
+
+### Lesson Learned
+1. PowerShell $lines array of strings TIDAK AMAN untuk file dengan className="..." - selalu pakai here-string @'...'@
+2. Supabase SQL Editor tidak support dollar-quote $$ di multi-statement - pakai named tag $func$
+3. Verifikasi konsumen file sebelum overwrite (grep import path)
+4. Split DDL (CREATE TABLE) dan DML (trigger/function) ke file terpisah untuk safety apply manual
+
+---
 ## 2026-10-05 - Session 20: Layer 2, 5, 9, 10 → 100% (RAB/RAP + Variance)
 
 **Durasi:** ~6 jam (multi-batch)
