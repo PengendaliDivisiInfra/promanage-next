@@ -48,12 +48,17 @@ function fmtCurrency(n: number | null) {
   return 'Rp ' + Number(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
 }
 
-// Helper: summary duration dari range tanggal (per standar PM)
+// Helper: summary duration dari range tanggal (per standar PM - kalender hari)
+// Pakai UTC arithmetic untuk hindari timezone shift (WIB offset -1)
 function getSummaryDuration(task: any): number {
   if (!task.is_summary) return Number(task.duration_days) || 0;
   if (!task.start_date || !task.finish_date) return Number(task.duration_days) || 0;
-  const ms = new Date(task.finish_date).getTime() - new Date(task.start_date).getTime();
-  return Math.max(1, Math.round(ms / 86400000) + 1);
+  const [sy, sm, sd] = String(task.start_date).slice(0, 10).split('-').map(Number);
+  const [fy, fm, fd] = String(task.finish_date).slice(0, 10).split('-').map(Number);
+  const startUTC = Date.UTC(sy, sm - 1, sd);
+  const finishUTC = Date.UTC(fy, fm - 1, fd);
+  const days = Math.round((finishUTC - startUTC) / 86400000) + 1;
+  return Math.max(1, days);
 }
 
 export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps) {
@@ -242,10 +247,14 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       accessorKey: 'progress_pct', header: '%', size: 70,
       cell: (info) => {
         const pct = Math.min(100, Math.max(0, Number(info.getValue()) || 0));
+        // Warna bar: 0% abu, 1-99% biru, 100% hijau
+        let barColor = 'bg-gray-300';
+        if (pct >= 100) barColor = 'bg-emerald-500';
+        else if (pct > 0) barColor = 'bg-blue-500';
         return (
           <div className="flex items-center gap-1.5">
             <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
-              <div className="h-full bg-green-500" style={{ width: `${pct}%` }} />
+              <div className={`h-full ${barColor}`} style={{ width: `${pct}%` }} />
             </div>
             <span className="text-[10px] font-mono w-8 text-right">{pct.toFixed(0)}%</span>
           </div>
