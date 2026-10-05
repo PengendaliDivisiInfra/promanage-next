@@ -10,6 +10,9 @@ import {
 } from '@/app/actions/daily-target';
 import { DailyTrendChart } from '@/components/tracking/DailyTrendChart';
 import { aggregateDailySeries } from '@/lib/tracking/daily-metrics-utils';
+import { WeatherDowntimePanel } from '@/components/tracking/WeatherDowntimePanel';
+import { ResourceDropAlert } from '@/components/tracking/ResourceDropAlert';
+import { listWeatherDowntime, detectResourceDrop } from '@/app/actions/daily-target';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,10 +49,15 @@ export default async function DailyTrackingPage() {
   const from = addDays(today, -7);
   const to = addDays(today, 14);
 
-  const [config, rows] = await Promise.all([
+  const [config, rows, downtimeList, dropResult] = await Promise.all([
     getProjectDailyConfig(project.id),
     getDailyTargetsRange(project.id, from, to),
+    listWeatherDowntime(project.id, from, to),
+    detectResourceDrop(project.id),
   ]);
+
+  const downtimeDates = downtimeList.map((d) => d.calendar_date);
+  const dropAlerts = dropResult.ok ? (dropResult.alerts ?? []) : [];
 
   const cfg = config ?? {
     workHoursPerDay: 8,
@@ -102,6 +110,14 @@ export default async function DailyTrackingPage() {
         initialEfficiency={cfg.efficiencyFactor}
         initialPattern={cfg.workDaysPattern}
       />
+
+      <WeatherDowntimePanel
+        projectId={project.id}
+        dates={series.dates}
+        downtimeDates={downtimeDates}
+      />
+
+      <ResourceDropAlert alerts={dropAlerts} />
 
       <DailyMetricsCards
         metrics={{

@@ -228,3 +228,124 @@ export async function updateActualVolume(targetId: string, volumeActual: number)
   revalidatePath('/tracking/daily');
   return { ok: true };
 }
+// ============================================================
+// Weather Downtime: mark a date as downtime atau normal
+// ============================================================
+export async function toggleWeatherDowntime(input: {
+  projectId: string;
+  date: string; // ISO YYYY-MM-DD
+  isDowntime: boolean;
+}) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: 'Not authenticated' };
+
+  // Cek hari ini ada di calendar override atau belum
+  const { data: existing } = await (supabase as any)
+    .from('project_calendar')
+    .select('id')
+    .eq('project_id', input.projectId)
+    .eq('calendar_date', input.date)
+    .maybeSingle();
+
+  const payload = {
+    project_id: input.projectId,
+    calendar_date: input.date,
+    is_work_day: !input.isDowntime,
+    day_weight: input.isDowntime ? 0 : 1.0,
+    is_weather_downtime: input.isDowntime,
+  };
+
+  if (existing?.id) {
+    const { error } = await (supabase as any)
+      .from('project_calendar')
+      .update(payload)
+      .eq('id', existing.id);
+    if (error) return { ok: false, error: error.message };
+  } else {
+    const { error } = await (supabase as any)
+      .from('project_calendar')
+      .insert(payload);
+    if (error) return { ok: false, error: error.message };
+  }
+
+  revalidatePath('/tracking/daily');
+  return { ok: true };
+}
+
+// ============================================================
+// Weather Downtime list dalam range
+// ============================================================
+export async function listWeatherDowntime(projectId: string, fromDate: string, toDate: string) {
+  const supabase = await createClient();
+  const { data } = await (supabase as any)
+    .from('project_calendar')
+    .select('calendar_date, is_weather_downtime, notes')
+    .eq('project_id', projectId)
+    .eq('is_weather_downtime', true)
+    .gte('calendar_date', fromDate)
+    .lte('calendar_date', toDate)
+    .order('calendar_date');
+  return (data ?? []) as Array<{ calendar_date: string; is_weather_downtime: boolean; notes: string | null }>;
+}
+
+// ============================================================
+// Resource Drop detection: capacity < baseline
+// ============================================================
+export async function detectResourceDrop(projectId: string) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: 'Not authenticated', alerts: [] };
+
+  const { data: rows } = await (supabase as any)
+    .from('daily_targets')
+    .select('task_id, target_date, baseline_volume, capacity_volume, target_volume, tasks(task_code, name)')
+    .eq('project_id', projectId)
+    .gt('baseline_volume', 0)
+    .gt('capacity_volume', 0)
+    .order('target_date');
+
+  type Alert = {
+    taskId: string;
+    taskCode: string;
+    taskName: string;
+    firstDate: string;
+    lastDate: string;
+    dropPct: number;
+    baselineAvg: number;
+    capacityAvg: number;
+  };
+
+  const byTask = new Map<string, { code: string; name: string; drops: Array<{ d: string; b: number; c: number }> }>();
+  for (const r of (rows ?? []) as any[]) {
+    const t = r.tasks;
+    if (!t) continue;
+    const b = Number(r.baseline_volume) || 0;
+    const c = Number(r.capacity_volume) || 0;
+    if (b > 0 && c < b * 0.9) {
+      // Kapasitas < 90% baseline → kandidat drop
+      const key = r.task_id;
+      if (!byTask.has(key)) byTask.set(key, { code: t.task_code, name: t.name, drops: [] });
+      byTask.get(key)!.drops.push({ d: r.target_date, b, c });
+    }
+  }
+
+  const alerts: Alert[] = [];
+  for (const [taskId, info] of byTask.entries()) {
+    if (info.drops.length === 0) continue;
+    const bAvg = info.drops.reduce((s, x) => s + x.b, 0) / info.drops.length;
+    const cAvg = info.drops.reduce((s, x) => s + x.c, 0) / info.drops.length;
+    alerts.push({
+      taskId,
+      taskCode: info.code,
+      taskName: info.name,
+      firstDate: info.drops[0].d,
+      lastDate: info.drops[info.drops.length - 1].d,
+      dropPct: bAvg > 0 ? ((bAvg - cAvg) / bAvg) * 100 : 0,
+      baselineAvg: bAvg,
+      capacityAvg: cAvg,
+    });
+  }
+
+  return { ok: true, alerts };
+}
