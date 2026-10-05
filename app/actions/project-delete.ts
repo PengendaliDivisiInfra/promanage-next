@@ -2,6 +2,16 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
+import { cookies } from 'next/headers';
+import { CURRENT_PROJECT_COOKIE } from '@/lib/supabase/project';
+
+async function clearCurrentProjectCookieIfMatch(projectId: string) {
+  const cookieStore = await cookies();
+  const current = cookieStore.get(CURRENT_PROJECT_COOKIE)?.value;
+  if (current === projectId) {
+    cookieStore.delete(CURRENT_PROJECT_COOKIE);
+  }
+}
 
 async function assertOwner(supabase: any, projectId: string, userId: string) {
   const { data } = await supabase
@@ -51,6 +61,8 @@ export async function softDeleteProject(projectId: string, notes?: string) {
     notes: notes ?? null,
   });
 
+  await clearCurrentProjectCookieIfMatch(projectId);
+
   revalidatePath('/dashboard');
   revalidatePath('/settings/projects');
   return { ok: true, mode: 'soft' };
@@ -98,6 +110,8 @@ export async function hardDeleteProject(projectId: string, notes?: string) {
     .delete()
     .eq('id', projectId);
   if (error) return { ok: false, error: error.message };
+
+  await clearCurrentProjectCookieIfMatch(projectId);
 
   revalidatePath('/dashboard');
   revalidatePath('/settings/projects');

@@ -20,6 +20,7 @@ export async function listProjects() {
   const { data } = await (admin.from('projects') as any)
     .select('*')
     .in('id', projectIds)
+    .is('deleted_at', null)
     .order('created_at', { ascending: false });
 
   return data || [];

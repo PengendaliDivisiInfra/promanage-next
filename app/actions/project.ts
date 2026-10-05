@@ -29,6 +29,7 @@ export async function setCurrentProject(projectId: string) {
     .select('id')
     .eq('id', projectId)
     .eq('org_id', profile.org_id)
+    .is('deleted_at', null)
     .maybeSingle();
 
   if (!project) return { ok: false, error: 'Project tidak ditemukan di organisasi Anda' };
@@ -67,6 +68,7 @@ export async function getProjectsForSwitcher() {
     .from('projects')
     .select('id, name, code, status, start_date, project_finish')
     .eq('org_id', profile.org_id)
+    .is('deleted_at', null)
     .order('status', { ascending: true })
     .order('created_at', { ascending: false });
 

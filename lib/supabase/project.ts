@@ -32,6 +32,7 @@ export async function getCurrentProject() {
       .select('*')
       .eq('id', cookieId)
       .eq('org_id', profile.org_id)
+      .is('deleted_at', null)
       .maybeSingle();
     if (byCookie) return byCookie;
   }
@@ -42,6 +43,7 @@ export async function getCurrentProject() {
     .select('*')
     .eq('org_id', profile.org_id)
     .eq('status', 'active')
+    .is('deleted_at', null)
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle();
@@ -75,6 +77,7 @@ export async function listUserProjects() {
     .from('projects')
     .select('*')
     .eq('org_id', profile.org_id)
+    .is('deleted_at', null)
     .order('status', { ascending: true })
     .order('created_at', { ascending: false });
 
