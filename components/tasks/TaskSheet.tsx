@@ -48,6 +48,14 @@ function fmtCurrency(n: number | null) {
   return 'Rp ' + Number(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
 }
 
+// Helper: summary duration dari range tanggal (per standar PM)
+function getSummaryDuration(task: any): number {
+  if (!task.is_summary) return Number(task.duration_days) || 0;
+  if (!task.start_date || !task.finish_date) return Number(task.duration_days) || 0;
+  const ms = new Date(task.finish_date).getTime() - new Date(task.start_date).getTime();
+  return Math.max(1, Math.round(ms / 86400000) + 1);
+}
+
 export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps) {
   const router = useRouter();
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -179,7 +187,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
           <div className={cn('flex items-center gap-1.5 truncate', isSum && 'font-semibold', isCrit && 'text-red-700')} style={{ paddingLeft: `${indent}px` }} title={task.name}>
             {isSum && <span>📁</span>}
             {isMS && <span>💎</span>}
-            <span className="truncate">{task.name}</span>
+            <span className="whitespace-normal break-words">{task.name}</span>
             {isCrit && <span className="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700">KRITIS</span>}
           </div>
         );
@@ -203,15 +211,24 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
     {
       accessorKey: 'volume', header: 'VOL', size: 90,
       cell: (info) => {
+        const row = info.row.original as any;
+        // Summary: volume dikosongkan (unit beda per subtask)
+        if (row.is_summary) {
+          return <span className="text-gray-300 text-[10px]">-</span>;
+        }
         const v = info.getValue() as number | null;
-        const u = (info.row.original as any).volume_unit;
-        if (!v) return <span className="text-gray-300 text-[10px]">—</span>;
+        const u = row.volume_unit;
+        if (!v) return <span className="text-gray-300 text-[10px]">-</span>;
         return <span className="font-mono text-[10px]">{Number(v).toLocaleString('id-ID')} {u || ''}</span>;
       },
     },
     {
       accessorKey: 'duration_days', header: 'DUR', size: 55,
-      cell: (info) => <span className="text-center block">{Number(info.getValue()) || 0}d</span>,
+      cell: (info) => {
+        const task = info.row.original as any;
+        const dur = getSummaryDuration(task);
+        return <span className="text-center block font-mono">{dur}d</span>;
+      },
     },
     {
       accessorKey: 'start_date', header: 'START', size: 95,
