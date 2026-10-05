@@ -1386,3 +1386,63 @@ Backfill: 62 rows di progress_history.
 - Layer 8 Lookahead (70%): editable readiness
 
 ---
+
+---
+
+## 2026-10-05 - Session 22: Gantt MS Project Pro (Wave 1-3)
+
+**Status:** Layer 3 Gantt: 92% -> 98%. Vision ~97%.
+
+### Wave 1 - Split view + bar styles + zoom
+- components/gantt/GanttChart.tsx: rewrite split view (table + timeline sync)
+- GanttToolbar.tsx: zoom day/week/month/quarter, scroll-today, fit
+- GanttTable.tsx: kolom WBS/Name/DUR/Start/Finish/%, hierarchy collapse
+- GanttTimeline.tsx: 2-tier header, weekend shading, today line
+- GanttBar.tsx: summary black + end caps, task blue, critical red, milestone diamond
+- lib/gantt/types.ts + lib/gantt/hierarchy.ts
+
+### Wave 1.1 - minDate + summary duration fix
+- parseLocalDate explicit (no timezone shift)
+- getDisplayDuration rollup untuk summary
+
+### Wave 2 - Dependency arrows + resize + context menu
+- lib/gantt/dependency-utils.ts: parse FS/SS/FF/SF + warna per type
+- components/gantt/GanttArrows.tsx: SVG elbow arrows per type
+- components/gantt/GanttContextMenu.tsx: right-click menu
+- GanttBar: resize handle (left/right) + onContextMenu
+
+### Wave 2.1 - Timezone-safe drag/resize
+- GanttChart: addDaysIso UTC-based helper
+
+### Wave 3 - Export + double-click + priority filter
+- pnpm add html2canvas-pro 2.5.1
+- lib/gantt/export-utils.ts: exportGanttPng + exportGanttPdf (A3 landscape)
+- GanttToolbar: tombol PNG/PDF + priority filter dropdown
+- GanttChart: handleExportPng/Pdf + handleBarDoubleClick + priorityFilteredTasks
+- GanttTimeline + GanttBar: onDoubleClick handler
+- TaskFormDialog integration (props: task + projectId + onSuccess)
+
+### Wave 3.3 - TaskFormDialog JSX final
+- Insert JSX block di render (sebelum ContextMenu)
+
+### Commits
+- eb09d2c: Wave 1
+- ada3c6a: Wave 1.1
+- 063bc73: Wave 2
+- d4f4646: Wave 2 hotfix
+- c063fd4: Wave 2.1
+- 8e00dee + be40ee1: Wave 3
+- 6218303: Wave 3.1
+- 2442d75: Wave 3.3
+- a8f6589: Export dims fix
+
+### Known Issues (backlog)
+- Export PNG/PDF: whitespace di kanan (kalau a8f6589 belum fix)
+  - Next: coba capture via outer wrapper atau windowWidth = scrollWidth
+
+### Next Session 23
+- Layer 7 Baseline (60% -> 100%): compare UI + snapshot diff
+- Layer 8 Lookahead (70% -> 100%): editable readiness + weekly
+- Gantt polish (baseline visual + SS/FF/SF full feature)
+
+---

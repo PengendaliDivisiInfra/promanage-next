@@ -1,7 +1,7 @@
 # HANDOFF - ProManage Session 21+
 
 **Last updated:** 2026-10-05 (Session 21 close)
-**Status:** Vision ~96% (6 layer 100% + Full RAB + VAR)
+**Status:** Vision ~97% (7 layer near 100% + Gantt Pro)
 
 ---
 
@@ -113,7 +113,7 @@ Path dengan bracket [id] atau (dashboard):
 |:-:|-------|:------:|-------|
 | 1 | Project Switcher | 100% | Cookie-based |
 | 2 | Task Sheet | 100% | Cost + Actual + VAR |
-| 3 | Gantt Chart | 92% | SS/FF/SF pending |
+| 3 | Gantt Chart | 98% | Split view + arrows + export |
 | 4 | Resource Sheet | 100% | Add manual + drawer + bulk delete |
 | 5 | Assignment | 100% | Export + summary bar |
 | 6 | Tracking | 100% | EVM + volume + daily target + history |
