@@ -37,16 +37,18 @@ export default async function TrackingPage() {
 
   // ==== EVM kalkulasi ====
   const evmInput = tasks.map((task: any) => {
-    // unit_price efektif: pakai task.unit_price kalau ada,
-    // else derive dari cost / volume (fallback Session 21.5)
     const vol = Number(task.volume) || 0;
     const cost = Number(task.cost) || 0;
-    const up = task.unit_price != null
-      ? Number(task.unit_price)
-      : (vol > 0 && cost > 0 ? cost / vol : 0);
+    const up =
+      task.unit_price != null
+        ? Number(task.unit_price)
+        : vol > 0 && cost > 0
+          ? cost / vol
+          : 0;
 
     return {
       id: task.id,
+      wbs: String(task.wbs || ''),
       volume: task.volume ?? null,
       unit_price: up || null,
       duration_days: Number(task.duration_days || 0),
@@ -91,7 +93,16 @@ export default async function TrackingPage() {
       statusColor = 'bg-red-100 text-red-700';
     }
 
-    return { ...task, expected, variance, status, statusColor };
+    return {
+      ...task,
+      wbs: String(task.wbs || ''),
+      outline_level: Number(task.outline_level || 0),
+      is_summary: Boolean(task.is_summary),
+      expected,
+      variance,
+      status,
+      statusColor,
+    };
   });
 
   const stats = {
