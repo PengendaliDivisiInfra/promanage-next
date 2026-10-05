@@ -20,8 +20,7 @@ export async function recordProgress(input: {
   if (tErr || !task) return { ok: false, error: 'Task not found' };
 
   // Insert snapshot with notes (trigger only fires on tasks update)
-  const { error: hErr } = await supabase
-    .from('progress_history')
+  const { error: hErr } = await (supabase as any).from('progress_history')
     .insert({
       task_id: input.taskId,
       project_id: task.project_id,
@@ -45,8 +44,7 @@ export async function recordProgress(input: {
 
 export async function getProgressHistory(taskId: string) {
   const supabase = await createClient();
-  const { data } = await supabase
-    .from('progress_history')
+  const { data } = await (supabase as any).from('progress_history')
     .select('*')
     .eq('task_id', taskId)
     .order('recorded_at', { ascending: true });
@@ -55,8 +53,7 @@ export async function getProgressHistory(taskId: string) {
 
 export async function getProjectProgressHistory(projectId: string) {
   const supabase = await createClient();
-  const { data } = await supabase
-    .from('progress_history')
+  const { data } = await (supabase as any).from('progress_history')
     .select('*')
     .eq('project_id', projectId)
     .order('recorded_at', { ascending: true });

@@ -200,7 +200,7 @@ export async function addManualResource(input: {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated' };
 
-  const { error } = await supabase.from('resources').insert({
+  const { error } = await (supabase as any).from('resources').insert({
     project_id: input.projectId,
     name: input.name,
     category: input.category,
@@ -221,8 +221,7 @@ export async function addManualResource(input: {
 export async function bulkDeleteResources(resourceIds: string[]) {
   if (!resourceIds.length) return { ok: true, deleted: 0 };
   const supabase = await createClient();
-  const { error } = await supabase
-    .from('resources')
+  const { error } = await (supabase as any).from('resources')
     .update({ is_active: false })
     .in('id', resourceIds);
   if (error) return { ok: false, error: error.message };
@@ -235,8 +234,7 @@ export async function bulkDeleteResources(resourceIds: string[]) {
 // ============================================================
 export async function getResourceAssignments(resourceId: string) {
   const supabase = await createClient();
-  const { data } = await supabase
-    .from('assignments')
+  const { data } = await (supabase as any).from('assignments')
     .select('id, task_id, units, source, tasks(task_code, name)')
     .eq('resource_id', resourceId);
   return data ?? [];

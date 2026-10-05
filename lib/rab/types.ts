@@ -38,6 +38,9 @@ export interface RabItem {
   subtotal: number;         // volume × unit_price
   outline_level: number;    // untuk indent
   is_summary: boolean;      // summary row (WBS parent)
+
+  unit_price_actual?: number;
+  subtotal_actual?: number;
 }
 
 // ============================================================
@@ -85,7 +88,9 @@ export interface AhspSummaryItem {
   total_cost: number;
 }
 
-// Update RabData untuk include ahspSummaryexport interface RabData {
+// Update RabData untuk include ahspSummary
+
+export interface RabData {
   project: ProjectInfo;
   company: CompanyInfo;
   items: RabItem[];

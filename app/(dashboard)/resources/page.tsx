@@ -28,7 +28,7 @@ export default async function ResourcesPage() {
       />
       <ResourceSheetClient
         data={rollup || []}
-        manualResources={manualResources}
+        manualResources={manualResources as any}
         projectId={project.id}
         projectName={project.name}
       />

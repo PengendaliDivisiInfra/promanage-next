@@ -111,3 +111,7 @@ scripts/dev/_output_*
 # Local backups
 docs-backup-*/
 .env.local.bak
+
+*.bak*
+*.tsbuildinfo
+*.log
