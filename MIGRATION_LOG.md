@@ -1446,3 +1446,65 @@ Backfill: 62 rows di progress_history.
 - Gantt polish (baseline visual + SS/FF/SF full feature)
 
 ---
+
+---
+
+## 2026-10-05 - Session 22: Gantt MS Project Pro (Wave 1-3)
+
+**Status:** Layer 3 Gantt: 92% -> 98%. Vision ~97%.
+
+### Wave 1 - Split view + bar styles + zoom
+- components/gantt/GanttChart.tsx: rewrite split view (table + timeline sync)
+- GanttToolbar.tsx: zoom day/week/month/quarter, scroll-today, fit, toggle critical/baseline/resource
+- GanttTable.tsx: kolom WBS/Name/DUR/Start/Finish/%, hierarchy collapse
+- GanttTimeline.tsx: 2-tier header (month band + day band), weekend shading, today line
+- GanttBar.tsx: summary black + end caps, task blue, critical red, milestone diamond, baseline dashed ghost
+- lib/gantt/types.ts: ZoomLevel, BAR_COLORS, constants
+- lib/gantt/hierarchy.ts: getVisibleTasks
+
+### Wave 1.1 - minDate parsing + summary duration
+- parseLocalDate explicit (no timezone shift WIB)
+- getDisplayDuration rollup summary dari range tanggal
+
+### Wave 2 - Dependency arrows + resize + context menu
+- lib/gantt/dependency-utils.ts: parse FS/SS/FF/SF + warna per type
+- components/gantt/GanttArrows.tsx: SVG elbow arrows per type
+- components/gantt/GanttContextMenu.tsx: right-click menu
+- GanttBar: resize handle (left/right) + onContextMenu
+
+### Wave 2.1 - Timezone-safe drag/resize
+- GanttChart: addDaysIso UTC-based helper
+
+### Wave 3 - Export + double-click + priority filter
+- pnpm add html2canvas-pro 2.5.1
+- lib/gantt/export-utils.ts: exportGanttPng + exportGanttPdf (A3 landscape)
+- GanttToolbar: tombol PNG/PDF + priority filter dropdown
+- GanttChart: handleExportPng/Pdf + handleBarDoubleClick + priorityFilteredTasks + TaskFormDialog integration
+- GanttTimeline + GanttBar: onDoubleClick
+
+### Wave 3.3 - TaskFormDialog JSX final
+- Insert JSX block di render (sebelum ContextMenu)
+
+### Commits
+- eb09d2c: Wave 1
+- ada3c6a: Wave 1.1
+- 063bc73: Wave 2
+- d4f4646: Wave 2 hotfix
+- c063fd4: Wave 2.1
+- 8e00dee + be40ee1: Wave 3
+- 6218303: Wave 3.1
+- 2442d75: Wave 3.3
+- a8f6589: Export dims fix
+
+### Known Issues (backlog Session 23+)
+- **Export PNG/PDF**: whitespace di kanan, Gantt compress di kiri
+  - Root cause: html2canvas-pro tidak capture element dalam `overflow: auto` scroll container dengan benar
+  - Next attempt: render ke off-screen `position: fixed; left: -9999px; width: contentW` DOM, capture, restore
+  - Atau: gunakan server-side render via canvas API manual
+
+### Next Session 23
+- Layer 7 Baseline (60% -> 100%): compare UI + snapshot diff
+- Layer 8 Lookahead (70% -> 100%): editable readiness + weekly
+- Gantt polish (baseline visual display + SS/FF/SF validation)
+
+---
