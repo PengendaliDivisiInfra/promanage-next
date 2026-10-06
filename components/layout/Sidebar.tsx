@@ -60,9 +60,11 @@ export function Sidebar({
       <nav className="flex-1 overflow-y-auto px-2 py-4">
         {navigation.map((group) => {
           // Filter items berdasarkan role
-          const visibleItems = group.items.filter(
-            (item) => !item.roles || item.roles.includes(role)
-          );
+          const visibleItems = group.items.filter((item: any) => {
+            if (item.superAdminOnly && !isSuperAdmin) return false;
+            if (item.roles && !item.roles.includes(role)) return false;
+            return true;
+          });
           if (visibleItems.length === 0) return null;
 
           return (
