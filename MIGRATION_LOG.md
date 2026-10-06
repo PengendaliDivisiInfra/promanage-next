@@ -1508,3 +1508,45 @@ Backfill: 62 rows di progress_history.
 - Gantt polish (baseline visual display + SS/FF/SF validation)
 
 ---
+
+---
+
+## 2026-10-06 - Session 23: Layer 7 Baseline + Layer 8 Lookahead
+
+**Status:** 8 layer complete. Vision ~98%.
+
+### Layer 7 Baseline (60% -> 100%)
+- lib/baseline/{types,compare}.ts — extractTasks envelope + compareTasks + summarize
+- app/actions/baseline-compare.ts — 3 action (list, compare-vs-current, slot-vs-slot)
+- components/baseline/BaselineCompareClient.tsx — mode selector + variance table + CSV
+- app/(dashboard)/baseline/compare/page.tsx
+- patch baseline/page.tsx: header flex gap-2 (Bandingkan + Simpan)
+- patch navigation.ts: menu Baseline Compare (SCHEDULING, GitCompare)
+
+### Layer 8 Lookahead (70% -> 100%)
+- lib/lookahead/{types,weekly}.ts — ISO week + groupByWeek + readinessScore
+- app/actions/lookahead.ts — getLookaheadTasks + updateTaskReadiness
+- components/lookahead/{LookaheadClient,ReadinessCell}.tsx
+- app/(dashboard)/lookahead/page.tsx (overwrite)
+
+### Migration 032
+- tasks.readiness JSONB default {"material":false,"alat":false,"tenaga":false}
+- index idx_tasks_project_start_date
+
+### Commits
+- 127c483 — feat(session-23): Layer 7 Baseline + Layer 8 Lookahead
+- cdee3d7 — fix(session-23): Baseline Compare button in header
+
+### Build Failures & Fixes
+1. Backtick mangling di PowerShell heredoc -> rewrite pakai string concatenation
+2. Folder components\lookahead missing -> CreateDirectory dulu
+3. baseline_slots schema mismatch (name/description/is_active)
+4. snapshot_data envelope {captured_at,task_count,tasks[]} bukan flat array
+5. Tombol inject salah posisi (empty state) -> line-based removal
+6. Regex `^\s*<Link\s*$` gagal match (CRLF) -> IndexOf + Substring
+
+### Catatan untuk Session 24
+- Layer 3 Gantt polish: baseline visual + SS/FF/SF validation + constraint dialog
+- Backlog: Export PNG/PDF off-screen render
+
+---

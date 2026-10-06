@@ -1,3 +1,75 @@
+## 2026-10-06 - Session 23: Layer 7 Baseline + Layer 8 Lookahead -> 100%
+
+**Durasi:** ~6 jam (termasuk 3x iterasi fix tombol + backtick)
+**Fokus:** Layer 7 Baseline compare + Layer 8 Lookahead weekly grouping
+**Status Akhir:** 8 layer complete. Vision ~98%
+
+### Goals
+1. Layer 7 Baseline (60% -> 100%): compare UI + snapshot diff + selector
+2. Layer 8 Lookahead (70% -> 100%): editable readiness + weekly + export
+
+### Yang Dikerjakan
+
+**Layer 7 Baseline:**
+- lib/baseline/types.ts + compare.ts (extractTasks envelope, compareTasks, summarize)
+- app/actions/baseline-compare.ts (compareBaselineWithCurrent, diffBaselineSlots)
+- components/baseline/BaselineCompareClient.tsx (mode vs_current / slot_vs_slot)
+- app/(dashboard)/baseline/compare/page.tsx
+- patch baseline/page.tsx: tombol Bandingkan Baseline di header (flex gap-2)
+- patch navigation.ts: menu Baseline Compare (SCHEDULING, GitCompare)
+- Fitur: variance table, 6 stat cards, export CSV
+
+**Layer 8 Lookahead:**
+- lib/lookahead/types.ts + weekly.ts (ISO week, groupByWeek, readinessScore)
+- app/actions/lookahead.ts (getLookaheadTasks, updateTaskReadiness)
+- components/lookahead/LookaheadClient.tsx (weekly groups, filter, horizon, export)
+- components/lookahead/ReadinessCell.tsx (inline toggle optimistic)
+- app/(dashboard)/lookahead/page.tsx (overwrite)
+
+**DB:**
+- Migration 032: tasks.readiness JSONB default + index (project_id, start_date)
+
+### Build Failures & Fixes
+1. **Backtick mangling di PowerShell heredoc** — template literal di TS corrupt saat paste
+   -> Fix: rewrite pakai string concatenation, zero backtick di 3 file lookahead + baseline
+2. Folder components\lookahead belum dibuat
+   -> Fix: [System.IO.Directory]::CreateDirectory + rewrite
+3. baseline_slots schema mismatch (name/description/is_active, bukan label)
+   -> Fix: patch types + action + client
+4. snapshot_data envelope { captured_at, task_count, tasks[] } bukan flat array
+   -> Fix: extractTasks() helper
+5. Tombol Bandingkan inject salah posisi (masuk ke empty state)
+   -> Fix: line-based removal + string reconstruction (IndexOf, bukan regex)
+6. Regex `^\s*<Link\s*$` gagal match (CRLF/trailing whitespace)
+   -> Fix: ReadAllText + IndexOf + manual Substring
+
+### Commits
+- 127c483: feat(session-23): Layer 7 Baseline + Layer 8 Lookahead (13 files, 1265 ins)
+- cdee3d7: fix(session-23): Baseline Compare button in header (robust inject)
+
+### Layer Progress
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| 7 Baseline | 60% | 100% |
+| 8 Lookahead | 70% | 100% |
+
+**Vision total: ~98%** (8/10 layer 100%)
+
+### Lesson Learned
+1. **Backtick di PowerShell heredoc = bahaya** — template literal di .tsx corrupt saat paste
+   -> Pakai string concatenation untuk semua file yang ditulis via heredoc
+2. **Folder auto-create wajib** di blok pertama sebelum WriteAllText
+3. **Schema discovery dulu** sebelum assume (query information_schema)
+4. **Envelope JSONB** umum di codebase lama
+5. **Regex multi-line di PowerShell rapuh** (CRLF vs LF) -> pakai IndexOf + Substring
+6. **Edit file existing = selalu backup .pre** + verify line-nya dulu sebelum inject
+
+### Catatan untuk Session 24
+- Layer 3 Gantt polish (baseline visual + SS/FF/SF validation + constraint dialog)
+- Backlog: Export Gantt PNG/PDF (off-screen render approach)
+- Vision: 98% -> 100%
+
+---
 ## 2026-10-05 - Session 21: Layer 6 + Layer 4 -> 100%
 
 **Durasi:** ~4 jam (termasuk fix build bug)
