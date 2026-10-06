@@ -369,36 +369,42 @@ function PreviewStandar() {
 function PreviewOutput() {
   return (
     <div className="space-y-4">
-      <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-        Preview PDF · RAB Document
+      <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold flex items-center justify-between">
+        <span>Preview PDF · RAB Document</span>
+        <span className="text-emerald-300 normal-case font-mono text-[10px]">A4 Landscape · Siap Cetak</span>
       </div>
 
       {/* PDF Page Mockup */}
-      <div className="rounded-lg bg-white shadow-2xl overflow-hidden">
-        {/* PDF Header */}
-        <div className="border-b-2 border-slate-800 px-6 py-4 flex items-center justify-between">
+      <div className="rounded-lg bg-white shadow-2xl ring-1 ring-black/10 overflow-hidden">
+        {/* Header with Logo */}
+        <div className="border-b-[3px] border-emerald-600 px-6 py-4 flex items-center justify-between bg-gradient-to-r from-slate-50 to-white">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-lg">
-              DI
+            <div className="h-14 w-14 rounded-lg bg-white shadow-sm ring-1 ring-slate-200 flex items-center justify-center p-1">
+              <img
+                src="/logo-divisi-infrastruktur.jpeg"
+                alt="Divisi Infrastruktur"
+                className="h-full w-full object-contain"
+              />
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">
+              <div className="text-[10px] font-semibold text-emerald-700 uppercase tracking-[0.2em]">
                 Divisi
               </div>
-              <div className="text-sm font-bold text-slate-900 leading-tight">
-                Infrastruktur
+              <div className="text-base font-extrabold text-slate-900 leading-tight tracking-tight">
+                INFRASTRUKTUR
               </div>
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] text-slate-500 uppercase tracking-widest">Laporan</div>
+            <div className="text-[10px] text-slate-500 uppercase tracking-widest">Laporan Resmi</div>
             <div className="text-sm font-bold text-slate-900">Rencana Anggaran Biaya</div>
+            <div className="text-[10px] text-slate-500 font-mono mt-0.5">SE DJBK No. 47/SE/Dk/2026</div>
           </div>
         </div>
 
-        {/* PDF Body */}
-        <div className="px-6 py-4 space-y-3">
-          <div className="text-xs space-y-1">
+        {/* Project Info */}
+        <div className="px-6 py-3 bg-slate-50 border-b border-slate-200">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-1 text-[11px]">
             <div className="flex gap-2">
               <span className="text-slate-500 w-20 shrink-0">Proyek</span>
               <span className="font-semibold text-slate-900">: Bendung Gerak Way Sekampung</span>
@@ -409,91 +415,153 @@ function PreviewOutput() {
             </div>
             <div className="flex gap-2">
               <span className="text-slate-500 w-20 shrink-0">Lokasi</span>
-              <span className="text-slate-900">: Kabupaten Pringsewu, Lampung</span>
+              <span className="text-slate-900">: Kab. Pringsewu, Lampung</span>
             </div>
-          </div>
-
-          {/* RAB Table */}
-          <div className="border border-slate-300 rounded overflow-hidden">
-            <div className="bg-slate-800 text-white grid grid-cols-[60px_1fr_100px_120px] text-[10px] font-semibold">
-              <div className="px-2 py-1.5 border-r border-slate-600">Kode</div>
-              <div className="px-2 py-1.5 border-r border-slate-600">Uraian</div>
-              <div className="px-2 py-1.5 border-r border-slate-600 text-right">Vol</div>
-              <div className="px-2 py-1.5 text-right">Jumlah</div>
-            </div>
-            {[
-              ['1', 'Pekerjaan Persiapan', '', 'Rp 342.5 jt'],
-              ['1.1', '  Pembersihan lahan', '2 ha', 'Rp 45.2 jt'],
-              ['1.2', '  Pengukuran & bouwplank', '1 ls', 'Rp 297.3 jt'],
-              ['2', 'Pekerjaan Tanah', '', 'Rp 1.8 M'],
-              ['3', 'Pekerjaan Struktur', '', 'Rp 3.4 M'],
-            ].map(([kode, uraian, vol, jml], i) => (
-              <div
-                key={i}
-                className={cn(
-                  'grid grid-cols-[60px_1fr_100px_120px] text-[10px]',
-                  i % 2 === 0 ? 'bg-white' : 'bg-slate-50',
-                  'border-b border-slate-200 last:border-b-0',
-                )}
-              >
-                <div className="px-2 py-1.5 border-r border-slate-200 font-mono text-slate-700">
-                  {kode}
-                </div>
-                <div className={cn('px-2 py-1.5 border-r border-slate-200 text-slate-800', !vol && 'font-semibold')}>
-                  {uraian}
-                </div>
-                <div className="px-2 py-1.5 border-r border-slate-200 text-right text-slate-600">
-                  {vol}
-                </div>
-                <div className="px-2 py-1.5 text-right font-mono text-slate-900">
-                  {jml}
-                </div>
-              </div>
-            ))}
-            <div className="bg-slate-900 text-white grid grid-cols-[60px_1fr_100px_120px] text-[11px] font-bold border-t-2 border-slate-900">
-              <div className="px-2 py-2 col-span-3 border-r border-slate-600">
-                TOTAL ANGGARAN BIAYA
-              </div>
-              <div className="px-2 py-2 text-right font-mono">Rp 5.56 M</div>
-            </div>
-          </div>
-
-          {/* Signature */}
-          <div className="pt-4 grid grid-cols-2 gap-6 text-[10px] text-slate-700">
-            <div className="text-center">
-              <div>Disetujui oleh,</div>
-              <div className="h-12" />
-              <div className="border-t border-slate-400 pt-1 font-semibold">
-                (Owner / PPK)
-              </div>
-            </div>
-            <div className="text-center">
-              <div>Dibuat oleh,</div>
-              <div className="h-12" />
-              <div className="border-t border-slate-400 pt-1 font-semibold">
-                (Konsultan / Kontraktor)
-              </div>
+            <div className="flex gap-2">
+              <span className="text-slate-500 w-20 shrink-0">Kontrak</span>
+              <span className="font-mono text-slate-900">: HK.02.03/PJPA/LAMPUNG/2026-045</span>
             </div>
           </div>
         </div>
 
-        {/* PDF Footer */}
+        {/* RAB Table with RAB/RAP/ACTUAL/VAR */}
+        <div className="overflow-hidden">
+          <table className="w-full text-[9px]">
+            <thead>
+              <tr className="bg-slate-800 text-white">
+                <th className="px-2 py-2 text-left font-bold w-12 border-r border-slate-600">Kode</th>
+                <th className="px-2 py-2 text-left font-bold border-r border-slate-600">Uraian Pekerjaan</th>
+                <th className="px-2 py-2 text-right font-bold w-14 border-r border-slate-600">Vol</th>
+                <th className="px-2 py-2 text-right font-bold w-20 border-r border-slate-600">RAB (Rp)</th>
+                <th className="px-2 py-2 text-right font-bold w-20 border-r border-slate-600">RAP (Rp)</th>
+                <th className="px-2 py-2 text-right font-bold w-20 border-r border-slate-600">Aktual (Rp)</th>
+                <th className="px-2 py-2 text-right font-bold w-14">VAR %</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PDF_ROWS.map((row, i) => (
+                <tr
+                  key={i}
+                  className={
+                    (i % 2 === 0 ? 'bg-white' : 'bg-slate-50') +
+                    ' border-b border-slate-200'
+                  }
+                >
+                  <td className="px-2 py-1.5 font-mono text-slate-600 border-r border-slate-200">{row.kode}</td>
+                  <td className={'px-2 py-1.5 border-r border-slate-200 ' + (row.isSummary ? 'font-bold text-slate-900' : 'text-slate-800')}>
+                    {row.uraian}
+                  </td>
+                  <td className="px-2 py-1.5 text-right text-slate-500 border-r border-slate-200 font-mono">{row.vol || '—'}</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-blue-700 font-semibold border-r border-slate-200">{row.rab}</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-amber-700 font-semibold border-r border-slate-200">{row.rap}</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-emerald-700 font-semibold border-r border-slate-200">{row.aktual}</td>
+                  <td className={'px-2 py-1.5 text-right font-mono font-bold ' + (
+                    row.varValue < 0 ? 'text-red-600' : row.varValue > 0 ? 'text-emerald-600' : 'text-slate-400'
+                  )}>
+                    {row.varValue > 0 ? '+' : ''}{row.varValue.toFixed(2)}%
+                  </td>
+                </tr>
+              ))}
+              <tr className="bg-slate-900 text-white border-t-2 border-slate-900">
+                <td colSpan={3} className="px-2 py-2.5 font-extrabold uppercase tracking-wide border-r border-slate-600 text-[10px]">
+                  Total Anggaran Biaya
+                </td>
+                <td className="px-2 py-2.5 text-right font-mono font-extrabold text-blue-300 border-r border-slate-600">
+                  Rp 5,568,408,783
+                </td>
+                <td className="px-2 py-2.5 text-right font-mono font-extrabold text-amber-300 border-r border-slate-600">
+                  Rp 5,568,408,783
+                </td>
+                <td className="px-2 py-2.5 text-right font-mono font-extrabold text-emerald-300 border-r border-slate-600">
+                  Rp 49,095,000
+                </td>
+                <td className="px-2 py-2.5 text-right font-mono font-extrabold text-red-300">
+                  -99.12%
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Legend */}
+        <div className="px-6 py-2 bg-slate-50 border-y border-slate-200 flex items-center gap-4 text-[9px] text-slate-600">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-blue-500" />
+            RAB (Rencana PUPR)
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
+            RAP (Rencana Pelaksanaan)
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
+            Aktual (Realisasi)
+          </span>
+          <span className="flex items-center gap-1.5 ml-auto">
+            <span className="text-red-600 font-bold">▼ Negatif = hemat</span>
+          </span>
+        </div>
+
+        {/* Signature Block */}
+        <div className="px-6 py-5 grid grid-cols-3 gap-4 text-[10px]">
+          <div className="text-center">
+            <div className="text-slate-600 mb-1">Disetujui oleh,</div>
+            <div className="text-[9px] text-slate-500 mb-12">Owner / PPK</div>
+            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800">
+              (............................)
+            </div>
+            <div className="text-[9px] text-slate-500 mt-0.5">NIP. ....................................</div>
+          </div>
+          <div className="text-center">
+            <div className="text-slate-600 mb-1">Diperiksa oleh,</div>
+            <div className="text-[9px] text-slate-500 mb-12">Konsultan Supervisi</div>
+            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800">
+              (............................)
+            </div>
+            <div className="text-[9px] text-slate-500 mt-0.5">NIP. ....................................</div>
+          </div>
+          <div className="text-center">
+            <div className="text-slate-600 mb-1">Dibuat oleh,</div>
+            <div className="text-[9px] text-slate-500 mb-12">Kontraktor Pelaksana</div>
+            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800">
+              (............................)
+            </div>
+            <div className="text-[9px] text-slate-500 mt-0.5">NIP. ....................................</div>
+          </div>
+        </div>
+
+        {/* Footer */}
         <div className="bg-slate-100 border-t border-slate-300 px-6 py-2 flex items-center justify-between text-[9px] text-slate-500">
-          <span>Generated by ProManage · Session 38</span>
-          <span>Page 1 of 5</span>
+          <span>Generated by ProManage · {new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}</span>
+          <span>Halaman 1 dari 5</span>
         </div>
       </div>
 
       {/* Feature badges */}
       <div className="flex flex-wrap gap-2">
         <Badge color="emerald">✓ Logo perusahaan custom</Badge>
-        <Badge color="emerald">✓ Lembar pengesahan</Badge>
-        <Badge color="emerald">✓ Rekap RAB / RAP / LAP</Badge>
+        <Badge color="emerald">✓ RAB / RAP / Aktual + VAR%</Badge>
+        <Badge color="emerald">✓ Lembar pengesahan 3 pihak</Badge>
         <Badge color="emerald">✓ Export Excel + PDF</Badge>
       </div>
     </div>
   );
 }
+
+// ============================================================
+// PDF ROW DATA (RAB / RAP / ACTUAL / VAR)
+// ============================================================
+const PDF_ROWS = [
+  { kode: '1',     uraian: 'PEKERJAAN PERSIAPAN',         vol: '',       rab: '342,514,000',   rap: '342,514,000',   aktual: '8,500,000',    varValue: -97.52, isSummary: true },
+  { kode: '1.1',   uraian: '  Pembersihan lahan',         vol: '2 ha',   rab: '45,200,000',    rap: '45,200,000',    aktual: '8,500,000',    varValue: -81.19, isSummary: false },
+  { kode: '1.2',   uraian: '  Pengukuran & bouwplank',    vol: '1 ls',   rab: '297,314,000',   rap: '297,314,000',   aktual: '0',            varValue: -100,   isSummary: false },
+  { kode: '2',     uraian: 'PEKERJAAN TANAH',             vol: '',       rab: '1,842,750,000', rap: '1,842,750,000', aktual: '22,800,000',   varValue: -98.76, isSummary: true },
+  { kode: '2.1',   uraian: '  Galian tanah keras',        vol: '323 m³', rab: '1,108,000,000', rap: '1,108,000,000', aktual: '17,650,000',   varValue: -98.41, isSummary: false },
+  { kode: '2.2',   uraian: '  Urugan & pemadatan',        vol: '185 m³', rab: '734,750,000',   rap: '734,750,000',   aktual: '5,150,000',    varValue: -99.30, isSummary: false },
+  { kode: '3',     uraian: 'PEKERJAAN STRUKTUR',          vol: '',       rab: '3,383,144,783', rap: '3,383,144,783', aktual: '17,795,000',   varValue: -99.47, isSummary: true },
+  { kode: '3.1',   uraian: '  Beton struktur fc\' 25 MPa', vol: '485 m³', rab: '2,530,000,000', rap: '2,530,000,000', aktual: '12,300,000',   varValue: -99.51, isSummary: false },
+  { kode: '3.2',   uraian: '  Pembesian & bekisting',     vol: '48 ton', rab: '853,144,783',   rap: '853,144,783',   aktual: '5,495,000',    varValue: -99.36, isSummary: false },
+];
 
 // ============================================================
 // HELPERS
