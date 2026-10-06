@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Image from 'next/image';
 import { OnboardingForm } from '@/components/onboarding/OnboardingForm';
-import { CheckCircle2, Calculator, FileText, ShieldCheck } from 'lucide-react';
+import { Check, Building2 } from 'lucide-react';
 
 export default async function OnboardingPage() {
   try {
@@ -26,111 +26,142 @@ export default async function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-[1.15fr,1fr]">
-      <div className="relative hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white overflow-hidden">
-        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-white/5 blur-3xl" />
-        <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-emerald-400/10 blur-3xl" />
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-900">
+      {/* Decorative blobs */}
+      <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-emerald-400/20 blur-3xl" />
+      <div className="absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-teal-400/15 blur-3xl" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 h-[400px] w-[400px] rounded-full bg-white/5 blur-3xl" />
 
-        <div className="relative z-10">
-          <div className="flex items-center gap-4 mb-16">
-            <div className="h-14 w-14 rounded-xl bg-white shadow-lg flex items-center justify-center p-1.5">
-              <Image
-                src="/logo-divisi-infrastruktur.jpeg"
-                alt="Divisi Infrastruktur"
-                width={48}
-                height={48}
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div>
-              <div className="text-[10px] font-semibold text-emerald-200/90 uppercase tracking-[0.2em]">
+      {/* Grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
+
+      {/* Content */}
+      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
+
+        {/* === BRANDING BLOCK === */}
+        <div className="flex flex-col items-center text-center mb-8 animate-in fade-in slide-in-from-top-4 duration-700">
+
+          {/* Logo */}
+          <div className="mb-5 h-20 w-20 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-2">
+            <Image
+              src="/logo-divisi-infrastruktur.jpeg"
+              alt="Divisi Infrastruktur"
+              width={64}
+              height={64}
+              className="object-contain"
+              priority
+            />
+          </div>
+
+          {/* Brand */}
+          <div className="flex flex-col items-center gap-1.5 mb-6">
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-emerald-200/60" />
+              <div className="text-[11px] font-semibold text-emerald-200 uppercase tracking-[0.3em]">
                 Divisi
               </div>
-              <div className="text-xl font-bold tracking-tight leading-tight">
-                Infrastruktur
-              </div>
+              <div className="h-px w-8 bg-emerald-200/60" />
+            </div>
+            <div className="text-xl font-extrabold text-white tracking-[0.15em] leading-none">
+              INFRASTRUKTUR
             </div>
           </div>
 
-          <h1 className="text-4xl font-bold leading-tight mb-4 tracking-tight">
-            Kelola Proyek Konstruksi SDA<br />
-            <span className="text-emerald-200">Standar PUPR</span>
+          {/* Hero */}
+          <h1 className="max-w-2xl text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-[1.2] mb-3">
+            Mulai dengan Workspace Anda
           </h1>
-          <p className="text-emerald-50/90 text-base max-w-lg leading-relaxed">
-            Platform terintegrasi untuk perencanaan, penjadwalan, dan estimasi
-            biaya proyek konstruksi bidang Sumber Daya Air — sesuai SE DJBK
-            No. 47/SE/Dk/2026.
+
+          <p className="max-w-xl text-sm md:text-base text-emerald-50/80 leading-relaxed">
+            Satu langkah lagi untuk mengelola proyek SDA standar PUPR
           </p>
         </div>
 
-        <div className="relative z-10 space-y-4 max-w-md">
-          {[
-            { icon: CheckCircle2, text: 'AHSP lengkap 508 item SE 47/2026' },
-            { icon: Calculator, text: 'Resource Explosion + HSD Override' },
-            { icon: FileText, text: 'RAB otomatis + PDF dengan logo perusahaan' },
-            { icon: ShieldCheck, text: 'Workspace privat multi-tenant' },
-          ].map(({ icon: Icon, text }) => (
-            <div key={text} className="flex items-start gap-3">
-              <div className="h-6 w-6 rounded-md bg-white/10 border border-white/15 flex items-center justify-center shrink-0 mt-0.5">
-                <Icon className="h-3.5 w-3.5 text-emerald-100" />
-              </div>
-              <span className="text-sm text-emerald-50/95">{text}</span>
-            </div>
-          ))}
-        </div>
+        {/* === FLOATING CARD === */}
+        <div className="relative w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
+          <div className="relative rounded-2xl bg-white/95 backdrop-blur-xl shadow-2xl ring-1 ring-white/40 p-7">
 
-        <div className="relative z-10 flex items-center justify-between text-xs text-emerald-100/70 pt-8 border-t border-white/10">
-          <span>© 2026 Divisi Infrastruktur</span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse" />
-            ProManage Platform
-          </span>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-center p-6 lg:p-12 bg-slate-50">
-        <div className="w-full max-w-md">
-          <div className="lg:hidden flex items-center gap-3 mb-8">
-            <div className="h-12 w-12 rounded-xl bg-white shadow flex items-center justify-center p-1">
-              <Image
-                src="/logo-divisi-infrastruktur.jpeg"
-                alt="Divisi Infrastruktur"
-                width={40}
-                height={40}
-                className="object-contain"
-              />
+            {/* Card header */}
+            <div className="mb-6">
+              <div className="inline-flex items-center gap-2 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1 mb-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Setup Workspace Baru
+              </div>
+              <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-emerald-600" />
+                Buat Organisasi Anda
+              </h2>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Workspace adalah ruang kerja privat. Semua proyek dan data tim akan terisolasi di dalamnya.
+              </p>
             </div>
-            <div>
-              <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-[0.2em]">
-                Divisi
-              </div>
-              <div className="text-base font-bold text-slate-900 leading-tight">
-                Infrastruktur
-              </div>
+
+            {/* Form */}
+            <OnboardingForm />
+
+            {/* Trust footer */}
+            <div className="mt-5 pt-4 border-t border-slate-100 text-center">
+              <p className="text-[10px] text-slate-400 leading-relaxed">
+                Dengan melanjutkan, Anda menyetujui{' '}
+                <span className="text-slate-600 underline decoration-dotted underline-offset-2">Syarat Layanan</span>
+                {' '}dan{' '}
+                <span className="text-slate-600 underline decoration-dotted underline-offset-2">Kebijakan Privasi</span>
+              </p>
             </div>
           </div>
 
-          <div className="mb-8">
-            <div className="inline-flex items-center gap-2 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1 mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Setup Workspace Baru
+          {/* Card glow */}
+          <div className="absolute inset-0 -z-10 rounded-2xl bg-emerald-400/20 blur-2xl scale-95" />
+        </div>
+
+        {/* === STEP INDICATOR === */}
+        <div className="mt-8 w-full max-w-md animate-in fade-in duration-700 delay-300">
+          <div className="flex items-center justify-center gap-2">
+            {/* Step 1 — Completed */}
+            <div className="flex items-center gap-2">
+              <div className="h-7 w-7 rounded-full bg-emerald-400/30 border border-emerald-300/50 flex items-center justify-center">
+                <Check className="h-3.5 w-3.5 text-white" />
+              </div>
+              <span className="text-xs font-medium text-emerald-100/70">Akun</span>
             </div>
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
-              Buat Organisasi Anda
-            </h2>
-            <p className="text-sm text-slate-500 mt-2 leading-relaxed">
-              Workspace adalah ruang kerja privat Anda. Semua proyek, resource,
-              dan data tim akan terisolasi di dalamnya.
-            </p>
+
+            {/* Connector */}
+            <div className="h-px w-8 bg-emerald-300/40" />
+
+            {/* Step 2 — Active */}
+            <div className="flex items-center gap-2">
+              <div className="h-7 w-7 rounded-full bg-white shadow-lg flex items-center justify-center text-xs font-bold text-emerald-700">
+                2
+              </div>
+              <span className="text-xs font-semibold text-white">Organisasi</span>
+            </div>
+
+            {/* Connector */}
+            <div className="h-px w-8 bg-white/20" />
+
+            {/* Step 3 — Pending */}
+            <div className="flex items-center gap-2">
+              <div className="h-7 w-7 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-xs font-medium text-emerald-100/60">
+                3
+              </div>
+              <span className="text-xs font-medium text-emerald-100/50">Proyek</span>
+            </div>
           </div>
+        </div>
 
-          <OnboardingForm />
-
-          <div className="mt-8 pt-6 border-t border-slate-200 text-center">
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              Dengan melanjutkan, Anda menyetujui <span className="text-slate-600 underline decoration-dotted">Syarat Layanan</span> dan <span className="text-slate-600 underline decoration-dotted">Kebijakan Privasi</span> ProManage.
-            </p>
+        {/* === COPYRIGHT === */}
+        <div className="mt-10 text-center animate-in fade-in duration-700 delay-500">
+          <div className="text-xs text-emerald-100/60 flex items-center gap-2 justify-center">
+            <span>© 2026 Divisi Infrastruktur</span>
+            <span className="h-1 w-1 rounded-full bg-emerald-300/50" />
+            <span>ProManage Platform</span>
           </div>
         </div>
       </div>
