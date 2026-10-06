@@ -120,27 +120,103 @@ export default async function LoginPage() {
           <div className="absolute inset-0 -z-10 rounded-2xl bg-emerald-400/20 blur-2xl scale-95" />
         </div>
 
-        {/* === VALUE PROPS STRIP === */}
-        <div className="mt-10 w-full max-w-3xl animate-in fade-in duration-700 delay-300">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6">
-            {[
-              { icon: CheckCircle2, label: 'AHSP 508 item', sub: 'SE 47/2026' },
-              { icon: Calculator, label: 'Resource Explosion', sub: 'HSD Override' },
-              { icon: FileText, label: 'RAB + PDF', sub: 'Otomatis dengan logo' },
-            ].map(({ icon: Icon, label, sub }) => (
-              <div
-                key={label}
-                className="flex items-center gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3"
-              >
-                <div className="h-8 w-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
-                  <Icon className="h-4 w-4 text-emerald-100" />
+        {/* === FEATURE SHOWCASE === */}
+        <div className="mt-12 w-full max-w-4xl animate-in fade-in duration-700 delay-300">
+          {/* Section header */}
+          <div className="text-center mb-6">
+            <div className="text-[10px] font-semibold text-emerald-200/70 uppercase tracking-[0.3em] mb-2">
+              Fitur Unggulan
+            </div>
+            <div className="text-base font-bold text-white">
+              Satu platform, semua yang Anda butuhkan
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+            {/* === CARD 1: AHSP === */}
+            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 hover:bg-white/15 transition-all duration-200">
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="h-8 w-8 rounded-lg bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-100" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-white truncate">{label}</div>
-                  <div className="text-[11px] text-emerald-100/70 truncate">{sub}</div>
+                  <div className="text-sm font-bold text-white truncate">AHSP Lengkap</div>
+                  <div className="text-[10px] text-emerald-100/70 truncate">508 item · SE 47/2026</div>
                 </div>
               </div>
-            ))}
+              <div className="rounded-lg bg-emerald-950/30 border border-white/10 p-2.5 space-y-1.5">
+                <div className="flex items-center justify-between text-[10px] font-mono">
+                  <span className="bg-emerald-400/25 text-emerald-50 px-1.5 py-0.5 rounded">A.1.01.a.1</span>
+                  <span className="text-emerald-100/60">m²</span>
+                </div>
+                <div className="text-[10px] text-emerald-50/90 leading-tight">
+                  1m² Pembersihan &amp; pengupasan permukaan tanah
+                </div>
+                <div className="flex items-center justify-between pt-1.5 border-t border-white/10">
+                  <span className="text-[9px] text-emerald-100/60 uppercase tracking-wide">Harga Satuan</span>
+                  <span className="text-[11px] font-bold text-emerald-50">Rp 1.355</span>
+                </div>
+              </div>
+            </div>
+
+            {/* === CARD 2: Resource Explosion === */}
+            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 hover:bg-white/15 transition-all duration-200">
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="h-8 w-8 rounded-lg bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0">
+                  <Calculator className="h-4 w-4 text-emerald-100" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-white truncate">Resource Explosion</div>
+                  <div className="text-[10px] text-emerald-100/70 truncate">Volume × Koefisien</div>
+                </div>
+              </div>
+              <div className="rounded-lg bg-emerald-950/30 border border-white/10 p-2.5 space-y-1.5">
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="text-emerald-50/90 font-mono truncate">L.01 Pekerja</span>
+                  <span className="text-emerald-50 font-semibold shrink-0 ml-2">64.636 OH</span>
+                </div>
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="text-emerald-50/90 font-mono truncate">L.04 Mandor</span>
+                  <span className="text-emerald-50 font-semibold shrink-0 ml-2">6.455 OH</span>
+                </div>
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="text-emerald-50/90 font-mono truncate">E.11.a Excavator</span>
+                  <span className="text-emerald-50 font-semibold shrink-0 ml-2">3.458 Jam</span>
+                </div>
+                <div className="flex items-center gap-1 pt-1.5 border-t border-white/10">
+                  <div className="h-3.5 w-3.5 rounded-full bg-emerald-400/30 flex items-center justify-center text-[7px] font-bold text-white">✓</div>
+                  <span className="text-[9px] text-emerald-100/70">Auto-convert satuan</span>
+                </div>
+              </div>
+            </div>
+
+            {/* === CARD 3: RAB + PDF === */}
+            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 hover:bg-white/15 transition-all duration-200">
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="h-8 w-8 rounded-lg bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0">
+                  <FileText className="h-4 w-4 text-emerald-100" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-white truncate">RAB Otomatis</div>
+                  <div className="text-[10px] text-emerald-100/70 truncate">+ PDF dengan logo</div>
+                </div>
+              </div>
+              <div className="rounded-lg bg-emerald-950/30 border border-white/10 p-2.5 space-y-1.5">
+                <div className="text-[10px] font-semibold text-emerald-50/95 leading-tight">
+                  Bendung Gerak Way Sekampung
+                </div>
+                <div className="flex items-center justify-between pt-1.5 border-t border-white/10">
+                  <span className="text-[9px] text-emerald-100/60 uppercase tracking-wide">Total Anggaran</span>
+                  <span className="text-[11px] font-bold text-emerald-50">Rp 5,56 M</span>
+                </div>
+                <div className="flex items-center gap-1.5 pt-1.5 border-t border-white/10">
+                  <div className="h-4 w-5 rounded bg-red-500/30 border border-red-300/40 flex items-center justify-center text-[7px] font-bold text-white">PDF</div>
+                  <span className="text-[9px] text-emerald-100/70 truncate">Lembar pengesahan</span>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
