@@ -111,7 +111,7 @@ export default async function DashboardPage() {
         <div className="mb-3 flex items-center justify-between">
 
       {/* Session 34: 3-Cost Recap */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
         <div className="card-accent card-accent-blue p-4">
           <div className="metric-label">Total RAB (Rencana PUPR)</div>
           <div className="metric-lg text-2xl mt-1 text-blue-700">
