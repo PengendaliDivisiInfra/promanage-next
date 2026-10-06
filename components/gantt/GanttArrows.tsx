@@ -66,7 +66,7 @@ export function GanttArrows({ tasks, minDate, dayWidth, totalWidth, totalHeight 
       className="absolute top-12 left-0 pointer-events-none z-15"
       width={totalWidth}
       height={totalHeight}
-      style={{ overflow: 'visible' }}
+      style={{ position: 'absolute', top: 0, left: 0, overflow: 'visible', pointerEvents: 'none' }}
     >
       <defs>
         {['#3b82f6', '#10b981', '#f59e0b', '#a855f7', '#dc2626'].map((c) => (
