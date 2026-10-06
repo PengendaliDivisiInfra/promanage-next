@@ -30,19 +30,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <Link href={`/settings/projects/${project.id}/hsd`}>
-            <Button variant="outline">
-              <BookOpen className="h-4 w-4 mr-1" /> HSD Book
-            </Button>
-          </Link>
           <Link href={`/settings/projects/${project.id}/resources`}>
             <Button variant="outline">
               <Users className="h-4 w-4 mr-1" /> Resources
-            </Button>
-          </Link>
-          <Link href={`/settings/projects/${project.id}/units`}>
-            <Button variant="outline">
-              <Settings2 className="h-4 w-4 mr-1" /> Density
             </Button>
           </Link>
           <Link href={`/calculator?project=${project.id}`}>
