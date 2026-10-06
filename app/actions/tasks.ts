@@ -32,6 +32,7 @@ export interface TaskFormData {
   volume_unit?: string | null;
   // Fase C: Actual Cost
   actual_cost?: number | null;
+  rap_override?: number | null;
   // Session 31: actual progress dates (untuk Gantt dual bar)
   actual_start_date?: string | null;
   cost_manual?: boolean;
@@ -180,6 +181,10 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
   if (data.volume_unit !== undefined) updates.volume_unit = data.volume_unit || null;
   // Fase C
   if (data.actual_cost !== undefined) updates.actual_cost = data.actual_cost ? Number(data.actual_cost) : 0;
+    if (data.rap_override !== undefined) {
+      updates.rap_override = data.rap_override === null ? null : Number(data.rap_override);
+      updates.manual_rap = data.rap_override !== null;
+    }
     if (data.actual_start_date !== undefined) updates.actual_start_date = data.actual_start_date || null;
     if (data.actual_finish_date !== undefined) updates.actual_finish_date = data.actual_finish_date || null;
 

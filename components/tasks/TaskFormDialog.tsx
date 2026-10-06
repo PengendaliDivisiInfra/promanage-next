@@ -67,6 +67,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
         schedule_mode: t.schedule_mode || 'auto', is_milestone: t.is_milestone || false,
         ahsp_id: t.ahsp_id || null, volume: t.volume || null, volume_unit: t.volume_unit || null,
         actual_cost: t.actual_cost || 0,
+        rap_override: t.rap_override ?? null,
         actual_start_date: t.actual_start_date || '',
         actual_finish_date: t.actual_finish_date || '',
       });
@@ -80,6 +81,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
         ahsp_id: null, volume: null, volume_unit: null, actual_cost: 0,
         actual_start_date: '',
         actual_finish_date: '',
+        rap_override: null,
       });
       setTagsInput('');
     }
@@ -220,11 +222,52 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
             <input type="text" value={tagsInput} onChange={(e) => setTagsInput(e.target.value)} placeholder="struktur, kritis (pisahkan dengan koma)" className={inputCls} disabled={loading} />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1">Cost Manual (Rp)</label>
-            <input type="number" value={form.cost} onChange={(e) => setForm({ ...form, cost: Number(e.target.value) || 0 })} min={0} step="any" className={inputCls} disabled={loading} />
-            <div className="text-[10px] text-gray-500 mt-1">
-              Opsional. Aktual cost otomatis dari harga AHSP (Working Copy).
+          {/* Session 33: Cost Override 3-input */}
+          <div className="border-t pt-4 mt-4 space-y-3">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="text-sm font-semibold text-gray-800">Cost Override (Opsional)</h3>
+              <span className="text-[10px] text-muted-foreground">Kosongkan = pakai auto-compute dari AHSP</span>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              <div>
+                <label className="block text-sm font-medium mb-1">Cost RAB (Rp)</label>
+                <input
+                  type="number"
+                  value={form.cost ?? ''}
+                  onChange={(e) => setForm({ ...form, cost: Number(e.target.value) || 0 })}
+                  min={0}
+                  step="any"
+                  className={inputCls}
+                  disabled={loading}
+                />
+                <p className="text-[10px] text-gray-500 mt-1">Harga katalog PUPR (base_price). Kosong = auto dari AHSP.</p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Cost RAP (Rp)</label>
+                <input
+                  type="number"
+                  value={form.rap_override ?? ''}
+                  onChange={(e) => setForm({ ...form, rap_override: e.target.value === '' ? null : Number(e.target.value) })}
+                  min={0}
+                  step="any"
+                  className={inputCls}
+                  disabled={loading}
+                />
+                <p className="text-[10px] text-gray-500 mt-1">Harga supplier proyek (actual_price). Kosong = auto dari master HSD.</p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Cost Lap (Rp)</label>
+                <input
+                  type="number"
+                  value={form.actual_cost ?? ''}
+                  onChange={(e) => setForm({ ...form, actual_cost: Number(e.target.value) || 0 })}
+                  min={0}
+                  step="any"
+                  className={inputCls}
+                  disabled={loading}
+                />
+                <p className="text-[10px] text-gray-500 mt-1">Catatan pembelian riil di lapangan (nota belanja, PO supplier).</p>
+              </div>
             </div>
           </div>
 
