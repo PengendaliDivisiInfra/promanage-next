@@ -173,6 +173,7 @@ export function GanttTimeline({
       const dur = Math.max(1, daysBetween(s, f) + 1);
       actualLeftPx = sOff * dayWidth;
       actualWidthPx = dur * dayWidth;
+      if (typeof window !== 'undefined') console.log('[GanttTimeline] actual', task.task_code, task.actual_start_date, '→', task.actual_finish_date, 'left=', actualLeftPx, 'width=', actualWidthPx);
     }
 
           const isCrit = !!task.is_critical && !task.is_summary;

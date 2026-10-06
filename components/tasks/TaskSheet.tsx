@@ -307,7 +307,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      accessorKey: 'total_cost', header: 'COST', size: 110,
+      accessorKey: 'total_cost', header: 'COST (RAB)', size: 110,
       cell: (info) => {
         const task = info.row.original;
         const total = Number((task as any).total_cost) || 0;
@@ -330,7 +330,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      accessorKey: 'total_actual_cost', header: 'ACTUAL', size: 110,
+      accessorKey: 'total_actual_cost', header: 'ACTUAL (RAP)', size: 110,
       cell: (info) => {
         const task = info.row.original;
         const actual = Number((task as any).total_actual_cost) || 0;

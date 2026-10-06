@@ -137,9 +137,9 @@ export function GanttBar({
       className="absolute z-10 pointer-events-none"
       style={{
         left: actualLeftPx,
-        top: 'calc(50% + 11px)',
+        top: 'calc(50% + 8px)',
         width: Math.max(actualWidthPx, 4),
-        height: 5,
+        height: 4,
         backgroundColor: 'rgba(225, 29, 72, 0.85)',
         border: '1px solid rgba(190, 18, 60, 0.9)',
         borderRadius: 2,
