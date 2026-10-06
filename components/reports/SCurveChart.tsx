@@ -36,26 +36,35 @@ export function SCurveChart({ data }: SCurveChartProps) {
       {
         label: 'Planned Value (PV)',
         data: data.pv,
-        borderColor: 'rgb(59, 130, 246)', // Blue
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        borderColor: '#2563EB', // Biru safir
+        backgroundColor: 'rgba(37, 99, 235, 0.08)',
         fill: true,
-        tension: 0.3,
+        tension: 0.35,
+        borderWidth: 2.5,
+        pointRadius: 0,
+        pointHoverRadius: 5,
       },
       {
         label: 'Earned Value (EV)',
         data: data.ev,
-        borderColor: 'rgb(34, 197, 94)', // Green
-        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+        borderColor: '#10B981', // Hijau zamrud
+        backgroundColor: 'rgba(16, 185, 129, 0.08)',
         fill: true,
-        tension: 0.3,
+        tension: 0.35,
+        borderWidth: 2.5,
+        pointRadius: 0,
+        pointHoverRadius: 5,
       },
       {
         label: 'Actual Cost (AC)',
         data: data.ac,
-        borderColor: 'rgb(239, 68, 68)', // Red
-        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+        borderColor: '#E11D48', // Rose
+        backgroundColor: 'rgba(225, 29, 72, 0.08)',
         fill: true,
-        tension: 0.3,
+        tension: 0.35,
+        borderWidth: 2.5,
+        pointRadius: 0,
+        pointHoverRadius: 5,
       },
     ],
   };

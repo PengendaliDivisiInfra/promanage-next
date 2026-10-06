@@ -3,7 +3,7 @@ export const revalidate = 0;
 
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
-import { getDashboardMetrics } from '@/app/actions/dashboard';
+import { getDashboardMetrics, getProjectsDashboardStats } from '@/app/actions/dashboard';
 import { getVisibleProjects, getUserRole } from '@/lib/projects/queries';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,8 @@ export default async function DashboardPage() {
     getVisibleProjects(),
     getUserRole(),
   ]);
+
+  const stats = await getProjectsDashboardStats(projects.map((p) => p.id));
 
   const formatCurrency = (val: number) =>
     new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
@@ -105,7 +107,7 @@ export default async function DashboardPage() {
           </h2>
           <span className="text-sm text-muted-foreground">{projects.length} proyek</span>
         </div>
-        <ProjectGrid projects={projects} viewerRole={role} currentUserId={user?.id ?? ''} />
+        <ProjectGrid projects={projects} viewerRole={role} currentUserId={user?.id ?? ""} stats={stats} />
       </div>
     </div>
   );

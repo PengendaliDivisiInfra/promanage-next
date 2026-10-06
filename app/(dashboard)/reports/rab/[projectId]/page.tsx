@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft, FileText, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { buildRabData } from '@/lib/rab/generate-rab';
-import { RabPreviewClient } from '@/components/reports/RabPreviewClient';
+import { RabPreviewClient, RabPreviewActions } from '@/components/reports/RabPreviewClient';
 import { PageHeader } from '@/components/shared/page-header';
 
 export const dynamic = 'force-dynamic';
@@ -20,15 +20,18 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
   const VarianceIcon = data.variance > 0 ? TrendingDown : data.variance < 0 ? TrendingUp : Minus;
 
   return (
-    <div className="container mx-auto py-6 px-4 max-w-5xl space-y-6">
+    <div className="container mx-auto py-6 px-4 max-w-7xl space-y-6">
       <div>
         <Link href={`/settings/projects/${projectId}`} className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 mb-2">
           <ChevronLeft className="h-3 w-3" /> Kembali ke Proyek
         </Link>
-        <PageHeader title="RAB — Rencana Anggaran Biaya" description={`${data.project.name} · [${data.project.code}]`} />
+        <PageHeader
+          title="RAB — Rencana Anggaran Biaya"
+          description={`${data.project.name} · [${data.project.code}]`}
+          actions={<RabPreviewActions data={data} />}
+        />
       </div>
 
-      <RabPreviewClient data={data} />
 
       {/* Summary cards: Plan + Actual + Variance */}
       <div className="grid gap-4 md:grid-cols-3">

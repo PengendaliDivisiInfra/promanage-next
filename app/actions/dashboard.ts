@@ -36,3 +36,80 @@ export async function getDashboardMetrics() {
     return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
   }
 }
+
+// ============================================================
+// Session 27 — Dashboard Project Stats (progress + deadline + members)
+// ============================================================
+export interface ProjectDashboardStats {
+  progress_pct: number;
+  task_count: number;
+  deadline: string | null;
+  members: string[];  // initials
+}
+
+export async function getProjectsDashboardStats(
+  projectIds: string[]
+): Promise<Record<string, ProjectDashboardStats>> {
+  try {
+    if (!projectIds || projectIds.length === 0) return {};
+
+    const adminClient = createAdminClient();
+
+    // 1) Task stats: count + avg progress_pct
+    const { data: tasks } = await (adminClient.from('tasks') as any)
+      .select('project_id, progress_pct')
+      .in('project_id', projectIds);
+
+    // 2) Project deadline (project_finish)
+    const { data: projs } = await (adminClient.from('projects') as any)
+      .select('id, project_finish')
+      .in('id', projectIds);
+
+    // 3) Members: 3 per project
+    const { data: members } = await (adminClient.from('project_members') as any)
+      .select('project_id, user_id, profiles:user_id(full_name, email)')
+      .in('project_id', projectIds);
+
+    const taskMap: Record<string, { sum: number; count: number }> = {};
+    (tasks || []).forEach((t: any) => {
+      const pid = t.project_id;
+      if (!taskMap[pid]) taskMap[pid] = { sum: 0, count: 0 };
+      taskMap[pid].sum += Number(t.progress_pct || 0);
+      taskMap[pid].count += 1;
+    });
+
+    const deadlineMap: Record<string, string | null> = {};
+    (projs || []).forEach((p: any) => {
+      deadlineMap[p.id] = p.project_finish || null;
+    });
+
+    const memberMap: Record<string, string[]> = {};
+    (members || []).forEach((m: any) => {
+      const pid = m.project_id;
+      const prof = m.profiles;
+      const name = prof?.full_name || prof?.email || '?';
+      const parts = String(name).trim().split(/\s+/);
+      const initials = parts.length >= 2
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : name.slice(0, 2).toUpperCase();
+      if (!memberMap[pid]) memberMap[pid] = [];
+      if (memberMap[pid].length < 5) memberMap[pid].push(initials);
+    });
+
+    const result: Record<string, ProjectDashboardStats> = {};
+    projectIds.forEach((pid) => {
+      const t = taskMap[pid] || { sum: 0, count: 0 };
+      result[pid] = {
+        progress_pct: t.count > 0 ? Math.round(t.sum / t.count) : 0,
+        task_count: t.count,
+        deadline: deadlineMap[pid] || null,
+        members: memberMap[pid] || [],
+      };
+    });
+
+    return result;
+  } catch (err) {
+    console.error('[getProjectsDashboardStats]', err);
+    return {};
+  }
+}
