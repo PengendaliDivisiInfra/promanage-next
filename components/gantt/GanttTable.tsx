@@ -61,13 +61,7 @@ export function GanttTable({
       </div>
 
       {/* Rows container with sticky offset */}
-      <div
-        style={{
-          transform: `translateY(-${scrollTop}px)`,
-          transition: 'transform 0s',
-          marginBottom: -scrollTop,
-        }}
-      >
+      <div>
         {tasks.map((task) => {
           const isSel = selectedId === task.id;
           const isSum = task.is_summary;
