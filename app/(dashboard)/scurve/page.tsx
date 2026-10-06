@@ -31,8 +31,8 @@ export default async function SCurvePage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
       <PageHeader
-        title="S-Curve &amp; Time Schedule"
-        description={'Kurva S &amp; jadwal pelaksanaan mingguan: ' + project.name}
+        title="S-Curve & Time Schedule"
+        description={'Kurva S & jadwal pelaksanaan mingguan: ' + project.name}
       />
       <SCurveCombinedClient
         scurveData={scurveData}
