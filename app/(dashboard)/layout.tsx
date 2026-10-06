@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -26,6 +26,25 @@ export default function DashboardLayout({
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  // Keyboard shortcut: Ctrl+B toggle sidebar
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+        const target = e.target as HTMLElement | null;
+        const tag = target?.tagName?.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || target?.isContentEditable) return;
+        e.preventDefault();
+        setIsCollapsed(prev => {
+          const next = !prev;
+          localStorage.setItem('sidebar-collapsed', String(next));
+          return next;
+        });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem('sidebar-collapsed');
