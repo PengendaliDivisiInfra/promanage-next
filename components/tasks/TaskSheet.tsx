@@ -268,6 +268,19 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
           <span className="font-mono text-[10px]">{fmtDate(info.getValue() as string | null) || '-'}</span>
         ),
       },
+      {
+        accessorKey: 'actual_cost', header: 'COST LAP', size: 110,
+        cell: (info) => {
+          const v = Number(info.getValue() || 0);
+          const cost = Number(info.row.original.cost || 0);
+          const over = cost > 0 && v > cost;
+          return (
+            <span className={"block text-right font-mono text-[11px] " + (v === 0 ? "text-gray-300" : (over ? "text-destructive" : "text-emerald-700"))}>
+              {v === 0 ? '-' : "Rp " + v.toLocaleString("id-ID", { maximumFractionDigits: 0 })}
+            </span>
+          );
+        },
+      },
     {
       accessorKey: 'progress_pct', header: '%', size: 70,
       cell: (info) => {
