@@ -49,6 +49,7 @@ export default async function CalculatorPage() {
           </p>
         </div>
         <div className="flex gap-2">
+          <BulkAddAHSPDialog projectId={currentProject?.id || ''} />
           <AHSPImportDialog />
         </div>
       </div>
