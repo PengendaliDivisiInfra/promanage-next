@@ -41,7 +41,7 @@ export const ZOOM_CONFIG: Record<ZoomLevel, { dayWidth: number; label: string; h
   quarter: { dayWidth: 3,  label: 'Kuartal', headerFormat: 'month' },
 };
 
-export const ROW_HEIGHT = 32;
+export const ROW_HEIGHT = 28;
 export const TABLE_WIDTH = 680; // MS Project style split
 
 export const BAR_COLORS = {

@@ -77,10 +77,10 @@ export function GanttTable({
               key={task.id}
               onClick={() => onSelect(task.id)}
               className={cn(
-                'flex items-center text-[11px] border-b cursor-pointer',
-                isSum && 'bg-blue-50/40 font-semibold',
+                'flex items-center text-[11px] border-b cursor-pointer transition-colors', 'hover:bg-accent/40',
+                isSum && 'bg-muted/40 font-semibold', !isSum && 'even:bg-muted/20',
                 isCrit && !isSum && 'text-red-700',
-                isSel && 'bg-yellow-100/70',
+                isSel && 'bg-primary/10 border-l-2 border-l-primary',
               )}
               style={{ height: ROW_HEIGHT }}
             >

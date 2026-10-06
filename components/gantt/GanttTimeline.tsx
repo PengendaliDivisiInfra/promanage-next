@@ -54,7 +54,7 @@ export function GanttTimeline({
     <div style={{ width: totalWidth, minWidth: totalWidth, position: 'relative' }}>
       {/* Header 2-tier: month band + day band */}
       <div
-        className="sticky top-0 z-20 bg-gray-100 border-b"
+        className="sticky top-0 z-20 bg-muted/50 border-b border-border backdrop-blur-sm"
         style={{ height: 48 }}
       >
         {/* Month band */}
@@ -73,7 +73,7 @@ export function GanttTimeline({
             return (
               <div
                 key={'m-' + i}
-                className="border-r border-gray-300 text-[10px] font-semibold text-gray-700 px-1 flex items-center"
+                className="border-r border-border text-[10px] font-semibold text-foreground/70 px-1 flex items-center"
                 style={{ width: span * dayWidth, minWidth: span * dayWidth }}
               >
                 {d.toLocaleDateString('id-ID', { month: 'short', year: 'numeric' })}
@@ -91,9 +91,9 @@ export function GanttTimeline({
                 key={'d-' + i}
                 className={cn(
                   'border-r flex items-center justify-center text-[9px] flex-shrink-0',
-                  isToday ? 'bg-red-100 text-red-700 font-bold' :
-                  isWeekend(d) ? 'bg-gray-50 text-gray-400' :
-                  'text-gray-600',
+                  isToday ? 'bg-warning/15 text-warning-foreground font-bold' :
+                  isWeekend(d) ? 'bg-muted/40 text-muted-foreground/70' :
+                  'text-muted-foreground',
                   isMonthFirst(d) && 'border-l border-l-gray-400',
                 )}
                 style={{ width: dayWidth, minWidth: dayWidth }}
@@ -113,7 +113,7 @@ export function GanttTimeline({
             isWeekend(d) ? (
               <div
                 key={'we-' + i}
-                className="bg-gray-50/60 flex-shrink-0"
+                className="bg-muted/40 flex-shrink-0"
                 style={{ width: dayWidth, minWidth: dayWidth, position: 'absolute', top: 0, bottom: 0, left: i * dayWidth }}
               />
             ) : null
@@ -127,7 +127,7 @@ export function GanttTimeline({
               key={'g-' + i}
               className={cn(
                 'border-r flex-shrink-0',
-                isMonthFirst(d) ? 'border-gray-300' : 'border-gray-100',
+                isMonthFirst(d) ? 'border-border' : 'border-border/40',
               )}
               style={{ width: dayWidth, minWidth: dayWidth }}
             />
@@ -214,10 +214,10 @@ export function GanttTimeline({
       {/* Today line */}
       {todayX >= 0 && todayX <= totalWidth && (
         <div
-          className="absolute top-12 bottom-0 w-0.5 bg-red-500 z-30 pointer-events-none"
+          className="absolute top-12 bottom-0 w-0.5 bg-warning z-30 pointer-events-none"
           style={{ left: todayX }}
         >
-          <div className="absolute top-1 -left-7 bg-red-500 text-white text-[9px] px-1 py-0.5 rounded shadow whitespace-nowrap">
+          <div className="absolute top-1 -left-7 bg-warning text-warning-foreground text-[9px] px-1 py-0.5 rounded shadow whitespace-nowrap">
             Hari Ini
           </div>
         </div>

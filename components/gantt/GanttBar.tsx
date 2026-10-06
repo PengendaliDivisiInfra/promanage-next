@@ -169,6 +169,7 @@ export function GanttBar({
           height: 18,
           backgroundColor: color.fill,
           border: '1px solid ' + color.border,
+          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.06)',
           cursor: 'grab',
         }}
         title={label}
