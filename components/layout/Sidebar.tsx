@@ -13,6 +13,7 @@ interface SidebarProps {
   onToggle?: () => void;
   onNavigate?: () => void;
   role?: UserRole;
+  isSuperAdmin?: boolean;
 }
 
 export function Sidebar({
@@ -20,6 +21,7 @@ export function Sidebar({
   onToggle,
   onNavigate,
   role = 'member',
+  isSuperAdmin = false,
 }: SidebarProps) {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);

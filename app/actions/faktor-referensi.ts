@@ -26,7 +26,6 @@ export async function listFaktorReferensi() {
 
   const { data } = await (admin.from('master_faktor_referensi') as any)
     .select('*')
-    .eq('org_id', orgId)
     .eq('is_active', true)
     .order('kategori', { ascending: true })
     .order('display_order', { ascending: true });
@@ -41,7 +40,6 @@ export async function getFaktorByKode(kode: string) {
 
   const { data } = await (admin.from('master_faktor_referensi') as any)
     .select('*')
-    .eq('org_id', orgId)
     .eq('kode_tabel', kode)
     .maybeSingle();
 

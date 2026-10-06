@@ -21,6 +21,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
   const [role, setRole] = useState<UserRole>('member');
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -72,14 +73,15 @@ export default function DashboardLayout({
       }
 
       // Fetch role from profile
-      const { data: profile } = await supabase
+      const { data: profile } = await (supabase as any)
         .from('profiles')
-        .select('role')
+        .select('role, is_super_admin')
         .eq('id', user.id)
         .single();
 
       setUser(user);
       setRole((profile?.role as UserRole) || 'member');
+        setIsSuperAdmin(!!(profile as any)?.is_super_admin);
       setLoading(false);
     })();
   }, [router]);
@@ -95,14 +97,14 @@ export default function DashboardLayout({
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       <div className="hidden md:flex">
-        <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} />
+        <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} isSuperAdmin={isSuperAdmin} />
       </div>
 
       {mobileOpen && (
         <>
           <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setMobileOpen(false)} />
           <div className="fixed inset-y-0 left-0 z-50 flex md:hidden">
-            <Sidebar onNavigate={() => setMobileOpen(false)} role={role} />
+            <Sidebar onNavigate={() => setMobileOpen(false)} role={role} isSuperAdmin={isSuperAdmin} />
             <button
               type="button"
               className="absolute -right-10 top-4 rounded-md bg-white p-2 shadow-lg"

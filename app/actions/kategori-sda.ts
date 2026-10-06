@@ -32,7 +32,6 @@ export async function getKategoriSdaList(): Promise<KategoriSda[]> {
   const { admin, orgId } = await requireOrg()
   const { data, error } = await (admin.from("master_kategori_sda") as any)
     .select("id, code, name, description, is_active, sort_order")
-    .eq("org_id", orgId)
     .order("sort_order", { ascending: true })
     .order("code", { ascending: true })
 

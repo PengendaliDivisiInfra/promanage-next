@@ -17,6 +17,7 @@ import {
   Tags,
   Layers,
   Database,
+  Shield,
   Scale,
   User,
   BookOpen,
@@ -33,6 +34,7 @@ export interface NavItem {
   icon: LucideIcon;
   badge?: string;
   roles?: UserRole[];
+  superAdminOnly?: boolean;
 }
 
 export interface NavGroup {
@@ -89,11 +91,12 @@ export const navigation: NavGroup[] = [
     items: [
       { title: 'Projects', href: '/settings/projects', icon: FolderKanban },
       { title: 'Profile', href: '/settings/profile', icon: User },
-      { title: 'Kategori SDA', href: '/settings/kategori-sda', icon: Tags, roles: ['owner', 'admin'] },
-      { title: 'Faktor Referensi', href: '/settings/faktor-referensi', icon: BookOpen, roles: ['owner', 'admin'] },
-      { title: 'Master AHSP', href: '/settings/master-ahsp', icon: Layers, roles: ['owner', 'admin'] },
-      { title: 'Master HSD', href: '/settings/master-hsd', icon: Database, roles: ['owner', 'admin'] },
-      { title: 'Audit Log AHSP', href: '/settings/audit/ahsp', icon: History, roles: ['owner', 'admin'] },
+      { title: 'Kategori SDA', href: '/settings/kategori-sda', icon: Tags, superAdminOnly: true },
+      { title: 'Faktor Referensi', href: '/settings/faktor-referensi', icon: BookOpen, superAdminOnly: true },
+      { title: 'Master AHSP', href: '/settings/master-ahsp', icon: Layers, superAdminOnly: true },
+      { title: 'Master HSD', href: '/settings/master-hsd', icon: Database, superAdminOnly: true },
+      { title: 'Audit Log AHSP', href: '/settings/audit/ahsp', icon: History, superAdminOnly: true },
+      { title: 'Super Admin Console', href: '/settings/super-admin', icon: Shield, superAdminOnly: true },
       { title: 'Organisasi', href: '/settings/organization', icon: Building2, roles: ['owner', 'admin'] },
     ],
   },

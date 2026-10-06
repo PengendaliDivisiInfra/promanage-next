@@ -51,7 +51,7 @@ export async function listMasterAHSP() {
   const { orgId, adminClient } = ctx;
 
   const { data: ahspList } = await (adminClient.from('master_ahsp') as any)
-    .select('*').eq('org_id', orgId).eq('is_master', true)
+    .select('*').eq('is_master', true)
     .order('ahsp_code', { ascending: true });
   if (!ahspList || ahspList.length === 0) return [];
 

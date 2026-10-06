@@ -25,7 +25,6 @@ export async function getHSDList() {
   const { data, error } = await (adminClient
     .from('master_hsd') as any)
     .select('*')
-    .eq('org_id', profile.org_id)
     .order('category', { ascending: true })
     .order('code', { ascending: true });
 
