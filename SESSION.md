@@ -1,3 +1,42 @@
+## 2026-10-06 - Session 34: Dashboard Cost Recap + Infra Recovery
+
+**Durasi:** ~5 jam (termasuk troubleshoot Supabase incident)
+**Fokus:** C (Dashboard 3-cost recap) + Recovery dari Supabase outage
+**Status Akhir:** C selesai. Supabase incident resolved. Worker fresh deploy.
+
+### Yang Dikerjakan
+
+**Block C — Dashboard Cost Recap:**
+- app/actions/dashboard.ts: extend ProjectDashboardStats + total_rab/rap/lap
+- app/(dashboard)/dashboard/page.tsx: recap card 3-col + variance
+
+**Infra Incident — Supabase Outage (bukan bug kita):**
+- 16:03 UTC: Supabase upgrade PG17.11.0.003 fail
+- 16:24 UTC: ProManage Worker crash (1102 + React #412 + 503)
+- 17:00 UTC: Supabase Operational (recovery)
+- 20:40 UTC: Force redeploy Worker (git commit --allow-empty)
+- Result: Semua route OK
+
+### Commits
+- 478597d: w-full fix recap
+- 6a41f48: interface + 3 fields
+- cf038be6: recap card JSX insert
+- 9e99a4c: dashboard.ts rewrite
+- 683cee64: w-full fix
+- [close]: cleanup debug + docs
+
+### Lesson Learned
+1. Cloudflare Worker cold start stuck setelah upstream incident
+   → fix: git commit --allow-empty force redeploy
+2. Supabase status page ≠ project status
+3. Debug console.log harus di-cleanup sebelum production
+4. PowerShell single-quote here-string: jangan pakai \" literal
+
+### Catatan Session 35
+- D: Custom domain (Cloudflare dashboard)
+- Optional: Test production 3-5 hari
+
+---
 ## 2026-10-06 - Session 33: 3 Cost Override (RAB / RAP / LAP)
 
 **Durasi:** ~4 jam (2 iterasi fix JSX)

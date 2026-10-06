@@ -1739,3 +1739,25 @@ Backfill: 62 rows di progress_history.
 - JSX imbalance 4 extra close -> clean rewrite region
 
 ---
+
+---
+
+## 2026-10-06 - Session 34: Dashboard Cost Recap + Infra Recovery
+
+**Status:** C selesai. Supabase incident recovered.
+
+### Dashboard 3-Cost Recap
+- app/actions/dashboard.ts: total_rab/rap/lap
+- app/(dashboard)/dashboard/page.tsx: 3-col recap card
+
+### Infra Incident (Supabase Outage)
+- 16:03 UTC: Supabase upgrade PG17 fail
+- 16:24 UTC: ProManage Worker crash
+- 17:00 UTC: Supabase Operational
+- 20:40 UTC: Force redeploy Worker
+- Result: All OK
+
+### Commits
+- 478597d, 6a41f48, cf038be6, 9e99a4c, 683cee64
+
+---
