@@ -1761,3 +1761,69 @@ Backfill: 62 rows di progress_history.
 - 478597d, 6a41f48, cf038be6, 9e99a4c, 683cee64
 
 ---
+
+
+---
+
+## 2026-10-07 - Session 38: Super Admin Console + Global Master + Security Fix
+
+**Status:** 15 commits, production-ready.
+
+### BLOCK 1 — Wire Manual AHSP Form (commit 1554004)
+- app/(dashboard)/calculator/page.tsx: render AHSPFormDialog
+- Tombol "+ Buat AHSP Baru" muncul di header
+
+### BLOCK 2 — Move HSD Book + Density (commits 3afb9ff, 1c16cf2)
+- Hapus tombol Density + HSD Book dari project settings
+- Tambah tombol "Density Config" di /resources
+- Rewrite /settings/master-hsd jadi 2 tab (Referensi + Override per Proyek)
+- Redirect old /settings/projects/[id]/hsd
+
+### BLOCK 3 — Super Admin Multi-Tenant (commit 778ec77)
+- is_super_admin column + helper function
+- isSuperAdmin() bypass di project-access + project.ts
+- Dashboard metrics agregat semua project untuk super admin
+
+### BLOCK 4 — Redesign Onboarding & Login (commits 82c7413, 9376adf, c41e96b, 4952e05, 0565a64)
+- Onboarding split layout + Full Hero version
+- Login Design C (Full Hero + floating card)
+- Feature showcase benefit headlines + interactive modal
+- PDF preview enhanced (RAB/RAP/Aktual/VAR + 3 tanda tangan)
+
+### BLOCK 5 — SECURITY FIX (commit 4227713)
+- OAuth callback: user baru di-create dengan org_id = NULL
+- Redirect /onboarding (bikin org sendiri)
+- Fix data leak: siapapun login Google sebelumnya auto-join org pertama
+
+### BLOCK 6 — Guard Master Pages (commit e1fe8f5)
+- Guard server-side di kategori-sda, faktor-referensi, audit/ahsp
+- Restore resources/page.tsx imports
+
+### BLOCK 7 — Global Master (commits 37aa938, 8064f97, ae12b6f)
+- RLS: global read semua master tables + super admin write
+- Data: org_id = NULL untuk 519 AHSP + 15 faktor + 10 kategori + 111 HSD
+- Navigation: superAdminOnly flag untuk menu Master
+- Sidebar: filter superAdminOnly (line-based)
+- Server actions: hapus filter org_id untuk master queries
+- Page master-ahsp + master-hsd: hapus .eq('org_id', profile.org_id)
+
+### BLOCK 8 — Super Admin Console (commit 7b8612e)
+- app/actions/super-admin.ts: 8 actions
+- app/(dashboard)/settings/super-admin/page.tsx + SuperAdminConsole.tsx
+- 3 tab: Users / Organizations / Super Admins
+- Fitur: role dropdown, move org, delete user, add/remove super admin
+
+### Statistik
+- Commits: 15
+- Files modified: ~25
+- Files created: ~10
+- Duration: ~7 jam
+
+### Verified
+- Build sukses, Cloudflare deploy sukses semua
+- Super Admin Console: add/remove super admin ✅
+- Global master: AHSP 519, HSD 111, Kategori 10, Faktor 15 ✅
+- Guard: owner biasa tidak bisa akses master ✅
+- Security: user baru redirect /onboarding ✅
+
+---

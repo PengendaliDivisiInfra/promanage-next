@@ -2153,3 +2153,175 @@ Pilih prioritas dari Fase 8: 8.b, 8.c, 8.a
 **Last commit:** `1de7f19` - chore: gitignore large data files
 
 
+
+
+---
+
+## 2026-10-07 - Session 38: Super Admin Console + Global Master + Multi-Tenant Security
+
+**Durasi:** ~7 jam (15 commits)
+**Fokus:** Manual AHSP wiring + Global master + Super Admin Console + Security fix
+**Status Akhir:** 15 commits, production-ready. Vision ~99.9%.
+
+### BLOCK 1 — Wire Manual AHSP Form
+- app/(dashboard)/calculator/page.tsx: import + render AHSPFormDialog
+- Tombol baru "+ Buat AHSP Baru" muncul di header /calculator
+- Form manual A/B/C/D/E1/E2/F dapat diakses user (sebelumnya orphan)
+- Commit: `1554004`
+
+### BLOCK 2 — Move HSD Book + Density
+- Hapus tombol Density + HSD Book dari /settings/projects/[id]
+- Tambah tombol "Density Config" di header /resources
+- Rewrite /settings/master-hsd jadi 2 tab (Referensi Master + Override per Proyek)
+- Tab override punya Project Picker + reuse ProjectHSDBook
+- Redirect /settings/projects/[id]/hsd -> /settings/master-hsd?tab=override&project=[id]
+- Commits: `3afb9ff`, `1c16cf2`
+
+### BLOCK 3 — Super Admin Multi-Tenant
+- Add column is_super_admin BOOLEAN di profiles
+- Helper function public.is_super_admin()
+- lib/auth/project-access.ts: isSuperAdmin() + bypass
+- lib/supabase/project.ts: getCurrentProject, listUserProjects, assertProjectBelongsToOrg
+- app/actions/dashboard.ts: getDashboardMetrics (agregat semua project untuk super admin)
+- app/actions/project.ts: setCurrentProject + getProjectsForSwitcher
+- Commit: `778ec77`
+
+### BLOCK 4 — Redesign Onboarding & Login
+**Onboarding (split layout + full hero):**
+- Gradient emerald->teal + blobs + grid pattern
+- Logo Divisi Infrastruktur + branding tracking-widest
+- Auto-slug (hidden input, preview read-only)
+- Step indicator: Akun / Organisasi / Proyek
+- Commits: `82c7413`, `9376adf`
+
+**Login (Design C — Full Hero):**
+- app/login/page.tsx: split layout + gradient + floating white card
+- app/login/LoginButton.tsx: dedicated client component untuk OAuth
+- Suspense wrapper untuk useSearchParams
+- Commits: `c41e96b`
+
+**Feature Showcase (benefit headlines + modal):**
+- components/login/FeatureShowcase.tsx
+- 3 card: Hemat Waktu / Standar PUPR / Output Profesional
+- Interaktif modal dengan preview:
+  * Hemat Waktu: 3-step workflow + resource result
+  * Standar PUPR: AHSP A-F breakdown + compliance badges
+  * Output Profesional: full PDF mockup + signature 3 pihak
+- Commit: `4952e05`
+- Enhanced PDF preview dengan RAB/RAP/Aktual/VAR: commit `0565a64`
+
+### BLOCK 5 — SECURITY FIX CRITICAL
+**OAuth callback bug:** user baru auto-assign ke org default (data leak).
+
+Fix:
+- app/auth/callback/route.ts: user baru di-create dengan org_id = NULL
+- Redirect /onboarding (user wajib bikin org sendiri)
+- User existing tanpa org: redirect /onboarding
+- User dengan org: redirect /dashboard
+- Commit: `4227713`
+
+### BLOCK 6 — Guard Master Pages
+- Rewrite guard di /settings/kategori-sda, /settings/faktor-referensi, /settings/audit/ahsp
+- Restore /resources/page.tsx (import createClient + redirect logic)
+- Commit: `e1fe8f5`
+
+### BLOCK 7 — Global Master Data (Opsi B)
+**RLS migration:**
+- master_ahsp, master_kategori_sda, master_faktor_referensi: global read
+- master_hsd: global read + project-specific + super admin write
+- Super admin: full write access
+- SQL: DROP POLICY + CREATE POLICY baru
+
+**Data migration:**
+- Update org_id = NULL untuk master_ahsp (519), master_kategori_sda (10), master_faktor_referensi (15)
+- master_hsd: 111 global + 3 project-specific
+
+**Navigation:**
+- lib/config/navigation.ts: tambah superAdminOnly flag
+- Menu Master AHSP/HSD/Kategori/Faktor/Audit: superAdminOnly
+- Menu Super Admin Console baru
+
+**Server actions:**
+- app/actions/ahsp.ts: listMasterAHSP tanpa filter org_id
+- app/actions/hsd.ts: tanpa filter org_id untuk master (project-specific tetap)
+- app/actions/kategori-sda.ts: tanpa filter org_id
+- app/actions/faktor-referensi.ts: tanpa filter org_id
+
+**Fix:**
+- Sidebar filter superAdminOnly (line-based replace karena indentation mismatch)
+- master-ahsp/page.tsx & master-hsd/page.tsx: hapus .eq('org_id', profile.org_id)
+- Commits: `37aa938`, `8064f97`, `ae12b6f`
+
+### BLOCK 8 — Super Admin Console
+- app/actions/super-admin.ts: 8 server actions
+  * listAllUsers, listAllOrganizations, listSuperAdmins
+  * updateUserRole, moveUserToOrg, deleteUser
+  * addSuperAdmin, removeSuperAdmin
+- app/(dashboard)/settings/super-admin/page.tsx: halaman 3 tab
+- components/settings/SuperAdminConsole.tsx: client component
+  * Users: search + role dropdown + move org + delete
+  * Organizations: list + member/project count
+  * Super Admins: add by email + remove
+- Guard: super_admin only
+- Commit: `7b8612e`
+
+### Statistik Session 38
+- **Commits:** 15
+- **Files created:** ~10
+- **Files modified:** ~25
+- **Migrations applied:** RLS + data update (no schema change)
+- **Duration:** ~7 jam
+
+### Test Results
+- Build sukses, Cloudflare deploy sukses semua
+- Super Admin Console: add/remove super admin ✅
+- User role dropdown: test ubah testpromanage009 -> Admin ✅
+- Delete user: konfirmasi dialog ✅
+- Global master: Master AHSP 519 items, Master HSD 111, Kategori 10, Faktor 15 ✅
+- Guard: owner biasa tidak bisa akses master pages ✅
+- Security: user baru redirect /onboarding (tidak auto-join org) ✅
+
+### Files Modified
+- app/(dashboard)/calculator/page.tsx
+- app/(dashboard)/resources/page.tsx
+- app/(dashboard)/settings/master-ahsp/page.tsx
+- app/(dashboard)/settings/master-hsd/page.tsx
+- app/(dashboard)/settings/kategori-sda/page.tsx
+- app/(dashboard)/settings/faktor-referensi/page.tsx
+- app/(dashboard)/settings/audit/ahsp/page.tsx
+- app/(dashboard)/settings/projects/[id]/page.tsx
+- app/(dashboard)/settings/projects/[id]/hsd/page.tsx (redirect)
+- app/(dashboard)/layout.tsx
+- app/auth/callback/route.ts
+- app/actions/ahsp.ts
+- app/actions/hsd.ts
+- app/actions/kategori-sda.ts
+- app/actions/faktor-referensi.ts
+- app/actions/dashboard.ts
+- app/actions/project.ts
+- app/onboarding/page.tsx
+- app/login/page.tsx
+- lib/auth/project-access.ts
+- lib/supabase/project.ts
+- lib/config/navigation.ts
+- components/layout/Sidebar.tsx
+- components/onboarding/OnboardingForm.tsx
+- components/login/FeatureShowcase.tsx
+- components/settings/SuperAdminConsole.tsx
+- public/logo-divisi-infrastruktur.jpeg
+
+### Files Created
+- app/actions/super-admin.ts
+- app/(dashboard)/settings/super-admin/page.tsx
+- components/settings/SuperAdminConsole.tsx
+- components/login/FeatureShowcase.tsx (replace)
+- app/login/LoginButton.tsx
+- components/settings/MasterHSDProjectPicker.tsx
+
+### Next Session 39
+- Custom domain promanage.engineringf.com
+- Update docs (Session 38 log)
+- Optional: Full E2E test (signup → onboarding → project → AHSP → RAB)
+- Optional: 8.b.2 fetch 89 missing HSD
+
+---
