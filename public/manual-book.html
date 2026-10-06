@@ -19,6 +19,7 @@
     --slate-600: #475569;
     --slate-500: #64748b;
     --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
     --slate-200: #e2e8f0;
     --slate-100: #f1f5f9;
     --slate-50: #f8fafc;
@@ -30,47 +31,74 @@
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color: var(--slate-800);
-    background: #f1f5f9;
+    background: #e2e8f0;
     font-size: 11pt;
     line-height: 1.6;
+    padding: 20px 0;
   }
+
+  /* ===== PAGE — natural flow, no forced min-height ===== */
   .page {
     width: 210mm;
-    min-height: 297mm;
+    max-width: 100%;
+    margin: 0 auto 12px auto;
+    padding: 18mm 16mm 16mm 16mm;
     background: white;
-    margin: 0 auto 8mm auto;
-    padding: 20mm 18mm 22mm 18mm;
     position: relative;
-    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
     page-break-after: always;
-    overflow: hidden;
+    break-after: page;
+    min-height: auto;
   }
-  .page:last-child { page-break-after: auto; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
 
-  /* Footer page number */
-  .page::after {
-    content: attr(data-page);
-    position: absolute;
-    bottom: 8mm;
-    right: 18mm;
-    font-size: 8pt;
+  /* ===== TOC — proper grid layout ===== */
+  .toc-section {
+    margin-top: 20px;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
     color: var(--slate-400);
+    font-weight: 700;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--slate-200);
+  }
+  .toc-section:first-of-type { margin-top: 0; }
+
+  .toc-item {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px dotted var(--slate-300);
+    font-size: 10.5pt;
+    gap: 8px;
+  }
+  .toc-item:last-child { border-bottom: none; }
+  .toc-item .num {
     font-family: 'JetBrains Mono', monospace;
+    color: var(--emerald);
+    font-weight: 700;
+    font-size: 10pt;
   }
-  .page::before {
-    content: attr(data-title);
-    position: absolute;
-    bottom: 8mm;
-    left: 18mm;
-    font-size: 8pt;
-    color: var(--slate-400);
+  .toc-item .title {
+    font-weight: 600;
+    color: var(--slate-800);
+  }
+  .toc-item .page-num {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--slate-500);
+    font-weight: 500;
+    font-size: 10pt;
   }
 
-  /* ---------- COVER ---------- */
+  /* ===== COVER — full page gradient ===== */
   .cover {
     background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     color: white;
     padding: 0;
+    min-height: 260mm;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -79,7 +107,6 @@
     position: relative;
     overflow: hidden;
   }
-  .cover::before, .cover::after { content: none; }
   .cover .blob-1, .cover .blob-2, .cover .blob-3 {
     position: absolute;
     border-radius: 50%;
@@ -165,77 +192,79 @@
   }
   .cover .footer-info {
     position: absolute;
-    bottom: 20mm; left: 0; right: 0;
+    bottom: 15mm; left: 0; right: 0;
     text-align: center;
     font-size: 9pt;
     color: rgba(255,255,255,.7);
   }
 
-  /* ---------- HEADINGS ---------- */
+  /* ===== HEADINGS ===== */
   h1.chapter {
-    font-size: 26pt; font-weight: 900;
+    font-size: 24pt; font-weight: 900;
     color: var(--slate-900);
     letter-spacing: -0.02em;
-    margin-bottom: 8px;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 4px solid var(--emerald);
     display: inline-block;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
   h1.chapter .num {
     display: inline-block;
     background: var(--emerald);
     color: white;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 18pt;
-    padding: 4px 14px;
+    font-size: 16pt;
+    padding: 3px 12px;
     border-radius: 8px;
     margin-right: 12px;
     vertical-align: middle;
   }
   h2 {
-    font-size: 16pt; font-weight: 800;
+    font-size: 15pt; font-weight: 800;
     color: var(--slate-900);
-    margin-top: 24px;
-    margin-bottom: 12px;
+    margin-top: 22px;
+    margin-bottom: 10px;
     letter-spacing: -0.01em;
   }
   h2 .num {
     color: var(--emerald);
     font-family: 'JetBrains Mono', monospace;
     margin-right: 8px;
+    font-size: 13pt;
   }
   h3 {
-    font-size: 12pt; font-weight: 700;
+    font-size: 11.5pt; font-weight: 700;
     color: var(--slate-800);
-    margin-top: 16px;
-    margin-bottom: 8px;
+    margin-top: 14px;
+    margin-bottom: 6px;
   }
-  p { margin-bottom: 12px; color: var(--slate-700); }
+  p { margin-bottom: 10px; color: var(--slate-700); font-size: 10.5pt; }
   p.lead {
-    font-size: 12pt;
+    font-size: 11.5pt;
     color: var(--slate-600);
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    line-height: 1.7;
   }
-  ul, ol { margin: 8px 0 16px 24px; color: var(--slate-700); }
-  li { margin-bottom: 6px; }
+  ul, ol { margin: 8px 0 14px 22px; color: var(--slate-700); font-size: 10.5pt; }
+  li { margin-bottom: 5px; }
 
-  /* ---------- CALLOUTS ---------- */
+  /* ===== CALLOUTS ===== */
   .callout {
-    padding: 14px 18px;
+    padding: 12px 16px;
     border-radius: 10px;
-    margin: 16px 0;
+    margin: 14px 0;
     display: flex;
     gap: 12px;
     align-items: flex-start;
     font-size: 10pt;
   }
   .callout .icon {
-    width: 24px; height: 24px;
+    width: 22px; height: 22px;
     flex-shrink: 0;
     border-radius: 6px;
     display: flex; align-items: center; justify-content: center;
     font-weight: 800;
+    font-size: 10pt;
   }
   .callout.info {
     background: #eff6ff;
@@ -262,34 +291,35 @@
   }
   .callout.danger .icon { background: var(--red); color: white; }
 
-  /* ---------- STEPS ---------- */
-  .steps { margin: 16px 0; }
+  /* ===== STEPS ===== */
+  .steps { margin: 14px 0; }
   .step {
     display: flex;
-    gap: 14px;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin-bottom: 12px;
   }
   .step .num {
-    width: 30px; height: 30px;
+    width: 26px; height: 26px;
     border-radius: 50%;
     background: var(--emerald);
     color: white;
     font-weight: 800;
     display: flex; align-items: center; justify-content: center;
-    font-size: 11pt;
+    font-size: 10pt;
     flex-shrink: 0;
+    margin-top: 2px;
   }
-  .step .body { flex: 1; padding-top: 4px; }
+  .step .body { flex: 1; padding-top: 2px; font-size: 10.5pt; }
   .step .body strong { color: var(--slate-900); }
 
-  /* ---------- SCREENSHOT PLACEHOLDER ---------- */
+  /* ===== SCREENSHOT PLACEHOLDER ===== */
   .screenshot {
     background: var(--slate-100);
     border: 2px dashed var(--slate-400);
     border-radius: 12px;
-    padding: 40px 20px;
+    padding: 32px 20px;
     text-align: center;
-    margin: 16px 0;
+    margin: 14px 0;
     color: var(--slate-500);
     font-size: 10pt;
   }
@@ -298,34 +328,36 @@
     text-transform: uppercase;
     letter-spacing: 0.15em;
     color: var(--slate-400);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+    font-weight: 600;
   }
   .screenshot .caption {
     font-weight: 600;
     color: var(--slate-600);
   }
 
-  /* ---------- TABLES ---------- */
+  /* ===== TABLES ===== */
   table {
     width: 100%;
     border-collapse: collapse;
     margin: 12px 0;
-    font-size: 10pt;
+    font-size: 9.5pt;
   }
   table th {
     background: var(--slate-800);
     color: white;
     text-align: left;
-    padding: 10px 12px;
+    padding: 8px 10px;
     font-weight: 600;
-    font-size: 9pt;
+    font-size: 8.5pt;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
   table td {
-    padding: 10px 12px;
+    padding: 8px 10px;
     border-bottom: 1px solid var(--slate-200);
     color: var(--slate-700);
+    font-size: 10pt;
   }
   table tr:nth-child(even) td { background: var(--slate-50); }
   table code {
@@ -334,43 +366,10 @@
     background: var(--slate-100);
     padding: 1px 6px;
     border-radius: 4px;
+    color: var(--emerald-dark);
   }
 
-  /* ---------- TOC ---------- */
-  .toc-item {
-    display: flex;
-    align-items: baseline;
-    padding: 8px 0;
-    border-bottom: 1px dotted var(--slate-300);
-    font-size: 11pt;
-  }
-  .toc-item .num {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--emerald);
-    font-weight: 700;
-    min-width: 40px;
-  }
-  .toc-item .title {
-    flex: 1;
-    font-weight: 600;
-    color: var(--slate-800);
-  }
-  .toc-item .page {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--slate-500);
-    font-weight: 500;
-  }
-  .toc-section {
-    margin-top: 24px;
-    font-size: 9pt;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--slate-400);
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  /* ---------- KBD ---------- */
+  /* ===== KBD ===== */
   kbd {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9pt;
@@ -381,14 +380,52 @@
     font-weight: 500;
   }
 
-  /* ---------- PRINT ---------- */
-  @media print {
-    body { background: white; }
+  /* ===== FOOTER PAGE NUMBER ===== */
+  .page:not(.cover)::after {
+    content: attr(data-page);
+    position: absolute;
+    bottom: 8mm;
+    right: 16mm;
+    font-size: 8pt;
+    color: var(--slate-400);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .page:not(.cover)::before {
+    content: attr(data-title);
+    position: absolute;
+    bottom: 8mm;
+    left: 16mm;
+    font-size: 8pt;
+    color: var(--slate-400);
+  }
+
+  /* ===== MOBILE SCREEN ===== */
+  @media screen and (max-width: 900px) {
     .page {
-      box-shadow: none;
-      margin: 0;
-      padding: 20mm 18mm 22mm 18mm;
+      width: 100%;
+      padding: 24px 16px;
+      margin-bottom: 8px;
     }
+    .cover { min-height: 500px; }
+    .cover .main-title { font-size: 32pt; }
+    .cover .brand-name { font-size: 24pt; }
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { background: white; padding: 0; }
+    .page {
+      width: 100%;
+      margin: 0;
+      padding: 12mm 14mm 14mm 14mm;
+      box-shadow: none;
+      min-height: auto;
+    }
+    .cover { min-height: 100vh; page-break-after: always; }
+    .page:not(.cover) { page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    h2, h3 { break-after: avoid; }
+    table, .screenshot, .callout { break-inside: avoid; }
     @page {
       size: A4;
       margin: 0;
@@ -440,26 +477,26 @@
   <h1 class="chapter"><span class="num">◆</span>Daftar Isi</h1>
 
   <div class="toc-section">Bagian I — Pengenalan</div>
-  <div class="toc-item"><span class="num">01</span><span class="title">Pendahuluan & Fitur Utama</span><span class="page">3</span></div>
-  <div class="toc-item"><span class="num">02</span><span class="title">Registrasi & Onboarding</span><span class="page">6</span></div>
-  <div class="toc-item"><span class="num">03</span><span class="title">Dashboard & Navigasi</span><span class="page">9</span></div>
+  <div class="toc-item"><span class="num">01</span><span class="title">Pendahuluan & Fitur Utama</span><span class="page-num">3</span></div>
+  <div class="toc-item"><span class="num">02</span><span class="title">Registrasi & Onboarding</span><span class="page-num">6</span></div>
+  <div class="toc-item"><span class="num">03</span><span class="title">Dashboard & Navigasi</span><span class="page-num">9</span></div>
 
   <div class="toc-section">Bagian II — Manajemen Proyek</div>
-  <div class="toc-item"><span class="num">04</span><span class="title">Buat & Kelola Proyek</span><span class="page">12</span></div>
-  <div class="toc-item"><span class="num">05</span><span class="title">AHSP - Import & Manual</span><span class="page">16</span></div>
-  <div class="toc-item"><span class="num">06</span><span class="title">Manajemen Task & Resource</span><span class="page">21</span></div>
+  <div class="toc-item"><span class="num">04</span><span class="title">Buat & Kelola Proyek</span><span class="page-num">12</span></div>
+  <div class="toc-item"><span class="num">05</span><span class="title">AHSP - Import & Manual</span><span class="page-num">16</span></div>
+  <div class="toc-item"><span class="num">06</span><span class="title">Manajemen Task & Resource</span><span class="page-num">21</span></div>
 
   <div class="toc-section">Bagian III — Scheduling & Tracking</div>
-  <div class="toc-item"><span class="num">07</span><span class="title">Gantt Chart & Dependency</span><span class="page">26</span></div>
-  <div class="toc-item"><span class="num">08</span><span class="title">Tracking, S-Curve & EVM</span><span class="page">30</span></div>
+  <div class="toc-item"><span class="num">07</span><span class="title">Gantt Chart & Dependency</span><span class="page-num">26</span></div>
+  <div class="toc-item"><span class="num">08</span><span class="title">Tracking, S-Curve & EVM</span><span class="page-num">30</span></div>
 
   <div class="toc-section">Bagian IV — Resource & Output</div>
-  <div class="toc-item"><span class="num">09</span><span class="title">Resource Sheet & HSD Override</span><span class="page">35</span></div>
-  <div class="toc-item"><span class="num">10</span><span class="title">RAB & Output PDF</span><span class="page">39</span></div>
+  <div class="toc-item"><span class="num">09</span><span class="title">Resource Sheet & HSD Override</span><span class="page-num">35</span></div>
+  <div class="toc-item"><span class="num">10</span><span class="title">RAB & Output PDF</span><span class="page-num">39</span></div>
 
   <div class="toc-section">Bagian V — Lanjutan</div>
-  <div class="toc-item"><span class="num">11</span><span class="title">Super Admin Console</span><span class="page">43</span></div>
-  <div class="toc-item"><span class="num">12</span><span class="title">FAQ & Troubleshooting</span><span class="page">47</span></div>
+  <div class="toc-item"><span class="num">11</span><span class="title">Super Admin Console</span><span class="page-num">43</span></div>
+  <div class="toc-item"><span class="num">12</span><span class="title">FAQ & Troubleshooting</span><span class="page-num">47</span></div>
 
   <div class="callout info" style="margin-top: 40px;">
     <div class="icon">i</div>
