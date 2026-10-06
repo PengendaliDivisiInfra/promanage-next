@@ -35,6 +35,8 @@ export interface MasterAHSP {
   sda_category: string | null;
   overhead_pct: number | null;
   smkk_pct: number | null;
+  biaya_umum_pct: number | null;
+  profit_pct: number | null;
   regulation_ref: string | null;
   version: number | null;
   is_template: boolean | null;
