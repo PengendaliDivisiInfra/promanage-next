@@ -1,3 +1,68 @@
+## 2026-10-06 - Session 25: UI Modern Emerald + Gantt MS Project Refine
+
+**Durasi:** ~5 jam
+**Fokus:** Theme overhaul (Emerald/Slate/Amber) + Gantt visual polish + Ctrl+B shortcut
+**Status Akhir:** UI modern, 9/10 layer 100%. Vision ~99%.
+
+### Yang Dikerjakan
+
+**Block 1 — Theme (globals.css):**
+- Primary: Emerald `oklch(0.596 0.145 163.22)`
+- Background: Slate light/dark
+- Warning: Amber `oklch(0.769 0.188 70.08)`
+- Success: Emerald, Info: Blue
+- Radius 0.625rem -> 0.5rem
+- Tabular-nums utility untuk table
+
+**Block 2 — Button + Card:**
+- button.tsx: variant `success` + `warning`
+- card.tsx: rounded-lg + border + shadow-sm + hover:shadow-md
+
+**Block 3a — Sidebar:**
+- Active indicator kiri 3px emerald (before:absolute + bg-primary)
+- transition-all duration-150
+
+**Block 3b — Topbar:**
+- Breadcrumb dari pathname (SEGMENT_LABELS map)
+- Search button "Cari Ctrl K"
+- usePathname import
+
+**Block 3c — Ctrl+B Shortcut:**
+- useEffect keydown handler di layout.tsx
+- skip input/textarea/contentEditable
+- localStorage persist (sidebar-collapsed)
+- Iterasi 3x: anchor gagal -> line-based -> document (bukan window) + capture issue
+
+**Block 4 — Gantt MS Project Refine:**
+- lib/gantt/types.ts: ROW_HEIGHT 32 -> 28 (compact)
+- GanttBar: task+summary box-shadow subtle, progress opacity 30%
+- GanttTimeline: weekend bg-muted/40, grid border-border, today line AMBER, month band backdrop-blur
+- GanttTable: zebra rows (even:bg-muted/20), hover accent, selected emerald tint (bg-primary/10 + border-l-2)
+
+### Build Failures & Fixes
+1. Ctrl+B anchor gagal (line ending mismatch)
+   -> Fix: line-based insert (cari `}, [pathname]);`)
+2. Ctrl+B handler tidak trigger (Chrome intercept)
+   -> Fix: document.addEventListener (bukan window), tanpa capture: true
+
+### Commits
+- b9ad40a: feat(session-25): UI polish (Block 1+2+3a+3b)
+- 95b0dc7: feat(session-25): Gantt refine + Ctrl+B (Block 3c+4)
+- 5693d04: fix(session-25): Ctrl+B handler (line-based)
+- 2184d36: debug(session-25): Ctrl+B trace
+- [cleanup]: chore: remove debug logs
+
+### Lesson Learned
+1. Chrome intercept Ctrl+B (bookmark) — pakai document.addEventListener, bukan window
+2. Anchor replacement pakai string panjang rapuh — pakai line-based (Trim() eq)
+3. Backup .pre setiap edit — iterasi cepat
+
+### Catatan Session 26
+- Layer 3 Gantt: 100%
+- Vision: ~99% (9/10 layer 100%)
+- Next: Spreadsheet TaskSheet (resize + freeze + inline edit) atau QA final
+
+---
 ## 2026-10-06 - Session 24: Layer 3 Gantt 100% (baseline visual + constraint dialog)
 
 **Durasi:** ~5 jam (banyak iterasi fix whitespace)

@@ -29,10 +29,8 @@ export default function DashboardLayout({
 
   // Keyboard shortcut: Ctrl+B / Ctrl+Alt+B toggle sidebar
   useEffect(() => {
-    console.log('[Ctrl+B] effect mounted');
-    const onKey = (e: KeyboardEvent) => {
-      console.log('[Ctrl+B] key:', e.key, 'ctrl:', e.ctrlKey, 'alt:', e.altKey);
-      const isB = e.key === 'b' || e.key === 'B';
+      const onKey = (e: KeyboardEvent) => {
+        const isB = e.key === 'b' || e.key === 'B';
       const isToggle = isB && (e.ctrlKey || e.metaKey);
       if (!isToggle) return;
       const target = e.target as HTMLElement | null;
@@ -41,15 +39,13 @@ export default function DashboardLayout({
       e.preventDefault();
       setIsCollapsed((prev) => {
         const next = !prev;
-        console.log('[Ctrl+B] toggle:', prev, '->', next);
-        try { localStorage.setItem('sidebar-collapsed', String(next)); } catch {}
+          try { localStorage.setItem('sidebar-collapsed', String(next)); } catch {}
         return next;
       });
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      console.log('[Ctrl+B] effect cleanup');
-      document.removeEventListener('keydown', onKey);
+        document.removeEventListener('keydown', onKey);
     };
   }, []);
 

@@ -1589,3 +1589,38 @@ Backfill: 62 rows di progress_history.
 - QA final + Vision 100%
 
 ---
+
+---
+
+## 2026-10-06 - Session 25: UI Modern Emerald + Gantt Refine
+
+**Status:** 9/10 layer 100%. Vision ~99%.
+
+### Theme (globals.css)
+- Emerald primary + Slate background + Amber warning
+- Tabular-nums, radius 0.5rem
+
+### UI Polish
+- button.tsx: variant success + warning
+- card.tsx: rounded-lg + border + shadow-sm
+- Sidebar: active indicator kiri 3px emerald
+- Topbar: breadcrumb + search Ctrl+K
+
+### Gantt Refine (MS Project feel)
+- ROW_HEIGHT 32 -> 28
+- Bar shadow, summary pekat, weekend subtle, today line amber
+- Table zebra + selected emerald tint
+
+### Ctrl+B Shortcut
+- app/(dashboard)/layout.tsx: useEffect keydown handler
+- document.addEventListener (bukan window — Chrome intercept)
+- localStorage persist
+
+### Commits
+- b9ad40a: UI polish
+- 95b0dc7: Gantt refine + Ctrl+B
+- 5693d04: Ctrl+B fix
+- 2184d36: Ctrl+B debug
+- cleanup: remove debug
+
+---
