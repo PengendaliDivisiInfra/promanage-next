@@ -1,4 +1,5 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { getCurrentProject } from '@/lib/supabase/project';
 import Link from 'next/link';
 import { ChevronLeft, FileText, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { buildRabData } from '@/lib/rab/generate-rab';
@@ -9,6 +10,12 @@ export const dynamic = 'force-dynamic';
 
 export default async function RabReportPage({ params }: { params: Promise<{ projectId: string }> }) {
   const { projectId } = await params;
+
+  // Guard: kalau cookie beda dengan URL param, redirect ke current project
+  const currentProject = await getCurrentProject();
+  if (currentProject && currentProject.id !== projectId) {
+    redirect('/reports/rab/' + currentProject.id);
+  }
   const data = await buildRabData(projectId);
   if (!data) notFound();
 
