@@ -18,6 +18,7 @@ export function TimeScheduleClient({ data, projectName }: Props) {
   var [zoom, setZoom] = useState<Zoom>('week');
   var [filterSummary, setFilterSummary] = useState(false);
   var [search, setSearch] = useState('');
+  var [showSCurve, setShowSCurve] = useState(true);
 
   // Apply filter
   var filteredData = useMemo<ScheduleData>(function () {
@@ -148,7 +149,7 @@ export function TimeScheduleClient({ data, projectName }: Props) {
 
       {/* Table */}
       <div className="print:overflow-visible">
-        <TimeScheduleTable data={filteredData} zoom={zoom} />
+        <TimeScheduleTable data={filteredData} zoom={zoom} showSCurve={showSCurve} />
       </div>
 
       {/* Legend */}
