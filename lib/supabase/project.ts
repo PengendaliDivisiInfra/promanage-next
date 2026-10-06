@@ -1,13 +1,13 @@
 import { cookies } from 'next/headers';
 import { createClient } from './server';
+import { createAdminClient } from './admin';
 
-// Cookie name untuk current project selection
 export const CURRENT_PROJECT_COOKIE = 'pm_current_project';
 
 /**
  * Get current project untuk user yang login.
- * Priority: cookie -> fallback first active project.
- * Validasi: project harus milik org user.
+ * Super admin: bisa akses semua project (semua org).
+ * Regular user: hanya project di org sendiri.
  */
 export async function getCurrentProject() {
   const supabase: any = await createClient();
@@ -16,34 +16,28 @@ export async function getCurrentProject() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('org_id')
+    .select('org_id, is_super_admin')
     .eq('id', user.id)
     .single();
 
-  if (!profile?.org_id) return null;
+  const isSuper = !!(profile as any)?.is_super_admin;
+  if (!isSuper && !profile?.org_id) return null;
 
-  // 1. Try cookie
+  const client = isSuper ? createAdminClient() : supabase;
+
   const cookieStore = await cookies();
   const cookieId = cookieStore.get(CURRENT_PROJECT_COOKIE)?.value;
 
   if (cookieId) {
-    const { data: byCookie } = await supabase
-      .from('projects')
-      .select('*')
-      .eq('id', cookieId)
-      .eq('org_id', profile.org_id)
-      .is('deleted_at', null)
-      .maybeSingle();
+    let q = client.from('projects').select('*').eq('id', cookieId).is('deleted_at', null);
+    if (!isSuper) q = q.eq('org_id', profile.org_id);
+    const { data: byCookie } = await q.maybeSingle();
     if (byCookie) return byCookie;
   }
 
-  // 2. Fallback: first active project
-  const { data: fallback, error } = await supabase
-    .from('projects')
-    .select('*')
-    .eq('org_id', profile.org_id)
-    .eq('status', 'active')
-    .is('deleted_at', null)
+  let q2 = client.from('projects').select('*').eq('status', 'active').is('deleted_at', null);
+  if (!isSuper) q2 = q2.eq('org_id', profile.org_id);
+  const { data: fallback, error } = await q2
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle();
@@ -52,13 +46,12 @@ export async function getCurrentProject() {
     console.error('[getCurrentProject]', error.message);
     return null;
   }
-
   return fallback;
 }
 
 /**
  * List semua project dalam org user (active + archived).
- * Dipakai untuk ProjectSwitcher dropdown.
+ * Super admin: semua project di semua org.
  */
 export async function listUserProjects() {
   const supabase: any = await createClient();
@@ -67,17 +60,17 @@ export async function listUserProjects() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('org_id')
+    .select('org_id, is_super_admin')
     .eq('id', user.id)
     .single();
 
-  if (!profile?.org_id) return [];
+  const isSuper = !!(profile as any)?.is_super_admin;
+  if (!isSuper && !profile?.org_id) return [];
 
-  const { data } = await supabase
-    .from('projects')
-    .select('*')
-    .eq('org_id', profile.org_id)
-    .is('deleted_at', null)
+  const client = isSuper ? createAdminClient() : supabase;
+  let q = client.from('projects').select('*').is('deleted_at', null);
+  if (!isSuper) q = q.eq('org_id', profile.org_id);
+  const { data } = await q
     .order('status', { ascending: true })
     .order('created_at', { ascending: false });
 
@@ -85,7 +78,9 @@ export async function listUserProjects() {
 }
 
 /**
- * Helper: verify bahwa projectId milik org user (untuk server actions).
+ * Helper: verify bahwa projectId accessible untuk user.
+ * Super admin: selalu true.
+ * NOTE: retained original !data semantics.
  */
 export async function assertProjectBelongsToOrg(projectId: string): Promise<boolean> {
   const supabase: any = await createClient();
@@ -94,17 +89,17 @@ export async function assertProjectBelongsToOrg(projectId: string): Promise<bool
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('org_id')
+    .select('org_id, is_super_admin')
     .eq('id', user.id)
     .single();
-  if (!profile?.org_id) return false;
 
-  const { data } = await supabase
-    .from('projects')
-    .select('id')
-    .eq('id', projectId)
-    .eq('org_id', profile.org_id)
-    .maybeSingle();
+  const isSuper = !!(profile as any)?.is_super_admin;
+  if (!isSuper && !profile?.org_id) return false;
 
-  return !!data;
+  const client = isSuper ? createAdminClient() : supabase;
+  let q = client.from('projects').select('id').eq('id', projectId);
+  if (!isSuper) q = q.eq('org_id', profile.org_id);
+  const { data } = await q.maybeSingle();
+
+  return !data;
 }

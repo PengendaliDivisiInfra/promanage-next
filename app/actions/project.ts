@@ -18,19 +18,15 @@ export async function setCurrentProject(projectId: string) {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('org_id')
+    .select('org_id, is_super_admin')
     .eq('id', user.id)
     .single();
-  if (!profile?.org_id) return { ok: false, error: 'No organization' };
+  const isSuperAdmin = !!(profile as any)?.is_super_admin;
+  if (!isSuperAdmin && !profile?.org_id) return { ok: false, error: 'No organization' };
 
-  // Verify project milik org user
-  const { data: project } = await supabase
-    .from('projects')
-    .select('id')
-    .eq('id', projectId)
-    .eq('org_id', profile.org_id)
-    .is('deleted_at', null)
-    .maybeSingle();
+  let projQ = supabase.from('projects').select('id').eq('id', projectId).is('deleted_at', null);
+  if (!isSuperAdmin) projQ = projQ.eq('org_id', profile.org_id);
+  const { data: project } = await projQ.maybeSingle();
 
   if (!project) return { ok: false, error: 'Project tidak ditemukan di organisasi Anda' };
 
@@ -59,16 +55,18 @@ export async function getProjectsForSwitcher() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('org_id')
+    .select('org_id, is_super_admin')
     .eq('id', user.id)
     .single();
-  if (!profile?.org_id) return { ok: false, projects: [], currentProjectId: null };
+  const isSuperAdmin = !!(profile as any)?.is_super_admin;
+  if (!isSuperAdmin && !profile?.org_id) return { ok: false, projects: [], currentProjectId: null };
 
-  const { data: projects } = await supabase
+  let swQ = supabase
     .from('projects')
     .select('id, name, code, status, start_date, project_finish')
-    .eq('org_id', profile.org_id)
-    .is('deleted_at', null)
+    .is('deleted_at', null);
+  if (!isSuperAdmin) swQ = swQ.eq('org_id', profile.org_id);
+  const { data: projects } = await swQ
     .order('status', { ascending: true })
     .order('created_at', { ascending: false });
 

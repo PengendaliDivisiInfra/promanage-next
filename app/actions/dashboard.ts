@@ -10,10 +10,13 @@ export async function getDashboardMetrics() {
     if (!user) return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
 
     const adminClient = createAdminClient();
-    const { data: profile } = await (adminClient.from('profiles') as any).select('org_id').eq('id', user.id).single();
-    if (!profile?.org_id) return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
+    const { data: profile } = await (adminClient.from('profiles') as any).select('org_id, is_super_admin').eq('id', user.id).single();
+    const isSuperAdmin = !!(profile as any)?.is_super_admin;
+    if (!isSuperAdmin && !profile?.org_id) return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
 
-    const { data: projects } = await (adminClient.from('projects') as any).select('id').eq('org_id', profile.org_id);
+    let projQ = adminClient.from('projects').select('id');
+    if (!isSuperAdmin) projQ = projQ.eq('org_id', profile.org_id);
+    const { data: projects } = await projQ;
     const projectIds = projects?.map((p: any) => p.id) || [];
 
     if (projectIds.length === 0) return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
@@ -25,7 +28,7 @@ export async function getDashboardMetrics() {
     const totalCost = tasks?.reduce((sum: number, t: any) => sum + (t.cost || 0), 0) || 0;
 
     return {
-      totalProjects: projects.length,
+      totalProjects: projects?.length || 0,
       totalTasks,
       criticalTasks,
       totalCost,
