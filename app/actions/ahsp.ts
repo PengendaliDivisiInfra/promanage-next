@@ -586,3 +586,102 @@ export async function createWorkingAHSP(formData: FormData) {
     return { ok: false, error: err.message };
   }
 }
+
+// ============================================================
+// Session 35: Bulk duplicate — copy multiple Master AHSP ke Working Copy
+// ============================================================
+export async function bulkDuplicateAHSP(
+  projectId: string,
+  masterAhspIds: string[]
+): Promise<{ ok: boolean; count?: number; error?: string }> {
+  try {
+    if (!projectId || !masterAhspIds || masterAhspIds.length === 0) {
+      return { ok: false, error: 'Parameter tidak valid' };
+    }
+
+    const supabase: any = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const access = await assertProjectAccess(user.id, projectId, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    const admin = createAdminClient();
+
+    // 1. Fetch master AHSP + komponen
+    const { data: masters } = await (admin.from('master_ahsp') as any)
+      .select('*')
+      .in('id', masterAhspIds);
+
+    if (!masters || masters.length === 0) {
+      return { ok: false, error: 'Master AHSP tidak ditemukan' };
+    }
+
+    const { data: components } = await (admin.from('ahsp_components') as any)
+      .select('*')
+      .in('ahsp_id', masterAhspIds);
+
+    const componentsByAhsp: Record<string, any[]> = {};
+    (components || []).forEach((c: any) => {
+      if (!componentsByAhsp[c.ahsp_id]) componentsByAhsp[c.ahsp_id] = [];
+      componentsByAhsp[c.ahsp_id].push(c);
+    });
+
+    let successCount = 0;
+
+    // 2. Duplicate tiap master → working copy
+    for (const master of masters) {
+      // Cek apakah sudah ada working copy untuk master ini di project ini
+      const { data: existing } = await (admin.from('master_ahsp') as any)
+        .select('id')
+        .eq('org_id', master.org_id)
+        .eq('parent_ahsp_id', master.id)
+        .eq('working_owner_id', projectId)
+        .maybeSingle();
+
+      if (existing) continue; // skip kalau sudah ada
+
+      // Buat working copy header
+      const { data: newAhsp, error: insertErr } = await (admin.from('master_ahsp') as any)
+        .insert({
+          org_id: master.org_id,
+          ahsp_code: master.ahsp_code,
+          description: master.description,
+          unit: master.unit,
+          sda_category: master.sda_category,
+          overhead_pct: master.overhead_pct || 0,
+          smkk_pct: master.smkk_pct || 0,
+          is_normative: master.is_normative,
+          is_master: false,
+          parent_ahsp_id: master.id,
+          working_owner_id: projectId,
+          regulation_version: master.regulation_version,
+        })
+        .select('id')
+        .single();
+
+      if (insertErr || !newAhsp) continue;
+
+      // Duplicate komponen
+      const comps = componentsByAhsp[master.id] || [];
+      if (comps.length > 0) {
+        const newComps = comps.map((c: any) => ({
+          ahsp_id: newAhsp.id,
+          component_type: c.component_type,
+          hsd_id: c.hsd_id,
+          coefficient: c.coefficient,
+          notes: c.notes,
+        }));
+        await (admin.from('ahsp_components') as any).insert(newComps);
+      }
+
+      successCount++;
+    }
+
+    revalidatePath('/calculator');
+    return { ok: true, count: successCount };
+  } catch (err: any) {
+    console.error('[bulkDuplicateAHSP]', err);
+    return { ok: false, error: err?.message || 'Unknown error' };
+  }
+}

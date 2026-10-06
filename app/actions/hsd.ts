@@ -1,6 +1,8 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
+import { getCurrentProject } from '@/lib/supabase/project';
+import { assertProjectAccess } from '@/lib/auth/project-access';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
 
@@ -69,4 +71,144 @@ export async function createHSD(formData: FormData) {
 
   revalidatePath('/hsd');
   return { ok: true };
+}
+
+// ============================================================
+// Session 35: HSD Proyek — auto dari Working Copy AHSP components
+// ============================================================
+export interface ProjectHSDItem {
+  id: string;
+  code: string;
+  name: string;
+  unit: string;
+  category: string;
+  base_price: number;
+  actual_price: number;
+  // Override per-project (kalau ada)
+  override_base_price: number | null;
+  override_actual_price: number | null;
+  effective_base: number;
+  effective_actual: number;
+  has_override: boolean;
+  // Usage di AHSP
+  usage_count: number;
+  component_types: string[];
+}
+
+export async function getProjectHSDFromComponents(): Promise<{
+  items: ProjectHSDItem[];
+  summary: { total: number; upah: number; bahan: number; alat: number };
+}> {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { items: [], summary: { total: 0, upah: 0, bahan: 0, alat: 0 } };
+
+    const project = await getCurrentProject();
+    if (!project) return { items: [], summary: { total: 0, upah: 0, bahan: 0, alat: 0 } };
+
+    const access = await assertProjectAccess(user.id, project.id, 'member');
+    if (!access.ok) return { items: [], summary: { total: 0, upah: 0, bahan: 0, alat: 0 } };
+
+    const admin = createAdminClient();
+
+    // 1. Fetch Working Copy AHSP ids untuk project ini
+    const { data: workingAhsp } = await (admin.from('master_ahsp') as any)
+      .select('id')
+      .eq('working_owner_id', project.id)
+      .eq('is_master', false);
+
+    const workingIds = (workingAhsp || []).map((a: any) => a.id);
+    if (workingIds.length === 0) {
+      return { items: [], summary: { total: 0, upah: 0, bahan: 0, alat: 0 } };
+    }
+
+    // 2. Fetch components dari working copies
+    const { data: components } = await (admin.from('ahsp_components') as any)
+      .select('hsd_id, component_type, coefficient, ahsp_id')
+      .in('ahsp_id', workingIds);
+
+    if (!components || components.length === 0) {
+      return { items: [], summary: { total: 0, upah: 0, bahan: 0, alat: 0 } };
+    }
+
+    // 3. Aggregate per hsd_id
+    const hsdMap: Record<string, { count: number; types: Set<string> }> = {};
+    components.forEach((c: any) => {
+      if (!c.hsd_id) return;
+      if (!hsdMap[c.hsd_id]) hsdMap[c.hsd_id] = { count: 0, types: new Set() };
+      hsdMap[c.hsd_id].count++;
+      if (c.component_type) hsdMap[c.hsd_id].types.add(c.component_type);
+    });
+
+    const hsdIds = Object.keys(hsdMap);
+    if (hsdIds.length === 0) {
+      return { items: [], summary: { total: 0, upah: 0, bahan: 0, alat: 0 } };
+    }
+
+    // 4. Fetch master_hsd details
+    const { data: hsdList } = await (admin.from('master_hsd') as any)
+      .select('id, code, name, unit, base_price, actual_price, category')
+      .in('id', hsdIds);
+
+    // 5. Fetch project overrides
+    const { data: overrides } = await (admin.from('project_hsd_overrides') as any)
+      .select('hsd_id, override_base_price, override_actual_price')
+      .eq('project_id', project.id)
+      .in('hsd_id', hsdIds);
+
+    const overrideMap: Record<string, any> = {};
+    (overrides || []).forEach((o: any) => {
+      overrideMap[o.hsd_id] = o;
+    });
+
+    // 6. Build items
+    const items: ProjectHSDItem[] = (hsdList || []).map((h: any) => {
+      const usage = hsdMap[h.id] || { count: 0, types: new Set() };
+      const ov = overrideMap[h.id];
+      const overrideBase = ov?.override_base_price ?? null;
+      const overrideActual = ov?.override_actual_price ?? null;
+      const effectiveBase = overrideBase ?? Number(h.base_price || 0);
+      const effectiveActual = overrideActual ?? Number(h.actual_price || effectiveBase);
+
+      return {
+        id: h.id,
+        code: h.code,
+        name: h.name,
+        unit: h.unit || '-',
+        category: h.category || 'Bahan',
+        base_price: Number(h.base_price || 0),
+        actual_price: Number(h.actual_price || 0),
+        override_base_price: overrideBase,
+        override_actual_price: overrideActual,
+        effective_base: effectiveBase,
+        effective_actual: effectiveActual,
+        has_override: overrideBase !== null || overrideActual !== null,
+        usage_count: usage.count,
+        component_types: Array.from(usage.types),
+      };
+    });
+
+    // 7. Sort: kategori (Upah → Bahan → Alat) lalu code
+    const catOrder: Record<string, number> = { Upah: 1, Bahan: 2, Alat: 3 };
+    items.sort((a, b) => {
+      var oa = catOrder[a.category] || 99;
+      var ob = catOrder[b.category] || 99;
+      if (oa !== ob) return oa - ob;
+      return a.code.localeCompare(b.code);
+    });
+
+    // 8. Summary
+    const summary = {
+      total: items.length,
+      upah: items.filter((i) => i.category === 'Upah').length,
+      bahan: items.filter((i) => i.category === 'Bahan').length,
+      alat: items.filter((i) => i.category === 'Alat').length,
+    };
+
+    return { items, summary };
+  } catch (err) {
+    console.error('[getProjectHSDFromComponents]', err);
+    return { items: [], summary: { total: 0, upah: 0, bahan: 0, alat: 0 } };
+  }
 }

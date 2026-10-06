@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { listMasterAHSP, listWorkingAHSP } from '@/app/actions/ahsp';
 import { AHSPTabsSwitcher } from '@/components/ahsp/AHSPTabsSwitcher';
 import { AHSPImportDialog } from '@/components/ahsp/AHSPImportDialog';
+import { BulkAddAHSPDialog } from '@/components/ahsp/BulkAddAHSPDialog';
 import { getCurrentProject } from '@/lib/supabase/project';
 
 export const dynamic = 'force-dynamic';

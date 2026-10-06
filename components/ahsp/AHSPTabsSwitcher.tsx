@@ -1,10 +1,9 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useMemo, useEffect, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { AHSPCard } from './AHSPCard';
-import { AHSPFormDialog } from './AHSPFormDialog';
-import { Layers, Briefcase, FolderKanban, X } from 'lucide-react';
+import { FolderKanban, X, Layers } from 'lucide-react';
 
 interface ProjectOpt {
   id: string;
@@ -21,20 +20,21 @@ interface Props {
   isAdmin?: boolean;
 }
 
+function extractCount(data: any): number {
+  if (!data) return 0;
+  if (Array.isArray(data)) return data.length;
+  return Array.isArray(data.tasks) ? data.tasks.length : 0;
+}
+
 export function AHSPTabsSwitcher({
-  masterList,
   workingList,
   hsdList,
   projects,
   defaultProjectId,
-  isAdmin = false,
 }: Props) {
-  const initialTab: 'master' | 'working' = (!isAdmin || defaultProjectId) ? 'working' : 'master';
-  const [tab, setTab] = useState<'master' | 'working'>(initialTab);
   const [projectFilter, setProjectFilter] = useState<string>(defaultProjectId || '');
   const [showAllProjects, setShowAllProjects] = useState(false);
 
-  // Sync projectFilter ketika topbar Project Switcher berubah
   useEffect(() => {
     setProjectFilter(defaultProjectId || '');
     setShowAllProjects(false);
@@ -50,32 +50,23 @@ export function AHSPTabsSwitcher({
     return workingList.filter((w) => w.project_id === projectFilter);
   }, [workingList, projectFilter]);
 
-  const displayList = tab === 'master' ? masterList : filteredWorking;
-
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 border-b">
-        <button
-          type="button"
-          onClick={() => setTab('master')}
-          className={'px-4 py-2 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 ' + (tab === 'master' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground')}
-        >
-          <Layers className="h-4 w-4" />
-          Master SE 47/2026
-          <Badge variant="secondary">{masterList.length}</Badge>
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('working')}
-          className={'px-4 py-2 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 ' + (tab === 'working' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground')}
-        >
-          <Briefcase className="h-4 w-4" />
-          Working Copy
-          <Badge variant="secondary">{workingList.length}</Badge>
-        </button>
+      {/* Info Master */}
+      <div className="card-accent card-accent-blue p-3 flex items-start gap-2">
+        <Layers className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
+        <div className="text-xs flex-1">
+          <div className="font-medium text-blue-800">
+            Working Copy Proyek ({workingList.length})
+          </div>
+          <div className="text-muted-foreground mt-0.5">
+            AHSP yang dapat dimodifikasi per-proyek. Untuk referensi Master SE 47/2026, buka menu <b>Master AHSP</b> di sidebar.
+          </div>
+        </div>
       </div>
 
-      {tab === 'working' && projects.length > 0 && (
+      {/* Project Filter Badge */}
+      {projects.length > 0 && (
         <div className="flex items-center gap-3 bg-muted/40 p-3 rounded-md border">
           <FolderKanban className="h-4 w-4 text-muted-foreground shrink-0" />
 
@@ -134,15 +125,14 @@ export function AHSPTabsSwitcher({
         </div>
       )}
 
+      {/* Working Copy List */}
       <div className="space-y-2">
-        {displayList.length === 0 ? (
+        {filteredWorking.length === 0 ? (
           <div className="border-2 border-dashed rounded-lg p-8 text-center text-sm text-muted-foreground">
-            {tab === 'master'
-              ? 'Belum ada AHSP master. Import dulu via tombol Import AHSP.'
-              : 'Belum ada Working Copy. Buat baru via tombol Buat AHSP Baru.'}
+            Belum ada Working Copy. Klik <b>Tambah AHSP</b> untuk mengambil dari Master atau buat manual.
           </div>
         ) : (
-          displayList.map((a: any) => (
+          filteredWorking.map((a: any) => (
             <AHSPCard key={a.id} ahsp={a} hsdList={hsdList} />
           ))
         )}
