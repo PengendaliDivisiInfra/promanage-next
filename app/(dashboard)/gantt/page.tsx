@@ -1,8 +1,6 @@
 import { getCurrentProject } from '@/lib/supabase/project';
-import { getTasksByProject } from '@/lib/supabase/tasks';
 import { PageHeader } from '@/components/shared/page-header';
-import { GanttChart } from '@/components/gantt/GanttChart';
-import { redirect } from 'next/navigation';
+import GanttShell from '@/components/gantt/GanttShell';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,21 +18,19 @@ export default async function GanttPage() {
     );
   }
 
-  const tasks = await getTasksByProject(project.id);
-
   return (
     <div className="p-6 space-y-6">
       <PageHeader
         title="Gantt Chart"
-        description={`Visualisasi jadwal project: ${project.name}`}
+        description={'Visualisasi jadwal project: ' + project.name}
       />
 
-      <GanttChart
-        tasks={tasks as any}
+      <GanttShell
         projectId={project.id}
+        projectName={project.name}
         projectStartDate={
           (project as any).project_start ||
-          project.start_date ||
+          (project as any).start_date ||
           new Date().toISOString().split('T')[0]
         }
       />

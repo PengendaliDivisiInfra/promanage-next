@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { assertProjectAccess } from '@/lib/auth/project-access';
 import { revalidatePath } from 'next/cache';
 import type { Database } from '@/lib/supabase/types';
 
@@ -272,4 +273,25 @@ export async function listAHSPForTask(projectId: string) {
     .order('ahsp_code', { ascending: true });
 
   return data || [];
+}
+
+// ============================================================
+// Session 26 FIX — getTasksByProjectAction (CSR lazy /gantt)
+// Dynamic import supaya tidak sentuh import section di top
+// ============================================================
+export async function getTasksByProjectAction(projectId: string) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return null;
+
+    const access = await assertProjectAccess(user.id, projectId, 'member');
+    if (!access.ok) return null;
+
+    const { getTasksByProject } = await import('@/lib/supabase/tasks');
+    return await getTasksByProject(projectId);
+  } catch (err) {
+    console.error('[getTasksByProjectAction]', err);
+    return null;
+  }
 }
