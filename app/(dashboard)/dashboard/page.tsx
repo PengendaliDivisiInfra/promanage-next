@@ -109,6 +109,40 @@ export default async function DashboardPage() {
 
       <div>
         <div className="mb-3 flex items-center justify-between">
+
+      {/* Session 34: 3-Cost Recap */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="card-accent card-accent-blue p-4">
+          <div className="metric-label">Total RAB (Rencana PUPR)</div>
+          <div className="metric-lg text-2xl mt-1 text-blue-700">
+            Rp {(totalRab || 0).toLocaleString('id-ID', { maximumFractionDigits: 0 })}
+          </div>
+          <div className="text-xs text-muted-foreground mt-1">Harga katalog PUPR (base_price)</div>
+        </div>
+        <div className="card-accent card-accent-amber p-4">
+          <div className="metric-label">Total RAP (Rencana Pelaksanaan)</div>
+          <div className="metric-lg text-2xl mt-1 text-amber-700">
+            Rp {(totalRap || 0).toLocaleString('id-ID', { maximumFractionDigits: 0 })}
+          </div>
+          <div className="text-xs text-muted-foreground mt-1">Harga supplier (actual_price)</div>
+          <div className="text-[11px] mt-1 font-medium text-muted-foreground">
+            {(varRapRab || 0) >= 0 ? '+' : ''}{(varRapRab || 0).toFixed(2)}% vs RAB
+          </div>
+        </div>
+        <div className="card-accent card-accent-emerald p-4">
+          <div className="metric-label">Total Cost Lap (Realisasi)</div>
+          <div className="metric-lg text-2xl mt-1 text-emerald-700">
+            Rp {(totalLap || 0).toLocaleString('id-ID', { maximumFractionDigits: 0 })}
+          </div>
+          <div className="text-xs text-muted-foreground mt-1">Pembelian riil lapangan</div>
+          {(totalLap || 0) > 0 && (
+            <div className="text-[11px] mt-1 font-medium text-muted-foreground">
+              {(varLapRap || 0) >= 0 ? '+' : ''}{(varLapRap || 0).toFixed(2)}% vs RAP
+            </div>
+          )}
+        </div>
+      </div>
+
           <h2 className="text-xl font-semibold">
             {role === 'member' ? 'Proyek Saya' : 'Semua Proyek'}
           </h2>
