@@ -1,3 +1,74 @@
+## 2026-10-06 - Session 26: UI Modern Emerald + Critical Fix /gantt 1102
+
+**Durasi:** ~6 jam (termasuk 4 iterasi fix Error 1102)
+**Fokus:** Font Inter + Card clean + Table minimalis + Fix Cloudflare Workers CPU limit
+**Status Akhir:** 10/10 layer 100% (UI polish + critical infra). Vision ~99.5%.
+
+### Yang Dikerjakan
+
+**Block 1 — Font:**
+- app/layout.tsx: Geist -> Inter + JetBrains_Mono (next/font/google)
+- app/globals.css: --font-sans chain Inter, --font-mono chain JetBrains, fix circular ref
+
+**Block 2 — Utility classes (globals.css ~120 lines):**
+- .card-clean: bg putih + border subtle + shadow sangat halus
+- .card-accent-{blue,red,crimson,emerald,amber,purple}: border-left-4
+- .badge-soft-{red,emerald,amber,blue,purple,gray,crimson}: rounded-full
+- .table-clean: hapus vertical border, horizontal subtle (oklch E2E8F0)
+- .metric-lg + .metric-label: angka besar + label kecil uppercase
+
+**Block 3 — Table + Card refactor:**
+- TaskSheet.tsx: badge-soft-*, KRITIS pink soft, hapus vertical border, zebra subtle (bg-muted/15)
+- tracking/page.tsx: statusColor -> badge-soft, delay box -> card-accent-crimson, StatCard -> card-accent-*
+- BaselineCompareClient.tsx: statBoxClass -> card-accent-*, table-clean, metric-lg
+
+**Block 4 — CRITICAL FIX /gantt Error 1102:**
+- Root cause: /gantt full SSR 62 task + GanttChart render > Cloudflare Workers CPU limit
+- Fix: CSR lazy load
+  - app/actions/tasks.ts: + getTasksByProjectAction (dynamic import)
+  - components/gantt/GanttShell.tsx (NEW): client shell + fetch + skeleton loading
+  - app/(dashboard)/gantt/page.tsx: render GanttShell (hapus SSR fetch)
+- Efek: server shell ringan (<1ms) -> Cloudflare OK, Gantt render client-side
+
+### Build Failures & Fixes
+1. layout.tsx import Inter gagal (line-based match)
+   -> Fix: line-based loop via .Trim() eq
+2. GanttShell: GanttChart named export, bukan default
+   -> Fix: import { GanttChart } from './GanttChart'
+3. tasks.ts: assertProjectAccess belum di-import
+   -> Fix: tambah import di anchor createAdminClient
+4. tasks.ts: prepend patch korup line 9-11
+   -> Fix: restore dari .preCSR + dynamic import (tidak sentuh import section)
+5. gantt/page.tsx: import GanttChart tidak ke-replace (Unicode invisible)
+   -> Fix: FULL REWRITE 3 file
+
+### Commits
+- b9ad40a: feat(session-26): font Inter + utility classes
+- 0f8dbc9: feat(session-26): Card clean + table minimalis
+- 81541e9: fix(critical): /gantt Error 1102 — CSR lazy (full rewrite 3 files)
+
+### Layer Progress
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| UI/UX (bonus) | 80% | 100% |
+
+**Vision total: ~99.5%** (10/10 layer 100% + UI modern)
+
+### Lesson Learned
+1. **Cloudflare Workers Free CPU limit ~10ms** — SSR dengan 62 task + SVG arrows > limit
+2. **CSR lazy load pattern** untuk halaman berat — server shell tipis + client fetch
+3. **Unicode invisible chars** di source code buat PowerShell -match gagal
+   -> Full rewrite lebih cepat dari patch berulang
+4. **Dynamic import** untuk hindari sentuh import section di top file
+5. **Selalu restore dari backup** sebelum retry patch gagal
+
+### Catatan untuk Session 27
+- Chart gradient (S-Curve area fill opacity)
+- Heatmap monokrom biru (Resource Graph)
+- Kalkulator Alat 2-column (sticky result card kanan)
+- Root `/` masih ada potential 1102 cold start (transient) — monitor
+
+---
 ## 2026-10-06 - Session 25: UI Modern Emerald + Gantt MS Project Refine
 
 **Durasi:** ~5 jam

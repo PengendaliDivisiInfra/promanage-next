@@ -1624,3 +1624,28 @@ Backfill: 62 rows di progress_history.
 - cleanup: remove debug
 
 ---
+
+---
+
+## 2026-10-06 - Session 26: UI Modern + Critical Fix /gantt 1102
+
+**Status:** UI modern 100%, /gantt fixed, Vision ~99.5%.
+
+### Font + Utility
+- Inter + JetBrains Mono (next/font/google)
+- globals.css: .card-clean, .card-accent-*, .badge-soft-*, .table-clean, .metric-lg
+
+### UI Refactor
+- TaskSheet, tracking, BaselineCompare: badge-soft-*, card-accent-*, table-clean
+
+### CRITICAL: /gantt Error 1102 Fixed
+- Root: full SSR 62 task > Cloudflare CPU limit
+- Fix: CSR lazy load via GanttShell + getTasksByProjectAction
+- Server shell <1ms, Gantt render client-side
+
+### Commits
+- b9ad40a: font + utility classes
+- 0f8dbc9: card clean + table minimalis
+- 81541e9: fix /gantt 1102 (full rewrite)
+
+---
