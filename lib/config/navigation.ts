@@ -74,6 +74,7 @@ export const navigation: NavGroup[] = [
     title: 'Reports',
     items: [
       { title: 'S-Curve', href: '/scurve', icon: TrendingUp },
+      { title: 'Time Schedule', href: '/scurve/schedule', icon: CalendarRange },
       { title: 'RAB', href: '/reports/rab', icon: FileText },
       { title: 'Lookahead', href: '/lookahead', icon: CalendarRange },
       { title: 'EVM Dashboard', href: '/evm', icon: BarChart3 },
