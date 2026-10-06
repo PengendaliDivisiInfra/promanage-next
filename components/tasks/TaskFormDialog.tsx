@@ -222,7 +222,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
 
           <div>
             <label className="block text-sm font-medium mb-1">Cost Manual (Rp)</label>
-            <input type="number" value={form.cost} onChange={(e) => setForm({ ...form, cost: Number(e.target.value) || 0 })} min={0} step={1000} className={inputCls} disabled={loading} />
+            <input type="number" value={form.cost} onChange={(e) => setForm({ ...form, cost: Number(e.target.value) || 0 })} min={0} step="any" className={inputCls} disabled={loading} />
             <div className="text-[10px] text-gray-500 mt-1">
               Opsional. Aktual cost otomatis dari harga AHSP (Working Copy).
             </div>
