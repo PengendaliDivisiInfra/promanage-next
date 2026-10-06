@@ -115,7 +115,7 @@ export async function getProjectHSDFromComponents(): Promise<{
     // 1. Fetch Working Copy AHSP ids untuk project ini
     const { data: workingAhsp } = await (admin.from('master_ahsp') as any)
       .select('id')
-      .eq('working_owner_id', project.id)
+      .eq('project_id', project.id)
       .eq('is_master', false);
 
     const workingIds = (workingAhsp || []).map((a: any) => a.id);
