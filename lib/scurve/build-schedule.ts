@@ -209,12 +209,20 @@ export function buildSchedule(tasks: TaskLite[], progressHistory?: ProgressSnaps
   var rows: ScheduleRow[] = validTasks.map(function (t) {
     var isSum = !!t.is_summary;
     var bobo = isSum || !t.cost ? 0 : (Number(t.cost) / totalCost) * 100;
-    var weekly = distributeTaskWeekly(t, weeks);
+    var weeklyRaw = distributeTaskWeekly(t, weeks);
+
+    // Scale: distributeTaskWeekly return 100 per task (raw %),
+    // kita butuh di-scale oleh bobo (kontribusi task terhadap project).
+    // Leaf: weeklyRaw * bobo/100 => sum = bobo
+    // Summary: 0 (jangan double count)
+    var weeklyScaled = weeklyRaw.map(function (v) {
+      return isSum ? 0 : (v / 100) * bobo;
+    });
 
     return {
       task: t,
       bobo: bobo,
-      weeklyPct: weekly,
+      weeklyPct: weeklyScaled,
       isSummary: isSum,
       outlineLevel: t.outline_level || 1,
     };

@@ -294,27 +294,21 @@ export function TimeScheduleTable({ data, zoom, showSCurve = false }: Props) {
               Kurva S
             </div>
           </div>
-          {/* Y labels aligned with rows */}
+          {/* Y labels + grid ticks aligned with rows */}
           <div style={{ height: rowsH }} className="relative">
             {[100, 75, 50, 25, 0].map(function (pct) {
+              var topPct = 100 - pct;
               return (
                 <div
                   key={pct}
-                  className="absolute right-1 text-[9px] tabular-nums text-muted-foreground leading-none"
-                  style={{ top: 'calc(' + (100 - pct) + '% - 5px)' }}
+                  className="absolute left-0 right-0 flex items-center"
+                  style={{ top: topPct + '%', transform: 'translateY(-50%)' }}
                 >
-                  {pct}%
+                  <div className="flex-1 border-t border-border/40" />
+                  <span className="text-[9px] tabular-nums text-muted-foreground px-1 bg-white font-medium">
+                    {pct}%
+                  </span>
                 </div>
-              );
-            })}
-            {/* Grid ticks */}
-            {[100, 75, 50, 25, 0].map(function (pct) {
-              return (
-                <div
-                  key={'t' + pct}
-                  className="absolute left-0 right-0 border-t border-border/40"
-                  style={{ top: (100 - pct) + '%' }}
-                />
               );
             })}
           </div>
