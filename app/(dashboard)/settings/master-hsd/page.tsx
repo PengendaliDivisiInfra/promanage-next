@@ -38,7 +38,7 @@ export default async function MasterHSDPage({
 
   const { data: hsdList } = await (admin.from('master_hsd') as any)
     .select('id, code, name, unit, base_price, actual_price, category')
-    .eq('org_id', profile.org_id)
+    .or('is_project_specific.is.null,is_project_specific.eq.false')
     .order('code', { ascending: true });
   const list = (hsdList as any[]) || [];
 

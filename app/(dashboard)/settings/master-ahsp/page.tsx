@@ -19,9 +19,9 @@ export default async function MasterAHSPPage() {
   if (!profile?.org_id) redirect('/onboarding');
   if (!['owner', 'admin'].includes(profile.role)) redirect('/dashboard');
 
+  // Master AHSP sekarang global (org_id = NULL). Tidak filter org_id.
   const { data: masterAHSP } = await (admin.from('master_ahsp') as any)
     .select('id, ahsp_code, description, unit, sda_category, is_normative, estimated')
-    .eq('org_id', profile.org_id)
     .is('parent_ahsp_id', null)
     .order('ahsp_code', { ascending: true });
 
