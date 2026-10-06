@@ -1,18 +1,31 @@
 import { getCurrentProject } from '@/lib/supabase/project';
+import { createClient } from '@/lib/supabase/server';
 import { getProjectResourceRollup } from '@/app/actions/task-resources';
 import { listProjectResources } from '@/app/actions/resources';
 import { redirect } from 'next/navigation';
 import { ResourceSheetClient } from '@/components/resources/ResourceSheetClient';
 import { PageHeader } from '@/components/shared/page-header';
-import { Users, Settings2 } from 'lucide-react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { Users } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ResourcesPage() {
   const project = await getCurrentProject();
-  if (!project) redirect('/onboarding');
+
+  if (!project) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) redirect('/login');
+
+    const { data: profile } = await (supabase as any)
+      .from('profiles')
+      .select('org_id')
+      .eq('id', user.id)
+      .single();
+
+    if (!profile?.org_id) redirect('/onboarding');
+    redirect('/dashboard');
+  }
 
   const [rollup, resourcesRes] = await Promise.all([
     getProjectResourceRollup(project.id),
@@ -23,15 +36,6 @@ export default async function ResourcesPage() {
 
   return (
     <div className="space-y-6">
-
-      <div className="flex justify-end">
-        <Link href="/resources/density">
-          <Button variant="outline" size="sm">
-            <Settings2 className="h-3.5 w-3.5 mr-1" />
-            Density Config
-          </Button>
-        </Link>
-      </div>
       <PageHeader
         title="Resource Sheet"
         description={project.name + ' · ' + (rollup || []).length + ' jenis resource'}

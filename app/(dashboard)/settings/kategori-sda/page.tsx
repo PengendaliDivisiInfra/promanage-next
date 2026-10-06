@@ -1,11 +1,27 @@
-import { PageHeader } from "@/components/shared/page-header"
-import { KategoriSdaManager } from "@/components/settings/KategoriSdaManager"
-import { getKategoriSdaList } from "@/app/actions/kategori-sda"
+import { redirect } from 'next/navigation';
+import { PageHeader } from '@/components/shared/page-header';
+import { KategoriSdaManager } from '@/components/settings/KategoriSdaManager';
+import { getKategoriSdaList } from '@/app/actions/kategori-sda';
+import { createClient } from '@/lib/supabase/server';
 
-export const dynamic = "force-dynamic"
+export const dynamic = 'force-dynamic';
 
 export default async function KategoriSdaSettingsPage() {
-  const list = await getKategoriSdaList()
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/login');
+
+  const { data: profile } = await (supabase as any)
+    .from('profiles')
+    .select('role, is_super_admin')
+    .eq('id', user.id)
+    .single();
+
+  if (!profile?.is_super_admin && !['owner', 'admin'].includes(profile?.role || '')) {
+    redirect('/dashboard');
+  }
+
+  const list = await getKategoriSdaList();
 
   return (
     <div className="p-6 space-y-6">
@@ -15,5 +31,5 @@ export default async function KategoriSdaSettingsPage() {
       />
       <KategoriSdaManager initial={list} />
     </div>
-  )
+  );
 }

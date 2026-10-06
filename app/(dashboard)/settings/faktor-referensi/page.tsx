@@ -3,7 +3,6 @@ import { BookOpen } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
 import { FaktorCard } from '@/components/settings/FaktorCard';
 import { listFaktorReferensi } from '@/app/actions/faktor-referensi';
-import { getCurrentProject } from '@/lib/supabase/project';
 import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -12,6 +11,16 @@ export default async function FaktorReferensiPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
+
+  const { data: profile } = await (supabase as any)
+    .from('profiles')
+    .select('role, is_super_admin')
+    .eq('id', user.id)
+    .single();
+
+  if (!profile?.is_super_admin && !['owner', 'admin'].includes(profile?.role || '')) {
+    redirect('/dashboard');
+  }
 
   const faktorList = await listFaktorReferensi();
 
@@ -25,7 +34,7 @@ export default async function FaktorReferensiPage() {
 
       <div className="rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-xs text-blue-900">
         <strong>Info:</strong> Tabel faktor referensi dari SE DJBK No. 47/SE/Dk/2026.
-        Klik setiap card untuk melihat detail isi tabel. Data placeholder — silakan isi manual sesuai regulasi.
+        Klik setiap card untuk melihat detail isi tabel.
       </div>
 
       {faktorList.length === 0 ? (
