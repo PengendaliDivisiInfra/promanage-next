@@ -115,3 +115,10 @@ docs-backup-*/
 *.bak*
 *.tsbuildinfo
 *.log
+
+# Session 23 cleanup
+*.broken
+*.bak
+*.pre
+*.pre2c
+*.pre2d

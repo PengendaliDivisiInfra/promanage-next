@@ -11,6 +11,7 @@ import {
   DollarSign,
   BarChart3,
   GitBranch,
+  GitCompare,
   FolderKanban,
   Building2,
   Tags,
@@ -51,6 +52,7 @@ export const navigation: NavGroup[] = [
       { title: 'Tracking', href: '/tracking', icon: BarChart3 },
     { title: 'Daily Target', href: '/tracking/daily', icon: CalendarRange },
       { title: 'Baseline', href: '/baseline', icon: GitBranch },
+      { title: 'Baseline Compare', href: '/baseline/compare', icon: GitCompare },
     ],
   },
   {

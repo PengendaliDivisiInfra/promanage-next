@@ -1,4 +1,4 @@
-import { GitBranch, Plus, Trash2 } from 'lucide-react';
+import { GitBranch, GitCompare, Plus, Trash2 } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { PageHeader } from '@/components/shared/page-header';
@@ -33,6 +33,14 @@ export default async function BaselinePage() {
           description={`Simpan & bandingkan snapshot jadwal: ${project.name}`}
           icon={GitBranch}
         />
+        <div className="flex gap-2">
+          <Link
+            href="/baseline/compare"
+            className="inline-flex items-center gap-1.5 px-3 py-2 border rounded-md text-sm hover:bg-gray-50"
+          >
+            <GitCompare className="h-4 w-4" />
+            Bandingkan Baseline
+          </Link>
         <Link
           href={`/baseline/new`}
           className="inline-flex items-center gap-1.5 px-3 py-2 bg-primary text-primary-foreground rounded-md text-sm hover:opacity-90"
@@ -40,6 +48,7 @@ export default async function BaselinePage() {
           <Plus className="h-4 w-4" />
           Simpan Baseline Baru
         </Link>
+        </div>
       </div>
 
       {slotsList.length === 0 ? (
