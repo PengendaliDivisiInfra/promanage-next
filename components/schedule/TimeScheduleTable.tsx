@@ -65,6 +65,38 @@ function groupWeeks(weeks: WeekInfo[], zoom: 'week' | 'biweek' | 'month'): WeekI
   return groups;
 }
 
+
+// -- Helper: render 1 cumulative row (aggregated per zoom group) --
+function renderCumulativeRow(
+  label: string,
+  values: number[],
+  weekGroups: any[][],
+  cellW: number,
+  toneClass: string,
+  isCumulative: boolean
+) {
+  return (
+    <div className={'flex border-t border-border/60 text-[10px] ' + toneClass}>
+      <div className="flex-shrink-0 border-r border-border px-2 py-1.5 flex items-center font-medium" style={{ width: 380 }}>
+        {label}
+      </div>
+      {weekGroups.map(function (grp, i) {
+        var value = isCumulative
+          ? (grp[grp.length - 1] && values[grp[grp.length - 1].index] != null ? values[grp[grp.length - 1].index] : 0)
+          : grp.reduce(function (sum, w) { return sum + (values[w.index] || 0); }, 0);
+        return (
+          <div
+            key={label + '-' + i}
+            className="flex-shrink-0 border-r border-border/40 h-6 flex items-center justify-center tabular-nums text-[9px]"
+            style={{ width: cellW }}
+          >
+            {value > 0 ? value.toFixed(2) : ''}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 export function TimeScheduleTable({ data, zoom }: Props) {
   var cellW = WEEK_WIDTH[zoom];
   var weekGroups = groupWeeks(data.weeks, zoom);
@@ -192,27 +224,11 @@ export function TimeScheduleTable({ data, zoom }: Props) {
             );
           })}
 
-          {/* Footer: KUMULATIF per minggu */}
-          <div className="flex border-t-2 border-border bg-muted/40 font-semibold text-[10px] sticky bottom-0">
-            <div className="flex-shrink-0 border-r border-border px-2 py-1.5 flex items-center" style={{ width: 380 }}>
-              Total kumulatif per minggu (%)
-            </div>
-            {weekGroups.map(function (grp, i) {
-              var sum = 0;
-              data.rows.forEach(function (row) {
-                grp.forEach(function (w) { sum += row.weeklyPct[w.index] || 0; });
-              });
-              return (
-                <div
-                  key={`kum-${i}`}
-                  className="flex-shrink-0 border-r border-border/40 h-7 flex items-center justify-center tabular-nums text-[9px]"
-                  style={{ width: cellW }}
-                >
-                  {sum > 0 ? sum.toFixed(2) : ''}
-                </div>
-              );
-            })}
-          </div>
+          {/* Footer: 4 baris cumulative (Rencana, Rencana Kum, Realisasi, Realisasi Kum) */}
+          {renderCumulativeRow('Rencana (%)', data.planWeekly, weekGroups, cellW, 'bg-blue-500/10 text-blue-800', false)}
+          {renderCumulativeRow('Rencana Kumulatif', data.planCumulative, weekGroups, cellW, 'bg-blue-500/20 text-blue-900 font-semibold', true)}
+          {renderCumulativeRow('Realisasi (%)', data.actualWeekly, weekGroups, cellW, 'bg-emerald-500/10 text-emerald-800', false)}
+          {renderCumulativeRow('Realisasi Kumulatif', data.actualCumulative, weekGroups, cellW, 'bg-emerald-500/20 text-emerald-900 font-semibold', true)}
         </div>
       </div>
     </div>

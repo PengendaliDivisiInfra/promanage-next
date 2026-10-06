@@ -35,6 +35,11 @@ export interface ScheduleRow {
   outlineLevel: number;
 }
 
+export interface ProgressSnapshot {
+  task_id: string;
+  progress_pct: number;
+  recorded_at: string;
+}
 export interface ScheduleData {
   weeks: WeekInfo[];
   rows: ScheduleRow[];
@@ -42,6 +47,10 @@ export interface ScheduleData {
   monthGroups: { label: string; span: number; startWeekIdx: number }[];
   projectStart: string;
   projectFinish: string;
+  planWeekly: number[];
+  planCumulative: number[];
+  actualWeekly: number[];
+  actualCumulative: number[];
 }
 
 const MS_PER_DAY = 86400000;
@@ -156,7 +165,7 @@ export function distributeTaskWeekly(
 }
 
 // -- Main builder --
-export function buildSchedule(tasks: TaskLite[]): ScheduleData {
+export function buildSchedule(tasks: TaskLite[], progressHistory?: ProgressSnapshot[]): ScheduleData {
   // Filter task valid
   var validTasks = tasks.filter(function (t) {
     return t.start_date && t.finish_date && t.wbs;
@@ -170,6 +179,10 @@ export function buildSchedule(tasks: TaskLite[]): ScheduleData {
       monthGroups: [],
       projectStart: '',
       projectFinish: '',
+      planWeekly: [],
+      planCumulative: [],
+      actualWeekly: [],
+      actualCumulative: [],
     };
   }
 
@@ -207,6 +220,57 @@ export function buildSchedule(tasks: TaskLite[]): ScheduleData {
     };
   });
 
+  // -- Plan weekly + cumulative --
+  var planWeekly = new Array(weeks.length).fill(0);
+  rows.forEach(function (row) {
+    row.weeklyPct.forEach(function (v, i) {
+      planWeekly[i] += v;
+    });
+  });
+
+  var planCumulative: number[] = [];
+  var acc = 0;
+  planWeekly.forEach(function (v) {
+    acc += v;
+    planCumulative.push(acc);
+  });
+
+  // -- Actual weekly + cumulative (dari progress_history) --
+  var actualWeekly = new Array(weeks.length).fill(0);
+  var actualCumulative = new Array(weeks.length).fill(0);
+
+  if (progressHistory && progressHistory.length > 0) {
+    var boboMap: Record<string, number> = {};
+    rows.forEach(function (r) {
+      if (!r.isSummary) boboMap[r.task.id] = r.bobo;
+    });
+
+    var sorted = progressHistory.slice().sort(function (a, b) {
+      return a.recorded_at.localeCompare(b.recorded_at);
+    });
+
+    weeks.forEach(function (w, wi) {
+      var weekEndTs = new Date(w.weekEnd + 'T23:59:59Z').getTime();
+      var latestByTask: Record<string, number> = {};
+
+      sorted.forEach(function (h) {
+        var ts = new Date(h.recorded_at).getTime();
+        if (ts <= weekEndTs) {
+          latestByTask[h.task_id] = h.progress_pct;
+        }
+      });
+
+      var total = 0;
+      Object.keys(latestByTask).forEach(function (taskId) {
+        var b = boboMap[taskId];
+        if (b) total += (b * latestByTask[taskId]) / 100;
+      });
+
+      actualCumulative[wi] = total;
+      actualWeekly[wi] = wi === 0 ? total : Math.max(0, total - actualCumulative[wi - 1]);
+    });
+  }
+
   return {
     weeks: weeks,
     rows: rows,
@@ -214,5 +278,9 @@ export function buildSchedule(tasks: TaskLite[]): ScheduleData {
     monthGroups: monthGroups,
     projectStart: minDate,
     projectFinish: maxDate,
+    planWeekly: planWeekly,
+    planCumulative: planCumulative,
+    actualWeekly: actualWeekly,
+    actualCumulative: actualCumulative,
   };
 }

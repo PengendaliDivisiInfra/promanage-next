@@ -26,7 +26,15 @@ export default async function SCurvePage() {
     getTasksByProject(project.id),
   ]);
 
-  const scheduleData = buildSchedule(tasks as any);
+  // Fetch progress history untuk realisasi kumulatif
+  const supabase: any = await (await import('@/lib/supabase/server')).createClient();
+  const { data: progressHistory } = await supabase
+    .from('progress_history')
+    .select('task_id, progress_pct, recorded_at')
+    .eq('project_id', project.id)
+    .order('recorded_at', { ascending: true });
+
+  const scheduleData = buildSchedule(tasks as any, (progressHistory || []) as any);
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
