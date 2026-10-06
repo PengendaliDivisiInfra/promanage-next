@@ -1,3 +1,76 @@
+## 2026-10-06 - Session 24: Layer 3 Gantt 100% (baseline visual + constraint dialog)
+
+**Durasi:** ~5 jam (banyak iterasi fix whitespace)
+**Fokus:** Layer 3 Gantt polish — baseline ghost bar + constraint dialog + whitespace fix
+**Status Akhir:** 8/10 layer = 100%. Vision ~99%.
+
+### Goals
+1. Wave A: Baseline visual (ghost bar dari tasks.baseline_*)
+2. Wave B: Constraint dialog (7 type SNET/SNLT/FNET/FNLT/MFO/MSO/ASAP)
+3. Wave WS: Fix whitespace Gantt bawah
+4. Wave Arrows: Fix GanttArrows SVG in-flow
+
+### Yang Dikerjakan
+
+**Wave A — Baseline Visual:**
+- app/actions/baseline.ts: saveBaseline clean rebuild
+  - populate tasks.baseline_start/finish/cost dari snapshot
+  - revalidatePath('/baseline') + revalidatePath('/gantt')
+- Reuse komponen existing (GanttBar.baselineLeftPx + showBaseline state sudah wired Session 22)
+
+**Wave B — Constraint Dialog:**
+- components/gantt/ConstraintDialog.tsx (NEW) — 7 constraint type + date picker conditional
+- app/actions/tasks.ts: TaskFormData.constraint_date + updateTask handle constraint_date
+- components/gantt/GanttChart.tsx: state constraintTaskId + render + wire onSetConstraint
+- lib/gantt/types.ts: GanttTask.constraint_type + constraint_date
+
+**Wave WS — Whitespace Fix (iterasi 3x):**
+- Attempt 1: marginBottom: -scrollTop pada transform wrapper (TIDAK CUKUP)
+- Attempt 2: Hapus transform + marginBottom wrapper (TIDAK CUKUP - GanttArrows masih in-flow)
+- Attempt 3: GanttArrows SVG -> position: absolute + GanttTimeline rows -> position: relative (BERHASIL)
+
+**Wave Arrows:**
+- components/gantt/GanttArrows.tsx: SVG style position: 'absolute', top: 0, left: 0, pointerEvents: 'none'
+- components/gantt/GanttTimeline.tsx: rows wrapper -> style={{ position: 'relative' }}
+
+### Build Failures & Fixes
+1. SaveBaseline patch loop bug: 'use server' masuk tengah fungsi (line 62)
+   -> Fix: rebuild saveBaseline via IndexOf anchors
+2. TS2345 di NewBaselineClient: description: string | undefined
+   -> Fix: signature description?: string | null
+3. TS2339 ConstraintDialog: GanttTask tidak punya constraint_type/date
+   -> Fix: extend interface
+4. Whitespace Gantt ~1984px di bawah task terakhir
+   -> Fix: GanttArrows SVG in-flow +1984px ke parent height -> position absolute
+
+### Commits
+- 80da4b0: fix(session-24): TypeScript errors
+- 4cc5a12: fix(session-24): Gantt whitespace marginBottom (superseded)
+- 67015f7: fix(session-24): remove transform scroll magic (superseded)
+- eeae45: fix(session-24): GanttArrows SVG absolute positioning (FINAL)
+- 80da4b0: feat(session-24): baseline populate + constraint dialog
+
+### Layer Progress
+| Layer | Before | After |
+|-------|:------:|:-----:|
+| 3 Gantt | 98% | 100% |
+
+**Vision total: ~99%** (9/10 layer 100%)
+
+### Lesson Learned
+1. **SVG inline (bare <svg>) = flow element** — selalu cek element dengan width/height besar yang tidak absolute
+2. **transform + marginBottom compensation** cuma workaround, bukan root fix
+3. **Line-based replacement** lebih aman dari char-based IndexOf untuk edit JSX
+4. **Selalu restore dari backup** sebelum retry patch gagal
+5. **Screenshot + F12 measurement** kunci diagnosa whitespace — jangan asumsi
+6. **Cloudflare Build vs pnpm build** — "Compiled successfully" muncul SEBELUM type check, cek `Failed to type check` juga
+
+### Catatan untuk Session 25
+- Backlog: Export Gantt PNG/PDF fix (off-screen render)
+- Backlog: Multi-pompa comparison
+- Vision 99% -> 100%: QA + docs final
+
+---
 ## 2026-10-06 - Session 23: Layer 7 Baseline + Layer 8 Lookahead -> 100%
 
 **Durasi:** ~6 jam (termasuk 3x iterasi fix tombol + backtick)

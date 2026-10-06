@@ -1550,3 +1550,42 @@ Backfill: 62 rows di progress_history.
 - Backlog: Export PNG/PDF off-screen render
 
 ---
+
+---
+
+## 2026-10-06 - Session 24: Layer 3 Gantt 100% (baseline + constraint + whitespace fix)
+
+**Status:** 9/10 layer = 100%. Vision ~99%.
+
+### Wave A — Baseline Visual
+- app/actions/baseline.ts: saveBaseline populate tasks.baseline_start/finish/cost
+- Reuse GanttBar ghost (Session 22) + showBaseline state
+
+### Wave B — Constraint Dialog
+- components/gantt/ConstraintDialog.tsx (NEW) — 7 type + date picker
+- app/actions/tasks.ts: TaskFormData.constraint_date + updateTask
+- components/gantt/GanttChart.tsx: state + render + wire onSetConstraint
+- lib/gantt/types.ts: extend GanttTask
+
+### Wave WS + Arrows — Whitespace Fix
+- Root cause: GanttArrows SVG in-flow menambah ~1984px ke parent
+- Fix: SVG -> position absolute + GanttTimeline rows -> position relative
+
+### Commits
+- 80da4b0: feat(session-24): baseline populate + constraint dialog
+- 4cc5a12: fix whitespace marginBottom (superseded)
+- 67015f7: fix remove transform (superseded)
+- eeae45: fix GanttArrows SVG absolute (FINAL)
+
+### Build Failures
+1. SaveBaseline 'use server' corrupt (loop bug)
+2. TS2345 NewBaselineClient description
+3. TS2339 ConstraintDialog GanttTask
+4. Whitespace SVG in-flow
+
+### Catatan Session 25
+- Export Gantt PNG/PDF fix (off-screen render)
+- Multi-pompa comparison
+- QA final + Vision 100%
+
+---
