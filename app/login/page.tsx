@@ -1,111 +1,158 @@
-'use client';
+export const dynamic = 'force-dynamic';
 
-import { Suspense, useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { signInWithGoogle } from '@/lib/supabase/auth';
-import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Suspense } from 'react';
+import { redirect } from 'next/navigation';
+import Image from 'next/image';
+import { createClient } from '@/lib/supabase/server';
+import { CheckCircle2, Calculator, FileText } from 'lucide-react';
+import { LoginButton } from './LoginButton';
 
-// ─────────────────────────────────────────────────────────────
-// Inner component — uses useSearchParams (needs Suspense wrapper)
-// ─────────────────────────────────────────────────────────────
-function LoginForm() {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const searchParams = useSearchParams();
+export default async function LoginPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
 
-  useEffect(() => {
-    const err = searchParams.get('error');
-    if (err) setError(decodeURIComponent(err));
-  }, [searchParams]);
+  if (user) {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('org_id')
+      .eq('id', user.id)
+      .single();
 
-  const handleGoogleLogin = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      await signInWithGoogle();
-      // Redirect happens automatically via Supabase OAuth flow
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login gagal');
-      setLoading(false);
-    }
-  };
+    if (profile?.org_id) redirect('/dashboard');
+    redirect('/onboarding');
+  }
 
   return (
-    <Card className="w-full max-w-md">
-      <CardHeader className="text-center">
-        <CardTitle className="text-2xl">ProManage</CardTitle>
-        <CardDescription>Sign in untuk melanjutkan ke dashboard</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {error && (
-          <div className="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md">
-            {error}
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-900">
+      {/* Decorative blobs */}
+      <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-emerald-400/20 blur-3xl" />
+      <div className="absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-teal-400/15 blur-3xl" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 h-[400px] w-[400px] rounded-full bg-white/5 blur-3xl" />
+
+      {/* Subtle grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
+
+      {/* Content */}
+      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
+
+        {/* === BRANDING BLOCK === */}
+        <div className="flex flex-col items-center text-center mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
+
+          {/* Logo in white container */}
+          <div className="mb-6 h-24 w-24 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-2">
+            <Image
+              src="/logo-divisi-infrastruktur.jpeg"
+              alt="Divisi Infrastruktur"
+              width={80}
+              height={80}
+              className="object-contain"
+              priority
+            />
           </div>
-        )}
 
-        <Button
-          onClick={handleGoogleLogin}
-          disabled={loading}
-          className="w-full"
-          size="lg"
-        >
-          {loading ? (
-            <span>Loading...</span>
-          ) : (
-            <>
-              <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
-                <path
-                  fill="currentColor"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                />
-              </svg>
-              Sign in with Google
-            </>
-          )}
-        </Button>
-
-        <p className="text-xs text-center text-gray-500 mt-4">
-          Dengan sign in, Anda setuju dengan Terms &amp; Privacy Policy kami.
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────
-// Page component — wraps LoginForm in Suspense
-// ─────────────────────────────────────────────────────────────
-export default function LoginPage() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
-      <Suspense
-        fallback={
-          <div className="flex items-center justify-center">
-            <div className="text-gray-500">Loading...</div>
+          {/* Brand text */}
+          <div className="flex flex-col items-center gap-1.5 mb-8">
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-emerald-200/60" />
+              <div className="text-[11px] font-semibold text-emerald-200 uppercase tracking-[0.3em]">
+                Divisi
+              </div>
+              <div className="h-px w-8 bg-emerald-200/60" />
+            </div>
+            <div className="text-2xl font-extrabold text-white tracking-[0.15em] leading-none">
+              INFRASTRUKTUR
+            </div>
           </div>
-        }
-      >
-        <LoginForm />
-      </Suspense>
+
+          {/* Hero headline */}
+          <h1 className="max-w-2xl text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.15] mb-4">
+            Kelola Proyek Konstruksi SDA
+            <br />
+            <span className="bg-gradient-to-r from-emerald-200 to-teal-100 bg-clip-text text-transparent">
+              Standar PUPR
+            </span>
+          </h1>
+
+          <p className="max-w-xl text-base text-emerald-50/80 leading-relaxed">
+            Platform terintegrasi sesuai SE DJBK No. 47/SE/Dk/2026
+          </p>
+        </div>
+
+        {/* === FLOATING LOGIN CARD === */}
+        <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
+
+          <div className="relative rounded-2xl bg-white/95 backdrop-blur-xl shadow-2xl ring-1 ring-white/40 p-8">
+
+            {/* Card header */}
+            <div className="text-center mb-7">
+              <h2 className="text-xl font-bold text-slate-900 tracking-tight">
+                Selamat Datang Kembali
+              </h2>
+              <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                Sign in untuk melanjutkan ke dashboard
+              </p>
+            </div>
+
+            {/* Login button */}
+            <Suspense fallback={<div className="h-12 rounded-lg bg-slate-100 animate-pulse" />}>
+              <LoginButton />
+            </Suspense>
+
+            {/* Trust footer */}
+            <div className="mt-6 pt-5 border-t border-slate-100 text-center">
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Dengan sign in, Anda menyetujui{' '}
+                <span className="text-slate-600 underline decoration-dotted underline-offset-2">Syarat Layanan</span>
+                {' '}dan{' '}
+                <span className="text-slate-600 underline decoration-dotted underline-offset-2">Kebijakan Privasi</span>
+              </p>
+            </div>
+          </div>
+
+          {/* Card glow */}
+          <div className="absolute inset-0 -z-10 rounded-2xl bg-emerald-400/20 blur-2xl scale-95" />
+        </div>
+
+        {/* === VALUE PROPS STRIP === */}
+        <div className="mt-10 w-full max-w-3xl animate-in fade-in duration-700 delay-300">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6">
+            {[
+              { icon: CheckCircle2, label: 'AHSP 508 item', sub: 'SE 47/2026' },
+              { icon: Calculator, label: 'Resource Explosion', sub: 'HSD Override' },
+              { icon: FileText, label: 'RAB + PDF', sub: 'Otomatis dengan logo' },
+            ].map(({ icon: Icon, label, sub }) => (
+              <div
+                key={label}
+                className="flex items-center gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3"
+              >
+                <div className="h-8 w-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                  <Icon className="h-4 w-4 text-emerald-100" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-semibold text-white truncate">{label}</div>
+                  <div className="text-[11px] text-emerald-100/70 truncate">{sub}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* === COPYRIGHT === */}
+        <div className="mt-10 text-center animate-in fade-in duration-700 delay-500">
+          <div className="text-xs text-emerald-100/60 flex items-center gap-2 justify-center">
+            <span>© 2026 Divisi Infrastruktur</span>
+            <span className="h-1 w-1 rounded-full bg-emerald-300/50" />
+            <span>ProManage Platform</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
