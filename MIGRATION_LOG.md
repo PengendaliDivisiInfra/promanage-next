@@ -1649,3 +1649,39 @@ Backfill: 62 rows di progress_history.
 - 81541e9: fix /gantt 1102 (full rewrite)
 
 ---
+
+---
+
+## 2026-10-06 - Session 27: Dashboard Modern + Project Sync Fix
+
+**Status:** UI 100%, Multi-Project Sync 100%, Vision ~99.5%.
+
+### Dashboard
+- max-w-7xl wrapper
+- Project cards: progress bar + metadata + avatar group
+- getProjectsDashboardStats (progress, deadline, members)
+
+### S-Curve
+- Warna korporat (biru safir/zamrud/rose)
+- Gradient tipis + grid dashed + line 2.5px
+
+### RAB
+- Action buttons ke PageHeader top bar
+- max-w-7xl
+
+### CRITICAL: Project Switch Sync Fix
+- Root cause: EVM page 'use client' + useEffect([]) tidak re-fetch
+- Fix: Server wrapper + EVMClient key={project.id}
+- RAB guard redirect ke current project
+- Layout force-dynamic
+- AHSP filter badge readonly + sync on topbar change
+
+### Test Result
+- 17 halaman tested — semua reflect project yang dipilih ✅
+
+### Commits
+- 5968b32: Dashboard + S-Curve + RAB
+- 7970a15: Project sync fix
+- close: AHSP filter + docs
+
+---

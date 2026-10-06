@@ -1,3 +1,79 @@
+## 2026-10-06 - Session 27: Dashboard Modern + S-Curve Line + Project Sync Fix
+
+**Durasi:** ~7 jam (termasuk hotfix project switch)
+**Fokus:** Dashboard layout + project cards + S-Curve line + sync project switch
+**Status Akhir:** 10/10 layer 100%. Vision ~99.5% + Project Sync 100%.
+
+### Yang Dikerjakan
+
+**Block A — Dashboard Layout:**
+- app/(dashboard)/dashboard/page.tsx: mx-auto max-w-7xl wrapper
+- Admin warning -> card-accent-blue
+
+**Block B — Project Cards Enhance:**
+- app/actions/dashboard.ts: + getProjectsDashboardStats
+- components/dashboard/project-grid.tsx: progress bar + metadata + avatar group
+- app/(dashboard)/dashboard/page.tsx: pass stats={stats}
+
+**Block C — S-Curve Line Chart:**
+- components/reports/SCurveChart.tsx: warna korporat (biru safir/zamrud/rose)
+  + gradient tipis + grid dashed + line 2.5px smooth + pointRadius 0
+
+**Block D — RAB Top Bar:**
+- components/reports/RabPreviewClient.tsx: + RabPreviewActions (action-only)
+- app/(dashboard)/reports/rab/[projectId]/page.tsx: PageHeader actions + max-w-7xl
+
+**CRITICAL FIX — Project Switch Sync:**
+- app/(dashboard)/layout.tsx: export const dynamic = 'force-dynamic'
+- app/(dashboard)/evm/page.tsx: Server wrapper + EVMClient key={project.id}
+- app/(dashboard)/evm/EVMClient.tsx: useEffect([projectId]) (fix empty deps bug)
+- app/(dashboard)/reports/rab/[projectId]/page.tsx: guard redirect ke current project
+- components/ahsp/AHSPTabsSwitcher.tsx: fix 2-filter confusing (badge readonly
+  + toggle "Lihat semua proyek" + sync projectFilter pada topbar change)
+
+### Build Failures & Fixes
+1. stats undefined di dashboard/page.tsx (line-based insert gagal anchor)
+   -> Fix: line-based search Promise.all close
+2. ExportButton butuh title prop
+   -> Fix: tambah title="EVM Report"
+3. EVM page useEffect([]) tidak re-fetch project
+   -> Fix: refactor Server wrapper + EVMClient key
+
+### Commits
+- 5968b32: feat(session-27): Dashboard + S-Curve + RAB top bar
+- 7970a15: fix(critical): Project switch sync
+- [close]: fix(ahsp): filter badge readonly + docs
+
+### Test Result
+- 17 halaman tested: **semua reflect project yang dipilih** ✅
+- Project switch auto-update di semua menu (dashboard, gantt, tasks,
+  tracking, daily, baseline, compare, scurve, evm, resources, graph,
+  lookahead, rab, pompa, calculator, settings)
+- RAB auto-redirect ke current project
+
+### Layer Progress
+| Layer | Sebelum | Sesudah |
+|-------|:-------:|:-------:|
+| UI/UX | 95% | 100% |
+| Multi-Project Sync | 70% | 100% |
+
+**Vision total: ~99.5%** (10/10 layer + UI modern + sync)
+
+### Lesson Learned
+1. **Client page useEffect([]) = trap** untuk multi-project — ganti ke
+   Server wrapper + Client key={projectId} pattern
+2. **revalidatePath('/', 'layout')** + router.refresh() tidak cukup kalau
+   client useEffect empty deps
+3. **URL param `[projectId]`** bisa out-of-sync dengan cookie — perlu guard redirect
+4. Layout `force-dynamic` untuk jaga cache invalidation konsisten
+
+### Catatan Session 28 (opsional)
+- Root `/` masih ada potential 1102 cold start
+- Chart Daily Target gradient (paralel dengan S-Curve)
+- Kalkulator Alat 2-column layout
+- Mark Vision 100% final
+
+---
 ## 2026-10-06 - Session 26: UI Modern Emerald + Critical Fix /gantt 1102
 
 **Durasi:** ~6 jam (termasuk 4 iterasi fix Error 1102)
