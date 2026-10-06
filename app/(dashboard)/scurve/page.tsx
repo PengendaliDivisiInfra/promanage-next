@@ -2,6 +2,7 @@ import { getCurrentProject } from '@/lib/supabase/project';
 import { getSCurveData } from '@/app/actions/analytics';
 import { getTasksByProject } from '@/lib/supabase/tasks';
 import { buildSchedule } from '@/lib/scurve/build-schedule';
+import { classifyDeviation } from '@/lib/scurve/logistic';
 import { PageHeader } from '@/components/shared/page-header';
 import { TimeScheduleClient } from '@/components/schedule/TimeScheduleClient';
 
@@ -26,7 +27,6 @@ export default async function SCurvePage() {
     getTasksByProject(project.id),
   ]);
 
-  // Fetch progress history untuk realisasi kumulatif
   const supabase: any = await (await import('@/lib/supabase/server')).createClient();
   const { data: progressHistory } = await supabase
     .from('progress_history')
@@ -45,12 +45,36 @@ export default async function SCurvePage() {
     : 0;
   const deviation = finalPlan > 0 ? ((finalActual - finalPlan) / finalPlan) * 100 : 0;
 
+  // Klasifikasi status PUPR (Ahead / On Schedule / Delayed)
+  const deviationStatus = classifyDeviation(deviation);
+
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
       <PageHeader
         title="Time Schedule & S-Curve"
         description={'Jadwal pelaksanaan + kurva S: ' + project.name}
       />
+
+      {/* Session 31: Badge Deviasi 3 Kondisi PUPR */}
+      <div className={'rounded-lg border-2 p-4 ' + deviationStatus.bgClass + ' ' + deviationStatus.borderClass}>
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            <div className="metric-label">Status Kinerja Proyek</div>
+            <div className={'metric-lg text-2xl mt-1 ' + deviationStatus.color}>
+              {deviationStatus.label}
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="metric-label">Deviasi Kumulatif</div>
+            <div className={'metric-lg text-2xl mt-1 ' + deviationStatus.color}>
+              {deviation >= 0 ? '+' : ''}{deviation.toFixed(2)}%
+            </div>
+          </div>
+        </div>
+        <div className="mt-3 text-xs text-muted-foreground">
+          <span className="font-medium">Tindakan: </span>{deviationStatus.recommendation}
+        </div>
+      </div>
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
