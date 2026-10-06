@@ -22,6 +22,7 @@ export interface TaskFormData {
   notes?: string;
   cost?: number;
   constraint_type?: string;
+  constraint_date?: string | null;
   schedule_mode?: string;
   is_milestone?: boolean;
   // Fase 7: AHSP + Volume
@@ -162,6 +163,7 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
   if (data.notes !== undefined) updates.notes = data.notes || null;
   if (data.cost !== undefined) updates.cost = Number(data.cost) || 0;
   if (data.constraint_type !== undefined) updates.constraint_type = data.constraint_type;
+    if (data.constraint_date !== undefined) updates.constraint_date = data.constraint_date || null;
   if (data.schedule_mode !== undefined) updates.schedule_mode = data.schedule_mode;
   if (data.is_milestone !== undefined) updates.is_milestone = !!data.is_milestone;
   // Fase 7

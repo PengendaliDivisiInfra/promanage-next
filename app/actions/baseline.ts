@@ -9,7 +9,7 @@ export async function saveBaseline(
   projectId: string,
   slot: number,
   name: string,
-  description?: string,
+  description: string,
 ) {
   try {
     const supabase = await createClient();
@@ -47,7 +47,21 @@ export async function saveBaseline(
 
     if (error) return { ok: false, error: error.message };
 
+    // Populate tasks.baseline_* for Gantt ghost bars
+    if (tasks && (tasks as any[]).length > 0) {
+      for (const t of (tasks as any[])) {
+        await (admin.from('tasks') as any)
+          .update({
+            baseline_start: t.start_date,
+            baseline_finish: t.finish_date,
+            baseline_cost: t.cost || 0,
+          })
+          .eq('id', t.id);
+      }
+    }
+
     revalidatePath('/baseline');
+    revalidatePath('/gantt');
     return { ok: true, task_count: snapshot.task_count };
   } catch (err: any) {
     return { ok: false, error: err.message };

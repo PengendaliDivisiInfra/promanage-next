@@ -8,6 +8,7 @@ import { GanttToolbar } from './GanttToolbar';
 import { GanttTable } from './GanttTable';
 import { GanttTimeline } from './GanttTimeline';
 import { GanttContextMenu } from './GanttContextMenu';
+import ConstraintDialog from './ConstraintDialog';
 import { exportGanttPng, exportGanttPdf } from '@/lib/gantt/export-utils';
 import { TaskFormDialog } from '@/components/tasks/TaskFormDialog';
 import { getVisibleTasks } from '@/lib/gantt/hierarchy';
@@ -50,6 +51,7 @@ export function GanttChart({ tasks, projectId, projectStartDate }: GanttChartPro
   const [priorityFilter, setPriorityFilter] = useState<string>('all');
   const [isExporting, setIsExporting] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
+  const [constraintTaskId, setConstraintTaskId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number; task: GanttTask } | null>(null);
   const [resizeState, setResizeState] = useState<{
@@ -479,7 +481,7 @@ export function GanttChart({ tasks, projectId, projectStartDate }: GanttChartPro
           onEdit={() => toast.info('Buka edit: ' + ctxMenu.task.task_code)}
           onDelete={() => toast.info('Delete: ' + ctxMenu.task.task_code)}
           onAddPredecessor={() => toast.info('Add Predecessor: ' + ctxMenu.task.task_code)}
-          onSetConstraint={() => toast.info('Set Constraint: ' + ctxMenu.task.task_code)}
+                onSetConstraint={() => { if (ctxMenu?.task) { setConstraintTaskId(ctxMenu.task.id); setCtxMenu(null); } }}
           onClose={() => setCtxMenu(null)}
         />
       )}
@@ -510,6 +512,18 @@ export function GanttChart({ tasks, projectId, projectStartDate }: GanttChartPro
           </div>
         </div>
       )}
+      {/* Constraint Dialog */}
+      {constraintTaskId && (() => {
+        const ct = tasks.find(t => t.id === constraintTaskId);
+        if (!ct) return null;
+        return (
+          <ConstraintDialog
+            task={ct}
+            onClose={() => setConstraintTaskId(null)}
+            onSaved={() => router.refresh()}
+          />
+        );
+      })()}
     </div>
   );
 }
