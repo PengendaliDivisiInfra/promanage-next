@@ -45,6 +45,9 @@ export interface ProjectDashboardStats {
   task_count: number;
   deadline: string | null;
   members: string[];  // initials
+  total_rab: number;
+  total_rap: number;
+  total_lap: number;
 }
 
 export async function getProjectsDashboardStats(
@@ -55,27 +58,27 @@ export async function getProjectsDashboardStats(
 
     const adminClient = createAdminClient();
 
-    // 1) Task stats: count + avg progress_pct
     const { data: tasks } = await (adminClient.from('tasks') as any)
-      .select('project_id, progress_pct')
+      .select('project_id, progress_pct, cost, rap_override, actual_cost')
       .in('project_id', projectIds);
 
-    // 2) Project deadline (project_finish)
     const { data: projs } = await (adminClient.from('projects') as any)
       .select('id, project_finish')
       .in('id', projectIds);
 
-    // 3) Members: 3 per project
     const { data: members } = await (adminClient.from('project_members') as any)
       .select('project_id, user_id, profiles:user_id(full_name, email)')
       .in('project_id', projectIds);
 
-    const taskMap: Record<string, { sum: number; count: number }> = {};
+    const taskMap: Record<string, { sum: number; count: number; rab: number; rap: number; lap: number }> = {};
     (tasks || []).forEach((t: any) => {
       const pid = t.project_id;
-      if (!taskMap[pid]) taskMap[pid] = { sum: 0, count: 0 };
+      if (!taskMap[pid]) taskMap[pid] = { sum: 0, count: 0, rab: 0, rap: 0, lap: 0 };
       taskMap[pid].sum += Number(t.progress_pct || 0);
       taskMap[pid].count += 1;
+      taskMap[pid].rab += Number(t.cost || 0);
+      taskMap[pid].rap += Number(t.rap_override || t.cost || 0);
+      taskMap[pid].lap += Number(t.actual_cost || 0);
     });
 
     const deadlineMap: Record<string, string | null> = {};
@@ -98,12 +101,15 @@ export async function getProjectsDashboardStats(
 
     const result: Record<string, ProjectDashboardStats> = {};
     projectIds.forEach((pid) => {
-      const t = taskMap[pid] || { sum: 0, count: 0 };
+      const t = taskMap[pid] || { sum: 0, count: 0, rab: 0, rap: 0, lap: 0 };
       result[pid] = {
         progress_pct: t.count > 0 ? Math.round(t.sum / t.count) : 0,
         task_count: t.count,
         deadline: deadlineMap[pid] || null,
         members: memberMap[pid] || [],
+        total_rab: t.rab,
+        total_rap: t.rap,
+        total_lap: t.lap,
       };
     });
 
