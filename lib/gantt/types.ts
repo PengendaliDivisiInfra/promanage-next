@@ -19,6 +19,8 @@ export interface GanttTask {
   dependencies: string[] | null;
   priority?: string | null;
   // Baseline (opsional)
+  constraint_type?: string | null;
+  constraint_date?: string | null;
   baseline_start?: string | null;
   baseline_finish?: string | null;
   // Resources (opsional)

@@ -9,7 +9,7 @@ export async function saveBaseline(
   projectId: string,
   slot: number,
   name: string,
-  description: string,
+  description?: string | null,
 ) {
   try {
     const supabase = await createClient();
