@@ -271,7 +271,38 @@ export function TimeScheduleTable({ data, zoom, showSCurve = false }: Props) {
                   <circle key={'p' + i} cx={p.x} cy={p.y} r="3" fill="#2563EB" />
                 ) : null;
               })}
-              {/* Nodes: actual */}
+              {/* Session 31: Milestone markers 10% */}
+              {[10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(function (pct) {
+                // Cari index pertama di planCumulative yang >= pct
+                var foundIdx = -1;
+                for (var ii = 0; ii < (curve?.planPoints?.length || 0); ii++) {
+                  if ((curve?.planPoints?.[ii]?.pct || 0) >= pct) {
+                    foundIdx = ii;
+                    break;
+                  }
+                }
+                if (foundIdx < 0) return null;
+                var p = curve?.planPoints?.[foundIdx]; if (!p) return null;
+                return (
+                  <g key={'ms' + pct}>
+                    <line
+                      x1={p.x} y1={p.y - 8}
+                      x2={p.x} y2={p.y + 8}
+                      stroke="#2563EB"
+                      strokeWidth="1.5"
+                    />
+                    <text
+                      x={p.x + 4}
+                      y={p.y + 3}
+                      fontSize="9"
+                      fill="#1e40af"
+                      fontWeight="600"
+                    >
+                      {pct}%
+                    </text>
+                  </g>
+                );
+              })}              {/* Nodes: actual */}
               {curve.actualPoints.map(function (p, i) {
                 return p.pct > 0 ? (
                   <circle key={'a' + i} cx={p.x} cy={p.y} r="3" fill="#10B981" />

@@ -20,6 +20,7 @@ import {
   detectDeviations,
   findInflection,
   computePhases,
+  classifyDeviation,
 } from '@/lib/scurve/logistic';
 
 ChartJS.register(
@@ -102,6 +103,12 @@ export function SCurveChart({ data }: SCurveChartProps) {
   var x0 = findInflection(data.pv);
   var phases = computePhases(x0, data.labels.length);
   var deviations = detectDeviations(data.pv, data.ev, data.labels);
+
+  // Session 31: hitung status deviasi untuk badge PUPR
+  var lastPv = data.pv.length > 0 ? data.pv[data.pv.length - 1] : 0;
+  var lastEv = data.ev.length > 0 ? data.ev[data.ev.length - 1] : 0;
+  var currentDeviation = lastPv > 0 ? ((lastEv - lastPv) / lastPv) * 100 : 0;
+  var deviationStatus = classifyDeviation(currentDeviation);
 
   // Normalize theoretical curve ke skala PV (PV max)
   var pvMax = Math.max.apply(null, data.pv.concat([0]));
@@ -248,6 +255,27 @@ export function SCurveChart({ data }: SCurveChartProps) {
             Fase Pertumbuhan
           </span>
         </label>
+      </div>
+
+      {/* Session 31: Badge Deviasi 3 Kondisi PUPR */}
+      <div className={'rounded-lg border-2 p-4 ' + deviationStatus.bgClass + ' ' + deviationStatus.borderClass}>
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            <div className="metric-label">Status Kinerja Proyek</div>
+            <div className={'metric-lg text-2xl mt-1 ' + deviationStatus.color}>
+              {deviationStatus.label}
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="metric-label">Deviasi Kumulatif</div>
+            <div className={'metric-lg text-2xl mt-1 ' + deviationStatus.color}>
+              {currentDeviation >= 0 ? '+' : ''}{currentDeviation.toFixed(2)}%
+            </div>
+          </div>
+        </div>
+        <div className="mt-3 text-xs text-muted-foreground">
+          <span className="font-medium">Tindakan: </span>{deviationStatus.recommendation}
+        </div>
       </div>
 
       {/* Deviation alert */}

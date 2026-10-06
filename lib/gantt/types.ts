@@ -20,6 +20,8 @@ export interface GanttTask {
   priority?: string | null;
   // Baseline (opsional)
   constraint_type?: string | null;
+  actual_start_date?: string | null;
+  actual_finish_date?: string | null;
   constraint_date?: string | null;
   baseline_start?: string | null;
   baseline_finish?: string | null;

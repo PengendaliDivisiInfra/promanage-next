@@ -138,3 +138,55 @@ export function detectDeviations(
   }
   return flags;
 }
+
+// -- Session 31: Klasifikasi deviasi 3 kondisi PUPR --
+export interface DeviationStatus {
+  status: 'ahead' | 'on_schedule' | 'delayed';
+  label: string;
+  shortLabel: string;
+  color: string;
+  bgClass: string;
+  borderClass: string;
+  recommendation: string;
+  current: number;
+}
+
+export function classifyDeviation(currentDeviation: number): DeviationStatus {
+  if (currentDeviation > 0.5) {
+    return {
+      status: 'ahead',
+      label: 'Ahead of Schedule',
+      shortLabel: 'Ahead',
+      color: 'text-emerald-700',
+      bgClass: 'bg-emerald-50',
+      borderClass: 'border-emerald-200',
+      recommendation: 'Pertahankan ritme kerja dan alokasi logistik agar efisiensi biaya terjaga.',
+      current: currentDeviation,
+    };
+  }
+  if (currentDeviation < -0.5) {
+    const isCritical = currentDeviation < -5;
+    return {
+      status: 'delayed',
+      label: isCritical ? 'Delayed (Kritis)' : 'Delayed (Awas)',
+      shortLabel: 'Delayed',
+      color: isCritical ? 'text-destructive' : 'text-amber-700',
+      bgClass: isCritical ? 'bg-red-50' : 'bg-amber-50',
+      borderClass: isCritical ? 'border-red-200' : 'border-amber-200',
+      recommendation: isCritical
+        ? 'Harus menerbitkan Catch-up Schedule, menambah lembur (overtime), atau menambah pekerja.'
+        : 'Pantau ketat, pertimbangkan penambahan resource di critical path.',
+      current: currentDeviation,
+    };
+  }
+  return {
+    status: 'on_schedule',
+    label: 'On Schedule',
+    shortLabel: 'On Track',
+    color: 'text-blue-700',
+    bgClass: 'bg-blue-50',
+    borderClass: 'border-blue-200',
+    recommendation: 'Tetap awasi titik-titik kritis jadwal (Critical Path).',
+    current: currentDeviation,
+  };
+}

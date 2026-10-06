@@ -36,6 +36,8 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
     priority: 'medium', assignee: '', tags: [], notes: '', cost: 0,
     constraint_type: 'ASAP', schedule_mode: 'auto', is_milestone: false,
     ahsp_id: null, volume: null, volume_unit: null, actual_cost: 0,
+        actual_start_date: '',
+        actual_finish_date: '',
   });
   const [tagsInput, setTagsInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -65,6 +67,8 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
         schedule_mode: t.schedule_mode || 'auto', is_milestone: t.is_milestone || false,
         ahsp_id: t.ahsp_id || null, volume: t.volume || null, volume_unit: t.volume_unit || null,
         actual_cost: t.actual_cost || 0,
+        actual_start_date: t.actual_start_date || '',
+        actual_finish_date: t.actual_finish_date || '',
       });
       setTagsInput((t.tags || []).join(', '));
     } else {
@@ -74,6 +78,8 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
         priority: 'medium', assignee: '', tags: [], notes: '', cost: 0,
         constraint_type: 'ASAP', schedule_mode: 'auto', is_milestone: false,
         ahsp_id: null, volume: null, volume_unit: null, actual_cost: 0,
+        actual_start_date: '',
+        actual_finish_date: '',
       });
       setTagsInput('');
     }
@@ -185,6 +191,28 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
                 <option value="manual">Manual</option>
               </select>
             </div>
+
+        <div>
+          <label className="block text-sm font-medium mb-1">Tanggal Aktual Mulai</label>
+          <input
+            type="date"
+            className={inputCls}
+            disabled={loading}
+            value={form.actual_start_date || ''}
+            onChange={(e) => setForm({ ...form, actual_start_date: e.target.value })}
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium mb-1">Tanggal Aktual Selesai</label>
+          <input
+            type="date"
+            className={inputCls}
+            disabled={loading}
+            value={form.actual_finish_date || ''}
+            onChange={(e) => setForm({ ...form, actual_finish_date: e.target.value })}
+          />
+        </div>
           </div>
 
           <div>

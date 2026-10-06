@@ -144,6 +144,8 @@ export function GanttTimeline({
           let widthPx = 0;
           let baselineLeftPx: number | null = null;
           let baselineWidthPx: number | null = null;
+          let actualLeftPx: number | null = null;
+          let actualWidthPx: number | null = null;
 
           if (task.start_date && task.finish_date) {
             const s = new Date(task.start_date);
@@ -162,6 +164,16 @@ export function GanttTimeline({
             baselineLeftPx = sOff * dayWidth;
             baselineWidthPx = dur * dayWidth;
           }
+
+    // Session 31: actual bar calc
+    if (task.actual_start_date && task.actual_finish_date) {
+      const s = new Date(task.actual_start_date);
+      const f = new Date(task.actual_finish_date);
+      const sOff = daysBetween(minDate, s);
+      const dur = Math.max(1, daysBetween(s, f) + 1);
+      actualLeftPx = sOff * dayWidth;
+      actualWidthPx = dur * dayWidth;
+    }
 
           const isCrit = !!task.is_critical && !task.is_summary;
           const show = !isCrit || showCritical || !showCritical; // no filter, always show, but color depends
@@ -187,6 +199,8 @@ export function GanttTimeline({
                   isDragging={isDragging}
                   isSaving={isSaving}
                   baselineLeftPx={showBaseline ? baselineLeftPx : null}
+          actualLeftPx={actualLeftPx}
+          actualWidthPx={actualWidthPx}
                   baselineWidthPx={showBaseline ? baselineWidthPx : null}
                   label={task.name}
                   showLabel={zoom === 'day' || zoom === 'week'}

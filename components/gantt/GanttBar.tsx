@@ -15,6 +15,8 @@ type Props = {
   isSaving: boolean;
   baselineLeftPx?: number | null;
   baselineWidthPx?: number | null;
+  actualLeftPx?: number | null;
+  actualWidthPx?: number | null;
   label?: string;
   showLabel: boolean;
   onMouseDown?: (e: React.MouseEvent) => void;
@@ -27,6 +29,7 @@ type Props = {
 export function GanttBar({
   leftPx, widthPx, progress, isSummary, isCritical, isMilestone, isSelected,
   isDragging, isSaving, baselineLeftPx, baselineWidthPx, label, showLabel,
+  actualLeftPx, actualWidthPx,
   onMouseDown, onResizeStart, onClick, onContextMenu, onDoubleClick,
 }: Props) {
   // Milestone: diamond
@@ -128,11 +131,27 @@ export function GanttBar({
     );
   }
 
+  // Actual bar (Session 31) — merah solid di bawah bar rencana
+  const actualBar = (actualLeftPx != null && actualWidthPx != null && actualWidthPx > 0) ? (
+    <div
+      className="absolute z-10 pointer-events-none"
+      style={{
+        left: actualLeftPx,
+        top: 'calc(50% + 11px)',
+        width: Math.max(actualWidthPx, 4),
+        height: 5,
+        backgroundColor: 'rgba(225, 29, 72, 0.85)',
+        border: '1px solid rgba(190, 18, 60, 0.9)',
+        borderRadius: 2,
+      }}
+    />
+  ) : null;
   // Task (leaf): bar biru/kritis merah
   const color = isCritical ? BAR_COLORS.critical : BAR_COLORS.task;
 
   return (
     <>
+      {actualBar}
       {/* Baseline ghost (dashed) */}
       {baselineLeftPx != null && baselineWidthPx != null && baselineWidthPx > 0 && (
         <div
