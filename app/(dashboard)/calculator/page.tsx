@@ -5,6 +5,7 @@ import { listMasterAHSP, listWorkingAHSP } from '@/app/actions/ahsp';
 import { AHSPTabsSwitcher } from '@/components/ahsp/AHSPTabsSwitcher';
 import { AHSPImportDialog } from '@/components/ahsp/AHSPImportDialog';
 import { BulkAddAHSPDialog } from '@/components/ahsp/BulkAddAHSPDialog';
+import { AHSPFormDialog } from '@/components/ahsp/AHSPFormDialog';
 import { getCurrentProject } from '@/lib/supabase/project';
 
 export const dynamic = 'force-dynamic';
@@ -49,6 +50,12 @@ export default async function CalculatorPage() {
           </p>
         </div>
         <div className="flex gap-2">
+          <AHSPFormDialog
+            mode="working"
+            projects={projects as any}
+            hsdList={hsdList}
+            defaultProjectId={currentProject?.id || ''}
+          />
           <BulkAddAHSPDialog projectId={currentProject?.id || ''} />
           <AHSPImportDialog />
         </div>
