@@ -27,25 +27,30 @@ export default function DashboardLayout({
     setMobileOpen(false);
   }, [pathname]);
 
-  // Keyboard shortcut: Ctrl+B toggle sidebar
+  // Keyboard shortcut: Ctrl+B / Ctrl+Alt+B toggle sidebar
   useEffect(() => {
+    console.log('[Ctrl+B] effect mounted');
     const onKey = (e: KeyboardEvent) => {
-      const key = e.key;
-      const isB = key === 'b' || key === 'B';
-      if (!isB || !(e.ctrlKey || e.metaKey)) return;
+      console.log('[Ctrl+B] key:', e.key, 'ctrl:', e.ctrlKey, 'alt:', e.altKey);
+      const isB = e.key === 'b' || e.key === 'B';
+      const isToggle = isB && (e.ctrlKey || e.metaKey);
+      if (!isToggle) return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || target?.isContentEditable) return;
       e.preventDefault();
-      e.stopPropagation();
       setIsCollapsed((prev) => {
         const next = !prev;
+        console.log('[Ctrl+B] toggle:', prev, '->', next);
         try { localStorage.setItem('sidebar-collapsed', String(next)); } catch {}
         return next;
       });
     };
-    document.addEventListener('keydown', onKey, true);
-    return () => document.removeEventListener('keydown', onKey, true);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      console.log('[Ctrl+B] effect cleanup');
+      document.removeEventListener('keydown', onKey);
+    };
   }, []);
 
   useEffect(() => {
