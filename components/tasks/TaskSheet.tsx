@@ -256,6 +256,18 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         />
       ),
     },
+      {
+        accessorKey: 'actual_start_date', header: 'ACT START', size: 100,
+        cell: (info) => (
+          <span className="font-mono text-[10px]">{fmtDate(info.getValue() as string | null) || '-'}</span>
+        ),
+      },
+      {
+        accessorKey: 'actual_finish_date', header: 'ACT FINISH', size: 100,
+        cell: (info) => (
+          <span className="font-mono text-[10px]">{fmtDate(info.getValue() as string | null) || '-'}</span>
+        ),
+      },
     {
       accessorKey: 'progress_pct', header: '%', size: 70,
       cell: (info) => {

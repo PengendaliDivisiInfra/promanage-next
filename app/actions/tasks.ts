@@ -34,6 +34,7 @@ export interface TaskFormData {
   actual_cost?: number | null;
   // Session 31: actual progress dates (untuk Gantt dual bar)
   actual_start_date?: string | null;
+  cost_manual?: boolean;
   actual_finish_date?: string | null;
 }
 
@@ -165,7 +166,10 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
   if (data.assignee !== undefined) updates.assignee = data.assignee || null;
   if (data.tags !== undefined) updates.tags = data.tags;
   if (data.notes !== undefined) updates.notes = data.notes || null;
-  if (data.cost !== undefined) updates.cost = Number(data.cost) || 0;
+  if (data.cost !== undefined) {
+      updates.cost = Number(data.cost) || 0;
+      updates.cost_manual = true; // Session 32: mark manual, skip auto-recompute
+    }
   if (data.constraint_type !== undefined) updates.constraint_type = data.constraint_type;
     if (data.constraint_date !== undefined) updates.constraint_date = data.constraint_date || null;
   if (data.schedule_mode !== undefined) updates.schedule_mode = data.schedule_mode;
