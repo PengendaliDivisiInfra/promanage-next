@@ -106,7 +106,7 @@ export function GanttTimeline({
       </div>
 
       {/* Rows container with sticky offset */}
-      <div style={{ transform: `translateY(-${scrollTop}px)` }}>
+      <div style={{ transform: `translateY(-${scrollTop}px)`, marginBottom: -scrollTop }}>
         {/* Weekend shading (background) */}
         <div className="absolute top-12 left-0 right-0 bottom-0 pointer-events-none flex">
           {dates.map((d, i) => (

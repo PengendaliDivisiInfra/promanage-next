@@ -65,6 +65,7 @@ export function GanttTable({
         style={{
           transform: `translateY(-${scrollTop}px)`,
           transition: 'transform 0s',
+          marginBottom: -scrollTop,
         }}
       >
         {tasks.map((task) => {
