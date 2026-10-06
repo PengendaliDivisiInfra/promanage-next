@@ -18,6 +18,7 @@ interface Props {
   hsdList: any[];
   projects: ProjectOpt[];
   defaultProjectId?: string | null;
+  isAdmin?: boolean;
 }
 
 export function AHSPTabsSwitcher({
@@ -26,8 +27,9 @@ export function AHSPTabsSwitcher({
   hsdList,
   projects,
   defaultProjectId,
+  isAdmin = false,
 }: Props) {
-  const initialTab: 'master' | 'working' = defaultProjectId ? 'working' : 'master';
+  const initialTab: 'master' | 'working' = (!isAdmin || defaultProjectId) ? 'working' : 'master';
   const [tab, setTab] = useState<'master' | 'working'>(initialTab);
   const [projectFilter, setProjectFilter] = useState<string>(defaultProjectId || '');
   const [showAllProjects, setShowAllProjects] = useState(false);

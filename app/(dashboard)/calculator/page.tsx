@@ -15,7 +15,7 @@ export default async function CalculatorPage() {
 
   const admin = createAdminClient();
   const { data: profile } = await (admin.from('profiles') as any)
-    .select('org_id').eq('id', user.id).single();
+    .select('org_id, role').eq('id', user.id).single();
   if (!profile?.org_id) redirect('/onboarding');
 
   const [masterList, workingList, hsdRes, projRes] = await Promise.all([
