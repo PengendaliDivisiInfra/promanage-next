@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { redirect } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { Layers, Lock } from 'lucide-react';
+import { AHSPImportDialog } from '@/components/ahsp/AHSPImportDialog';
 import { Badge } from '@/components/ui/badge';
 
 export const dynamic = 'force-dynamic';
@@ -36,9 +37,12 @@ export default async function MasterAHSPPage() {
           description="Analisa Harga Satuan Pekerjaan — SE DJBK No. 47/SE/Dk/2026 (read-only reference)"
           icon={Layers}
         />
-        <Badge variant="secondary" className="gap-1.5 self-start">
-          <Lock className="h-3 w-3" /> Master Reference
-        </Badge>
+        <div className="flex items-center gap-2 self-start">
+          <AHSPImportDialog />
+          <Badge variant="secondary" className="gap-1.5">
+            <Lock className="h-3 w-3" /> Master Reference
+          </Badge>
+        </div>
       </div>
 
       {/* Stats */}

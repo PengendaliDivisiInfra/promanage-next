@@ -46,6 +46,13 @@ export function AHSPFormDialog({
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [overheadPct, setOverheadPct] = useState(10);
+  const [biayaUmumPct, setBiayaUmumPct] = useState(3);
+  const [profitPct, setProfitPct] = useState(7);
+
+  // Auto-sync: overheadPct = biayaUmumPct + profitPct
+  useEffect(() => {
+    setOverheadPct(biayaUmumPct + profitPct);
+  }, [biayaUmumPct, profitPct]);
   const [projectId, setProjectId] = useState(defaultProjectId);
   const [components, setComponents] = useState<DraftComponent[]>([]);
   const [activeType, setActiveType] = useState<ComponentType>('Upah');

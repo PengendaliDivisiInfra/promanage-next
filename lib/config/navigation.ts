@@ -17,6 +17,7 @@ import {
   Tags,
   Layers,
   Database,
+  Scale,
   User,
   BookOpen,
   History,
@@ -62,6 +63,7 @@ export const navigation: NavGroup[] = [
     items: [
       { title: 'Resource Sheet', href: '/resources', icon: Users },
       { title: 'Resource Graph', href: '/resources/graph', icon: TrendingUp },
+      { title: 'Density Material', href: '/resources/density', icon: Scale },
     ],
   },
   {
