@@ -1714,3 +1714,28 @@ Backfill: 62 rows di progress_history.
 - TS2739 ScheduleData early return missing 4 fields -> fix
 
 ---
+
+---
+
+## 2026-10-06 - Session 33: 3 Cost Override (RAB/RAP/LAP)
+
+**Status:** 3 dimensi biaya terpisah. Vision ~99.8%.
+
+### Konsep
+- COST (RAB) = base_price PUPR
+- ACTUAL (RAP) = actual_price supplier
+- COST LAP = realisasi lapangan
+
+### Files
+- supabase/migrations/036_cost_override_rap.sql
+- app/actions/tasks.ts (TaskFormData + updateTask)
+- components/tasks/TaskFormDialog.tsx (3-input section)
+- components/tasks/TaskSheet.tsx (3 kolom cost)
+
+### Commits
+- bc35f3a: 3 Cost Override clean rewrite
+
+### Build Failures
+- JSX imbalance 4 extra close -> clean rewrite region
+
+---

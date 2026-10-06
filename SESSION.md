@@ -1,3 +1,46 @@
+## 2026-10-06 - Session 33: 3 Cost Override (RAB / RAP / LAP)
+
+**Durasi:** ~4 jam (2 iterasi fix JSX)
+**Fokus:** Pemisahan 3 dimensi biaya: RAB / RAP / Lapangan
+**Status:** Implementasi sukses, 3-input live.
+
+### Konsep Bisnis
+| Kolom | Nama | Sumber | Kapan |
+|-------|------|--------|-------|
+| COST (RAB) | Harga katalog PUPR (base_price) | AHSP base_price | Sebelum tender |
+| ACTUAL (RAP) | Harga supplier proyek (actual_price) | master_hsd actual_price | Persiapan pelaksanaan |
+| COST LAP | Realisasi pembelian lapangan | Nota/PO user | Saat/setelah kerja |
+
+### Deliverables
+- Migration 036: `rap_override NUMERIC` + `manual_rap BOOLEAN` + index
+- `app/actions/tasks.ts`: TaskFormData.rap_override + updateTask handle
+  + cost_manual=true saat user edit cost
+- `components/tasks/TaskFormDialog.tsx`: section "Cost Override (Opsional)"
+  dengan 3 input terpisah (RAB/RAP/Lap) dalam grid-cols-3
+- `components/tasks/TaskSheet.tsx`: kolom COST (RAB), ACTUAL (RAP), COST LAP
+  - COST LAP: color-coded (hijau < COST, merah > COST)
+
+### Build Failures
+1. Insert section 3-input pertama: anchor mismatch + JSX korup
+2. Rewrite region 228-250: JSX imbalance 4 extra close
+3. Clean rewrite Cost section: BALANCE OK ✅
+
+### Commits
+- `c42bfc0` (prev): Cost Manual step="any"
+- `f019218` (prev): Cost Lapangan UI initial
+- `bc35f3a`: 3 Cost Override clean rewrite
+
+### Test Result
+- Dialog: 3 input (RAB/RAP/Lap) ✅
+- Task Sheet: 3 kolom cost ✅
+- T101 COST LAP = Rp 90.000 (persist) ✅
+
+### Catatan
+- Dialog RAB tampil 0 karena raw DB field. Bisa di-refine:
+  tampil kosong kalau belum pernah override
+- Trigger recompute skip kalau cost_manual=true ✅
+
+---
 ## 2026-10-06 - Session 29: S-Curve Advanced (5 Fitur)
 
 **Durasi:** ~4 jam (1 sesi, 2 iterasi build fix)

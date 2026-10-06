@@ -63,7 +63,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
         start_date: t.start_date || '', finish_date: t.finish_date || '',
         progress_pct: t.progress_pct || 0, priority: t.priority || 'medium',
         assignee: t.assignee || '', tags: t.tags || [], notes: t.notes || '',
-        cost: t.cost || 0, constraint_type: t.constraint_type || 'ASAP',
+        cost: t.cost_manual ? (t.cost || 0) : (0 as any), constraint_type: t.constraint_type || 'ASAP',
         schedule_mode: t.schedule_mode || 'auto', is_milestone: t.is_milestone || false,
         ahsp_id: t.ahsp_id || null, volume: t.volume || null, volume_unit: t.volume_unit || null,
         actual_cost: t.actual_cost || 0,
@@ -233,7 +233,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
                 <label className="block text-sm font-medium mb-1">Cost RAB (Rp)</label>
                 <input
                   type="number"
-                  value={form.cost ?? ''}
+                  value={form.cost === 0 ? '' : (form.cost ?? '')}
                   onChange={(e) => setForm({ ...form, cost: Number(e.target.value) || 0 })}
                   min={0}
                   step="any"
