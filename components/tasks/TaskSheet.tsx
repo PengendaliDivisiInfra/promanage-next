@@ -486,7 +486,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
                 return (
                   <tr key={row.id} className={cn('border-b transition-colors hover:bg-blue-50', idx % 2 === 1 && 'bg-gray-50/50', isSum && 'bg-blue-50/60', isCrit && 'bg-red-50/40', isCollapsed && isSum && 'border-b-2 border-blue-200')}>
                     {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-2 py-1.5 align-middle">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                      <td key={cell.id} className="px-3 py-2.5 align-middle">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                     ))}
                   </tr>
                 );

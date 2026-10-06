@@ -1,4 +1,4 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 import Link from 'next/link';
@@ -28,7 +28,7 @@ export default async function DashboardPage() {
   const canCreateProject = role === 'owner' || role === 'member';
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold">Dashboard</h1>
@@ -45,9 +45,9 @@ export default async function DashboardPage() {
       </div>
 
       {isAdmin && (
-        <div className="rounded border border-blue-200 bg-blue-50 p-3 text-sm">
-          <p className="font-medium text-blue-900">Mode Read-only (Admin)</p>
-          <p className="mt-1 text-xs text-blue-800">
+        <div className="card-accent card-accent-blue p-3 text-sm">
+          <p className="font-medium text-foreground">Mode Read-only (Admin)</p>
+          <p className="mt-1 text-xs text-muted-foreground">
             Anda dapat melihat semua proyek, tetapi tidak dapat mengedit atau menghapus.
           </p>
         </div>
