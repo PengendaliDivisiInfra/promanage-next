@@ -30,20 +30,22 @@ export default function DashboardLayout({
   // Keyboard shortcut: Ctrl+B toggle sidebar
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
-        const target = e.target as HTMLElement | null;
-        const tag = target?.tagName?.toLowerCase();
-        if (tag === 'input' || tag === 'textarea' || target?.isContentEditable) return;
-        e.preventDefault();
-        setIsCollapsed(prev => {
-          const next = !prev;
-          localStorage.setItem('sidebar-collapsed', String(next));
-          return next;
-        });
-      }
+      const key = e.key;
+      const isB = key === 'b' || key === 'B';
+      if (!isB || !(e.ctrlKey || e.metaKey)) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || target?.isContentEditable) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setIsCollapsed((prev) => {
+        const next = !prev;
+        try { localStorage.setItem('sidebar-collapsed', String(next)); } catch {}
+        return next;
+      });
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    document.addEventListener('keydown', onKey, true);
+    return () => document.removeEventListener('keydown', onKey, true);
   }, []);
 
   useEffect(() => {
