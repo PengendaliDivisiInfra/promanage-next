@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -83,10 +83,10 @@ export function Sidebar({
                         onClick={onNavigate}
                         title={isCollapsed ? item.title : undefined}
                         className={cn(
-                          'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                          'relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-all duration-150',
                           'hover:bg-accent hover:text-accent-foreground',
                           isActive
-                            ? 'bg-accent text-accent-foreground'
+                            ? 'bg-accent text-accent-foreground before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[3px] before:-translate-y-1/2 before:rounded-r-full before:bg-primary'
                             : 'text-muted-foreground',
                           isCollapsed && 'justify-center px-2'
                         )}

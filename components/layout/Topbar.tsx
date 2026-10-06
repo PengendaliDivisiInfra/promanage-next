@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { Menu, Bell, LogOut, User, ChevronDown } from 'lucide-react';
+import { useRouter, usePathname } from 'next/navigation';
+import { Menu, Bell, LogOut, User, ChevronDown, Search } from 'lucide-react';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
 import { ProjectSwitcher } from './ProjectSwitcher';
 
@@ -16,6 +16,7 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const pathname = usePathname();
 
   // Priority: full_name from metadata → email prefix → 'User'
   const displayName =
@@ -66,7 +67,9 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
         <Menu className="h-5 w-5" />
       </button>
 
-      <ProjectSwitcher />`n`n      <div className="flex-1" />
+      <ProjectSwitcher />`n`n      <div className="flex-1">
+        <Breadcrumb pathname={pathname} />
+      </div>
 
       <button
         type="button"
@@ -74,6 +77,15 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
         aria-label="Notifications"
       >
         <Bell className="h-5 w-5" />
+      </button>
+      <button
+        type="button"
+        className="hidden items-center gap-2 rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent md:inline-flex"
+        title="Cari (Ctrl+K)"
+      >
+        <Search className="h-3.5 w-3.5" />
+        <span>Cari</span>
+        <kbd className="ml-1 rounded border bg-muted px-1 py-0.5 text-[10px] font-mono">Ctrl K</kbd>
       </button>
 
       <div className="relative" ref={menuRef}>
@@ -134,5 +146,59 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
         ) : null}
       </div>
     </header>
+  );
+}
+
+
+function Breadcrumb({ pathname }: { pathname: string | null }) {
+  if (!pathname) return null;
+  const SEGMENT_LABELS: Record<string, string> = {
+    dashboard: 'Dashboard',
+    gantt: 'Gantt Chart',
+    tasks: 'Task Sheet',
+    tracking: 'Tracking',
+    'tracking-daily': 'Daily Target',
+    baseline: 'Baseline',
+    compare: 'Compare',
+    resources: 'Resource Sheet',
+    graph: 'Resource Graph',
+    calculator: 'AHSP',
+    alat: 'Kalkulator Alat',
+    hsd: 'Daftar HSD',
+    scurve: 'S-Curve',
+    reports: 'Reports',
+    rab: 'RAB',
+    lookahead: 'Lookahead',
+    evm: 'EVM Dashboard',
+    pompa: 'Simulator Pompa',
+    settings: 'Pengaturan',
+    profile: 'Profil',
+    organization: 'Organisasi',
+    projects: 'Proyek',
+    new: 'Baru',
+    members: 'Anggota',
+    units: 'Satuan',
+    'faktor-referensi': 'Faktor Referensi',
+    'kategori-sda': 'Kategori SDA',
+    audit: 'Audit Log',
+    ahsp: 'AHSP',
+  };
+
+  const segments = pathname.split('/').filter(Boolean);
+  if (segments.length === 0) return null;
+
+  return (
+    <nav className="hidden items-center gap-1 text-sm text-muted-foreground md:flex" aria-label="Breadcrumb">
+      {segments.map((seg, idx) => {
+        const isLast = idx === segments.length - 1;
+        const label = SEGMENT_LABELS[seg] || seg.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        return (
+          <span key={seg + idx} className="flex items-center gap-1">
+            {idx > 0 && <span className="text-muted-foreground/40">/</span>}
+            <span className={isLast ? 'font-medium text-foreground' : ''}>{label}</span>
+          </span>
+        );
+      })}
+    </nav>
   );
 }
