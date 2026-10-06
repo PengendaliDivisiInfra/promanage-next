@@ -194,7 +194,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
             {isSum && <span>📁</span>}
             {isMS && <span>💎</span>}
             <span className="whitespace-normal break-words">{task.name}</span>
-            {isCrit && <span className="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700">KRITIS</span>}
+            {isCrit && <span className="ml-1 badge-soft badge-soft-red">KRITIS</span>}
           </div>
         );
       },
@@ -207,7 +207,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         const desc = (info.row.original as any).ahsp_description;
         if (!code) return <span className="text-gray-300 text-[10px]">—</span>;
         return (
-          <span className="font-mono text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded truncate inline-block max-w-full" title={desc}>
+          <span className="font-mono text-[10px] text-primary bg-primary/8 px-1.5 py-0.5 rounded truncate inline-block max-w-full" title={desc}>
             {code}
           </span>
         );
@@ -279,9 +279,9 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       cell: (info) => {
         const p = String(info.getValue() || 'medium');
         const colors: Record<string, string> = {
-          urgent: 'bg-red-100 text-red-700', high: 'bg-orange-100 text-orange-700',
-          medium: 'bg-yellow-100 text-yellow-700', low: 'bg-green-100 text-green-700',
-          none: 'bg-gray-100 text-gray-600',
+          urgent: 'badge-soft badge-soft-red', high: 'badge-soft badge-soft-amber',
+          medium: 'badge-soft badge-soft-amber', low: 'badge-soft badge-soft-emerald',
+          none: 'badge-soft badge-soft-gray',
         };
         return <span className={cn('rounded px-1.5 py-0.5 text-[10px] font-semibold capitalize', colors[p] || colors.medium)}>{p}</span>;
       },
@@ -375,14 +375,14 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         return (
           <div className="flex items-center justify-center gap-1">
             {hasAHSP && (
-              <button type="button" onClick={(e) => { e.stopPropagation(); setResourcesTask(task); }} className="inline-flex h-6 w-6 items-center justify-center rounded text-purple-600 hover:bg-purple-50" title="Lihat Resource">
+              <button type="button" onClick={(e) => { e.stopPropagation(); setResourcesTask(task); }} className="inline-flex h-6 w-6 items-center justify-center rounded text-purple-600 hover:bg-purple-500/10" title="Lihat Resource">
                 <Package className="h-3.5 w-3.5" />
               </button>
             )}
-            <button type="button" onClick={(e) => { e.stopPropagation(); handleEdit(task); }} className="inline-flex h-6 w-6 items-center justify-center rounded text-blue-600 hover:bg-blue-50" title="Edit">
+            <button type="button" onClick={(e) => { e.stopPropagation(); handleEdit(task); }} className="inline-flex h-6 w-6 items-center justify-center rounded text-blue-600 hover:bg-blue-500/10" title="Edit">
               <Pencil className="h-3.5 w-3.5" />
             </button>
-            <button type="button" onClick={(e) => { e.stopPropagation(); handleDelete(task); }} className="inline-flex h-6 w-6 items-center justify-center rounded text-red-600 hover:bg-red-50" title="Hapus">
+            <button type="button" onClick={(e) => { e.stopPropagation(); handleDelete(task); }} className="inline-flex h-6 w-6 items-center justify-center rounded text-red-600 hover:bg-red-500/10" title="Hapus">
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -407,7 +407,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3 flex-1 min-w-[300px]">
           <input type="text" value={globalFilter} onChange={(e) => setGlobalFilter(e.target.value)} placeholder="Cari ID, WBS, atau nama task..." className="flex-1 max-w-md px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          <div className={cn('flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors', connected ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500')} title={connected ? 'Realtime sync aktif' : 'Reconnecting...'}>
+          <div className={cn('flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors', connected ? 'badge-soft badge-soft-emerald' : 'badge-soft badge-soft-gray')} title={connected ? 'Realtime sync aktif' : 'Reconnecting...'}>
             <Radio className={cn('h-3 w-3', connected && 'animate-pulse')} />
             {connected ? 'LIVE' : 'OFFLINE'}
           </div>

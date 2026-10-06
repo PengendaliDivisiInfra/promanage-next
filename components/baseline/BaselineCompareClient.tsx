@@ -23,16 +23,16 @@ function extractCount(data: any): number {
 }
 
 function statBoxClass(tone: string): string {
-  if (tone === 'emerald') return 'border-emerald-200 bg-emerald-50';
-  if (tone === 'red') return 'border-red-200 bg-red-50';
-  if (tone === 'blue') return 'border-blue-200 bg-blue-50';
-  return 'border-gray-200';
+  if (tone === 'emerald') return 'card-accent card-accent-emerald';
+  if (tone === 'red') return 'card-accent card-accent-crimson';
+  if (tone === 'blue') return 'card-accent card-accent-blue';
+  return 'card-clean';
 }
 
 function varianceTextClass(v: number): string {
-  if (v > 0) return 'text-red-600';
-  if (v < 0) return 'text-blue-600';
-  return 'text-gray-600';
+  if (v > 0) return 'text-destructive';
+  if (v < 0) return 'text-info';
+  return 'text-muted-foreground';
 }
 
 export default function BaselineCompareClient({ slots }: Props) {
@@ -177,8 +177,8 @@ export default function BaselineCompareClient({ slots }: Props) {
       )}
 
       <div className="overflow-x-auto rounded-lg border bg-white">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left text-xs uppercase text-gray-600">
+        <table className="table-clean">
+          <thead>
             <tr>
               <th className="px-3 py-2">WBS</th>
               <th className="px-3 py-2">Name</th>
@@ -197,7 +197,7 @@ export default function BaselineCompareClient({ slots }: Props) {
               </tr>
             )}
             {rows.map(r => (
-              <tr key={r.task_id} className="border-t hover:bg-gray-50">
+              <tr key={r.task_id}>
                 <td className="px-3 py-2 font-mono text-xs">{r.wbs}</td>
                 <td className="px-3 py-2">{r.name}</td>
                 <td className="px-3 py-2 text-xs text-gray-600">
@@ -225,9 +225,9 @@ export default function BaselineCompareClient({ slots }: Props) {
 
 function Stat({ label, value, tone = 'gray' }: { label: string; value: number | string; tone?: string }) {
   return (
-    <div className={'rounded-lg border p-3 ' + statBoxClass(tone)}>
-      <div className="text-xs text-gray-600">{label}</div>
-      <div className="mt-1 text-lg font-semibold">{value}</div>
+    <div className={'p-3 ' + statBoxClass(tone)}>
+      <div className="metric-label">{label}</div>
+      <div className="mt-1 metric-lg text-xl">{value}</div>
     </div>
   );
 }

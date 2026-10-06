@@ -80,17 +80,17 @@ export default async function TrackingPage() {
     let statusColor = 'bg-gray-100 text-gray-700';
     if (pct >= 100) {
       status = 'Selesai';
-      statusColor = 'bg-emerald-100 text-emerald-700';
+      statusColor = 'badge-soft badge-soft-emerald';
     } else if (pct > 0) {
       status = 'Berjalan';
-      statusColor = 'bg-blue-100 text-blue-700';
+      statusColor = 'badge-soft badge-soft-blue';
       if (finish && finish < t) {
         status = 'Terlambat';
-        statusColor = 'bg-red-100 text-red-700';
+        statusColor = 'badge-soft badge-soft-red';
       }
     } else if (finish && finish < t) {
       status = 'Overdue';
-      statusColor = 'bg-red-100 text-red-700';
+      statusColor = 'badge-soft badge-soft-red';
     }
 
     return {
@@ -168,8 +168,8 @@ export default async function TrackingPage() {
       <DecisionMatrix decision={decision} />
 
       {delays.length > 0 && (
-        <div className="border border-red-200 rounded-lg overflow-hidden bg-white">
-          <div className="bg-red-50 px-4 py-2 flex items-center gap-2 border-b border-red-200">
+        <div className="card-accent card-accent-red overflow-hidden">
+          <div className="px-4 py-2 flex items-center gap-2 border-b border-border/60">
             <AlertTriangle className="h-4 w-4 text-red-600" />
             <span className="font-semibold text-sm text-red-800">
               Delay Analysis - {delays.length} task melewati deadline
@@ -177,7 +177,7 @@ export default async function TrackingPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-red-50/50 border-b border-red-100">
+              <thead className="bg-muted/40 border-b border-border">
                 <tr>
                   <th className="text-left px-3 py-2 font-semibold w-24">Kode</th>
                   <th className="text-left px-3 py-2 font-semibold">Nama</th>
@@ -224,10 +224,10 @@ export default async function TrackingPage() {
 
 function StatCard({ label, value, color }: { label: string; value: number; color: string }) {
   const colors: Record<string, string> = {
-    blue: 'bg-blue-50 text-blue-700 border-blue-200',
-    gray: 'bg-gray-50 text-gray-700 border-gray-200',
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    red: 'bg-red-50 text-red-700 border-red-200',
+    blue: 'card-accent card-accent-blue',
+    gray: 'card-clean',
+    emerald: 'card-accent card-accent-emerald',
+    red: 'card-accent card-accent-crimson',
   };
   return (
     <div className={'border rounded-lg p-3 ' + (colors[color] || colors.gray)}>
