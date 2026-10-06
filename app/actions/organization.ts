@@ -22,9 +22,22 @@ export async function createOrganization(data: { name: string; slug: string }) {
 
     const adminClient = createAdminClient();
     
+    let finalSlug = data.slug;
+    let attempt = 0;
+    while (attempt < 10) {
+      const { data: existing } = await (adminClient
+        .from('organizations') as any)
+        .select('id')
+        .eq('slug', finalSlug)
+        .maybeSingle();
+      if (!existing) break;
+      attempt++;
+      finalSlug = data.slug + '-' + attempt;
+    }
+
     const { data: newOrg, error: orgError } = await (adminClient
       .from('organizations') as any)
-      .insert([{ name: data.name, slug: data.slug }])
+      .insert([{ name: data.name, slug: finalSlug }])
       .select('id')
       .single();
 
