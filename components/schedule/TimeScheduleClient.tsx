@@ -121,15 +121,6 @@ export function TimeScheduleClient({ data, projectName }: Props) {
           <span className="text-blue-700 font-medium">Overlay S-Curve</span>
         </label>
 
-        <label className="flex items-center gap-1.5 text-xs cursor-pointer">
-          <input
-            type="checkbox"
-            checked={showSCurve}
-            onChange={function (e) { setShowSCurve(e.target.checked); }}
-          />
-          <span className="text-blue-700 font-medium">Overlay S-Curve</span>
-        </label>
-
         <div className="relative flex-1 min-w-[200px] max-w-[300px]">
           <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <input
