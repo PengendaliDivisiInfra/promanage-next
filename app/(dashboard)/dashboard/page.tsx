@@ -23,6 +23,13 @@ export default async function DashboardPage() {
 
   const stats = await getProjectsDashboardStats(projects.map((p) => p.id));
 
+  // Session 34: Aggregate 3-cost recap (RAB / RAP / Lap)
+  const totalRab = Object.values(stats).reduce((s: number, p: any) => s + (p.total_rab || 0), 0);
+  const totalRap = Object.values(stats).reduce((s: number, p: any) => s + (p.total_rap || 0), 0);
+  const totalLap = Object.values(stats).reduce((s: number, p: any) => s + (p.total_lap || 0), 0);
+  const varRapRab = totalRab > 0 ? ((totalRap - totalRab) / totalRab) * 100 : 0;
+  const varLapRap = totalRap > 0 ? ((totalLap - totalRap) / totalRap) * 100 : 0;
+
   const formatCurrency = (val: number) =>
     new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
 
