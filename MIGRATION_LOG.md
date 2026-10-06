@@ -1685,3 +1685,32 @@ Backfill: 62 rows di progress_history.
 - close: AHSP filter + docs
 
 ---
+
+---
+
+## 2026-10-06 - Session 29: S-Curve Advanced (5 Fitur)
+
+**Status:** S-Curve 100%, Time Schedule 100%. Vision ~99.8%.
+
+### 5 Fitur
+1. **Theoretical Logistic** — fit L/k/x0, overlay dashed purple
+2. **Deviation Detection** — auto-flag <-5% (warning) / <-10% (critical)
+3. **Inflection Marker** — x0 vertical line + label fuchsia
+4. **Fase Indicator** — background bands slowStart/rapidGrowth/taperingOff
+5. **Cumulative Rows** — Rencana/RencanaKum/Realisasi/RealisasiKum
+
+### Files
+- lib/scurve/logistic.ts (NEW, 140 lines)
+- lib/scurve/build-schedule.ts (extend)
+- components/reports/SCurveChart.tsx (advanced)
+- components/schedule/TimeScheduleTable.tsx (cumulative rows)
+- app/(dashboard)/scurve/page.tsx (fetch progress_history)
+
+### Commits
+- ffe6ba4: fix(session-29): buildSchedule early return
+- (session-29 aggregate: 5 files changed, +525/-72)
+
+### Build Failures
+- TS2739 ScheduleData early return missing 4 fields -> fix
+
+---

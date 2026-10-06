@@ -1,3 +1,73 @@
+## 2026-10-06 - Session 29: S-Curve Advanced (5 Fitur)
+
+**Durasi:** ~4 jam (1 sesi, 2 iterasi build fix)
+**Fokus:** Theoretical Logistic overlay + Deviation Detection + Inflection + Fase + Cumulative
+**Status Akhir:** S-Curve complete + Time Schedule dengan realisasi. Vision ~99.8%.
+
+### Yang Dikerjakan
+
+**Block 1 — lib/scurve/logistic.ts (NEW, 140 lines):**
+- fitLogistic (grid search L, k, x0)
+- computeDeviation (EV vs PV %)
+- findInflection (max slope detection)
+- computePhases (3 fase: slowStart/rapidGrowth/taperingOff)
+- detectDeviations (flag <-5% warning, <-10% critical)
+
+**Block 2 — lib/scurve/build-schedule.ts:**
+- Extend ScheduleData dengan planWeekly, planCumulative,
+  actualWeekly, actualCumulative
+- Terima progressHistory optional, hitung realisasi kumulatif
+- Fix early return (empty tasks) dengan 4 field baru
+
+**Block 3 — components/reports/SCurveChart.tsx:**
+- Dataset Teoretis (logistic) dashed purple overlay
+- Plugin phaseBandPlugin (background bands biru/hijau/amber)
+- Plugin inflectionPlugin (vertical line + label x0)
+- Deviation alert card (KRITIS crimson / AWAS amber)
+- Legend fase + toggle show/hide Teoretis & Fase
+- Deviation detail table (collapsible, slice 20)
+
+**Block 4 — TimeScheduleTable.tsx + page.tsx:**
+- 4 cumulative rows: Rencana | Rencana Kumulatif | Realisasi | Realisasi Kumulatif
+- page.tsx: fetch progress_history dari Supabase untuk realisasi
+
+### Build Failures & Fixes
+1. `ScheduleData` type mismatch di early return (line 175)
+   -> Fix: tambah planWeekly/planCumulative/actualWeekly/actualCumulative
+
+### Commits
+- 9f2f284: feat(session-28): Merge S-Curve + Time Schedule (tabs)
+- ffe6ba4: fix(session-29): buildSchedule early return 4 field baru
+- 9cace3b..ffe6ba4: S-Curve advanced 5 fitur
+
+### Test Result
+- Tab Kurva S: 4 visual (teoretis, phase bands, inflection line, alert) ✅
+- Tab Time Schedule: 4 cumulative rows ✅
+- Deviation: 26 minggu kritis (> -10%) terdeteksi ✅
+
+### Layer Progress
+| Layer | Sebelum | Sesudah |
+|-------|:-------:|:-------:|
+| S-Curve | 90% | 100% |
+| Time Schedule | 60% | 100% |
+
+**Vision total: ~99.8%**
+
+### Lesson Learned
+1. **TypeScript strict check** menangkap semua tempat yang butuh update field baru
+   — bukan cuma return utama, tapi early return juga
+2. **Chart.js custom plugin** untuk background bands + vertical line — efektif
+   tanpa lib tambahan
+3. **Grid search logistic** (L/k/x0) cukup akurat untuk 30-50 data point
+4. **Progress history cumulative** — mapping via weekEnd + latest by task
+
+### Catatan untuk Session 30 (opsional)
+- Root `/` 1102 cold start (transient)
+- Kalkulator Alat 2-column layout
+- Custom domain promanage.engineringf.com
+- Print A3 landscape untuk Time Schedule
+
+---
 ## 2026-10-06 - Session 27: Dashboard Modern + S-Curve Line + Project Sync Fix
 
 **Durasi:** ~7 jam (termasuk hotfix project switch)
