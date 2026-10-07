@@ -312,28 +312,28 @@
   .step .body { flex: 1; padding-top: 2px; font-size: 10.5pt; }
   .step .body strong { color: var(--slate-900); }
 
-  /* ===== SCREENSHOT PLACEHOLDER ===== */
-  .screenshot {
-    background: var(--slate-100);
-    border: 2px dashed var(--slate-400);
-    border-radius: 12px;
-    padding: 32px 20px;
-    text-align: center;
+  /* ===== SCREENSHOT IMAGE ===== */
+  .screenshot-img {
     margin: 14px 0;
-    color: var(--slate-500);
-    font-size: 10pt;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--slate-100);
+    border: 1px solid var(--slate-200);
+    box-shadow: 0 4px 16px rgba(0,0,0,.06);
   }
-  .screenshot .label {
-    font-size: 8pt;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--slate-400);
-    margin-bottom: 4px;
-    font-weight: 600;
+  .screenshot-img img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
-  .screenshot .caption {
+  .screenshot-img .caption {
+    padding: 10px 16px;
+    font-size: 9pt;
     font-weight: 600;
     color: var(--slate-600);
+    text-align: center;
+    border-top: 1px solid var(--slate-200);
+    background: #fafbfc;
   }
 
   /* ===== TABLES ===== */
@@ -576,10 +576,7 @@
     <br><code style="font-size: 10pt;">https://promanage-next.engineringf.workers.dev</code>
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 1</div>
-    <div class="caption">Halaman Login ProManage — Full Hero + Logo Divisi Infrastruktur</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/01-login.svg" alt="Screenshot 1" loading="lazy" /><div class="caption">Halaman Login ProManage — Full Hero + Logo Divisi Infrastruktur</div></div>
 
   <h2><span class="num">2.2</span>Langkah Registrasi / Login</h2>
 
@@ -637,10 +634,7 @@
     Organisasi adalah ruang kerja pribadi yang mengisolasi data Anda dari pengguna lain.
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 2</div>
-    <div class="caption">Halaman Onboarding — Form Buat Organisasi dengan Auto-Slug</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/02-onboarding.svg" alt="Screenshot 2" loading="lazy" /><div class="caption">Halaman Onboarding — Form Buat Organisasi dengan Auto-Slug</div></div>
 
   <div class="steps">
     <div class="step">
@@ -684,10 +678,7 @@
     proyek aktif dan akses cepat ke seluruh modul ProManage.
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 3</div>
-    <div class="caption">Dashboard — Metric Cards + 3-Cost Recap + Project List</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/03-dashboard.svg" alt="Screenshot 3" loading="lazy" /><div class="caption">Dashboard — Metric Cards + 3-Cost Recap + Project List</div></div>
 
   <h2><span class="num">3.1</span>Struktur Dashboard</h2>
 
@@ -783,10 +774,7 @@
     Halaman ini menampilkan daftar semua proyek di organisasi Anda.
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 4</div>
-    <div class="caption">Halaman Projects — List semua proyek aktif</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/04-projects.svg" alt="Screenshot 4" loading="lazy" /><div class="caption">Halaman Projects — List semua proyek aktif</div></div>
 
   <h2><span class="num">4.2</span>Buat Proyek Baru</h2>
 
@@ -865,10 +853,7 @@
     <li><strong>Hapus (Danger Zone)</strong> — arsipkan (soft delete) atau hapus permanen</li>
   </ul>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 5</div>
-    <div class="caption">Halaman Detail Proyek — Form lengkap + CompanyLogoUpload + Danger Zone</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/05-project-detail.svg" alt="Screenshot 5" loading="lazy" /><div class="caption">Halaman Detail Proyek — Form lengkap + CompanyLogoUpload + Danger Zone</div></div>
 
   <div class="callout danger">
     <div class="icon">!</div>
@@ -896,10 +881,7 @@
     (<code>/calculator</code>).
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 6</div>
-    <div class="caption">Halaman AHSP — Header dengan 3 tombol: Buat AHSP Baru / Tambah AHSP / Import AHSP</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/06-ahsp.svg" alt="Screenshot 6" loading="lazy" /><div class="caption">Halaman AHSP — Header dengan 3 tombol: Buat AHSP Baru / Tambah AHSP / Import AHSP</div></div>
 
   <h2><span class="num">5.2</span>Working Copy vs Master</h2>
   <p>ProManage memiliki 2 tipe AHSP:</p>
@@ -1006,10 +988,7 @@
     </div>
   </div>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 7</div>
-    <div class="caption">Form Buat AHSP Manual — Section A/B/C + Perhitungan D/E1/E2/E/F</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/07-ahsp-form.svg" alt="Screenshot 7" loading="lazy" /><div class="caption">Form Buat AHSP Manual — Section A/B/C + Perhitungan D/E1/E2/E/F</div></div>
 
   <div class="callout warn">
     <div class="icon">!</div>
@@ -1081,10 +1060,7 @@
     </div>
   </div>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 8</div>
-    <div class="caption">Form Buat Task Baru — Section AHSP &amp; Volume + Cost Override</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/08-task-form.svg" alt="Screenshot 8" loading="lazy" /><div class="caption">Form Buat Task Baru — Section AHSP &amp; Volume + Cost Override</div></div>
 
   <h2><span class="num">6.2</span>3-Cost Override (RAB / RAP / LAP)</h2>
   <p>ProManage mendukung 3 dimensi biaya untuk setiap task:</p>
@@ -1103,10 +1079,7 @@
     Klik tombol Resources di task untuk melihat breakdown resource:
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 9</div>
-    <div class="caption">Dialog Resource — breakdown per kategori Upah/Bahan/Alat</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/09-resource-dialog.svg" alt="Screenshot 9" loading="lazy" /><div class="caption">Dialog Resource — breakdown per kategori Upah/Bahan/Alat</div></div>
 
   <h2><span class="num">6.4</span>Recalculate Resources</h2>
   <p>
@@ -1137,10 +1110,7 @@
     Sidebar → <strong>Scheduling</strong> → <strong>Gantt Chart</strong> (<code>/gantt</code>).
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 10</div>
-    <div class="caption">Gantt Chart — Split view (tabel kiri + timeline kanan)</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/10-gantt.svg" alt="Screenshot 10" loading="lazy" /><div class="caption">Gantt Chart — Split view (tabel kiri + timeline kanan)</div></div>
 
   <h2><span class="num">7.2</span>Fitur Gantt</h2>
 
@@ -1252,10 +1222,7 @@
     </div>
   </div>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 11</div>
-    <div class="caption">Dialog Update Progress — Slider % + Volume Aktual + Notes</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/11-tracking.svg" alt="Screenshot 11" loading="lazy" /><div class="caption">Dialog Update Progress — Slider % + Volume Aktual + Notes</div></div>
 
   <h2><span class="num">8.2</span>Stat Cards Tracking</h2>
 
@@ -1307,10 +1274,7 @@
     <li><strong>Cumulative Rows</strong> — Rencana / RencanaKum / Realisasi / RealisasiKum</li>
   </ol>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 12</div>
-    <div class="caption">S-Curve Advanced — 4 visual + deviation alert</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/12-scurve.svg" alt="Screenshot 12" loading="lazy" /><div class="caption">S-Curve Advanced — 4 visual + deviation alert</div></div>
 </div>
 
 <!-- ==================== BAB 9 - RESOURCE ==================== -->
@@ -1325,10 +1289,7 @@
   <h2><span class="num">9.1</span>Resource Sheet</h2>
   <p>Sidebar → Resources → <strong>Resource Sheet</strong> (<code>/resources</code>).</p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 13</div>
-    <div class="caption">Resource Sheet — 6 jenis resource + stat cards + filter kategori</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/13-resource-sheet.svg" alt="Screenshot 13" loading="lazy" /><div class="caption">Resource Sheet — 6 jenis resource + stat cards + filter kategori</div></div>
 
   <p>Fitur:</p>
   <ul>
@@ -1406,10 +1367,7 @@
     <li><span style="color: #dc2626; font-weight: 700;">Merah</span> — overallocated (perlu re-assign)</li>
   </ul>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 14</div>
-    <div class="caption">Resource Graph — Heatmap workload mingguan</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/14-resource-graph.svg" alt="Screenshot 14" loading="lazy" /><div class="caption">Resource Graph — Heatmap workload mingguan</div></div>
 </div>
 
 <!-- ==================== BAB 10 - RAB ==================== -->
@@ -1427,10 +1385,7 @@
     URL otomatis redirect ke proyek aktif.
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 15</div>
-    <div class="caption">Halaman RAB — Stat cards (RAB / RAP / LAP) + resource breakdown</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/15-rab.svg" alt="Screenshot 15" loading="lazy" /><div class="caption">Halaman RAB — Stat cards (RAB / RAP / LAP) + resource breakdown</div></div>
 
   <h2><span class="num">10.2</span>Struktur RAB</h2>
 
@@ -1522,10 +1477,7 @@
     Sidebar → Configuration → <strong>Super Admin Console</strong> (<code>/settings/super-admin</code>).
   </p>
 
-  <div class="screenshot">
-    <div class="label">Screenshot 16</div>
-    <div class="caption">Super Admin Console — 3 tab: Users / Organizations / Super Admins</div>
-  </div>
+  <div class="screenshot-img"><img src="/manual-screenshots/16-super-admin.svg" alt="Screenshot 16" loading="lazy" /><div class="caption">Super Admin Console — 3 tab: Users / Organizations / Super Admins</div></div>
 
   <h2><span class="num">11.2</span>Tab Users</h2>
   <p>Kelola semua user lintas organisasi:</p>
