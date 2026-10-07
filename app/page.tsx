@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import {
   CheckCircle2, BarChart3, Calculator, Calendar, ShieldCheck,
   Users, BookOpen, ArrowRight, Sparkles, Layers, FileText, Zap,
+  GitCommit, TrendingUp, Briefcase, UserCheck, Coins, Gauge,
 } from 'lucide-react';
 
 export default function LandingPage() {
@@ -15,7 +16,6 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-[72px] items-center">
 
-            {/* === LOGO — lebih besar + padding === */}
             <Link href="/" className="flex items-center gap-3.5 group py-2">
               <div className="w-12 h-12 rounded-xl bg-white shadow-md ring-1 ring-slate-200 flex items-center justify-center p-1.5 group-hover:shadow-lg group-hover:ring-emerald-300 transition-all">
                 <Image
@@ -37,7 +37,6 @@ export default function LandingPage() {
               </div>
             </Link>
 
-            {/* === NAV LINKS + CTA — CTA putih kontras === */}
             <div className="hidden md:flex items-center gap-1">
               <Link href="#features" className="text-sm font-medium text-slate-600 hover:text-emerald-700 px-3 py-2 rounded-md hover:bg-emerald-50 transition-colors">
                 Fitur
@@ -57,16 +56,18 @@ export default function LandingPage() {
                 </Button>
               </Link>
 
-              {/* CTA — PUTIH dengan teks emerald, kontras maksimal */}
+              {/* === CTA NAVBAR — PUTIH SOLID + TEKS EMERALD === */}
               <Link href="/login">
-                <Button size="sm" className="bg-white text-emerald-700 border-2 border-emerald-600 hover:bg-emerald-600 hover:text-white shadow-sm hover:shadow-md transition-all font-semibold h-9 px-4">
+                <Button
+                  size="sm"
+                  className="bg-white text-emerald-700 border-2 border-emerald-600 hover:bg-emerald-600 hover:text-white shadow-sm hover:shadow-md transition-all font-semibold h-9 px-4"
+                >
                   Mulai Sekarang
                   <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
                 </Button>
               </Link>
             </div>
 
-            {/* Mobile CTA */}
             <Link href="/login" className="md:hidden">
               <Button size="sm" className="bg-white text-emerald-700 border-2 border-emerald-600 hover:bg-emerald-600 hover:text-white font-semibold">
                 Masuk
@@ -94,7 +95,6 @@ export default function LandingPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
           <div className="text-center max-w-3xl mx-auto">
 
-            {/* === LOGO HERO — spacing lebih longgar === */}
             <div className="flex flex-col items-center mb-12">
               <div className="w-24 h-24 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-3 mb-8">
                 <Image
@@ -119,13 +119,11 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white px-4 py-1.5 rounded-full text-xs font-semibold mb-8">
               <Sparkles className="h-3.5 w-3.5 text-emerald-200" />
               Platform Manajemen Proyek SDA Standar PUPR
             </div>
 
-            {/* Headline */}
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-7">
               Kelola Proyek Konstruksi SDA
               <br />
@@ -134,13 +132,11 @@ export default function LandingPage() {
               </span>
             </h1>
 
-            {/* === SUB-HEADLINE — lebih sempit, 2 baris max === */}
             <p className="text-base md:text-lg text-emerald-50/90 max-w-xl mx-auto mb-12 leading-relaxed">
               Platform terintegrasi untuk penjadwalan (CPM), Gantt Chart, Kurva S, EVM, dan
               perhitungan AHSP sesuai <strong className="text-white">SE DJBK No. 47/SE/Dk/2026</strong>.
             </p>
 
-            {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row justify-center gap-3 mb-14">
               <Link href="/login">
                 <Button size="lg" className="h-13 px-8 text-base bg-white text-emerald-700 hover:bg-emerald-50 shadow-lg hover:shadow-xl transition-all w-full sm:w-auto font-semibold rounded-lg">
@@ -149,7 +145,6 @@ export default function LandingPage() {
                 </Button>
               </Link>
 
-              {/* === TOMBOL OUTLINE — TEXT PUTIH + BORDER PUTIH === */}
               <Link href="#manual">
                 <Button size="lg" className="h-13 px-8 text-base bg-white/10 border-2 border-white/70 text-white hover:bg-white hover:text-emerald-700 backdrop-blur-sm w-full sm:w-auto font-semibold rounded-lg transition-all">
                   <BookOpen className="h-4 w-4 mr-2" />
@@ -158,26 +153,19 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            {/* === TRUST INDICATORS — lebih besar + warna lebih terang === */}
             <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4">
-              <div className="flex items-center gap-2.5">
-                <div className="h-6 w-6 rounded-full bg-emerald-400/25 border border-emerald-300/50 flex items-center justify-center">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-100" strokeWidth={2.5} />
+              {[
+                '508 AHSP SE 47/2026',
+                'Multi-User & Multi-Tenant',
+                'Tanpa Biaya Bulanan',
+              ].map((t) => (
+                <div key={t} className="flex items-center gap-2.5">
+                  <div className="h-6 w-6 rounded-full bg-emerald-400/25 border border-emerald-300/50 flex items-center justify-center">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-100" strokeWidth={2.5} />
+                  </div>
+                  <span className="text-sm font-semibold text-white">{t}</span>
                 </div>
-                <span className="text-sm font-semibold text-white">508 AHSP SE 47/2026</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <div className="h-6 w-6 rounded-full bg-emerald-400/25 border border-emerald-300/50 flex items-center justify-center">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-100" strokeWidth={2.5} />
-                </div>
-                <span className="text-sm font-semibold text-white">Multi-User &amp; Multi-Tenant</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <div className="h-6 w-6 rounded-full bg-emerald-400/25 border border-emerald-300/50 flex items-center justify-center">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-100" strokeWidth={2.5} />
-                </div>
-                <span className="text-sm font-semibold text-white">Tanpa Biaya Bulanan</span>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -200,14 +188,15 @@ export default function LandingPage() {
             </p>
           </div>
 
+          {/* === ICON SET SERAGAM — Lucide line style, strokeWidth konsisten === */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: Calendar, color: 'blue', title: 'CPM Scheduler', desc: 'Hitung jalur kritis, ES/EF, LS/LF, dan slack secara otomatis dengan akurasi tinggi.' },
-              { icon: BarChart3, color: 'emerald', title: 'Gantt Chart & S-Curve', desc: 'Visualisasi jadwal interaktif + kurva S dengan deviation detection real-time.' },
+              { icon: GitCommit, color: 'blue', title: 'CPM Scheduler', desc: 'Hitung jalur kritis, ES/EF, LS/LF, dan slack secara otomatis dengan akurasi tinggi.' },
+              { icon: TrendingUp, color: 'emerald', title: 'Gantt Chart & S-Curve', desc: 'Visualisasi jadwal interaktif + kurva S dengan deviation detection real-time.' },
               { icon: Calculator, color: 'amber', title: 'AHSP & HSD', desc: '508 AHSP lengkap + 110 HSD dengan auto-explosion dan compliance SE 47/2026.' },
-              { icon: ShieldCheck, color: 'violet', title: 'EVM Dashboard', desc: 'Metrik SPI, CPI, EAC, dan VAC untuk pantau kinerja proyek secara instan.' },
+              { icon: Gauge, color: 'violet', title: 'EVM Dashboard', desc: 'Metrik SPI, CPI, EAC, dan VAC untuk pantau kinerja proyek secara instan.' },
               { icon: FileText, color: 'rose', title: 'RAB & PDF Profesional', desc: 'Output RAB/RAP/Aktual + PDF siap cetak dengan logo perusahaan dan tanda tangan.' },
-              { icon: Users, color: 'teal', title: 'Multi-User & RBAC', desc: 'Kolaborasi tim dengan role-based access control dan isolasi data per organisasi.' },
+              { icon: UserCheck, color: 'teal', title: 'Multi-User & RBAC', desc: 'Kolaborasi tim dengan role-based access control dan isolasi data per organisasi.' },
             ].map(({ icon: Icon, color, title, desc }) => {
               const colorClasses: Record<string, { bg: string; text: string; ring: string }> = {
                 blue: { bg: 'bg-blue-50', text: 'text-blue-600', ring: 'ring-blue-100' },
@@ -224,7 +213,7 @@ export default function LandingPage() {
                   className="group relative bg-white rounded-2xl border border-slate-200 p-6 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/5 transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <div className={`w-12 h-12 rounded-xl ${c.bg} ring-1 ${c.ring} flex items-center justify-center mb-4 group-hover:scale-105 transition-transform`}>
-                    <Icon className={`h-6 w-6 ${c.text}`} />
+                    <Icon className={`h-6 w-6 ${c.text}`} strokeWidth={1.75} />
                   </div>
                   <h3 className="font-bold text-slate-900 mb-2 text-base">{title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
@@ -290,23 +279,53 @@ export default function LandingPage() {
                 </p>
               </div>
 
-              <div className="hidden lg:flex justify-center items-center">
-                <div className="relative">
-                  <div className="w-56 h-72 rounded-2xl bg-white shadow-2xl ring-1 ring-white/30 p-6 flex flex-col items-center justify-between transform rotate-3 hover:rotate-0 transition-transform duration-300">
+              {/* === 3D MOCKUP — shadow dramatis + rotation + glow === */}
+              <div className="hidden lg:flex justify-center items-center py-8">
+                <div className="relative" style={{ perspective: '1200px' }}>
+                  {/* Glow di bawah */}
+                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-72 h-12 rounded-full bg-emerald-400/40 blur-3xl" />
+
+                  {/* Mockup book — 3D rotation */}
+                  <div
+                    className="relative w-64 h-80 rounded-2xl bg-white p-6 flex flex-col items-center justify-between transition-transform duration-500 hover:rotate-0 hover:scale-105"
+                    style={{
+                      transform: 'rotateY(-12deg) rotateX(6deg) rotateZ(4deg)',
+                      boxShadow:
+                        '30px 40px 60px -15px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.5) inset, 0 0 100px -20px rgba(52,211,153,.6)',
+                    }}
+                  >
+                    {/* Spine effect */}
+                    <div
+                      className="absolute left-0 top-0 bottom-0 w-2 rounded-l-2xl"
+                      style={{
+                        background: 'linear-gradient(180deg, #059669, #047857, #065f46)',
+                        boxShadow: 'inset -2px 0 4px rgba(0,0,0,.2)',
+                      }}
+                    />
+
                     <div className="w-full flex flex-col items-center pt-2">
-                      <div className="w-14 h-14 rounded-xl bg-white shadow-md ring-1 ring-slate-200 flex items-center justify-center p-1.5 mb-3">
-                        <Image src="/logo-divisi-infrastruktur.jpeg" alt="Divisi Infrastruktur" width={44} height={44} className="object-contain" />
+                      <div className="w-16 h-16 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 flex items-center justify-center p-2 mb-3">
+                        <Image src="/logo-divisi-infrastruktur.jpeg" alt="Divisi Infrastruktur" width={50} height={50} className="object-contain" />
                       </div>
-                      <div className="text-[8px] font-semibold text-emerald-700 uppercase tracking-[0.2em]">Divisi</div>
-                      <div className="text-[10px] font-extrabold text-slate-900 tracking-widest">INFRASTRUKTUR</div>
+                      <div className="text-[8px] font-bold text-emerald-700 uppercase tracking-[0.25em]">
+                        Divisi
+                      </div>
+                      <div className="text-[11px] font-extrabold text-slate-900 tracking-widest">
+                        INFRASTRUKTUR
+                      </div>
                     </div>
+
                     <div className="text-center">
                       <div className="text-2xl font-extrabold text-slate-900 leading-tight">ProManage</div>
-                      <div className="text-sm font-bold text-emerald-600">Manual Book</div>
+                      <div className="text-sm font-bold text-emerald-600 mt-0.5">Manual Book</div>
+                      <div className="h-0.5 w-12 bg-emerald-500 mx-auto mt-3 rounded-full" />
                     </div>
-                    <div className="text-[9px] text-slate-400 font-mono">v1.0 · Session 38</div>
+
+                    <div className="text-[9px] text-slate-400 font-mono tracking-wider">v1.0 · Session 38</div>
+
+                    {/* Highlight effect */}
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none" />
                   </div>
-                  <div className="absolute inset-0 -z-10 rounded-2xl bg-emerald-400/20 blur-2xl scale-95" />
                 </div>
               </div>
             </div>
@@ -340,7 +359,7 @@ export default function LandingPage() {
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" strokeWidth={2.5} />
                     </div>
                     <span className="text-sm text-slate-700 leading-relaxed">{item}</span>
                   </li>
@@ -352,28 +371,28 @@ export default function LandingPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
                   <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center mb-3">
-                    <ShieldCheck className="h-5 w-5 text-emerald-600" />
+                    <ShieldCheck className="h-5 w-5 text-emerald-600" strokeWidth={1.75} />
                   </div>
                   <div className="text-2xl font-extrabold text-slate-900">100%</div>
                   <div className="text-xs text-slate-500 mt-1">Isolasi Data</div>
                 </div>
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm mt-6">
                   <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center mb-3">
-                    <Zap className="h-5 w-5 text-blue-600" />
+                    <Zap className="h-5 w-5 text-blue-600" strokeWidth={1.75} />
                   </div>
                   <div className="text-2xl font-extrabold text-slate-900">∞</div>
                   <div className="text-xs text-slate-500 mt-1">User &amp; Proyek</div>
                 </div>
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
                   <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center mb-3">
-                    <Layers className="h-5 w-5 text-amber-600" />
+                    <Layers className="h-5 w-5 text-amber-600" strokeWidth={1.75} />
                   </div>
                   <div className="text-2xl font-extrabold text-slate-900">508</div>
                   <div className="text-xs text-slate-500 mt-1">AHSP Standar PUPR</div>
                 </div>
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm mt-6">
                   <div className="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center mb-3">
-                    <BarChart3 className="h-5 w-5 text-violet-600" />
+                    <BarChart3 className="h-5 w-5 text-violet-600" strokeWidth={1.75} />
                   </div>
                   <div className="text-2xl font-extrabold text-slate-900">10</div>
                   <div className="text-xs text-slate-500 mt-1">Layer Fitur</div>
@@ -384,25 +403,33 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ============================== CTA ============================== */}
-      <section className="py-20 md:py-24 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden">
+      {/* === CTA SECTION — padding vertikal lebih luas === */}
+      <section className="py-32 md:py-40 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden">
         <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)',
+            backgroundSize: '40px 40px',
+          }}
+        />
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-2 mx-auto mb-6">
+          <div className="w-16 h-16 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-2 mx-auto mb-8">
             <Image src="/logo-divisi-infrastruktur.jpeg" alt="Divisi Infrastruktur" width={52} height={52} className="object-contain" />
           </div>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-5 tracking-tight">
             Siap Memulai?
           </h2>
-          <p className="text-base text-slate-300 mb-8 leading-relaxed max-w-xl mx-auto">
+          <p className="text-base text-slate-300 mb-12 leading-relaxed max-w-xl mx-auto">
             Daftar sekarang dan rasakan kemudahan mengelola proyek konstruksi SDA dengan
             standar PUPR — tanpa biaya, tanpa batasan.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link href="/login">
-              <Button size="lg" className="h-12 px-8 text-base bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg w-full sm:w-auto font-semibold">
+              <Button size="lg" className="h-12 px-8 text-base bg-white text-slate-900 hover:bg-slate-100 shadow-lg w-full sm:w-auto font-semibold">
                 Masuk dengan Google
                 <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
