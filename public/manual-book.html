@@ -431,6 +431,496 @@
       margin: 0;
     }
   }
+
+  /* ============================================================
+     SESSION 38 REDESIGN — Feedback Fixes
+     ============================================================ */
+
+  /* --- (1) COVER REDESIGN — grid pattern + hierarchy --- */
+  .cover {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 45%, #0d9488 100%) !important;
+    padding: 0 !important;
+    min-height: 260mm;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Grid pattern overlay */
+  .cover::before {
+    content: '' !important;
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  /* Diagonal accent */
+  .cover::after {
+    content: '' !important;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 30%, rgba(16,185,129,.15) 100%);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    z-index: 1;
+  }
+  .cover .blob-1, .cover .blob-2, .cover .blob-3 {
+    z-index: 0;
+    opacity: 0.25 !important;
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 22mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Top accent label */
+  .cover-top-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 100px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(10px);
+  }
+  .cover-top-label .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 12px #34d399;
+  }
+  .cover-top-label .txt {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: rgba(255,255,255,.95);
+    text-transform: uppercase;
+  }
+
+  .cover .logo-box {
+    width: 140px !important;
+    height: 140px !important;
+    border-radius: 28px !important;
+    background: white !important;
+    padding: 14px !important;
+    margin: 0 0 36px 0 !important;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.2),
+      0 30px 80px rgba(0,0,0,.35),
+      0 0 60px rgba(52,211,153,.3) !important;
+  }
+
+  .cover .divider-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .cover .divider-line .line {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+  }
+  .cover .divider-line .text {
+    font-size: 10pt;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    color: #a7f3d0;
+    text-transform: uppercase;
+  }
+  .cover .brand-name {
+    font-size: 28pt !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.16em !important;
+    margin-bottom: 56px !important;
+    color: white;
+    text-shadow: 0 4px 30px rgba(0,0,0,.2);
+  }
+
+  /* Main title hierarchy */
+  .cover .main-title {
+    font-size: 56pt !important;
+    font-weight: 900 !important;
+    line-height: 0.95 !important;
+    letter-spacing: -0.03em !important;
+    margin-bottom: 18px !important;
+    color: white;
+  }
+  .cover .main-title .accent {
+    color: #34d399 !important;
+    display: block;
+    font-size: 44pt;
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+  .cover .subtitle {
+    font-size: 13pt !important;
+    font-weight: 500 !important;
+    color: rgba(255,255,255,.92) !important;
+    margin-bottom: 6px !important;
+    letter-spacing: -0.01em;
+  }
+  .cover .subtitle-muted {
+    font-size: 10pt;
+    color: rgba(255,255,255,.6);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 56px;
+  }
+
+  .cover .version-box {
+    margin-top: 0 !important;
+    padding: 14px 32px !important;
+    background: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+    border-radius: 100px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(14px);
+  }
+  .cover .version-box .label {
+    font-size: 7.5pt !important;
+    letter-spacing: 0.22em !important;
+    color: rgba(255,255,255,.65) !important;
+    margin: 0 !important;
+  }
+  .cover .version-box .value {
+    font-size: 11pt !important;
+    color: white !important;
+    font-weight: 700;
+  }
+
+  .cover .footer-info {
+    bottom: 22mm !important;
+    font-size: 9pt;
+    z-index: 2;
+  }
+  .cover .footer-info::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: #34d399;
+    margin: 0 auto 14px;
+    border-radius: 2px;
+  }
+
+  /* --- (2) PAGE HEADER + FOOTER — logo per halaman --- */
+  .page:not(.cover)::before {
+    content: attr(data-title) !important;
+    position: absolute !important;
+    top: 8mm !important;
+    left: 16mm !important;
+    right: 16mm !important;
+    padding: 6px 0 6px 26px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    font-size: 8pt !important;
+    color: #64748b !important;
+    font-weight: 600 !important;
+    background-image: url('/logo-divisi-infrastruktur.jpeg') !important;
+    background-size: 16px 16px !important;
+    background-position: 0 center !important;
+    background-repeat: no-repeat !important;
+    letter-spacing: 0.02em;
+    z-index: 5;
+  }
+  .page:not(.cover)::after {
+    content: 'Halaman ' attr(data-page) !important;
+    position: absolute !important;
+    bottom: 8mm !important;
+    right: 16mm !important;
+    padding: 6px 0 0 0 !important;
+    border-top: 1px solid #e2e8f0 !important;
+    font-size: 8pt !important;
+    color: #94a3b8 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    min-width: 80px;
+    text-align: right;
+    z-index: 5;
+  }
+
+  /* --- (3) TYPOGRAPHY IMPROVEMENTS --- */
+  body {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1.chapter {
+    font-size: 28pt !important;
+    font-weight: 900 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.025em !important;
+    margin-bottom: 32px !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+    position: relative;
+    line-height: 1.05;
+  }
+  h1.chapter::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 5px;
+    background: linear-gradient(90deg, #059669, #14b8a6);
+    border-radius: 3px;
+    margin-top: 16px;
+  }
+  h1.chapter .num {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #059669, #0d9488) !important;
+    color: white !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 15pt !important;
+    width: 52px;
+    height: 52px;
+    padding: 0 !important;
+    border-radius: 14px !important;
+    margin-right: 18px !important;
+    vertical-align: middle;
+    box-shadow: 0 8px 20px rgba(5,150,105,.25);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 15pt !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin-top: 32px !important;
+    margin-bottom: 14px !important;
+    letter-spacing: -0.015em;
+    padding-left: 14px;
+    border-left: 4px solid #059669;
+  }
+  h2 .num {
+    color: #059669 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 12pt !important;
+    font-weight: 800;
+    margin-right: 10px !important;
+  }
+
+  h3 {
+    font-size: 11.5pt !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin-top: 22px !important;
+    margin-bottom: 8px !important;
+    letter-spacing: -0.005em;
+  }
+
+  p, li {
+    color: #334155;
+    line-height: 1.75;
+  }
+  p.lead {
+    font-size: 11.5pt;
+    line-height: 1.75;
+    color: #475569;
+    padding: 16px 20px;
+    background: linear-gradient(90deg, #f0fdf4, transparent);
+    border-left: 3px solid #10b981;
+    border-radius: 6px;
+    margin-bottom: 26px !important;
+  }
+
+  strong { color: #0f172a; font-weight: 700; }
+  em { color: #059669; font-style: normal; font-weight: 600; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5pt;
+    background: #ecfdf5;
+    color: #047857;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 600;
+    border: 1px solid #d1fae5;
+  }
+
+  /* --- (4) TABLES — minimalist, no vertical borders --- */
+  table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin: 16px 0 !important;
+    font-size: 10pt !important;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  table thead {
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5) !important;
+  }
+  table th {
+    background: transparent !important;
+    color: #047857 !important;
+    text-align: left;
+    padding: 12px 16px !important;
+    font-weight: 800 !important;
+    font-size: 8.5pt !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    border-bottom: 2px solid #a7f3d0 !important;
+    border-right: none !important;
+  }
+  table td {
+    padding: 11px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    border-right: none !important;
+    color: #334155;
+    font-size: 10pt;
+    vertical-align: top;
+  }
+  table tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  table tbody tr:nth-child(even) td {
+    background: #fafbfc !important;
+  }
+  table tbody tr:hover td {
+    background: #f0fdf4 !important;
+    transition: background .15s;
+  }
+
+  /* --- (5) CALLOUTS — lebih bold dan berkarakter --- */
+  .callout {
+    padding: 14px 18px !important;
+    border-radius: 12px !important;
+    margin: 18px 0 !important;
+    display: flex !important;
+    gap: 14px !important;
+    align-items: flex-start !important;
+    font-size: 10pt !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.03);
+    line-height: 1.65;
+  }
+  .callout .icon {
+    width: 26px !important;
+    height: 26px !important;
+    flex-shrink: 0;
+    border-radius: 8px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900 !important;
+    font-size: 12pt !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  }
+  .callout.info {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+    border: 1px solid #bfdbfe !important;
+    border-left: 4px solid #3b82f6 !important;
+    color: #1e40af !important;
+  }
+  .callout.warn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
+    border: 1px solid #fde68a !important;
+    border-left: 4px solid #f59e0b !important;
+    color: #92400e !important;
+  }
+  .callout.success {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7) !important;
+    border: 1px solid #a7f3d0 !important;
+    border-left: 4px solid #059669 !important;
+    color: #065f46 !important;
+  }
+  .callout.danger {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2) !important;
+    border: 1px solid #fecaca !important;
+    border-left: 4px solid #dc2626 !important;
+    color: #991b1b !important;
+  }
+
+  /* --- Steps — lebih modern --- */
+  .step {
+    padding: 4px 0;
+  }
+  .step .num {
+    background: linear-gradient(135deg, #059669, #0d9488) !important;
+    box-shadow: 0 4px 12px rgba(5,150,105,.2);
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 10pt !important;
+  }
+  .step .body strong {
+    font-size: 11pt;
+    color: #0f172a;
+  }
+
+  /* --- TOC refresh --- */
+  .toc-section {
+    color: #059669 !important;
+    font-size: 9pt !important;
+    letter-spacing: 0.18em !important;
+    border-bottom: 2px solid #a7f3d0 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+    margin-top: 28px;
+  }
+  .toc-item {
+    padding: 9px 0 !important;
+    border-bottom: 1px dotted #cbd5e1 !important;
+  }
+  .toc-item .num {
+    color: #059669 !important;
+    font-weight: 800 !important;
+  }
+  .toc-item .title {
+    color: #1e293b !important;
+  }
+
+  /* --- Screenshot IMG --- */
+  .screenshot-img {
+    margin: 20px 0 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  }
+  .screenshot-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .screenshot-img .caption {
+    padding: 12px 18px !important;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #475569;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+    background: linear-gradient(180deg, #fafbfc, #f1f5f9);
+    letter-spacing: 0.01em;
+  }
+
+  /* --- Print tweaks --- */
+  @media print {
+    .cover {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 45%, #0d9488 100%) !important;
+      -webkit-print-color-adjust: exact;
+    }
+    h2 { break-after: avoid; }
+    table { break-inside: avoid; }
+    .callout { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
@@ -442,10 +932,18 @@
   <div class="blob-3"></div>
 
   <div class="cover-content">
-    <div class="logo-box">
-      <img src="https://promanage-next.engineringf.workers.dev/logo-divisi-infrastruktur.jpeg" alt="Divisi Infrastruktur">
+    <!-- Top label -->
+    <div class="cover-top-label">
+      <div class="dot"></div>
+      <div class="txt">Official Documentation</div>
     </div>
 
+    <!-- Logo -->
+    <div class="logo-box">
+      <img src="/logo-divisi-infrastruktur.jpeg" alt="Divisi Infrastruktur">
+    </div>
+
+    <!-- Brand -->
     <div class="divider-line">
       <div class="line"></div>
       <div class="text">Divisi</div>
@@ -453,24 +951,28 @@
     </div>
     <div class="brand-name">INFRASTRUKTUR</div>
 
+    <!-- Main Title -->
     <div class="main-title">
-      ProManage<br>
-      <span class="accent">Manual Book</span>
+      ProManage
+      <span class="accent">MANUAL BOOK</span>
     </div>
-    <div class="subtitle">Panduan Lengkap Penggunaan Platform</div>
-    <div class="subtitle" style="font-size: 11pt; opacity: 0.8;">Manajemen Proyek Konstruksi Sumber Daya Air</div>
 
+    <!-- Subtitle -->
+    <div class="subtitle">Platform Manajemen Proyek Konstruksi SDA</div>
+    <div class="subtitle-muted">Standar SE DJBK No. 47/SE/Dk/2026</div>
+
+    <!-- Version -->
     <div class="version-box">
-      <div class="label">Version</div>
-      <div class="value">v1.0 — Session 38</div>
+      <div class="label">VERSION</div>
+      <div class="value">v1.0 &nbsp;·&nbsp; Session 38</div>
     </div>
   </div>
 
   <div class="footer-info">
-    © 2026 Divisi Infrastruktur · Standar SE DJBK No. 47/SE/Dk/2026<br>
-    <span style="opacity: 0.6;">Dokumen ini bersifat internal — untuk keperluan operasional</span>
+    © 2026 Divisi Infrastruktur · ProManage Platform
   </div>
 </div>
+
 
 <!-- ==================== TABLE OF CONTENTS ==================== -->
 <div class="page" data-title="ProManage Manual Book" data-page="i">
