@@ -2325,3 +2325,94 @@ Fix:
 - Optional: 8.b.2 fetch 89 missing HSD
 
 ---
+
+
+---
+
+## 2026-10-07 - Session 38 Phase 2: Landing Page + Manual Book Polish
+
+**Durasi:** ~3 jam (lanjutan Session 38)
+**Fokus:** Polish landing page + Manual Book PDF-ready
+**Status:** Semua fitur live production
+
+### BLOCK 9 — Landing Page Full Branding
+- Rewrite app/page.tsx dengan brand Divisi Infrastruktur
+- Navbar: logo h-12 + "DIVISI INFRASTRUKTUR" + menu "Manual Book"
+- Hero: full gradient emerald-teal + blobs + grid pattern
+- Update standar: SE DJBK No. 47/SE/Dk/2026
+- 6 feature cards dengan icon konsisten (Lucide line style)
+- Manual Book section + 3D mockup book
+- Footer branding + status indicator
+- Commits: `caf837c`, `578e53b`
+
+### BLOCK 10 — Landing Page Polish (2 iterasi feedback)
+**Iterasi 1:**
+- Navbar logo dari w-10 ke w-12
+- Navbar CTA "Mulai Sekarang" jadi putih solid (kontras di atas hero hijau)
+- Hero spacing lebih longgar (py-24/32)
+- Sub-headline max-w-xl (dari max-w-2xl)
+- Tombol outline "Baca Manual Book" text putih + border putih
+- Trust indicators text-sm font-semibold + icon circle
+
+**Iterasi 2:**
+- Icon set seragam: GitCommit, TrendingUp, Calculator, Gauge, FileText, UserCheck
+- Manual Book mockup jadi 3D perspective (rotateY-12 rotateX6 rotateZ4)
+- Spine hijau + drop-shadow dramatis + glow emerald
+- CTA footer py-32/40 (dari py-20/24) + grid pattern
+
+- Commits: `9a55ae9`, `b1875dd`
+
+### BLOCK 11 — Manual Book HTML
+- public/manual-book.html: 12 bab lengkap PDF-ready
+- Cover: logo + gradient emerald + branding
+- TOC: 12 bab dengan section divider
+- Bab 1-3: Pendahuluan, Registrasi, Dashboard
+- Bab 4-7: Proyek, AHSP, Task, Gantt
+- Bab 8-10: Tracking/EVM, Resource, RAB
+- Bab 11-12: Super Admin Console, FAQ
+- Print-ready: A4, Ctrl+P -> Save as PDF
+- Commit: `99e8558`
+
+### BLOCK 12 — Manual Book CSS Fix
+- Fix min-height 297mm (penyebab 37 pages)
+- Reduce padding untuk fit A4
+- TOC grid layout: num | title | page-num
+- Print CSS: page-break-after per chapter
+- Mobile: full-width + smaller cover
+- Commit: `61d6692`
+
+### BLOCK 13 — 16 SVG Mockup Screenshots
+- public/manual-screenshots/ dengan 16 file SVG:
+  * 01-login.svg, 02-onboarding.svg, 03-dashboard.svg
+  * 04-projects.svg, 05-project-detail.svg, 06-ahsp.svg
+  * 07-ahsp-form.svg, 08-task-form.svg, 09-resource-dialog.svg
+  * 10-gantt.svg, 11-tracking.svg, 12-scurve.svg
+  * 13-resource-sheet.svg, 14-resource-graph.svg
+  * 15-rab.svg, 16-super-admin.svg
+- Replace placeholder div dengan img tag
+- CSS .screenshot-img: rounded + border + shadow + caption
+- Commit: `37ef6ca`
+
+### BLOCK 14 — Manual Book Redesign
+**Feedback fixes:**
+- Cover: grid pattern + diagonal accent + "OFFICIAL DOCUMENTATION" label
+- Hierarchy: ProManage large + MANUAL BOOK accent gradient
+- Logo lebih besar (140px) dengan glow shadow
+- Typography: h1 dengan accent bar gradient, h2 dengan left border emerald
+- Tables minimalist: no vertical borders, light emerald header
+- Page header: logo DI (16px) + chapter title per page
+- Page footer: "Halaman X" dengan divider line
+- Callouts: gradient background + border + shadow icon
+- Commit: `43563ea`
+
+### Statistik Session 38 Phase 2
+- Commits: ~10
+- Files created: ~17 (16 SVG + 1 Manual Book HTML)
+- Duration: ~3 jam
+
+### Production Verified
+- Landing page: live dengan branding
+- Manual Book: PDF ~18-20 halaman
+- All 16 SVG rendering proper
+
+---

@@ -1827,3 +1827,48 @@ Backfill: 62 rows di progress_history.
 - Security: user baru redirect /onboarding ✅
 
 ---
+
+
+---
+
+## 2026-10-07 - Session 38 Phase 2: Landing Page + Manual Book
+
+**Status:** Production-ready. Landing page + Manual Book final.
+
+### BLOCK 9 — Landing Page (commit caf837c, 578e53b)
+- Full branding Divisi Infrastruktur
+- Hero gradient emerald-teal + grid pattern
+- 6 feature cards + Manual Book section
+
+### BLOCK 10 — Landing Page Polish (commit 9a55ae9, b1875dd)
+- Navbar CTA putih solid
+- Icon set seragam (Lucide line style)
+- Manual Book 3D mockup + spine + glow
+- CTA footer py-32/40 + grid pattern
+
+### BLOCK 11-12 — Manual Book HTML (commit 99e8558, 61d6692)
+- public/manual-book.html 12 bab PDF-ready
+- CSS fix: page-break, TOC grid, print CSS
+
+### BLOCK 13 — 16 SVG Screenshots (commit 37ef6ca)
+- public/manual-screenshots/*.svg
+- Replace placeholder dengan img tag
+- CSS .screenshot-img
+
+### BLOCK 14 — Manual Book Redesign (commit 43563ea)
+- Cover: grid pattern + label + hierarchy
+- Typography: h1 accent bar, h2 left border
+- Tables minimalist
+- Page header: logo DI + chapter title
+- Page footer: Halaman X
+
+### Statistik
+- Commits: ~10
+- Files: 17 (16 SVG + 1 HTML)
+- Duration: ~3 jam
+
+### Production URLs
+- Landing: https://promanage-next.engineringf.workers.dev
+- Manual Book: https://promanage-next.engineringf.workers.dev/manual-book.html
+
+---
