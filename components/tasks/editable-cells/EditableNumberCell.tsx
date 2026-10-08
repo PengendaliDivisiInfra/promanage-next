@@ -28,6 +28,7 @@ export function EditableNumberCell({
   const [local, setLocal] = useState<string>(value == null ? '' : String(value));
   const [pending, startTransition] = useTransition();
   const ref = useRef<HTMLInputElement>(null);
+  const savingRef = useRef(false);
 
   useEffect(() => { setLocal(value == null ? '' : String(value)); }, [value]);
   useEffect(() => {
@@ -35,17 +36,20 @@ export function EditableNumberCell({
   }, [editing]);
 
   function save() {
+    if (savingRef.current) return;
     const num = isInteger ? parseInt(local, 10) : parseFloat(local);
     if (!isFinite(num)) { setLocal(value == null ? '' : String(value)); setEditing(false); return; }
     let clamped = num;
     if (min != null && clamped < min) clamped = min;
     if (max != null && clamped > max) clamped = max;
     if (clamped === Number(value)) { setEditing(false); return; }
+    savingRef.current = true;
     startTransition(async () => {
       const res = await updateTask(taskId, { [field]: clamped } as any);
       if (!res.ok) { toast.error(res.error || 'Gagal simpan'); setLocal(value == null ? '' : String(value)); }
       else { onSaved?.(); }
       setEditing(false);
+      savingRef.current = false;
     });
   }
 
@@ -59,7 +63,7 @@ export function EditableNumberCell({
 
   if (editing) {
     return (
-      <div className="flex items-center gap-1 justify-end">
+      <div className="flex items-center gap-1 justify-end w-full">
         <input
           ref={ref}
           type="number"
@@ -70,7 +74,7 @@ export function EditableNumberCell({
           onChange={(e) => setLocal(e.target.value)}
           onBlur={save}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+            if (e.key === 'Enter') { e.preventDefault(); save(); }
             else if (e.key === 'Escape') { e.preventDefault(); cancel(); }
           }}
           className="w-full bg-white rounded border border-blue-300 px-1 py-0.5 text-[12px] text-right outline-none focus:ring-1 focus:ring-blue-400"

@@ -24,6 +24,7 @@ export function EditableTextCell({
   const [local, setLocal] = useState(value || '');
   const [pending, startTransition] = useTransition();
   const ref = useRef<HTMLInputElement>(null);
+  const savingRef = useRef(false);
 
   useEffect(() => { setLocal(value || ''); }, [value]);
   useEffect(() => {
@@ -31,8 +32,10 @@ export function EditableTextCell({
   }, [editing]);
 
   function save() {
+    if (savingRef.current) return;
     const next = local.trim();
     if (next === (value || '').trim()) { setEditing(false); return; }
+    savingRef.current = true;
     startTransition(async () => {
       const res = await updateTask(taskId, { [field]: next || null } as any);
       if (!res.ok) {
@@ -42,6 +45,7 @@ export function EditableTextCell({
         onSaved?.();
       }
       setEditing(false);
+      savingRef.current = false;
     });
   }
 
@@ -53,7 +57,7 @@ export function EditableTextCell({
 
   if (editing) {
     return (
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 w-full">
         <input
           ref={ref}
           type="text"
@@ -61,7 +65,7 @@ export function EditableTextCell({
           onChange={(e) => setLocal(e.target.value)}
           onBlur={save}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+            if (e.key === 'Enter') { e.preventDefault(); save(); }
             else if (e.key === 'Escape') { e.preventDefault(); cancel(); }
           }}
           className={cn(
@@ -85,7 +89,7 @@ export function EditableTextCell({
       }}
       tabIndex={0}
       className={cn(
-        'cursor-text hover:bg-blue-50 rounded px-1 py-0.5 inline-block min-h-[20px] min-w-[40px] focus:outline-none focus:ring-1 focus:ring-blue-400',
+        'cursor-text hover:bg-blue-50 rounded px-1 py-0.5 block w-full min-h-[20px] focus:outline-none focus:ring-1 focus:ring-blue-400',
         !value && 'text-gray-300 italic',
         align === 'right' && 'text-right',
         align === 'center' && 'text-center',
