@@ -16,25 +16,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup PostgreSQL Client 17 (PGDG + force-alternatives)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y wget ca-certificates gnupg lsb-release
-          sudo install -d /usr/share/postgresql-common/pgdg
-          sudo wget --quiet -O /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
-          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client-17
-          sudo update-alternatives --install /usr/bin/pg_dump pg_dump /usr/lib/postgresql/17/bin/pg_dump 200
-          sudo update-alternatives --install /usr/bin/psql psql /usr/lib/postgresql/17/bin/psql 200
-          echo "=== pg_dump version ==="
-          pg_dump --version
-          echo "=== psql version ==="
-          psql --version
-
-      - name: Verify pg_dump
-        run: pg_dump --version
-
       - name: Check secret exists
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
@@ -45,14 +26,20 @@ jobs:
           fi
           echo "Secret OK (length: ${#DB_URL})"
 
-      - name: Run pg_dump
+      - name: Run pg_dump via Docker (postgres:17)
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           mkdir -p backups
-          TIMESTAMP=
+          TIMESTAMP=$(date +'%Y-%m-%d_%H%M%S')
           BACKUP_FILE="backups/promanage-$TIMESTAMP.sql"
-          pg_dump --no-owner --no-privileges --clean --if-exists --no-comments "$DB_URL" > "$BACKUP_FILE"
+          # Pakai postgres:17 Docker image (sudah include pg_dump v17)
+          # -v mount folder backups supaya hasil bisa diakses host
+          docker run --rm \
+            -v "$(pwd)/backups:/backups" \
+            -e PGURL="$DB_URL" \
+            postgres:17 \
+            bash -c 'pg_dump --no-owner --no-privileges --clean --if-exists --no-comments "$PGURL" > "/backups/$(basename $BACKUP_FILE)"'
           echo "BACKUP_FILE=$BACKUP_FILE" >> $GITHUB_ENV
           ls -lh "$BACKUP_FILE"
 
@@ -83,7 +70,7 @@ jobs:
         run: |
           echo "## Backup Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "- **File**: \`${{ env.BACKUP_FILE }}.gz\`" >> $GITHUB_STEP_SUMMARY
+          echo "- **File**: `${{ env.BACKUP_FILE }}.gz`" >> $GITHUB_STEP_SUMMARY
           echo "- **Size**: $(du -h "${{ env.BACKUP_FILE }}.gz" | cut -f1)" >> $GITHUB_STEP_SUMMARY
           echo "- **Retention**: 90 hari" >> $GITHUB_STEP_SUMMARY
 
