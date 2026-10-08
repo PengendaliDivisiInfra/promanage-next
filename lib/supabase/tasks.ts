@@ -66,8 +66,10 @@ export interface Task {
   is_effective_summary?: boolean;
 }
 
-export async function getTasksByProject(projectId: string): Promise<Task[]> {
-  const supabase: any = await createClient();
+export async function getTasksByProject(projectId: string, useAdminClient = false): Promise<Task[]> {
+  const supabase: any = useAdminClient
+    ? (await import('./admin')).createAdminClient()
+    : await createClient();
 
   // 1. Fetch tasks
   const { data: tasksData, error } = await supabase

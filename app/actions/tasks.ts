@@ -299,11 +299,17 @@ export async function getTasksByProjectAction(projectId: string) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return null;
 
-    const access = await assertProjectAccess(user.id, projectId, 'member');
-    if (!access.ok) return null;
+    // Cek super admin — pakai admin client untuk bypass RLS
+    const { isSuperAdmin } = await import('@/lib/auth/project-access');
+    const isSuper = await isSuperAdmin(user.id);
+
+    if (!isSuper) {
+      const access = await assertProjectAccess(user.id, projectId, 'member');
+      if (!access.ok) return null;
+    }
 
     const { getTasksByProject } = await import('@/lib/supabase/tasks');
-    return await getTasksByProject(projectId);
+    return await getTasksByProject(projectId, isSuper);
   } catch (err) {
     console.error('[getTasksByProjectAction]', err);
     return null;
