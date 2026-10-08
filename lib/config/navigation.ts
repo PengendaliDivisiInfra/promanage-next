@@ -23,6 +23,7 @@ import {
   BookOpen,
   History,
   FileText,
+  FileBarChart,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -84,6 +85,7 @@ export const navigation: NavGroup[] = [
       { title: 'Lookahead', href: '/lookahead', icon: CalendarRange },
       { title: 'EVM Dashboard', href: '/evm', icon: BarChart3 },
       { title: 'Simulator Pompa', href: '/reports/pompa', icon: Droplet },
+      { title: 'IPMR Report', href: '/reports/ipmr', icon: FileBarChart },
     ],
   },
   {
