@@ -33,6 +33,7 @@ import {
   AlertTriangle,
   DollarSign,
   Plus,
+  Info,
 } from 'lucide-react';
 
 export default async function DashboardPage() {
@@ -122,6 +123,29 @@ export default async function DashboardPage() {
           <p className="mt-1 text-xs text-muted-foreground">
             Anda dapat melihat semua proyek, tetapi tidak dapat mengedit atau menghapus.
           </p>
+        </div>
+      )}
+
+      {!isScoped && (
+        <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs">
+          <div className="flex items-start gap-3">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+            <div>
+              <p className="font-medium text-blue-900">Portfolio View - konsolidasi multi-proyek</p>
+              <p className="mt-0.5 text-blue-800">
+                Anda sedang melihat agregat <strong>{projectIds.length} proyek</strong>. Dashboard ini untuk manajemen portofolio (Direksi)
+                - <strong>bukan dokumen IPMR resmi</strong>. Untuk audit atau pelaporan ke owner, unduh dokumen IPMR Format 1-5 per proyek.
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-3 text-[11px]">
+                <Link href="/reports/ipmr" className="font-medium text-blue-700 underline hover:text-blue-900">
+                  &rarr; IPMR Report (per proyek)
+                </Link>
+                <Link href="/reports/portfolio" className="font-medium text-blue-700 underline hover:text-blue-900">
+                  &rarr; Portfolio Report (konsolidasi formal)
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
