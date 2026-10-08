@@ -74,7 +74,7 @@ export function Sidebar({
           >
             <div className="h-9 w-9 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm flex items-center justify-center p-1 shrink-0 group-hover:ring-emerald-300 transition-all">
               <Image
-                src="/logo-divisi-infrastruktur.png"
+                src="/logo-divisi-infrastruktur.png?v=91d4d6bb"
                 alt="Divisi Infrastruktur"
                 width={28}
                 height={28}
@@ -97,7 +97,7 @@ export function Sidebar({
             className="h-9 w-9 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm flex items-center justify-center p-1 hover:ring-emerald-300 transition-all"
           >
             <Image
-              src="/logo-divisi-infrastruktur.png"
+              src="/logo-divisi-infrastruktur.png?v=91d4d6bb"
               alt="Divisi Infrastruktur"
               width={28}
               height={28}
