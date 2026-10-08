@@ -71,3 +71,12 @@ export async function getEVMMetrics(projectId: string): Promise<EVMMetrics> {
 
   return { bac, pv, ev, ac, spi, cpi, eac, vac, status };
 }
+// ============================================================
+// Session 40B -- Executive Forecasting (Format 5)
+// Wrapper ke buildExecutiveForecastData (lib/ipmr)
+// ============================================================
+
+export async function getExecutiveForecasting(projectId: string) {
+  const { buildExecutiveForecastData } = await import('@/lib/ipmr/build-executive-forecast');
+  return buildExecutiveForecastData(projectId);
+}
