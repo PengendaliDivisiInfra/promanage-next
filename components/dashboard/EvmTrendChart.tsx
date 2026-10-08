@@ -161,6 +161,23 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
         </div>
       )}
 
+      {data.contradiction === 'late_but_efficient' && (
+        <div className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-2 text-[11px]">
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-600" />
+          <div className="text-red-900">
+            <div className="font-medium">Data belum konsisten (periksa input)</div>
+            <div className="text-red-700">
+              SPI menunjukkan keterlambatan berat, tetapi CPI menunjukkan efisiensi
+              luar biasa. Menurut PMI, kombinasi ini biasanya berarti
+              {' '}
+              <span className="font-medium">actual cost belum lengkap</span>
+              {' '}
+              (labor/overhead belum diinput). Lengkapi data biaya untuk analisa yang akurat.
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="flex items-center justify-between border-t pt-2 text-xs">
         <div>
           <span className="text-muted-foreground">SPI </span>

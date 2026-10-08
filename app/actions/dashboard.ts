@@ -387,7 +387,7 @@ export interface EvmTrendData {
   pv_ratio: number;
   data_quality: 'ok' | 'partial' | 'incomplete';
   is_estimated: boolean;
-  source: 'snapshots' | 'estimate';
+  source: 'snapshots' | 'estimate';  contradiction: 'late_but_efficient' | null;
 }
 
 function monthKey(d: Date): string {
@@ -451,6 +451,7 @@ function emptyTrend(labels: string[]): EvmTrendData {
     data_quality: 'incomplete',
     is_estimated: true,
     source: 'estimate',
+    contradiction: null,
   };
 }
 
@@ -552,6 +553,7 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
         data_quality: quality,
         is_estimated: false,
         source: 'snapshots',
+        contradiction: null,
       };
     }
 
@@ -623,6 +625,7 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
       data_quality: spiCls.valid ? 'partial' : 'incomplete',
       is_estimated: true,
       source: 'estimate',
+      contradiction: null,
     };
   } catch (err) {
     console.error('[getEvmTrend]', err);
