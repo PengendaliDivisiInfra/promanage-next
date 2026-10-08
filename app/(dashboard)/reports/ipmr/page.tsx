@@ -7,7 +7,7 @@ import { getCurrentProject, CURRENT_PROJECT_COOKIE } from '@/lib/supabase/projec
 import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { FileText, ArrowRight, ShieldCheck } from 'lucide-react';
+import { FileText, ArrowRight, ShieldCheck, Info } from 'lucide-react';
 
 export default async function IpmrIndexPage() {
   const projects = await getVisibleProjects();
@@ -26,17 +26,31 @@ export default async function IpmrIndexPage() {
         <div className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
           <div>
-            <p className="font-medium text-emerald-900">Format 1 -- WBS Performance Report</p>
+            <p className="font-medium text-emerald-900">Format 1-5 Compliant (NDIA / ANSI-EIA-748)</p>
             <p className="mt-0.5 text-emerald-700">
-              Validasi SPI/CPI guard (PMI early-stage rule + AC completeness).
-              Watermark otomatis DRAFT / APPROVED / UNVERIFIED berdasarkan kualitas data.
+              SPI/CPI guard (PMI early-stage rule + AC completeness). Watermark otomatis DRAFT / APPROVED / UNVERIFIED_COST_DATA.
+              Hybrid baseline change log (auto-diff + SK/Adendum). Mandatory narrative enforcement. Snapshot freeze (immutable).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs">
+        <div className="flex items-start gap-2">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+          <div>
+            <p className="font-medium text-blue-900">Dokumen IPMR resmi = 1 proyek = 1 nomor kontrak</p>
+            <p className="mt-0.5 text-blue-800">
+              Setiap dokumen IPMR Format 1-5 mengikuti standar NDIA/ANSI-EIA-748 dan mengikat satu nomor kontrak proyek.
+              Untuk kebutuhan audit atau pelaporan ke owner, pilih proyek di bawah dan unduh laporan per proyek.
+              Laporan gabungan multi-proyek tidak diakui sebagai dokumen IPMR resmi -- itu adalah <em>Portfolio Performance Report</em>.
             </p>
           </div>
         </div>
       </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold">Pilih Proyek</h2>
+        <h2 className="mb-3 text-lg font-semibold">Pilih Proyek untuk Dokumen IPMR Resmi</h2>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => {
             const isCurrent = p.id === currentId;

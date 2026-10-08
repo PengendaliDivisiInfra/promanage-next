@@ -1,0 +1,263 @@
+export const dynamic = 'force-dynamic';
+
+import Link from 'next/link';
+import { Building2, TrendingDown, TrendingUp, AlertTriangle, ShieldAlert, Info } from 'lucide-react';
+import { getVisibleProjects } from '@/lib/projects/queries';
+import { buildPortfolioReport } from '@/lib/ipmr/build-portfolio-report';
+import { PageHeader } from '@/components/shared/page-header';
+
+export default async function PortfolioReportPage() {
+  const projects = await getVisibleProjects();
+  const projectIds = projects.map((p) => p.id);
+  const data = await buildPortfolioReport(projectIds);
+
+  const fmtRp = (n: number) =>
+    'Rp ' + Math.round(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
+  const fmtIdx = (v: number | null) => (v === null ? '--' : v.toFixed(3));
+
+  const healthColor = (h: string) => {
+    if (h === 'critical') return 'text-red-600';
+    if (h === 'behind') return 'text-amber-600';
+    if (h === 'on_track') return 'text-emerald-600';
+    return 'text-muted-foreground';
+  };
+  const healthBg = (h: string) => {
+    if (h === 'critical') return 'bg-red-100 text-red-700';
+    if (h === 'behind') return 'bg-amber-100 text-amber-800';
+    if (h === 'on_track') return 'bg-emerald-100 text-emerald-700';
+    return 'bg-slate-100 text-slate-600';
+  };
+  const healthLabel = (h: string) => {
+    if (h === 'critical') return 'CRITICAL';
+    if (h === 'behind') return 'BEHIND';
+    if (h === 'on_track') return 'ON TRACK';
+    return 'NOT STARTED';
+  };
+  const spiColor = (v: number | null) => {
+    if (v === null) return 'text-muted-foreground';
+    if (v >= 0.95 && v <= 1.05) return 'text-emerald-600';
+    if (v >= 0.85) return 'text-amber-600';
+    return 'text-red-600';
+  };
+
+  return (
+    <div className="container mx-auto max-w-7xl space-y-6 px-4 py-6">
+      <PageHeader
+        title="Portfolio Performance Report"
+        description={'Agregat ' + projects.length + ' proyek untuk Direksi - ' + (data?.period_label || '')}
+        icon={Building2}
+      />
+
+      {/* Disclaimer — bukan dokumen IPMR resmi */}
+      <div className="rounded-lg border-2 border-amber-300 bg-amber-50 p-4 text-xs">
+        <div className="flex items-start gap-3">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+          <div>
+            <p className="text-sm font-bold text-amber-900">PORTFOLIO VIEW - NOT AN OFFICIAL IPMR</p>
+            <p className="mt-1 text-amber-800">
+              Halaman ini adalah <strong>Portfolio Performance Report</strong> untuk kebutuhan manajemen portofolio korporat.
+              Sesuai standar <strong>NDIA/ANSI-EIA-748</strong>, dokumen IPMR resmi mengikat <strong>1 nomor kontrak proyek</strong>.
+              Untuk audit atau pelaporan ke owner, unduh dokumen IPMR Format 1-5 <strong>per proyek</strong>.
+            </p>
+            <Link
+              href="/reports/ipmr"
+              className="mt-2 inline-flex items-center gap-1 font-medium text-amber-900 underline hover:text-amber-950"
+            >
+              Buka IPMR Report Generator (per proyek)
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {!data || data.rows.length === 0 ? (
+        <div className="rounded-lg border border-dashed bg-card p-12 text-center">
+          <Building2 className="mx-auto h-12 w-12 text-muted-foreground" />
+          <p className="mt-3 text-sm font-medium">Belum ada proyek</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Buat proyek dulu di <Link href="/settings/projects/new" className="text-blue-600 underline">Settings &rarr; Projects</Link>.
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* Total cards */}
+          <div className="grid gap-3 md:grid-cols-4">
+            <Stat label="Jumlah Proyek" value={String(data.totals.project_count)} sub="Kontrak aktif" />
+            <Stat label="Total BAC" value={fmtRp(data.totals.total_bac)} sub="Konsolidasi" />
+            <Stat
+              label="Total EV"
+              value={fmtRp(data.totals.total_ev)}
+              sub={'Progress ' + ((data.totals.total_bac > 0 ? (data.totals.total_ev / data.totals.total_bac) * 100 : 0).toFixed(1)) + '%'}
+            />
+            <Stat label="Total AC" value={fmtRp(data.totals.total_ac)} sub="Realisasi biaya" />
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-4">
+            <Stat
+              label="Total SV"
+              value={fmtRp(data.totals.total_sv)}
+              sub={data.totals.total_sv >= 0 ? 'Ahead' : 'Behind'}
+              valueColor={data.totals.total_sv >= 0 ? 'text-emerald-600' : 'text-red-600'}
+            />
+            <Stat
+              label="Total CV"
+              value={fmtRp(data.totals.total_cv)}
+              sub={data.totals.total_cv >= 0 ? 'Under budget' : 'Over budget'}
+              valueColor={data.totals.total_cv >= 0 ? 'text-emerald-600' : 'text-red-600'}
+            />
+            <Stat
+              label="Portfolio SPI"
+              value={fmtIdx(data.totals.portfolio_spi)}
+              sub={data.totals.spi_valid ? 'Weighted by BAC' : 'Belum valid'}
+              valueColor={spiColor(data.totals.portfolio_spi)}
+            />
+            <Stat
+              label="Portfolio CPI"
+              value={fmtIdx(data.totals.portfolio_cpi)}
+              sub={data.totals.cpi_valid ? 'Weighted by BAC' : 'Belum valid'}
+              valueColor={spiColor(data.totals.portfolio_cpi)}
+            />
+          </div>
+
+          {/* Top risks */}
+          {data.top_risks.length > 0 && (
+            <div className="rounded-lg border border-red-200 bg-red-50/40 p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-red-600" />
+                <h3 className="text-sm font-semibold text-red-900">Top Risk Proyek ({data.top_risks.length})</h3>
+                <span className="ml-auto text-[10px] text-red-700">Perlu perhatian Direksi</span>
+              </div>
+              <div className="space-y-2">
+                {data.top_risks.map((r) => (
+                  <div key={r.project_id} className="flex flex-wrap items-center gap-3 rounded border border-red-200 bg-white p-2 text-xs">
+                    <span className={'inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold ' + healthBg(r.health)}>
+                      {healthLabel(r.health)}
+                    </span>
+                    <Link href={'/reports/ipmr/' + r.project_id} className="min-w-0 flex-1 truncate font-medium hover:underline">
+                      {r.project_name} <span className="text-muted-foreground">[{r.project_code}]</span>
+                    </Link>
+                    <div className="flex shrink-0 items-center gap-4 font-mono text-[11px]">
+                      <span className={r.sv >= 0 ? 'text-emerald-600' : 'text-red-600'}>
+                        SV {fmtRp(r.sv)}
+                      </span>
+                      <span className={spiColor(r.spi)}>SPI {fmtIdx(r.spi)}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Table */}
+          <div className="overflow-hidden rounded-lg border bg-white">
+            <div className="border-b bg-gray-50 px-4 py-2">
+              <h3 className="text-sm font-semibold">Konsolidasi Semua Proyek</h3>
+              <p className="text-[10px] text-muted-foreground">
+                {data.rows.length} proyek - sortir BAC descending
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead className="border-b bg-gray-50 text-[10px] uppercase tracking-wide">
+                  <tr>
+                    <th className="px-3 py-2 text-left font-semibold">Proyek</th>
+                    <th className="w-20 px-2 py-2 text-center font-semibold">Health</th>
+                    <th className="w-28 px-2 py-2 text-right font-semibold">BAC</th>
+                    <th className="w-28 px-2 py-2 text-right font-semibold">PV</th>
+                    <th className="w-28 px-2 py-2 text-right font-semibold">EV</th>
+                    <th className="w-28 px-2 py-2 text-right font-semibold">AC</th>
+                    <th className="w-28 px-2 py-2 text-right font-semibold">SV</th>
+                    <th className="w-28 px-2 py-2 text-right font-semibold">CV</th>
+                    <th className="w-16 px-2 py-2 text-right font-semibold">SPI</th>
+                    <th className="w-16 px-2 py-2 text-right font-semibold">CPI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.rows.map((r) => (
+                    <tr key={r.project_id} className="border-b last:border-0 hover:bg-slate-50">
+                      <td className="px-3 py-2">
+                        <Link href={'/reports/ipmr/' + r.project_id} className="font-medium text-blue-700 hover:underline">
+                          {r.project_name}
+                        </Link>
+                        <div className="text-[10px] text-muted-foreground">
+                          [{r.project_code}] {r.contract_number ? '- ' + r.contract_number : ''} - {r.task_count} task
+                        </div>
+                      </td>
+                      <td className="px-2 py-2 text-center">
+                        <span className={'inline-flex items-center rounded px-1.5 py-0.5 text-[9px] font-bold ' + healthBg(r.health)}>
+                          {healthLabel(r.health)}
+                        </span>
+                      </td>
+                      <td className="px-2 py-2 text-right font-mono">{fmtRp(r.bac)}</td>
+                      <td className="px-2 py-2 text-right font-mono">{fmtRp(r.pv)}</td>
+                      <td className="px-2 py-2 text-right font-mono">{fmtRp(r.ev)}</td>
+                      <td className="px-2 py-2 text-right font-mono">{fmtRp(r.ac)}</td>
+                      <td className={'px-2 py-2 text-right font-mono ' + (r.sv >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                        {fmtRp(r.sv)}
+                      </td>
+                      <td className={'px-2 py-2 text-right font-mono ' + (r.cv >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                        {fmtRp(r.cv)}
+                      </td>
+                      <td className={'px-2 py-2 text-right font-mono ' + spiColor(r.spi)}>{fmtIdx(r.spi)}</td>
+                      <td className={'px-2 py-2 text-right font-mono ' + spiColor(r.cpi)}>{fmtIdx(r.cpi)}</td>
+                    </tr>
+                  ))}
+                  <tr className="border-t-2 border-slate-300 bg-slate-100 font-semibold">
+                    <td colSpan={2} className="px-3 py-2 text-right">TOTAL</td>
+                    <td className="px-2 py-2 text-right font-mono">{fmtRp(data.totals.total_bac)}</td>
+                    <td className="px-2 py-2 text-right font-mono">{fmtRp(data.totals.total_pv)}</td>
+                    <td className="px-2 py-2 text-right font-mono">{fmtRp(data.totals.total_ev)}</td>
+                    <td className="px-2 py-2 text-right font-mono">{fmtRp(data.totals.total_ac)}</td>
+                    <td className={'px-2 py-2 text-right font-mono ' + (data.totals.total_sv >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                      {fmtRp(data.totals.total_sv)}
+                    </td>
+                    <td className={'px-2 py-2 text-right font-mono ' + (data.totals.total_cv >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                      {fmtRp(data.totals.total_cv)}
+                    </td>
+                    <td className={'px-2 py-2 text-right font-mono ' + spiColor(data.totals.portfolio_spi)}>
+                      {fmtIdx(data.totals.portfolio_spi)}
+                    </td>
+                    <td className={'px-2 py-2 text-right font-mono ' + spiColor(data.totals.portfolio_cpi)}>
+                      {fmtIdx(data.totals.portfolio_cpi)}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="rounded-lg border bg-card p-4 text-xs text-muted-foreground">
+            <div className="flex items-start gap-2">
+              <Info className="mt-0.5 h-4 w-4 shrink-0" />
+              <div>
+                <p className="font-medium text-foreground">Cara pakai halaman ini</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  <li>Halaman ini untuk <strong>Direksi / Manajemen Portofolio</strong> melihat performa keseluruhan.</li>
+                  <li>Angka SPI/CPI konsolidasi adalah <strong>weighted by BAC</strong> — bukan rata-rata sederhana.</li>
+                  <li>Untuk audit kontrak, klik nama proyek &rarr; unduh IPMR Format 1-5 <strong>per proyek</strong>.</li>
+                  <li>Top Risk menampilkan 5 proyek dengan SV negatif terbesar + health critical/behind.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Stat({
+  label, value, sub, valueColor,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  valueColor?: string;
+}) {
+  return (
+    <div className="rounded-lg border bg-card p-3">
+      <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className={'mt-1 text-base font-bold ' + (valueColor || '')}>{value}</p>
+      {sub && <p className="mt-0.5 text-[10px] text-muted-foreground">{sub}</p>}
+    </div>
+  );
+}

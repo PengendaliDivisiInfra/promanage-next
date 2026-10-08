@@ -86,6 +86,7 @@ export const navigation: NavGroup[] = [
       { title: 'EVM Dashboard', href: '/evm', icon: BarChart3 },
       { title: 'Simulator Pompa', href: '/reports/pompa', icon: Droplet },
       { title: 'IPMR Report', href: '/reports/ipmr', icon: FileBarChart },
+      { title: 'Portfolio Report', href: '/reports/portfolio', icon: Building2 },
     ],
   },
   {
