@@ -1,7 +1,7 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-08 (Session 39 CLOSE)**
-**Status: Vision 100 percent + Dashboard Premium + EVM PMI/ANSI Compliant**
+**Last updated: 2026-10-09 (Session 40A CLOSE - IPMR Format 1 Live)**
+**Status: Vision 100% + Dashboard Premium + IPMR Format 1 (PDF & XLSX)**
 
 ---
 
@@ -166,6 +166,44 @@ Rules:
 
 ---
 
+
+---
+
+## SESSION 40A SUMMARY (Report Generator Format 1)
+
+Durasi: ~3 jam. Commits: 5 (40A.1 - 40A.5).
+
+Deliverable -- IPMR Format 1 (WBS Performance Report):
+1. lib/ipmr/types.ts -- WbsPerformance types + guards
+2. lib/ipmr/build-wbs-performance.ts -- data builder (PV/EV/AC/SPI/CPI + health)
+3. app/(dashboard)/reports/ipmr/page.tsx -- picker proyek
+4. app/(dashboard)/reports/ipmr/[projectId]/page.tsx -- detail + tabel WBS
+5. lib/ipmr/pdf-wbs-performance.ts -- PDF (watermark + signature + 8 cards)
+6. lib/ipmr/xlsx-wbs-performance.ts -- XLSX dengan formula live (ExcelJS)
+7. components/reports/IpmrExportButtons.tsx -- 3 button (Print/PDF/XLSX)
+
+Key features:
+- Watermark otomatis: DRAFT / APPROVED / UNVERIFIED_COST_DATA
+- PMI/ANSI guards: SPI hidden kalau PV < 5% BAC, CPI hidden kalau AC < 20% EV
+- XLSX formula live: =E8-D8 (SV), =IF(D8=0,"--",E8/D8) (SPI) -- auditor bisa edit
+- Metadata sheet (NDIA/ANSI/PBMOK reference + nilai summary)
+- Buttons di header (kanan atas, konsisten dgn pattern /reports/rab)
+
+Bug fixed:
+- PV > BAC bug (summary tasks double-counted in totals -> pakai leaf only)
+
+Compliance:
+- IPMR Format 1 (NDIA spec)
+- ANSI/EIA-748 EVMS
+- PMBOK 7th Edition
+
+Next:
+- 40B: Format 2 (OBS) + Format 5 (Executive Forecasting)
+- 40C: Format 3 (Baseline Change Log) + Snapshot freeze
+- 40D: Format 4 (Narrative) + Report Builder UI
+- Sidebar menu link
+
+---
 ## TASK BERIKUTNYA (Session 40+)
 
 Prioritas Rendah (Opsional):
