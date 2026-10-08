@@ -16,6 +16,10 @@ export default async function PortfolioReportPage() {
 
   const fmtRp = (n: number) =>
     'Rp ' + Math.round(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
+
+  // fmtRpAbs: untuk summary card -- drop tanda minus karena sub-label sudah menyatakan arah (Ahead/Behind, Under/Over budget)
+  const fmtRpAbs = (n: number) =>
+    'Rp ' + Math.round(Math.abs(n)).toLocaleString('id-ID', { maximumFractionDigits: 0 });
   const fmtIdx = (v: number | null) => (v === null ? '--' : v.toFixed(3));
 
   const healthBg = (h: string) => {
@@ -138,13 +142,13 @@ export default async function PortfolioReportPage() {
           <div className="grid gap-3 md:grid-cols-4">
             <Stat
               label="Total SV"
-              value={fmtRp(data.totals.total_sv)}
-              sub={data.totals.total_sv >= 0 ? 'Ahead' : 'Behind'}
+              value={fmtRpAbs(data.totals.total_sv)}
+              sub={data.totals.total_sv >= 0 ? 'Ahead of schedule' : 'Behind schedule'}
               valueColor={data.totals.total_sv >= 0 ? 'text-emerald-600' : 'text-red-600'}
             />
             <Stat
               label="Total CV"
-              value={fmtRp(data.totals.total_cv)}
+              value={fmtRpAbs(data.totals.total_cv)}
               sub={data.totals.total_cv >= 0 ? 'Under budget' : 'Over budget'}
               valueColor={data.totals.total_cv >= 0 ? 'text-emerald-600' : 'text-red-600'}
             />
@@ -177,16 +181,16 @@ export default async function PortfolioReportPage() {
             />
             <Stat
               label="Portfolio VAC"
-              value={data.totals.portfolio_vac !== null ? fmtRp(data.totals.portfolio_vac) : '--'}
+              value={data.totals.portfolio_vac !== null ? fmtRpAbs(data.totals.portfolio_vac) : '--'}
               sub={(data.totals.portfolio_vac !== null && data.totals.portfolio_vac >= 0) ? 'Under budget' : 'Over budget'}
               valueColor={(data.totals.portfolio_vac !== null && data.totals.portfolio_vac >= 0) ? 'text-emerald-600' : 'text-red-600'}
             />
             <Stat
               label="Kontrak Profitabilitas"
               value={data.totals.total_bac > 0 && data.totals.portfolio_vac !== null
-                ? ((data.totals.portfolio_vac / data.totals.total_bac) * 100).toFixed(2) + '%'
+                ? Math.abs((data.totals.portfolio_vac / data.totals.total_bac) * 100).toFixed(2) + '%'
                 : '--'}
-              sub="VAC / BAC"
+              sub={(data.totals.portfolio_vac !== null && data.totals.portfolio_vac >= 0) ? 'Margin (VAC / BAC)' : 'Loss (VAC / BAC)'}
               valueColor={(data.totals.portfolio_vac !== null && data.totals.portfolio_vac >= 0) ? 'text-emerald-600' : 'text-red-600'}
             />
           </div>
@@ -227,7 +231,7 @@ export default async function PortfolioReportPage() {
                       <span className={spiColor(r.spi)}>SPI {fmtIdx(r.spi)}</span>
                       {r.vac !== null && (
                         <span className={r.vac >= 0 ? 'text-emerald-600' : 'text-red-600'}>
-                          VAC {fmtRp(r.vac)}
+                          VAC {fmtRpAbs(r.vac)}
                         </span>
                       )}
                     </div>
