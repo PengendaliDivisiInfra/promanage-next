@@ -381,7 +381,7 @@ function PreviewOutput() {
           <div className="flex items-center gap-3">
             <div className="h-14 w-14 rounded-lg bg-white shadow-sm ring-1 ring-slate-200 flex items-center justify-center p-1">
               <img
-                src="/logo-divisi-infrastruktur.jpeg"
+                src="/logo-divisi-infrastruktur.png"
                 alt="Divisi Infrastruktur"
                 className="h-full w-full object-contain"
               />

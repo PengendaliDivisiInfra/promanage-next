@@ -51,7 +51,7 @@ export default async function OnboardingPage() {
           {/* Logo */}
           <div className="mb-5 h-20 w-20 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-2">
             <Image
-              src="/logo-divisi-infrastruktur.jpeg"
+              src="/logo-divisi-infrastruktur.png"
               alt="Divisi Infrastruktur"
               width={64}
               height={64}
