@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-09 (Session 40I CLOSE - Backup Live End-to-End)**
+**Last updated: 2026-10-09 (Session 40J CLOSE - AHSP Working + HSD Per-Project Isolation)**
 **Status: Vision 100% + Dashboard Premium + IPMR 5-Format + Snapshot Freeze + OBS Bulk-Assign + NDIA Portfolio + Enterprise Portfolio (EAC/VAC + Resource + Trend + Liquidity)**
 
 ---
@@ -33,6 +33,121 @@
 
 ---
 
+## SESSION 40J SUMMARY
+
+Durasi: ~4 jam. Commits: 5.
+
+Fokus: **Stabilisasi AHSP Working Copy + HSD Per-Project Isolation**.
+Semua perubahan konsisten dengan constraint utama:
+- AHSP Working Copy = per-project, tidak menyentuh Master AHSP
+- HSD = master global read-only + override/scope per-project
+- Edit di Project A TIDAK affect Project B atau Master
+
+### Bug Fixed
+
+1. **createAHSP insert is_master:true** (sebelumnya dialog "Buat AHSP Working Copy" mencemari Master AHSP)
+   - Fix: `is_master: false`, `working_owner_id: user.id`, `project_id`, `project_label`, `version`, `volume`, `volume_unit`
+   - File: `app/actions/ahsp.ts` -> `createAHSP`
+   - Commit: `cb59abf`
+
+2. **bulkDuplicateAHSP insert kolom `notes`** yang tidak ada di `ahsp_components`
+   - Fix: remove `notes: c.notes` dari payload
+   - File: `app/actions/ahsp.ts` -> `bulkDuplicateAHSP`
+   - Commit: `cb59abf`
+
+3. **Kategori SDA dropdown kosong** di dialog "+ Buat AHSP Baru"
+   - Root cause: `calculator/page.tsx` tidak fetch `getKategoriSdaList()` + tidak pass prop `kategoriList`
+   - Fix: tambah query ke `Promise.all` + pass prop ke `AHSPFormDialog`
+   - Commit: `434c00c`
+
+4. **`/settings/master-ahsp` masih tampilkan working copy** ("A.0. Test")
+   - Root cause: query pakai `.is('parent_ahsp_id', null)` (filter salah)
+   - Fix: ganti ke `.eq('is_master', true)`
+   - File: `app/(dashboard)/settings/master-ahsp/page.tsx`
+   - Commit: `434c00c`
+
+5. **Badge MASTER tetap muncul** di working copy card
+   - Root cause: `AHSPTabsSwitcher` render `<AHSPCard>` tanpa prop `mode="working"`, sehingga default `mode='master'`
+   - Efek rantai: `isMaster=true` -> `isWorking=false` -> tombol Hapus tidak muncul
+   - Fix: pass `mode="working"`
+   - File: `components/ahsp/AHSPTabsSwitcher.tsx`
+   - Commit: `434c00c`
+
+6. **`deleteWorkingAHSP` return "AHSP tidak ditemukan"** untuk working copy global
+   - Root cause: query pakai `.eq('org_id', orgId)`, padahal working copy dari global master punya `org_id=NULL`
+   - Fix: hapus filter `org_id` + tambah ownership check (`working_owner_id` ATAU member project)
+   - File: `app/actions/ahsp.ts` -> `deleteWorkingAHSP`
+   - Commit: `434c00c`
+
+7. **Dropdown Master HSD kosong** di dialog AHSP
+   - Root cause: `calculator/page.tsx` filter `.eq('org_id', profile.org_id)`, sedangkan 111 Master HSD global punya `org_id=NULL`
+   - Fix: `.or('org_id.is.null,org_id.eq.${profile.org_id}')`
+   - Commit: `72b7cc4`
+
+8. **Cross-project HSD leak** (CRITICAL)
+   - Root cause: dropdown HSD tidak filter `project_id` -> manual HSD Project A muncul di Project B
+   - Fix (2 layer):
+     - Layer 1 (query): tambah `.or('is_project_specific.is.null,is_project_specific.eq.false,project_id.is.null,project_id.eq.${currentProjectEarly?.id || "NONE"}')`
+     - Layer 2 (guard): `updateComponentPrice` cek `hsdFull.project_id === ahsp.project_id` sebelum update manual HSD
+   - File: `app/(dashboard)/calculator/page.tsx`, `app/actions/hsd.ts`
+   - Commit: `48bd6da`
+
+### Fitur Baru
+
+**Edit Harga Komponen Inline** (`updateComponentPrice`)
+- Manual HSD (is_project_specific=true) -> update row `master_hsd` yang di-scope ke project itu
+- Shared HSD (dari Master global) -> upsert `project_hsd_overrides` (per-project, tidak sentuh master)
+- UI: kolom Harga di `AHSPComponentsManager` sekarang punya tombol ✏️ -> inline input -> ✓/✗
+- File: `app/actions/hsd.ts`, `components/ahsp/AHSPComponentsManager.tsx`
+- Commit: `cfa4798`
+
+### Isolasi Per-Project - Layer Guard Summary
+
+| Layer | Guard | Lokasi |
+|-------|-------|--------|
+| Query dropdown | Filter `project_id` project aktif | calculator/page.tsx |
+| List working copy | `.in('project_id', accessibleIds)` | listWorkingAHSP |
+| Insert working copy | `project_id + is_master=false` | createWorkingAHSP |
+| Insert manual HSD | `project_id + is_project_specific=true` | createWorkingAHSP |
+| Update harga manual | `hsdFull.project_id === ahsp.project_id` | updateComponentPrice |
+| Update harga shared | unique `(project_id, hsd_id)` | project_hsd_overrides |
+| Master edit | owner + trigger | migration 011 |
+
+### Commits Session 40J
+
+1. `cb59abf` - fix(ahsp): createAHSP insert as working copy + remove notes from bulkDup
+2. `434c00c` - fix(ahsp): kategori SDA dropdown + master filter + working mode + delete org_id NULL
+3. `72b7cc4` - fix(hsd): dropdown include master_hsd.org_id NULL (global) + org-specific
+4. `cfa4798` - feat(hsd): edit harga komponen inline + cleanup
+5. `48bd6da` - fix(hsd): strict per-project isolation
+
+### Verifikasi Production
+
+- Build Cloudflare sukses (build #a641abdb, #292a7776)
+- Test dialog "+ Buat AHSP Baru" -> kategori SDA 10 opsi tampil
+- Test badge working copy -> `WORKING` (hijau) + tombol 🗑️ muncul
+- Test `/settings/master-ahsp` -> hanya master, jumlah 508
+- Test HSD dropdown -> 111 global + org-specific tampil
+- Test cross-project -> manual HSD Project A TIDAK muncul di Project B
+
+### Known Issues / Backlog
+
+- 89 missing HSD masih belum di-backfill
+- Sentry + Cloudflare Analytics belum aktif
+- Sidebar menu link IPMR opsional (route sudah accessible)
+
+### Next Session (40K)
+
+1. Backfill 89 missing HSD (data)
+2. Sidebar menu IPMR (UX)
+3. Monitoring production (Sentry + Cloudflare Analytics)
+4. User onboarding docs
+5. (Opsional) Migrasi schema jika ingin strict "working copy tidak sentuh master_hsd sama sekali"
+   - Butuh: `ahsp_components.hsd_id` nullable + kolom `manual_*`
+   - Cost: rewrite insert path + semua read path
+   - Trade-off: lebih strict vs risiko migrasi 508 AHSP + 1000+ components existing
+
+---
 ## SESSION 39 SUMMARY
 
 Durasi: ~15 jam. Commits: 17.
@@ -264,7 +379,7 @@ Kalau mau lanjut fitur non-IPMR:
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40C CLOSED - IPMR 5-Format (1+2+3+4+5) + Snapshot Freeze LIVE.
+Lanjut ProManage. Session 40J CLOSED - AHSP Working + HSD Per-Project Isolation + Edit Harga Komponen Inline LIVE.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev
@@ -283,4 +398,4 @@ Buka HANDOFF.md di root repo untuk detail.
 
 ---
 
-Last updated: 2026-10-09 (Session 40I CLOSE)
+Last updated: 2026-10-09 (Session 40J CLOSE)
