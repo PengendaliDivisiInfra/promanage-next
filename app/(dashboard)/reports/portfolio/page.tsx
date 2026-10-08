@@ -4,12 +4,15 @@ import Link from 'next/link';
 import { Building2, AlertTriangle, ShieldAlert, Info, Users, ArrowRight } from 'lucide-react';
 import { getVisibleProjects } from '@/lib/projects/queries';
 import { buildPortfolioReport } from '@/lib/ipmr/build-portfolio-report';
+import { buildPortfolioTrend } from '@/lib/ipmr/build-portfolio-trend';
+import { PortfolioTrendChart } from '@/components/reports/PortfolioTrendChart';
 import { PageHeader } from '@/components/shared/page-header';
 
 export default async function PortfolioReportPage() {
   const projects = await getVisibleProjects();
   const projectIds = projects.map((p) => p.id);
   const data = await buildPortfolioReport(projectIds);
+  const trend = await buildPortfolioTrend(projectIds, 12);
 
   const fmtRp = (n: number) =>
     'Rp ' + Math.round(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
@@ -173,6 +176,18 @@ export default async function PortfolioReportPage() {
             />
           </div>
 
+          {/* Portfolio Historical Trend */}
+          {trend && (
+            <div className="rounded-lg border bg-card p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <h3 className="text-sm font-semibold">Portfolio Historical Trend</h3>
+                <span className="ml-auto text-[10px] text-muted-foreground">
+                  Data dari evm_snapshots bulanan
+                </span>
+              </div>
+              <PortfolioTrendChart data={trend} />
+            </div>
+          )}
           {/* Top risks */}
           {data.top_risks.length > 0 && (
             <div className="rounded-lg border border-red-200 bg-red-50/40 p-4">
