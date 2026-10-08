@@ -14,6 +14,30 @@ interface ProjectLite {
   org_id: string;
 }
 
+function computeEacVariants(
+  bac: number, ev: number, ac: number,
+  spi: number | null, cpi: number | null
+): { eac: number | null; etc: number | null; vac: number | null; method: string } {
+  // Primary: BAC / CPI kalau CPI valid & > 0
+  if (cpi !== null && cpi > 0) {
+    const eac = bac / cpi;
+    return {
+      eac,
+      etc: eac - ac,
+      vac: bac - eac,
+      method: 'BAC / CPI',
+    };
+  }
+  // Fallback: atypical (AC + BAC - EV) -- selalu valid
+  const eacAtypical = ac + (bac - ev);
+  return {
+    eac: eacAtypical,
+    etc: eacAtypical - ac,
+    vac: bac - eacAtypical,
+    method: 'AC + (BAC - EV)',
+  };
+}
+
 export async function buildPortfolioReport(
   projectIds: string[]
 ): Promise<PortfolioReportData | null> {
@@ -29,6 +53,8 @@ export async function buildPortfolioReport(
           total_sv: 0, total_cv: 0,
           portfolio_spi: null, portfolio_cpi: null,
           spi_valid: false, cpi_valid: false,
+          portfolio_eac: null, portfolio_etc: null, portfolio_vac: null,
+          portfolio_eac_method: 'BAC / CPI',
         },
         top_risks: [],
       };
@@ -36,7 +62,6 @@ export async function buildPortfolioReport(
 
     const admin = createAdminClient();
 
-    // Fetch projects
     const { data: projects } = await (admin.from('projects') as any)
       .select('id, name, code, contract_number, org_id')
       .in('id', projectIds);
@@ -45,7 +70,6 @@ export async function buildPortfolioReport(
     const projectMap = new Map<string, ProjectLite>();
     (projects as ProjectLite[]).forEach((p) => projectMap.set(p.id, p));
 
-    // Fetch tasks untuk semua project sekaligus
     const { data: tasks } = await (admin.from('tasks') as any)
       .select('project_id, cost, actual_cost, progress_pct, start_date, finish_date, is_summary')
       .in('project_id', projectIds);
@@ -74,6 +98,9 @@ export async function buildPortfolioReport(
       const spiCls = classifySpi(ev, pv, bac);
       const cpiCls = classifyCpi(ev, ac);
 
+      const spiVal = spiCls.valid && spiCls.value !== null ? (spiCls.value as number) : null;
+      const cpiVal = cpiCls.valid && cpiCls.value !== null ? (cpiCls.value as number) : null;
+
       const pvRatio = bac > 0 ? pv / bac : 0;
       const acRatio = bac > 0 ? ac / bac : 0;
 
@@ -86,6 +113,8 @@ export async function buildPortfolioReport(
 
       const health = classifyHealth(progressPct, pvRatio * 100, acRatio, pvRatio);
 
+      const eacResult = computeEacVariants(bac, ev, ac, spiVal, cpiVal);
+
       rows.push({
         project_id: pid,
         project_name: project.name,
@@ -94,20 +123,22 @@ export async function buildPortfolioReport(
         bac, pv, ev, ac,
         sv: ev - pv,
         cv: ev - ac,
-        spi: spiCls.valid && spiCls.value !== null ? Number((spiCls.value as number).toFixed(3)) : null,
-        cpi: cpiCls.valid && cpiCls.value !== null ? Number((cpiCls.value as number).toFixed(3)) : null,
+        spi: spiVal !== null ? Number(spiVal.toFixed(3)) : null,
+        cpi: cpiVal !== null ? Number(cpiVal.toFixed(3)) : null,
         spi_valid: spiCls.valid,
         cpi_valid: cpiCls.valid,
+        eac: eacResult.eac,
+        etc: eacResult.etc,
+        vac: eacResult.vac,
+        eac_method: eacResult.method,
         progress_pct: progressPct,
         task_count: leafTasks.length,
         health,
       });
     });
 
-    // Sort by BAC desc
     rows.sort((a, b) => b.bac - a.bac);
 
-    // Totals
     const totalBac = rows.reduce((s, r) => s + r.bac, 0);
     const totalPv = rows.reduce((s, r) => s + r.pv, 0);
     const totalEv = rows.reduce((s, r) => s + r.ev, 0);
@@ -115,6 +146,11 @@ export async function buildPortfolioReport(
 
     const portSpi = classifySpi(totalEv, totalPv, totalBac);
     const portCpi = classifyCpi(totalEv, totalAc);
+
+    // Portfolio EAC = sum of project EACs (best estimate konsolidasi)
+    const portfolioEac = rows.reduce((s, r) => s + (r.eac || 0), 0);
+    const portfolioEtc = portfolioEac - totalAc;
+    const portfolioVac = totalBac - portfolioEac;
 
     const totals: PortfolioTotals = {
       project_count: rows.length,
@@ -128,9 +164,12 @@ export async function buildPortfolioReport(
       portfolio_cpi: portCpi.valid && portCpi.value !== null ? Number((portCpi.value as number).toFixed(3)) : null,
       spi_valid: portSpi.valid,
       cpi_valid: portCpi.valid,
+      portfolio_eac: portfolioEac,
+      portfolio_etc: portfolioEtc,
+      portfolio_vac: portfolioVac,
+      portfolio_eac_method: 'Sum of project EAC',
     };
 
-    // Top 5 risks: critical > behind > rest, sorted by SV asc
     const topRisks = rows
       .filter((r) => r.health === 'critical' || r.health === 'behind')
       .sort((a, b) => {

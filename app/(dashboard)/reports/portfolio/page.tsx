@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
-import { Building2, TrendingDown, TrendingUp, AlertTriangle, ShieldAlert, Info } from 'lucide-react';
+import { Building2, AlertTriangle, ShieldAlert, Info } from 'lucide-react';
 import { getVisibleProjects } from '@/lib/projects/queries';
 import { buildPortfolioReport } from '@/lib/ipmr/build-portfolio-report';
 import { PageHeader } from '@/components/shared/page-header';
@@ -15,12 +15,6 @@ export default async function PortfolioReportPage() {
     'Rp ' + Math.round(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
   const fmtIdx = (v: number | null) => (v === null ? '--' : v.toFixed(3));
 
-  const healthColor = (h: string) => {
-    if (h === 'critical') return 'text-red-600';
-    if (h === 'behind') return 'text-amber-600';
-    if (h === 'on_track') return 'text-emerald-600';
-    return 'text-muted-foreground';
-  };
   const healthBg = (h: string) => {
     if (h === 'critical') return 'bg-red-100 text-red-700';
     if (h === 'behind') return 'bg-amber-100 text-amber-800';
@@ -48,7 +42,6 @@ export default async function PortfolioReportPage() {
         icon={Building2}
       />
 
-      {/* Disclaimer — bukan dokumen IPMR resmi */}
       <div className="rounded-lg border-2 border-amber-300 bg-amber-50 p-4 text-xs">
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
@@ -79,7 +72,7 @@ export default async function PortfolioReportPage() {
         </div>
       ) : (
         <>
-          {/* Total cards */}
+          {/* Row 1: Progress */}
           <div className="grid gap-3 md:grid-cols-4">
             <Stat label="Jumlah Proyek" value={String(data.totals.project_count)} sub="Kontrak aktif" />
             <Stat label="Total BAC" value={fmtRp(data.totals.total_bac)} sub="Konsolidasi" />
@@ -91,6 +84,7 @@ export default async function PortfolioReportPage() {
             <Stat label="Total AC" value={fmtRp(data.totals.total_ac)} sub="Realisasi biaya" />
           </div>
 
+          {/* Row 2: Variance + KPI */}
           <div className="grid gap-3 md:grid-cols-4">
             <Stat
               label="Total SV"
@@ -118,6 +112,35 @@ export default async function PortfolioReportPage() {
             />
           </div>
 
+          {/* Row 3: EAC / ETC / VAC Forecast */}
+          <div className="grid gap-3 md:grid-cols-4">
+            <Stat
+              label="Portfolio EAC"
+              value={data.totals.portfolio_eac !== null ? fmtRp(data.totals.portfolio_eac) : '--'}
+              sub={data.totals.portfolio_eac_method}
+              valueColor={data.totals.portfolio_eac !== null && data.totals.portfolio_eac > data.totals.total_bac ? 'text-red-600' : 'text-foreground'}
+            />
+            <Stat
+              label="Portfolio ETC"
+              value={data.totals.portfolio_etc !== null ? fmtRp(data.totals.portfolio_etc) : '--'}
+              sub="Sisa biaya dari sekarang"
+            />
+            <Stat
+              label="Portfolio VAC"
+              value={data.totals.portfolio_vac !== null ? fmtRp(data.totals.portfolio_vac) : '--'}
+              sub={(data.totals.portfolio_vac !== null && data.totals.portfolio_vac >= 0) ? 'Under budget' : 'Over budget'}
+              valueColor={(data.totals.portfolio_vac !== null && data.totals.portfolio_vac >= 0) ? 'text-emerald-600' : 'text-red-600'}
+            />
+            <Stat
+              label="Kontrak Profitabilitas"
+              value={data.totals.total_bac > 0 && data.totals.portfolio_vac !== null
+                ? ((data.totals.portfolio_vac / data.totals.total_bac) * 100).toFixed(2) + '%'
+                : '--'}
+              sub="VAC / BAC"
+              valueColor={(data.totals.portfolio_vac !== null && data.totals.portfolio_vac >= 0) ? 'text-emerald-600' : 'text-red-600'}
+            />
+          </div>
+
           {/* Top risks */}
           {data.top_risks.length > 0 && (
             <div className="rounded-lg border border-red-200 bg-red-50/40 p-4">
@@ -140,6 +163,11 @@ export default async function PortfolioReportPage() {
                         SV {fmtRp(r.sv)}
                       </span>
                       <span className={spiColor(r.spi)}>SPI {fmtIdx(r.spi)}</span>
+                      {r.vac !== null && (
+                        <span className={r.vac >= 0 ? 'text-emerald-600' : 'text-red-600'}>
+                          VAC {fmtRp(r.vac)}
+                        </span>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -147,7 +175,7 @@ export default async function PortfolioReportPage() {
             </div>
           )}
 
-          {/* Table */}
+          {/* Konsolidasi table */}
           <div className="overflow-hidden rounded-lg border bg-white">
             <div className="border-b bg-gray-50 px-4 py-2">
               <h3 className="text-sm font-semibold">Konsolidasi Semua Proyek</h3>
@@ -169,6 +197,8 @@ export default async function PortfolioReportPage() {
                     <th className="w-28 px-2 py-2 text-right font-semibold">CV</th>
                     <th className="w-16 px-2 py-2 text-right font-semibold">SPI</th>
                     <th className="w-16 px-2 py-2 text-right font-semibold">CPI</th>
+                    <th className="w-28 px-2 py-2 text-right font-semibold">EAC</th>
+                    <th className="w-28 px-2 py-2 text-right font-semibold">VAC</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -199,6 +229,12 @@ export default async function PortfolioReportPage() {
                       </td>
                       <td className={'px-2 py-2 text-right font-mono ' + spiColor(r.spi)}>{fmtIdx(r.spi)}</td>
                       <td className={'px-2 py-2 text-right font-mono ' + spiColor(r.cpi)}>{fmtIdx(r.cpi)}</td>
+                      <td className="px-2 py-2 text-right font-mono text-muted-foreground">
+                        {r.eac !== null ? fmtRp(r.eac) : '--'}
+                      </td>
+                      <td className={'px-2 py-2 text-right font-mono ' + ((r.vac || 0) >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                        {r.vac !== null ? fmtRp(r.vac) : '--'}
+                      </td>
                     </tr>
                   ))}
                   <tr className="border-t-2 border-slate-300 bg-slate-100 font-semibold">
@@ -219,6 +255,12 @@ export default async function PortfolioReportPage() {
                     <td className={'px-2 py-2 text-right font-mono ' + spiColor(data.totals.portfolio_cpi)}>
                       {fmtIdx(data.totals.portfolio_cpi)}
                     </td>
+                    <td className="px-2 py-2 text-right font-mono">
+                      {data.totals.portfolio_eac !== null ? fmtRp(data.totals.portfolio_eac) : '--'}
+                    </td>
+                    <td className={'px-2 py-2 text-right font-mono ' + ((data.totals.portfolio_vac || 0) >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                      {data.totals.portfolio_vac !== null ? fmtRp(data.totals.portfolio_vac) : '--'}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -232,7 +274,9 @@ export default async function PortfolioReportPage() {
                 <p className="font-medium text-foreground">Cara pakai halaman ini</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   <li>Halaman ini untuk <strong>Direksi / Manajemen Portofolio</strong> melihat performa keseluruhan.</li>
-                  <li>Angka SPI/CPI konsolidasi adalah <strong>weighted by BAC</strong> — bukan rata-rata sederhana.</li>
+                  <li>Angka SPI/CPI konsolidasi adalah <strong>weighted by BAC</strong> -- bukan rata-rata sederhana.</li>
+                  <li><strong>Portfolio EAC</strong> = sum of project EAC. <strong>VAC</strong> = BAC - EAC (positif = di bawah budget).</li>
+                  <li><strong>Kontrak Profitabilitas</strong> = VAC/BAC, proyeksi margin korporat.</li>
                   <li>Untuk audit kontrak, klik nama proyek &rarr; unduh IPMR Format 1-5 <strong>per proyek</strong>.</li>
                   <li>Top Risk menampilkan 5 proyek dengan SV negatif terbesar + health critical/behind.</li>
                 </ul>

@@ -18,6 +18,10 @@ export interface PortfolioProjectRow {
   cpi: number | null;
   spi_valid: boolean;
   cpi_valid: boolean;
+  eac: number | null;
+  etc: number | null;
+  vac: number | null;
+  eac_method: string;
   progress_pct: number;
   task_count: number;
   health: 'not_started' | 'on_track' | 'behind' | 'critical';
@@ -35,6 +39,10 @@ export interface PortfolioTotals {
   portfolio_cpi: number | null;
   spi_valid: boolean;
   cpi_valid: boolean;
+  portfolio_eac: number | null;
+  portfolio_etc: number | null;
+  portfolio_vac: number | null;
+  portfolio_eac_method: string;
 }
 
 export interface PortfolioReportData {
