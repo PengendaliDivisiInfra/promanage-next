@@ -59,11 +59,15 @@ export default async function IpmrProjectPage({
         >
           <ChevronLeft className="h-3 w-3" /> Kembali ke daftar
         </Link>
-        <PageHeader
-          title="Format 1 -- WBS Performance Report"
-          description={data.project.name + ' - [' + data.project.code + '] - Periode ' + data.meta.period_label}
-          actions={<IpmrExportButtons data={data} />}
-        />
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+          <PageHeader
+            title="Format 1 -- WBS Performance Report"
+            description={data.project.name + ' - [' + data.project.code + '] - Periode ' + data.meta.period_label}
+          />
+          <div className="shrink-0">
+            <IpmrExportButtons data={data} />
+          </div>
+        </div>
       </div>
 
       <div className={'flex items-start gap-3 rounded-lg border p-3 text-xs ' + (watermarkStyle[data.meta.watermark] || watermarkStyle.DRAFT)}>

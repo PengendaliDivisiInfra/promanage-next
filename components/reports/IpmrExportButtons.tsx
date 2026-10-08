@@ -25,8 +25,10 @@ export function IpmrExportButtons({ data }: Props) {
         await printWbsPerformancePdf(data);
       } else if (kind === 'download') {
         await downloadWbsPerformancePdf(data);
-      } else {
-        toast.info('Export XLSX akan ditambahkan di Script 40-10.');
+      } else if (kind === 'xlsx') {
+        // Dynamic import supaya exceljs (~600KB) tidak masuk initial bundle
+        const mod = await import('@/lib/ipmr/xlsx-wbs-performance');
+        await mod.downloadWbsPerformanceXlsx(data);
       }
     } catch (err: any) {
       console.error(err);
