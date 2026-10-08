@@ -62,6 +62,7 @@ export default async function IpmrProjectPage({
         <PageHeader
           title="Format 1 -- WBS Performance Report"
           description={data.project.name + ' - [' + data.project.code + '] - Periode ' + data.meta.period_label}
+          actions={<IpmrExportButtons data={data} />}
         />
       </div>
 
@@ -182,17 +183,6 @@ export default async function IpmrProjectPage({
         </div>
       </div>
 
-      <div className="rounded-lg border bg-muted/30 p-4">
-        <div className="mb-2 flex items-center justify-between">
-          <div>
-            <p className="text-sm font-medium">Export Dokumen</p>
-            <p className="text-[11px] text-muted-foreground">
-              PDF: print-ready dengan watermark + signature block. XLSX: formula live untuk auditor.
-            </p>
-          </div>
-        </div>
-        <IpmrExportButtons data={data} />
-      </div>
     </div>
   );
 }
