@@ -24,6 +24,7 @@ interface ResourceRow {
   weekly: number[];
   total_cost: number;
   overallocated_count: number;
+  source?: 'ahsp' | 'manual';
 }
 
 interface WorkloadSummary {
@@ -42,6 +43,7 @@ const DEFAULT_CAPACITY = 100;
 
 export function ResourceGraphView({ data, projectId, projectName }: Props) {
   const [filter, setFilter] = useState<string>('all');
+  const [sourceFilter, setSourceFilter] = useState<'all' | 'manual' | 'ahsp'>('all');
   const [editing, setEditing] = useState<ResourceRow | null>(null);
   const [saving, setSaving] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(false);
@@ -58,9 +60,12 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
   };
 
   const handleSaveCapacity = async (resourceId: string, maxUnits: number) => {
+    // Strip prefix dari union key (res: / hsd:)
+    const cleanId = resourceId.replace(/^res:/, '').replace(/^hsd:/, '');
+    if (!cleanId) { toast.error('ID resource tidak valid'); return; }
     setSaving(true);
     try {
-      const res = await updateResourceCapacity(projectId, resourceId, maxUnits);
+      const res = await updateResourceCapacity(projectId, cleanId, maxUnits);
       if (res.ok) {
         toast.success('Capacity diupdate');
         setEditing(null);
@@ -75,9 +80,13 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
   };
 
   const filtered = useMemo(() => {
-    if (filter === 'all') return data.resources;
-    return data.resources.filter((r) => r.category === filter);
-  }, [data.resources, filter]);
+    let list = data.resources;
+    if (filter !== 'all') list = list.filter((r) => r.category === filter);
+    if (sourceFilter !== 'all') {
+      list = list.filter((r) => (r.source || 'ahsp') === sourceFilter);
+    }
+    return list;
+  }, [data.resources, filter, sourceFilter]);
 
   const stats = useMemo(() => {
     const cats = { Upah: 0, Bahan: 0, Alat: 0 } as Record<string, number>;
@@ -85,11 +94,18 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
       const c = r.category || 'Bahan';
       cats[c] = (cats[c] || 0) + 1;
     });
+    let manual = 0, ahsp = 0;
+    data.resources.forEach((r) => {
+      if ((r.source || 'ahsp') === 'manual') manual++;
+      else ahsp++;
+    });
     return {
       total: data.resources.length,
       upah: cats.Upah || 0,
       bahan: cats.Bahan || 0,
       alat: cats.Alat || 0,
+      manual,
+      ahsp,
     };
   }, [data.resources]);
 
@@ -104,9 +120,17 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
   const fmtNum = (n: number) =>
     Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
 
-  const cellColor = (value: number, max: number) => {
+  const cellColor = (value: number, max: number, source?: 'ahsp' | 'manual') => {
     if (value === 0) return 'bg-gray-50 text-gray-300';
     const ratio = value / max;
+    // AHSP-driven material: skala biru (tanpa konsep overallocated)
+    if (source === 'ahsp') {
+      if (ratio > 0.75) return 'bg-blue-200 text-blue-900 font-semibold';
+      if (ratio > 0.5) return 'bg-blue-100 text-blue-900';
+      if (ratio > 0.25) return 'bg-sky-50 text-sky-800';
+      return 'bg-slate-50 text-slate-700';
+    }
+    // Manual resource: heatmap intensitas + overallocated
     if (ratio > 1.0) return 'bg-red-200 text-red-900 font-bold';
     if (ratio > 0.75) return 'bg-orange-200 text-orange-900 font-semibold';
     if (ratio > 0.5) return 'bg-amber-100 text-amber-900';
@@ -144,8 +168,10 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
         <Layers className="h-12 w-12 mx-auto text-gray-400 mb-3" />
         <h3 className="font-semibold text-lg mb-1">Belum Ada Data Workload</h3>
         <p className="text-sm text-gray-500 max-w-md mx-auto">
-          Workload akan muncul setelah Anda assign <strong>AHSP + Volume</strong> ke task
-          dengan <strong>start date</strong> & <strong>finish date</strong>.
+          Workload <strong>AHSP</strong> muncul setelah Anda assign
+          <strong> AHSP + Volume</strong> ke task. Workload <strong>Manual</strong> muncul
+          setelah Anda assign <strong>resource</strong> di Task Sheet. Keduanya butuh
+          <strong> start date</strong> & <strong>finish date</strong>.
         </p>
       </div>
     );
@@ -185,8 +211,9 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
 
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex items-center gap-1 rounded-md border p-0.5">
-          {(['all', 'Upah', 'Bahan', 'Alat'] as const).map((f) => (
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1 rounded-md border p-0.5">
+            {(['all', 'Upah', 'Bahan', 'Alat'] as const).map((f) => (
             <button
               key={f}
               type="button"
@@ -198,9 +225,32 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
                   : 'hover:bg-gray-100 text-gray-600',
               )}
             >
-              {f === 'all' ? `Semua (${stats.total})` : f}
-            </button>
-          ))}
+                {f === 'all' ? `Semua (${stats.total})` : f}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1 rounded-md border p-0.5">
+            {([
+              { v: 'all' as const, label: `Semua (${stats.total})` },
+              { v: 'manual' as const, label: `Manual (${stats.manual})` },
+              { v: 'ahsp' as const, label: `AHSP (${stats.ahsp})` },
+            ]).map(({ v, label }) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setSourceFilter(v)}
+                className={cn(
+                  'px-3 py-1.5 text-xs font-medium rounded transition-colors',
+                  sourceFilter === v
+                    ? 'bg-purple-600 text-white'
+                    : 'hover:bg-gray-100 text-gray-600',
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -270,20 +320,33 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
                           >
                             {r.category || 'Bahan'}
                           </span>
+                          <span
+                            className={cn(
+                              'text-[8px] px-1 py-0.5 rounded font-bold shrink-0 uppercase',
+                              (r.source || 'ahsp') === 'manual'
+                                ? 'bg-purple-100 text-purple-700'
+                                : 'bg-sky-100 text-sky-700',
+                            )}
+                            title={(r.source || 'ahsp') === 'manual' ? 'Manual resource' : 'AHSP-driven material'}
+                          >
+                            {(r.source || 'ahsp') === 'manual' ? 'MNL' : 'AHS'}
+                          </span>
                           <span className="font-mono text-[10px] text-blue-600 shrink-0">
                             {r.code}
                           </span>
                           <span className="truncate" title={r.name}>
                             {r.name}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => setEditing(r)}
-                            className="ml-auto shrink-0 p-0.5 rounded text-gray-400 hover:text-blue-600 hover:bg-blue-50"
-                            title="Edit capacity"
-                          >
-                            <Pencil className="h-3 w-3" />
-                          </button>
+                          {(r.source || 'ahsp') === 'manual' && (
+                            <button
+                              type="button"
+                              onClick={() => setEditing(r)}
+                              className="ml-auto shrink-0 p-0.5 rounded text-gray-400 hover:text-blue-600 hover:bg-blue-50"
+                              title="Edit capacity"
+                            >
+                              <Pencil className="h-3 w-3" />
+                            </button>
+                          )}
                         </div>
                         {r.overallocated_count > 0 && (
                           <div className="text-[9px] text-red-600 mt-0.5 flex items-center gap-1">
@@ -302,7 +365,7 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
                           key={wIdx}
                           className={cn(
                             'text-center py-1.5 text-[10px] transition-colors',
-                            cellColor(v, max),
+                            cellColor(v, max, r.source),
                           )}
                           title={`${fmtNum(v)} ${r.unit || ''} - minggu ${data.weeks[wIdx].week_label}`}
                         >
@@ -322,7 +385,9 @@ export function ResourceGraphView({ data, projectId, projectName }: Props) {
         <TrendingUp className="h-3 w-3 shrink-0 mt-0.5" />
         <div>
           Klik <Pencil className="h-2.5 w-2.5 inline" /> untuk edit kapasitas mingguan
-          (default {DEFAULT_CAPACITY} unit). Overallocated = total units/minggu &gt; kapasitas.
+          resource <strong>Manual</strong> (default {DEFAULT_CAPACITY} unit).
+          Overallocated = total units/minggu &gt; kapasitas.
+          Baris <strong>AHSP</strong> (biru) bersifat material kebutuhan, tidak overallocated.
         </div>
       </div>
 

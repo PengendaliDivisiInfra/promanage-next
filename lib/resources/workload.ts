@@ -15,18 +15,21 @@ export interface ResourceWorkloadWeek {
   capacity: number;
 }
 
+export interface WorkloadResource {
+  id: string;
+  code: string | null;
+  name: string;
+  category: string | null;
+  unit: string | null;
+  weekly: number[];
+  total_cost: number;
+  overallocated_count: number;
+  source: 'ahsp' | 'manual';
+}
+
 export interface WorkloadSummary {
   weeks: { week_start: string; week_label: string }[];
-  resources: {
-    id: string;
-    code: string | null;
-    name: string;
-    category: string | null;
-    unit: string | null;
-    weekly: number[];
-    total_cost: number;
-    overallocated_count: number;
-  }[];
+  resources: WorkloadResource[];
   overallocated_total: number;
 }
 
@@ -37,7 +40,7 @@ function startOfWeek(d: Date): Date {
   const date = new Date(d);
   date.setHours(0, 0, 0, 0);
   const day = date.getDay();
-  const diff = day === 0 ? -6 : 1 - day; // Senin = start
+  const diff = day === 0 ? -6 : 1 - day;
   date.setDate(date.getDate() + diff);
   return date;
 }
@@ -57,13 +60,35 @@ function weekLabel(d: Date): string {
   return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]}`;
 }
 
+// Distribusi qty ke minggu berdasar overlap task range vs week range
+function distributeWeekly(
+  weekly: number[],
+  weeks: { start: Date }[],
+  tStart: Date,
+  tFinish: Date,
+  totalQty: number,
+  durationDays: number,
+) {
+  const qtyPerDay = totalQty / Math.max(1, durationDays);
+  weeks.forEach((w, idx) => {
+    const wStart = w.start;
+    const wEnd = addDays(wStart, 6);
+    const overlapStart = tStart > wStart ? tStart : wStart;
+    const overlapEnd = tFinish < wEnd ? tFinish : wEnd;
+    if (overlapEnd >= overlapStart) {
+      const days = Math.round((overlapEnd.getTime() - overlapStart.getTime()) / 86400000) + 1;
+      if (days > 0) weekly[idx] += qtyPerDay * days;
+    }
+  });
+}
+
 // ============================================================
-// MAIN: getResourceWorkload
+// MAIN: getResourceWorkload — union AHSP + Manual
 // ============================================================
 export async function getResourceWorkload(projectId: string): Promise<WorkloadSummary> {
   const admin = createAdminClient();
 
-  // 1. Tasks dengan start_date untuk hitung weekly span
+  // 1. Semua task dengan tanggal (untuk span minggu)
   const { data: tasks } = await (admin.from('tasks') as any)
     .select('id, start_date, finish_date, duration_days')
     .eq('project_id', projectId)
@@ -72,6 +97,9 @@ export async function getResourceWorkload(projectId: string): Promise<WorkloadSu
   if (!tasks || tasks.length === 0) {
     return { weeks: [], resources: [], overallocated_total: 0 };
   }
+
+  const taskMap: Record<string, any> = {};
+  tasks.forEach((t: any) => { taskMap[t.id] = t; });
 
   // 2. Span minggu
   const starts = tasks.map((t: any) => new Date(t.start_date));
@@ -97,8 +125,53 @@ export async function getResourceWorkload(projectId: string): Promise<WorkloadSu
     cur = addDays(cur, 7);
   }
 
-  // 3. Assignments dengan resource + task info
   const taskIds = tasks.map((t: any) => t.id);
+  const resourceMap: Record<string, WorkloadResource & { max_units: number }> = {};
+
+  // ============================================================
+  // SOURCE 1: task_resources (AHSP-driven)
+  // ============================================================
+  const { data: trList } = await (admin.from('task_resources') as any)
+    .select(`
+      task_id, hsd_id, component_type, coefficient, volume,
+      total_native, native_unit, total_normalized, normalized_unit,
+      hsd:master_hsd (id, code, name, category, unit, base_price)
+    `)
+    .eq('project_id', projectId)
+    .in('task_id', taskIds);
+
+  (trList || []).forEach((tr: any) => {
+    const t = taskMap[tr.task_id];
+    const hsd = tr.hsd;
+    if (!t || !t.start_date || !t.finish_date || !hsd) return;
+
+    const key = 'hsd:' + hsd.id;
+    if (!resourceMap[key]) {
+      resourceMap[key] = {
+        id: key,
+        code: hsd.code,
+        name: hsd.name,
+        category: hsd.category || tr.component_type,
+        unit: tr.normalized_unit || hsd.unit,
+        weekly: new Array(weeks.length).fill(0),
+        total_cost: 0,
+        overallocated_count: 0,
+        source: 'ahsp',
+        max_units: 999999,  // material tidak overallocated seperti orang
+      };
+    }
+    const entry = resourceMap[key];
+    const qty = Number(tr.total_normalized ?? tr.total_native ?? 0);
+    const durationDays = Number(t.duration_days) || 1;
+    distributeWeekly(entry.weekly, weeks, new Date(t.start_date), new Date(t.finish_date), qty, durationDays);
+
+    const rate = Number(hsd.base_price) || 0;
+    entry.total_cost += qty * rate;
+  });
+
+  // ============================================================
+  // SOURCE 2: assignments (Manual resource: sewa/jasa/orang)
+  // ============================================================
   const { data: assigns } = await (admin.from('assignments') as any)
     .select(`
       task_id, units,
@@ -107,84 +180,61 @@ export async function getResourceWorkload(projectId: string): Promise<WorkloadSu
     `)
     .in('task_id', taskIds);
 
-  if (!assigns || assigns.length === 0) {
-    return { weeks: weeks.map((w) => ({ week_start: w.week_start, week_label: w.week_label })), resources: [], overallocated_total: 0 };
-  }
-
-  // 4. Aggregate per resource per week
-  const resourceMap: Record<string, {
-    id: string;
-    code: string | null;
-    name: string;
-    category: string | null;
-    unit: string | null;
-    max_units: number;
-    weekly: number[];
-    total_cost: number;
-  }> = {};
-
-  assigns.forEach((a: any) => {
+  (assigns || []).forEach((a: any) => {
     const r = a.resource;
     const t = a.tasks;
     if (!r || !t?.start_date || !t?.finish_date) return;
 
-    const tStart = new Date(t.start_date);
-    const tFinish = new Date(t.finish_date);
-    const durationDays = Number(t.duration_days) || 1;
-    const unitsPerDay = (Number(a.units) || 0) / Math.max(1, durationDays);
-    const rate = Number(r.std_rate) || 0;
-
-    if (!resourceMap[r.id]) {
-      resourceMap[r.id] = {
-        id: r.id,
+    const key = 'res:' + r.id;
+    if (!resourceMap[key]) {
+      resourceMap[key] = {
+        id: key,
         code: r.code,
         name: r.name,
         category: r.category,
         unit: r.unit,
-        max_units: Number(r.max_units) || 100,
         weekly: new Array(weeks.length).fill(0),
         total_cost: 0,
+        overallocated_count: 0,
+        source: 'manual',
+        max_units: Number(r.max_units) || 100,
       };
     }
-    const entry = resourceMap[r.id];
-    entry.total_cost += (Number(a.units) || 0) * rate;
+    const entry = resourceMap[key];
+    const qty = Number(a.units) || 0;
+    const durationDays = Number(t.duration_days) || 1;
+    distributeWeekly(entry.weekly, weeks, new Date(t.start_date), new Date(t.finish_date), qty, durationDays);
 
-    // Distribusi units ke minggu
-    weeks.forEach((w, wIdx) => {
-      const wStart = w.start;
-      const wEnd = addDays(wStart, 6);
-      // Overlap range task dengan week
-      const overlapStart = tStart > wStart ? tStart : wStart;
-      const overlapEnd = tFinish < wEnd ? tFinish : wEnd;
-      if (overlapEnd >= overlapStart) {
-        const days = Math.round((overlapEnd.getTime() - overlapStart.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-        if (days > 0) {
-          entry.weekly[wIdx] += unitsPerDay * days;
-        }
-      }
-    });
+    const rate = Number(r.std_rate) || 0;
+    entry.total_cost += qty * rate;
   });
 
-  // 5. Build summary dengan overallocation check
-  const resourcesArr = Object.values(resourceMap)
-    .map((r) => {
-      let overallocated_count = 0;
+  // ============================================================
+  // Build summary dengan overallocation check (manual saja)
+  // ============================================================
+  const resourcesArr: WorkloadResource[] = Object.values(resourceMap).map((r) => {
+    let overallocated_count = 0;
+    if (r.source === 'manual') {
       r.weekly.forEach((v) => {
-        // Threshold: max_units per minggu (default 100 unit standard, custom dari DB)
         if (v > r.max_units) overallocated_count++;
       });
-      return {
-        id: r.id,
-        code: r.code,
-        name: r.name,
-        category: r.category,
-        unit: r.unit,
-        weekly: r.weekly.map((v) => Math.round(v * 100) / 100),
-        total_cost: r.total_cost,
-        overallocated_count,
-      };
-    })
-    .sort((a, b) => (a.category || '').localeCompare(b.category || '') || (a.code || '').localeCompare(b.code || ''));
+    }
+    return {
+      id: r.id,
+      code: r.code,
+      name: r.name,
+      category: r.category,
+      unit: r.unit,
+      weekly: r.weekly.map((v) => Math.round(v * 100) / 100),
+      total_cost: r.total_cost,
+      overallocated_count,
+      source: r.source,
+    };
+  }).sort((a, b) => {
+    // Manual di atas, lalu AHSP; dalam grup: category → code
+    if (a.source !== b.source) return a.source === 'manual' ? -1 : 1;
+    return (a.category || '').localeCompare(b.category || '') || (a.code || '').localeCompare(b.code || '');
+  });
 
   const overallocated_total = resourcesArr.reduce((s, r) => s + r.overallocated_count, 0);
 
