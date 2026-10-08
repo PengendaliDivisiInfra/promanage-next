@@ -1,7 +1,7 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-08 (Session 40C Phase 1 CLOSE - IPMR Format 1+2+4+5 Live)**
-**Status: Vision 100% + Dashboard Premium + IPMR Format 1/2/4/5 (PDF & XLSX)**
+**Last updated: 2026-10-08 (Session 40C CLOSE - IPMR Format 1+2+3+4+5 Live + Snapshot Freeze)**
+**Status: Vision 100% + Dashboard Premium + IPMR 5-Format (PDF & XLSX) + Snapshot Freeze**
 
 ---
 
@@ -16,7 +16,9 @@
 | EVM PMI/ANSI-EIA-748 | COMPLIANT |
 | IPMR Format 1 (WBS) | LIVE -- PDF + XLSX |
 | IPMR Format 2 (OBS) | LIVE -- PDF + XLSX |
+| IPMR Format 3 (Baseline Log) | LIVE -- PDF + XLSX + Hybrid SK/Adendum |
 | IPMR Format 4 (Narrative) | LIVE -- PDF + XLSX + Mandatory Enforcement |
+| IPMR Format 3 (Baseline Log) | LIVE -- PDF + XLSX + Hybrid SK/Adendum |
 | IPMR Format 4 (Narrative) | LIVE -- PDF + XLSX + Mandatory Enforcement |
 | IPMR Format 5 (Executive) | LIVE -- PDF + XLSX |
 | Super Admin Console | Live |
@@ -258,7 +260,7 @@ Kalau mau lanjut fitur non-IPMR:
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40C Phase 1 CLOSED - IPMR Format 1+2+4+5 LIVE.
+Lanjut ProManage. Session 40C CLOSED - IPMR 5-Format (1+2+3+4+5) + Snapshot Freeze LIVE.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev
@@ -277,4 +279,4 @@ Buka HANDOFF.md di root repo untuk detail.
 
 ---
 
-Last updated: 2026-10-08 (Session 40C Phase 1 CLOSE)
+Last updated: 2026-10-08 (Session 40C CLOSE)

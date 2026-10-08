@@ -1,13 +1,13 @@
 # MIGRATION_PHASES - Checklist Fase 0-8
 
-**Last updated: 2026-10-08 (Session 40C Phase 1 CLOSE)**
+**Last updated: 2026-10-08 (Session 40C CLOSE)**
 
 > Catatan: File ini adalah versi ringkas. Dokumentasi corrupted dari
 > versi sebelumnya diarsipkan di `docs-archive/`. Untuk status terkini,
 > lihat `HANDOFF.md`. Untuk master plan, lihat `MIGRATION.md`.
 
 **Total Fase:** 0 s.d. 8 = 100% DONE
-**Bonus:** IPMR Format 1 (40A) + Format 2 + Format 5 (40B) + Format 4 (40C Phase 1) = DONE
+**Bonus:** IPMR 5-Format (F1+F2+F3+F4+F5) + Snapshot Freeze = DONE (40A-40C)
 
 ---
 
