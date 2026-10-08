@@ -1,8 +1,9 @@
+import { redirect } from 'next/navigation';
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
 import { Building2, AlertTriangle, ShieldAlert, Info, Users, ArrowRight, Droplet } from 'lucide-react';
-import { getVisibleProjects } from '@/lib/projects/queries';
+import { getVisibleProjects, userIsSuperAdmin } from '@/lib/projects/queries';
 import { buildPortfolioReport } from '@/lib/ipmr/build-portfolio-report';
 import { buildPortfolioTrend } from '@/lib/ipmr/build-portfolio-trend';
 import { PortfolioTrendChart } from '@/components/reports/PortfolioTrendChart';

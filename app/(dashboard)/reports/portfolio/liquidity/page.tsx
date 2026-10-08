@@ -2,7 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
 import { Droplet, ShieldAlert, Info, ArrowLeft, AlertTriangle, TrendingUp, TrendingDown, Lightbulb , Building2 } from 'lucide-react';
-import { getVisibleProjects } from '@/lib/projects/queries';
+import { getVisibleProjects, userIsSuperAdmin } from '@/lib/projects/queries';
 import { buildPortfolioLiquidity } from '@/lib/ipmr/build-portfolio-liquidity';
 import { PageHeader } from '@/components/shared/page-header';
 import { LiquidityCashflowChart } from '@/components/reports/LiquidityCashflowChart';
@@ -17,6 +17,7 @@ export default async function PortfolioLiquidityPage({
   const selectedProjectId = sp?.project?.trim() || null;
 
   const projects = await getVisibleProjects();
+  const isSuperAdmin = await userIsSuperAdmin();
 
   // Validasi: project harus ada di list visible projects
   const validProject = selectedProjectId
@@ -74,6 +75,7 @@ export default async function PortfolioLiquidityPage({
         <LiquidityProjectFilter
           projects={projects.map((p) => ({ id: p.id, name: p.name, code: p.code || '-' }))}
           currentProjectId={activeProjectId}
+          isSuperAdmin={isSuperAdmin}
         />
       </div>
 

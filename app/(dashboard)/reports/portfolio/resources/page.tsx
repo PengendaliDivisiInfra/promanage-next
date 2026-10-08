@@ -1,8 +1,9 @@
+import { redirect } from 'next/navigation';
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
 import { Users, ShieldAlert, Info, ArrowLeft, AlertTriangle, CheckCircle2, TrendingUp } from 'lucide-react';
-import { getVisibleProjects } from '@/lib/projects/queries';
+import { getVisibleProjects, userIsSuperAdmin } from '@/lib/projects/queries';
 import { buildPortfolioResources } from '@/lib/ipmr/build-portfolio-resources';
 import { PageHeader } from '@/components/shared/page-header';
 import { ResourceOverAllocationChart } from '@/components/reports/ResourceOverAllocationChart';
