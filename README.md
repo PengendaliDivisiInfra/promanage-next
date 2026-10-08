@@ -8,7 +8,7 @@ Aplikasi web multi-user & multi-project untuk perencanaan, penjadwalan, dan esti
 
 **🌐 Production:** https://promanage-next.engineringf.workers.dev
 
-**📅 Last updated:** 2026-10-03 · **💰 Biaya:** Rp 0/bulan (Free Tier)
+**📅 Last updated:** 2026-10-08 · **💰 Biaya:** Rp 0/bulan (Free Tier)
 
 </div>
 
@@ -67,8 +67,8 @@ Dirancang untuk **kontraktor, konsultan, dan instansi** yang mengelola proyek ir
 | 📋 **Task Management** | WBS hierarki, dependencies, realtime sync | ✅ |
 | ⏱️ **CPM Scheduler** | Critical Path Method — 17 unit test passing | ✅ |
 | 📊 **Gantt Chart** | Visualisasi jadwal interaktif, 3 zoom level | ✅ |
-| 🧮 **AHSP Calculator** | 507 AHSP sesuai SE 47/2026 + 660 komponen | ✅ |
-| 💰 **HSD Management** | 110 kode HSD (Upah / Bahan / Alat) | ✅ |
+| 🧮 **AHSP Calculator** | 508 AHSP sesuai SE 47/2026 (317 verified + 191 estimated) | ✅ |
+| 💰 **HSD Management** | 111 kode HSD (Upah / Bahan / Alat) | ✅ |
 | 🔄 **Resource Explosion** | Auto-hitung resource dari Volume × Koefisien AHSP | ✅ |
 | 🏢 **Multi-Project** | Isolasi data per project | ✅ |
 | ⚙️ **Override System** | Harga HSD & density per project | ✅ |
@@ -158,11 +158,29 @@ Langkah setup di terminal:
 
 ### Pola Edit File yang Benar
 
-Gunakan pola ini untuk edit file (UTF-8 no BOM):
+Edit file .md / .ts / .tsx via here-string PowerShell (UTF-8 no BOM).
+JANGAN pakai Set-Content / -replace di source code (merusak emoji UTF-8).
 
-```powershell
-$content = @'
-... isi file ...
+PENTING: [System.IO.File]::WriteAllText memakai .NET CWD, bukan PowerShell CWD.
+Selalu pakai Join-Path $ROOT absolute.
+
+Pitfall yang sering terjadi:
+
+| Trap | Fix |
+|------|-----|
+| Path [id] di New-Item dianggap character class | Pakai [System.IO.Directory]::CreateDirectory() |
+| Path (dashboard) di git add jadi command grouping | Pakai single quote: app/(dashboard)/... |
+| WriteAllText cari file relatif ke .NET CWD | Selalu JOIN-PATH dengan $ROOT absolute |
+
+Rules coding:
+
+- Hindari Unicode di source code (kecuali komentar)
+- JSX escape < jadi &lt;
+- Cast (supabase as any) untuk kolom baru
+- Server action file (use server): HANYA boleh export async function
+  - Type/constant taruh di lib/ terpisah
+- TS closure narrowing di forEach callback: pakai state object atau cast as number di return
+
 ---
 
 ## Session 38 - PRODUCTION READY (2026-10-07)
@@ -188,3 +206,79 @@ $content = @'
 **Docs:** Lihat SESSION_38_SUMMARY.md + HANDOFF.md untuk detail.
 
 ---
+
+---
+
+## Session 40A - IPMR Format 1 (WBS Performance) - LIVE
+
+**Tanggal:** 2026-10-08
+**Standar:** NDIA / ANSI-EIA-748 / PMBOK 7th Ed.
+
+**Deliverable:**
+
+- lib/ipmr/types.ts + build-wbs-performance.ts
+- lib/ipmr/pdf-wbs-performance.ts + xlsx-wbs-performance.ts
+- app/(dashboard)/reports/ipmr/ (picker + [projectId] detail)
+- components/reports/IpmrExportButtons.tsx
+
+**Fitur:**
+
+- Watermark otomatis: DRAFT / APPROVED / UNVERIFIED_COST_DATA
+- PMI/ANSI guards: SPI hidden kalau PV < 5% BAC, CPI hidden kalau AC < 20% EV
+- XLSX formula live: =E8-D8 (SV), =IF(D8=0,"--",E8/D8) (SPI) - auditor bisa edit
+- Metadata sheet dengan referensi NDIA/ANSI/PBMOK
+
+---
+
+## Session 40B - IPMR Format 2 (OBS) + Format 5 (Executive) - IN PROGRESS
+
+**Tanggal:** 2026-10-08 (ongoing)
+
+**Format 2 - OBS / Functional Report (DONE):**
+
+- lib/ipmr/evm-utils.ts - extract helper (classifySpi/Cpi/Health)
+- lib/ipmr/types-obs.ts + build-obs-report.ts
+- lib/ipmr/pdf-obs-report.ts + xlsx-obs-report.ts
+- components/reports/ObsExportButtons.tsx + IpmrTabs.tsx
+- app/(dashboard)/reports/ipmr/[projectId]/obs/page.tsx
+- Migration 033_obs_code.sql - kolom obs_code + obs_name di tasks
+
+**Format 5 - Executive Forecasting (server-side DONE, UI pending):**
+
+- lib/ipmr/types-forecast.ts + build-executive-forecast.ts
+- EAC variants: BAC/CPI (typical), AC+(BAC-EV) (atypical), AC+(BAC-EV)/(CPI x SPI) (composite)
+- TCPI_BAC + TCPI_EAC, proyeksi 6 bulan (SPI/CPI-based)
+- getExecutiveForecasting(projectId) di app/actions/evm.ts
+- Pending: UI + PDF + XLSX + sidebar link
+
+---
+
+## Global Master Data
+
+| Kategori | Jumlah |
+|---|---|
+| AHSP | 508 (317 verified + 191 estimated) |
+| HSD | 111 kode |
+| Kategori SDA | 10 |
+| Faktor Referensi | 15 |
+
+Angka di atas adalah single source of truth. Kalau ada dokumen lain
+menyebut angka berbeda (125 / 507 / 110), itu snapshot historis.
+
+---
+
+## Dokumentasi Terkait
+
+| File | Fungsi |
+|---|---|
+| HANDOFF.md | Status terkini + cara mulai chat baru |
+| MIGRATION.md | Master plan + milestone |
+| MIGRATION_PHASES.md | Checklist Fase 0-8 + Session 40A/40B |
+| MIGRATION_LOG.md | Log milestone per sesi |
+| SESSION.md | Template sesi baru |
+| SESSION_38_SUMMARY.md | Detail Session 38 |
+| docs-archive/ | Arsip file corrupted (audit trail) |
+
+---
+
+**Last updated:** 2026-10-08 (Session 40A CLOSE + 40B in progress)
