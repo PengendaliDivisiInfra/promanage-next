@@ -321,6 +321,7 @@ export interface EvmTrendData {
   cpi: number[];
   current_spi: number;
   current_cpi: number;
+  cpi_valid: boolean;
   is_estimated: boolean;
 }
 
@@ -338,6 +339,7 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
     cpi: labels.map(() => 1),
     current_spi: 1,
     current_cpi: 1,
+    cpi_valid: false,
     is_estimated: true,
   };
 
@@ -369,10 +371,12 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
     });
 
     const spiNow = pv > 0 ? ev / pv : 1;
-    const cpiNow = ac > 0 ? ev / ac : 1;
+    // Guard: kalau actual cost masih sangat kecil (< 10% dari EV),
+    // CPI belum bermakna -- hindari angka ekstrem seperti 7.8.
+    const cpiValid = ac > 0 && ev > 0 && (ac / ev) >= 0.1;
+    const rawCpi = ac > 0 ? ev / ac : 1;
+    const cpiNow = cpiValid ? Math.min(Math.max(rawCpi, 0.1), 2.0) : 1.0;
 
-    // Estimasi tren: interpolasi linear dari baseline 1.0 ke nilai saat ini.
-    // (Tidak ada snapshot historis, jadi tren ini bersifat estimasi visual.)
     const spi: number[] = [];
     const cpi: number[] = [];
     for (let i = 0; i < months; i++) {
@@ -387,6 +391,7 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
       cpi,
       current_spi: Number(spiNow.toFixed(3)),
       current_cpi: Number(cpiNow.toFixed(3)),
+      cpi_valid: cpiValid,
       is_estimated: true,
     };
   } catch (err) {

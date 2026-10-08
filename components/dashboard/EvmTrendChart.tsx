@@ -96,9 +96,18 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
         </div>
         <div>
           <span className="text-muted-foreground">CPI </span>
-          <span className={'font-semibold ' + spiColor(data.current_cpi)}>
-            {data.current_cpi.toFixed(3)}
-          </span>
+          {data.cpi_valid ? (
+            <span className={'font-semibold ' + spiColor(data.current_cpi)}>
+              {data.current_cpi.toFixed(3)}
+            </span>
+          ) : (
+            <span
+              className="font-semibold text-muted-foreground"
+              title="Actual cost belum cukup untuk menghitung CPI yang akurat"
+            >
+              —
+            </span>
+          )}
         </div>
         {data.is_estimated && (
           <span className="text-[10px] italic text-muted-foreground">estimasi tren</span>

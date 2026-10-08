@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
 import {
   getDashboardMetrics,
@@ -11,7 +12,9 @@ import {
   getRecentActivity,
   getEvmTrend,
 } from '@/app/actions/dashboard';
+import { getDashboardScope } from '@/app/actions/dashboard-scope';
 import { getVisibleProjects, getUserRole } from '@/lib/projects/queries';
+import { CURRENT_PROJECT_COOKIE } from '@/lib/supabase/project';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { RoleBanner } from '@/components/dashboard/role-banner';
@@ -21,6 +24,7 @@ import { AchievementBar } from '@/components/dashboard/AchievementBar';
 import { CompactGantt } from '@/components/dashboard/CompactGantt';
 import { ActivityFeed } from '@/components/dashboard/ActivityFeed';
 import { EvmTrendChart } from '@/components/dashboard/EvmTrendChart';
+import { ScopeToggle } from '@/components/dashboard/ScopeToggle';
 import {
   FolderKanban,
   CheckSquare,
@@ -33,13 +37,26 @@ export default async function DashboardPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const [metrics, projects, role] = await Promise.all([
+  const [metrics, projects, role, scope] = await Promise.all([
     getDashboardMetrics(),
     getVisibleProjects(),
     getUserRole(),
+    getDashboardScope(),
   ]);
 
-  const projectIds = projects.map((p) => p.id);
+  const cookieStore = await cookies();
+  const currentProjectId = cookieStore.get(CURRENT_PROJECT_COOKIE)?.value;
+
+  // Hybrid scope: 'all' = semua visible project; 'current' = hanya proyek di switcher
+  let projectIds = projects.map((p) => p.id);
+  let isScoped = false;
+  if (scope === 'current' && currentProjectId) {
+    const match = projects.find((p) => p.id === currentProjectId);
+    if (match) {
+      projectIds = [currentProjectId];
+      isScoped = true;
+    }
+  }
 
   const [stats, health, topTasks, activity, evmTrend] = await Promise.all([
     getProjectsDashboardStats(projectIds),
@@ -49,7 +66,6 @@ export default async function DashboardPage() {
     getEvmTrend(projectIds, 6),
   ]);
 
-  // Session 34: Aggregate 3-cost recap (RAB / RAP / Lap)
   const totalRab = Object.values(stats).reduce((s: number, p: any) => s + (p.total_rab || 0), 0);
   const totalRap = Object.values(stats).reduce((s: number, p: any) => s + (p.total_rap || 0), 0);
   const totalLap = Object.values(stats).reduce((s: number, p: any) => s + (p.total_lap || 0), 0);
@@ -62,15 +78,27 @@ export default async function DashboardPage() {
   const isAdmin = role === 'admin';
   const canCreateProject = role === 'owner' || role === 'member';
 
+  const visibleProjects = isScoped
+    ? projects.filter((p) => p.id === currentProjectId)
+    : projects;
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       {/* ============ HEADER ============ */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="text-gray-500 mt-1">Selamat datang kembali, {user?.email}</p>
+          <p className="text-gray-500 mt-1">
+            Selamat datang kembali, {user?.email}
+            {isScoped && (
+              <span className="ml-2 text-xs text-muted-foreground">
+                (fokus: {visibleProjects[0]?.name ?? 'proyek aktif'})
+              </span>
+            )}
+          </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <ScopeToggle initial={scope} />
           <RoleBanner role={role} />
           {canCreateProject && (
             <Link href="/settings/projects/new">
@@ -101,8 +129,12 @@ export default async function DashboardPage() {
             <FolderKanban className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{metrics.totalProjects}</div>
-            <p className="text-xs text-muted-foreground">Proyek aktif</p>
+            <div className="text-2xl font-bold">
+              {isScoped ? 1 : metrics.totalProjects}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {isScoped ? 'Proyek aktif' : 'Proyek aktif'}
+            </p>
           </CardContent>
         </Card>
         <Card>
@@ -111,7 +143,11 @@ export default async function DashboardPage() {
             <CheckSquare className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{metrics.totalTasks}</div>
+            <div className="text-2xl font-bold">
+              {isScoped
+                ? Object.values(stats).reduce((s, p: any) => s + (p.task_count || 0), 0)
+                : metrics.totalTasks}
+            </div>
             <p className="text-xs text-muted-foreground">Task terdaftar</p>
           </CardContent>
         </Card>
@@ -131,13 +167,17 @@ export default async function DashboardPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{formatCurrency(metrics.totalCost)}</div>
+            <div className="text-2xl font-bold">
+              {isScoped
+                ? formatCurrency(totalRab)
+                : formatCurrency(metrics.totalCost)}
+            </div>
             <p className="text-xs text-muted-foreground">Rencana anggaran</p>
           </CardContent>
         </Card>
       </div>
 
-      {/* ============ PREMIUM ROW 1: HEALTH / ACHIEVEMENT / EVM ============ */}
+      {/* ============ PREMIUM ROW 1 ============ */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card>
           <CardHeader className="pb-3">
@@ -171,7 +211,7 @@ export default async function DashboardPage() {
         </Card>
       </div>
 
-      {/* ============ PREMIUM ROW 2: GANTT / ACTIVITY ============ */}
+      {/* ============ PREMIUM ROW 2 ============ */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-3">
@@ -229,12 +269,18 @@ export default async function DashboardPage() {
       <div>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xl font-semibold">
-            {role === 'member' ? 'Proyek Saya' : 'Semua Proyek'}
+            {isScoped
+              ? 'Proyek Aktif'
+              : role === 'member'
+              ? 'Proyek Saya'
+              : 'Semua Proyek'}
           </h2>
-          <span className="text-sm text-muted-foreground">{projects.length} proyek</span>
+          <span className="text-sm text-muted-foreground">
+            {visibleProjects.length} proyek
+          </span>
         </div>
         <ProjectGrid
-          projects={projects}
+          projects={visibleProjects}
           viewerRole={role}
           currentUserId={user?.id ?? ''}
           stats={stats}
