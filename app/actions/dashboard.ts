@@ -210,8 +210,28 @@ export async function getProjectHealth(projectIds: string[]): Promise<ProjectHea
         expected = 100;
       }
 
-      // Early-stage: expected <= 10% DAN belum ada progress signifikan
-      const isEarlyStage = expected <= 10 && progress <= 5;
+      // Hitung PV/BAC ratio untuk early-stage detection (konsisten dengan SPI guard)
+      let pvForRatio = 0;
+      let bacForRatio = 0;
+      (tasks || []).forEach((t: any) => {
+        if (t.project_id !== p.id) return;
+        const cost = Number(t.cost) || 0;
+        bacForRatio += cost;
+        if (t.start_date && t.finish_date) {
+          const s = new Date(t.start_date).getTime();
+          const f = new Date(t.finish_date).getTime();
+          if (today >= f) pvForRatio += cost;
+          else if (today > s) {
+            const total = f - s;
+            const elapsed = today - s;
+            pvForRatio += cost * (elapsed / Math.max(1, total));
+          }
+        }
+      });
+      const pvRatioHealth = bacForRatio > 0 ? pvForRatio / bacForRatio : 0;
+      const isEarlyStage =
+        (expected <= 10 && progress <= 5) ||
+        pvRatioHealth < 0.05;
 
       let health: ProjectHealthItem['health'];
       if (taskNotStarted || (daysSinceCreated < 30 && hasNoActivity) || isEarlyStage) {
@@ -462,7 +482,11 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
         byMonth[s.month_key].ac += Number(s.ac || 0);
       });
 
-      const totalPv = Math.max(...keys.map((k) => byMonth[k].pv), 0);
+      // Query BAC (total cost semua task) -- BUKAN max(pv)!
+      const { data: bacAgg } = await (adminClient.from('tasks') as any)
+        .select('cost')
+        .in('project_id', projectIds);
+      const bac = (bacAgg || []).reduce((s: number, t: any) => s + (Number(t.cost) || 0), 0);
       const spiArr: (number | null)[] = [];
       const cpiArr: (number | null)[] = [];
       let lastSpi: number | null = null;
@@ -481,7 +505,7 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
           cpiArr.push(null);
           return;
         }
-        const spiCls = classifySpi(a.ev, a.pv, totalPv);
+        const spiCls = classifySpi(a.ev, a.pv, bac);
         const cpiCls = classifyCpi(a.ev, a.ac);
         spiArr.push(spiCls.valid && spiCls.value !== null ? Number((spiCls.value as number).toFixed(3)) : null);
         cpiArr.push(cpiCls.valid && cpiCls.value !== null ? Number((cpiCls.value as number).toFixed(3)) : null);
