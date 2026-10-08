@@ -122,3 +122,275 @@ export async function getProjectsDashboardStats(
     return {};
   }
 }
+// ============================================================
+// Session 39 (Batch C) -- Dashboard Premium data
+// ============================================================
+
+export interface ProjectHealthItem {
+  project_id: string;
+  name: string;
+  health: 'on_track' | 'behind' | 'critical';
+  progress_pct: number;
+  expected_pct: number;
+  deadline: string | null;
+}
+
+export interface ProjectHealthSummary {
+  on_track: number;
+  behind: number;
+  critical: number;
+  items: ProjectHealthItem[];
+}
+
+export async function getProjectHealth(projectIds: string[]): Promise<ProjectHealthSummary> {
+  const empty: ProjectHealthSummary = { on_track: 0, behind: 0, critical: 0, items: [] };
+  try {
+    if (!projectIds || projectIds.length === 0) return empty;
+    const adminClient = createAdminClient();
+
+    const { data: projs } = await (adminClient.from('projects') as any)
+      .select('id, name, project_finish')
+      .in('id', projectIds);
+
+    const { data: tasks } = await (adminClient.from('tasks') as any)
+      .select('project_id, progress_pct, start_date')
+      .in('project_id', projectIds);
+
+    const agg: Record<string, { sum: number; count: number; minStart: number | null }> = {};
+    (tasks || []).forEach((t: any) => {
+      const pid = t.project_id;
+      if (!agg[pid]) agg[pid] = { sum: 0, count: 0, minStart: null };
+      agg[pid].sum += Number(t.progress_pct || 0);
+      agg[pid].count += 1;
+      if (t.start_date) {
+        const ts = new Date(t.start_date).getTime();
+        if (agg[pid].minStart === null || ts < (agg[pid].minStart as number)) agg[pid].minStart = ts;
+      }
+    });
+
+    const today = Date.now();
+    const items: ProjectHealthItem[] = [];
+    let onTrack = 0, behind = 0, critical = 0;
+
+    (projs || []).forEach((p: any) => {
+      const a = agg[p.id] || { sum: 0, count: 0, minStart: null };
+      const progress = a.count > 0 ? Math.round(a.sum / a.count) : 0;
+
+      let expected = 0;
+      const finishTs = p.project_finish ? new Date(p.project_finish).getTime() : null;
+      if (a.minStart !== null && finishTs !== null) {
+        const total = finishTs - a.minStart;
+        if (total > 0) {
+          const elapsed = today - a.minStart;
+          expected = Math.max(0, Math.min(100, Math.round((elapsed / total) * 100)));
+        }
+      } else if (finishTs !== null && today > finishTs && progress < 100) {
+        expected = 100;
+      }
+
+      let health: ProjectHealthItem['health'] = 'on_track';
+      if (finishTs !== null && today > finishTs && progress < 100) {
+        health = 'critical';
+      } else if (progress < expected - 15) {
+        health = 'critical';
+      } else if (progress < expected - 5) {
+        health = 'behind';
+      }
+
+      if (health === 'on_track') onTrack++;
+      else if (health === 'behind') behind++;
+      else critical++;
+
+      items.push({
+        project_id: p.id,
+        name: p.name || 'Untitled',
+        health,
+        progress_pct: progress,
+        expected_pct: expected,
+        deadline: p.project_finish || null,
+      });
+    });
+
+    return { on_track: onTrack, behind, critical, items };
+  } catch (err) {
+    console.error('[getProjectHealth]', err);
+    return empty;
+  }
+}
+
+// ----
+
+export interface TopTaskItem {
+  id: string;
+  name: string;
+  project_name: string;
+  start_date: string | null;
+  finish_date: string | null;
+  progress_pct: number;
+}
+
+export async function getTopTasks(projectIds: string[], limit = 8): Promise<TopTaskItem[]> {
+  try {
+    if (!projectIds || projectIds.length === 0) return [];
+    const adminClient = createAdminClient();
+
+    const { data: tasks } = await (adminClient.from('tasks') as any)
+      .select('id, name, project_id, start_date, finish_date, progress_pct')
+      .in('project_id', projectIds)
+      .not('start_date', 'is', null)
+      .not('finish_date', 'is', null)
+      .order('start_date', { ascending: true })
+      .limit(limit);
+
+    const { data: projs } = await (adminClient.from('projects') as any)
+      .select('id, name')
+      .in('id', projectIds);
+
+    const projMap: Record<string, string> = {};
+    (projs || []).forEach((p: any) => { projMap[p.id] = p.name || 'Untitled'; });
+
+    return (tasks || []).map((t: any) => ({
+      id: t.id,
+      name: t.name || 'Task',
+      project_name: projMap[t.project_id] || '-',
+      start_date: t.start_date,
+      finish_date: t.finish_date,
+      progress_pct: Number(t.progress_pct || 0),
+    }));
+  } catch (err) {
+    console.error('[getTopTasks]', err);
+    return [];
+  }
+}
+
+// ----
+
+export interface ActivityItem {
+  id: string;
+  type: 'created' | 'updated';
+  title: string;
+  project_name: string;
+  ts: string;
+}
+
+export async function getRecentActivity(projectIds: string[], limit = 8): Promise<ActivityItem[]> {
+  try {
+    if (!projectIds || projectIds.length === 0) return [];
+    const adminClient = createAdminClient();
+
+    const { data: tasks } = await (adminClient.from('tasks') as any)
+      .select('id, name, project_id, created_at, updated_at')
+      .in('project_id', projectIds)
+      .order('updated_at', { ascending: false })
+      .limit(limit * 2);
+
+    const { data: projs } = await (adminClient.from('projects') as any)
+      .select('id, name')
+      .in('id', projectIds);
+
+    const projMap: Record<string, string> = {};
+    (projs || []).forEach((p: any) => { projMap[p.id] = p.name || 'Untitled'; });
+
+    const items: ActivityItem[] = [];
+    (tasks || []).forEach((t: any) => {
+      const created = t.created_at ? new Date(t.created_at).getTime() : 0;
+      const updated = t.updated_at ? new Date(t.updated_at).getTime() : 0;
+      const isNew = created && updated && Math.abs(updated - created) < 60000;
+      items.push({
+        id: t.id + '-' + (isNew ? 'c' : 'u'),
+        type: isNew ? 'created' : 'updated',
+        title: t.name || 'Task',
+        project_name: projMap[t.project_id] || '-',
+        ts: new Date(Math.max(created, updated) || Date.now()).toISOString(),
+      });
+    });
+
+    items.sort((a, b) => new Date(b.ts).getTime() - new Date(a.ts).getTime());
+    return items.slice(0, limit);
+  } catch (err) {
+    console.error('[getRecentActivity]', err);
+    return [];
+  }
+}
+
+// ----
+
+export interface EvmTrendData {
+  labels: string[];
+  spi: number[];
+  cpi: number[];
+  current_spi: number;
+  current_cpi: number;
+  is_estimated: boolean;
+}
+
+export async function getEvmTrend(projectIds: string[], months = 6): Promise<EvmTrendData> {
+  const now = new Date();
+  const labels: string[] = [];
+  for (let i = months - 1; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    labels.push(d.toLocaleDateString('id-ID', { month: 'short', year: '2-digit' }));
+  }
+
+  const fallback: EvmTrendData = {
+    labels,
+    spi: labels.map(() => 1),
+    cpi: labels.map(() => 1),
+    current_spi: 1,
+    current_cpi: 1,
+    is_estimated: true,
+  };
+
+  try {
+    if (!projectIds || projectIds.length === 0) return fallback;
+    const adminClient = createAdminClient();
+
+    const { data: tasks } = await (adminClient.from('tasks') as any)
+      .select('cost, actual_cost, progress_pct, start_date, finish_date')
+      .in('project_id', projectIds);
+
+    if (!tasks || tasks.length === 0) return fallback;
+
+    const ev = tasks.reduce((s: number, t: any) => s + (Number(t.cost) || 0) * (Number(t.progress_pct) || 0) / 100, 0);
+    const ac = tasks.reduce((s: number, t: any) => s + (Number(t.actual_cost) || 0), 0);
+
+    const today = new Date();
+    let pv = 0;
+    tasks.forEach((t: any) => {
+      if (!t.start_date || !t.finish_date) return;
+      const start = new Date(t.start_date);
+      const finish = new Date(t.finish_date);
+      if (today >= finish) pv += (Number(t.cost) || 0);
+      else if (today > start) {
+        const totalDays = (finish.getTime() - start.getTime()) / (1000 * 60 * 60 * 24);
+        const elapsedDays = (today.getTime() - start.getTime()) / (1000 * 60 * 60 * 24);
+        pv += (Number(t.cost) || 0) * (elapsedDays / Math.max(1, totalDays));
+      }
+    });
+
+    const spiNow = pv > 0 ? ev / pv : 1;
+    const cpiNow = ac > 0 ? ev / ac : 1;
+
+    // Estimasi tren: interpolasi linear dari baseline 1.0 ke nilai saat ini.
+    // (Tidak ada snapshot historis, jadi tren ini bersifat estimasi visual.)
+    const spi: number[] = [];
+    const cpi: number[] = [];
+    for (let i = 0; i < months; i++) {
+      const k = months === 1 ? 1 : i / (months - 1);
+      spi.push(Number((1 + (spiNow - 1) * k).toFixed(3)));
+      cpi.push(Number((1 + (cpiNow - 1) * k).toFixed(3)));
+    }
+
+    return {
+      labels,
+      spi,
+      cpi,
+      current_spi: Number(spiNow.toFixed(3)),
+      current_cpi: Number(cpiNow.toFixed(3)),
+      is_estimated: true,
+    };
+  } catch (err) {
+    console.error('[getEvmTrend]', err);
+    return fallback;
+  }
+}
