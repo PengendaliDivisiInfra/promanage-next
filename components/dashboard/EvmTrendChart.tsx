@@ -12,7 +12,6 @@ import {
   Filler,
   type ChartOptions,
   type ChartData,
-  type ScriptableContext,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { AlertCircle, Info } from 'lucide-react';
@@ -24,19 +23,45 @@ interface EvmTrendChartProps {
   data: EvmTrendData;
 }
 
-// Hitung range Y dinamis dari data yang valid
-function computeYRange(series: (number | null)[][]): { min: number; max: number } {
+// Tight Y-range: hanya sedikit padding di atas/bawah data valid
+function computeTightRange(series: (number | null)[][]): { min: number; max: number } {
   const valid: number[] = [];
   series.forEach((arr) => arr.forEach((v) => { if (v !== null && !isNaN(v)) valid.push(v); }));
   if (valid.length === 0) return { min: 0.8, max: 1.2 };
   const lo = Math.min(...valid);
   const hi = Math.max(...valid);
-  const pad = Math.max(0.1, (hi - lo) * 0.15);
+  // Padding 5% dari rentang, minimum 0.02
+  const pad = Math.max(0.02, (hi - lo) * 0.05);
   return {
-    min: Math.max(0, Math.floor((lo - pad) * 20) / 20),
-    max: Math.ceil((hi + pad) * 20) / 20,
+    min: Math.max(0, Math.round((lo - pad) * 100) / 100),
+    max: Math.round((hi + pad) * 100) / 100,
   };
 }
+
+// Plugin: label nilai tepat di sebelah titik terakhir setiap garis
+const lastValueLabelPlugin = {
+  id: 'lastValueLabel',
+  afterDatasetsDraw: (chart: any) => {
+    const ctx = chart.ctx;
+    chart.data.datasets.forEach((ds: any, dsIdx: number) => {
+      const meta = chart.getDatasetMeta(dsIdx);
+      if (!meta || !meta.data || meta.data.length === 0) return;
+      const lastIdx = ds.data.length - 1;
+      const raw = ds.data[lastIdx];
+      if (raw === null || raw === undefined) return;
+      const pt = meta.data[lastIdx];
+      if (!pt) return;
+      ctx.save();
+      ctx.font = '600 10px system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = ds.borderColor || '#000';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      const label = Number(raw).toFixed(3);
+      ctx.fillText(label, pt.x + 6, pt.y);
+      ctx.restore();
+    });
+  },
+};
 
 export function EvmTrendChart({ data }: EvmTrendChartProps) {
   const showSpi = data.spi_valid;
@@ -74,7 +99,6 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
     });
   }
 
-  // Kalau kedua invalid, render baseline flat 1.0 sebagai placeholder
   if (datasets.length === 0) {
     datasets.push({
       label: 'baseline',
@@ -89,7 +113,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
     });
   }
 
-  const yRange = computeYRange([data.spi, data.cpi]);
+  const yRange = computeTightRange([data.spi, data.cpi]);
 
   const chartData: ChartData<'line'> = {
     labels: data.labels,
@@ -99,6 +123,8 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
   const options: ChartOptions<'line'> = {
     responsive: true,
     maintainAspectRatio: false,
+    animation: false,
+    layout: { padding: { right: 40 } },
     interaction: { mode: 'index', intersect: false },
     plugins: {
       legend: {
@@ -121,7 +147,11 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
       y: {
         min: yRange.min,
         max: yRange.max,
-        ticks: { font: { size: 10 }, callback: (v) => Number(v).toFixed(2) },
+        ticks: {
+          font: { size: 10 },
+          callback: (v) => Number(v).toFixed(2),
+          maxTicksLimit: 6,
+        },
         grid: { color: 'rgba(0,0,0,0.05)' },
       },
       x: {
@@ -134,7 +164,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
   return (
     <div className="space-y-2">
       <div className="h-44">
-        <Line data={chartData} options={options} />
+        <Line data={chartData} options={options} plugins={[lastValueLabelPlugin]} />
       </div>
 
       {!showSpi && (
@@ -168,11 +198,11 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
             <div className="font-medium">Data belum konsisten (periksa input)</div>
             <div className="text-red-700">
               SPI menunjukkan keterlambatan berat, tetapi CPI menunjukkan efisiensi
-              luar biasa. Menurut PMI, kombinasi ini biasanya berarti
-              {' '}
-              <span className="font-medium">actual cost belum lengkap</span>
-              {' '}
-              (labor/overhead belum diinput). Lengkapi data biaya untuk analisa yang akurat.
+              luar biasa. Menurut PMI, kombinasi ini biasanya berarti{' '}
+              <span className="font-medium">actual cost belum lengkap</span>{' '}
+              (labor/overhead belum diinput) atau{' '}
+              <span className="font-medium">progress fisik over-claimed</span>.
+              Lengkapi data biaya &amp; verifikasi progress untuk analisa akurat.
             </div>
           </div>
         </div>
@@ -194,7 +224,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
           {showCpi && data.current_cpi !== null ? (
             <span
               className={'font-semibold ' + spiColor(data.current_cpi)}
-              title={data.cpi_reason === 'outlier' ? 'Nilai di luar rentang wajar' : 'Cost Performance Index'}
+              title={data.cpi_reason === 'outlier' ? 'Nilai di luar rentang wajar (>1.5)' : 'Cost Performance Index'}
             >
               {data.current_cpi.toFixed(3)}
               {data.cpi_reason === 'outlier' && (
@@ -262,6 +292,3 @@ function spiColor(v: number): string {
   if (v >= 0.85) return 'text-amber-600';
   return 'text-red-600';
 }
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const _unusedContext = (ctx: ScriptableContext<'line'>) => ctx;

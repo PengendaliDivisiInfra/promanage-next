@@ -373,6 +373,20 @@ export async function getRecentActivity(projectIds: string[], limit = 8): Promis
 
 // ----
 
+function detectContradiction(
+  spiValid: boolean,
+  spi: number | null,
+  cpiValid: boolean,
+  cpi: number | null
+): 'late_but_efficient' | null {
+  if (!spiValid || !cpiValid) return null;
+  if (spi === null || cpi === null) return null;
+  // PMI/ANSI: proyek yang telat parah (SPI < 0.7) TIDAK MUNGKIN
+  // efisiensi biaya tak wajar (CPI > 1.5) -- indikasi AC belum lengkap
+  // atau progress over-claimed.
+  if (spi < 0.7 && cpi > 1.5) return 'late_but_efficient';
+  return null;
+}
 export interface EvmTrendData {
   labels: string[];
   spi: (number | null)[];
@@ -398,7 +412,7 @@ function monthKey(d: Date): string {
 
 const CPI_MIN_AC_RATIO = 0.20;
 const SPI_MIN_PV_RATIO = 0.05;
-const CPI_OUTLIER_HIGH = 3.0;
+const CPI_OUTLIER_HIGH = 1.5;
 const CPI_OUTLIER_LOW = 0.33;
 
 function classifyCpi(ev: number, ac: number): {
@@ -553,7 +567,7 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
         data_quality: quality,
         is_estimated: false,
         source: 'snapshots',
-        contradiction: null,
+        contradiction: detectContradiction(lastSpiValid, lastSpi, lastCpiValid, lastCpi),
       };
     }
 
@@ -625,7 +639,7 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
       data_quality: spiCls.valid ? 'partial' : 'incomplete',
       is_estimated: true,
       source: 'estimate',
-      contradiction: null,
+      contradiction: detectContradiction(spiCls.valid, spiCls.value, cpiCls.valid, cpiCls.value),
     };
   } catch (err) {
     console.error('[getEvmTrend]', err);
