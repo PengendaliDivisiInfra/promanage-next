@@ -88,6 +88,7 @@ export const navigation: NavGroup[] = [
       { title: 'IPMR Report', href: '/reports/ipmr', icon: FileBarChart },
       { title: 'Portfolio Report', href: '/reports/portfolio', icon: Building2 },
       { title: 'Portfolio Resources', href: '/reports/portfolio/resources', icon: Users },
+      { title: 'Liquidity Calendar', href: '/reports/portfolio/liquidity', icon: Droplet },
     ],
   },
   {
