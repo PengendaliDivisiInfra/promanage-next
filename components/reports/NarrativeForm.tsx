@@ -5,6 +5,7 @@ import { Save, Loader2, AlertTriangle, CheckCircle2, FileWarning, Send } from 'l
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { saveNarrative, submitNarrativeReport } from '@/app/actions/narrative';
+import { minTargetResolutionDate } from '@/lib/ipmr/format-utils';
 import type {
   VarianceTrigger,
   VarianceNarrative,
@@ -110,6 +111,7 @@ export function NarrativeForm({ projectId, monthKey, triggers, narratives, allFi
   };
 
   const allSaved = triggers.every((t) => savedKeys.has(getKey(t)));
+  const minDateStr = minTargetResolutionDate(monthKey);
 
   return (
     <div className="space-y-4">

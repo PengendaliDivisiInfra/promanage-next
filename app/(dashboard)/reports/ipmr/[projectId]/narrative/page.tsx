@@ -7,6 +7,7 @@ import { getCurrentProject } from '@/lib/supabase/project';
 import { buildNarrativeReportData } from '@/lib/ipmr/build-narrative-report';
 import { getReportBlockStatus } from '@/app/actions/narrative';
 import { PageHeader } from '@/components/shared/page-header';
+import { humanizeIndexReason } from '@/lib/ipmr/format-utils';
 import { NarrativeForm } from '@/components/reports/NarrativeForm';
 import { NarrativeExportButtons } from '@/components/reports/NarrativeExportButtons';
 
@@ -107,13 +108,13 @@ export default async function IpmrNarrativePage({
         <Stat
           label="SPI"
           value={fmtIdx(data.summary.spi)}
-          sub={data.summary.spi_valid ? 'Schedule Perf. Index' : (data.summary.spi_reason || 'not valid')}
+          sub={data.summary.spi_valid ? 'Schedule Perf. Index' : humanizeIndexReason(data.summary.spi_reason)}
           valueColor={!data.summary.spi_valid ? 'text-muted-foreground' : ((data.summary.spi as number) >= 0.95 ? 'text-emerald-600' : 'text-red-600')}
         />
         <Stat
           label="CPI"
           value={fmtIdx(data.summary.cpi)}
-          sub={data.summary.cpi_valid ? 'Cost Perf. Index' : (data.summary.cpi_reason || 'not valid')}
+          sub={data.summary.cpi_valid ? 'Cost Perf. Index' : humanizeIndexReason(data.summary.cpi_reason)}
           valueColor={!data.summary.cpi_valid ? 'text-muted-foreground' : ((data.summary.cpi as number) >= 0.95 && (data.summary.cpi as number) <= 1.05 ? 'text-emerald-600' : 'text-amber-600')}
         />
         <Stat

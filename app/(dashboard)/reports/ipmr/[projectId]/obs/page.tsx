@@ -6,6 +6,7 @@ import { ChevronLeft, ShieldAlert, CheckCircle2, Layers } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { buildObsReportData } from '@/lib/ipmr/build-obs-report';
 import { PageHeader } from '@/components/shared/page-header';
+import { humanizeIndexReason } from '@/lib/ipmr/format-utils';
 import { ObsExportButtons } from '@/components/reports/ObsExportButtons';
 
 export default async function IpmrObsPage({
@@ -115,13 +116,13 @@ export default async function IpmrObsPage({
         <Stat
           label="SPI"
           value={fmtIdx(data.totals.spi)}
-          sub={data.totals.spi_valid ? 'Schedule Perf. Index' : (data.totals.spi_reason || 'not valid')}
+          sub={data.totals.spi_valid ? 'Schedule Perf. Index' : humanizeIndexReason(data.totals.spi_reason)}
           valueColor={spiColor(data.totals.spi)}
         />
         <Stat
           label="CPI"
           value={fmtIdx(data.totals.cpi)}
-          sub={data.totals.cpi_valid ? 'Cost Perf. Index' : (data.totals.cpi_reason || 'not valid')}
+          sub={data.totals.cpi_valid ? 'Cost Perf. Index' : humanizeIndexReason(data.totals.cpi_reason)}
           valueColor={spiColor(data.totals.cpi)}
         />
       </div>

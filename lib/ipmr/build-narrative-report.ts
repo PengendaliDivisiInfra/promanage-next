@@ -117,7 +117,7 @@ export async function buildNarrativeReportData(
     let watermarkReason: string | null = null;
     if (acRatio < 0.20) {
       watermark = 'UNVERIFIED_COST_DATA';
-      watermarkReason = 'Actual cost baru ' + (acRatio * 100).toFixed(1) + '% dari BAC.';
+      watermarkReason = 'Actual cost baru ' + (acRatio * 100).toFixed(1) + '% dari BAC (minimal 20% untuk status APPROVED)';
     } else if (dataQuality === 'complete' && narratives.length > 0 && narratives.every((n) => n.status !== 'draft')) {
       watermark = 'APPROVED';
     }

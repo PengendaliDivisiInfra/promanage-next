@@ -149,6 +149,16 @@ export async function saveNarrative(
     return { ok: false, error: 'Corrective action wajib diisi' };
   }
 
+  // Validasi: target selesai tidak boleh masa lalu
+  if (input.target_resolution_date) {
+    const target = new Date(input.target_resolution_date);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (target < today) {
+      return { ok: false, error: 'Target selesai tidak boleh tanggal masa lalu' };
+    }
+  }
+
   const admin = createAdminClient();
   const payload = {
     project_id: input.project_id,

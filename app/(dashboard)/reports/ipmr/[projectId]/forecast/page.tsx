@@ -6,6 +6,7 @@ import { ChevronLeft, ShieldAlert, CheckCircle2, TrendingUp, TrendingDown, Alert
 import { getCurrentProject } from '@/lib/supabase/project';
 import { buildExecutiveForecastData } from '@/lib/ipmr/build-executive-forecast';
 import { PageHeader } from '@/components/shared/page-header';
+import { humanizeIndexReason } from '@/lib/ipmr/format-utils';
 import { ForecastExportButtons } from '@/components/reports/ForecastExportButtons';
 
 export default async function IpmrForecastPage({
@@ -109,13 +110,13 @@ export default async function IpmrForecastPage({
         <Stat
           label="CPI"
           value={fmtIdx(cur.cpi)}
-          sub={cur.cpi_valid ? 'Cost Perf. Index' : (cur.cpi_reason || 'not valid')}
+          sub={cur.cpi_valid ? 'Cost Perf. Index' : humanizeIndexReason(cur.cpi_reason)}
           valueColor={!cur.cpi_valid ? 'text-muted-foreground' : ((cur.cpi as number) >= 0.95 && (cur.cpi as number) <= 1.05 ? 'text-emerald-600' : 'text-amber-600')}
         />
         <Stat
           label="SPI"
           value={fmtIdx(cur.spi)}
-          sub={cur.spi_valid ? 'Schedule Perf. Index' : (cur.spi_reason || 'not valid')}
+          sub={cur.spi_valid ? 'Schedule Perf. Index' : humanizeIndexReason(cur.spi_reason)}
           valueColor={!cur.spi_valid ? 'text-muted-foreground' : ((cur.spi as number) >= 0.95 ? 'text-emerald-600' : 'text-red-600')}
         />
         <Stat label="TCPI (BAC)" value={fmtIdx(cur.tcpi_bac)} sub="To-complete perf. index" />

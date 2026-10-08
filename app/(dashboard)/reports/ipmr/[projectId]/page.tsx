@@ -6,6 +6,7 @@ import { ChevronLeft, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { buildWbsPerformanceData } from '@/lib/ipmr/build-wbs-performance';
 import { PageHeader } from '@/components/shared/page-header';
+import { humanizeIndexReason } from '@/lib/ipmr/format-utils';
 import { IpmrExportButtons } from '@/components/reports/IpmrExportButtons';
 
 export default async function IpmrProjectPage({
@@ -110,13 +111,13 @@ export default async function IpmrProjectPage({
         <Stat
           label="SPI"
           value={fmtIdx(data.totals.spi)}
-          sub={data.totals.spi_valid ? 'Schedule Performance Index' : (data.totals.spi_reason || 'not valid')}
+          sub={data.totals.spi_valid ? 'Schedule Performance Index' : humanizeIndexReason(data.totals.spi_reason)}
           valueColor={spiColor(data.totals.spi)}
         />
         <Stat
           label="CPI"
           value={fmtIdx(data.totals.cpi)}
-          sub={data.totals.cpi_valid ? 'Cost Performance Index' : (data.totals.cpi_reason || 'not valid')}
+          sub={data.totals.cpi_valid ? 'Cost Performance Index' : humanizeIndexReason(data.totals.cpi_reason)}
           valueColor={cpiColor(data.totals.cpi)}
         />
       </div>
