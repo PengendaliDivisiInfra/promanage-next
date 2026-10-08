@@ -72,13 +72,13 @@ export function Sidebar({
             prefetch={false}
             className="flex items-center gap-2.5 min-w-0 group"
           >
-            <div className="h-9 w-9 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm flex items-center justify-center p-1 shrink-0 group-hover:ring-emerald-300 transition-all">
+            <div className="flex items-center justify-center">
               <Image
                 src="/logo-divisi-infrastruktur-91d4d6.png"
                 alt="Divisi Infrastruktur"
                 width={28}
                 height={28}
-                className="object-contain"
+                className="object-contain logo-3d"
               />
             </div>
             <div className="min-w-0">
@@ -94,14 +94,14 @@ export function Sidebar({
           <Link
             href="/dashboard"
             prefetch={false}
-            className="h-9 w-9 rounded-xl bg-white ring-1 ring-slate-200 shadow-sm flex items-center justify-center p-1 hover:ring-emerald-300 transition-all"
+            className="flex items-center justify-center"
           >
             <Image
               src="/logo-divisi-infrastruktur-91d4d6.png"
               alt="Divisi Infrastruktur"
               width={28}
               height={28}
-              className="object-contain"
+              className="object-contain logo-3d"
             />
           </Link>
         )}

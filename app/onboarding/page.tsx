@@ -55,7 +55,7 @@ export default async function OnboardingPage() {
               alt="Divisi Infrastruktur"
               width={64}
               height={64}
-              className="object-contain"
+              className="object-contain logo-3d-hero"
               priority
             />
           </div>

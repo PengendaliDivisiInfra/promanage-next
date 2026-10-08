@@ -53,7 +53,7 @@ export default async function LoginPage() {
               alt="Divisi Infrastruktur"
               width={80}
               height={80}
-              className="object-contain"
+              className="object-contain logo-3d-hero"
               priority
             />
           </div>
