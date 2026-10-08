@@ -191,6 +191,7 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent>
             <HealthDonut
+              notStarted={health.not_started}
               onTrack={health.on_track}
               behind={health.behind}
               critical={health.critical}

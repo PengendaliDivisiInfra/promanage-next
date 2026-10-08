@@ -12,6 +12,7 @@ import {
   Filler,
   type ChartOptions,
   type ChartData,
+  type ScriptableContext,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { AlertCircle, Info } from 'lucide-react';
@@ -23,11 +24,28 @@ interface EvmTrendChartProps {
   data: EvmTrendData;
 }
 
+// Hitung range Y dinamis dari data yang valid
+function computeYRange(series: (number | null)[][]): { min: number; max: number } {
+  const valid: number[] = [];
+  series.forEach((arr) => arr.forEach((v) => { if (v !== null && !isNaN(v)) valid.push(v); }));
+  if (valid.length === 0) return { min: 0.8, max: 1.2 };
+  const lo = Math.min(...valid);
+  const hi = Math.max(...valid);
+  const pad = Math.max(0.1, (hi - lo) * 0.15);
+  return {
+    min: Math.max(0, Math.floor((lo - pad) * 20) / 20),
+    max: Math.ceil((hi + pad) * 20) / 20,
+  };
+}
+
 export function EvmTrendChart({ data }: EvmTrendChartProps) {
+  const showSpi = data.spi_valid;
   const showCpi = data.cpi_valid;
 
-  const datasets: any[] = [
-    {
+  const datasets: any[] = [];
+
+  if (showSpi) {
+    datasets.push({
       label: 'SPI',
       data: data.spi,
       borderColor: 'rgb(59, 130, 246)',
@@ -37,8 +55,9 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
       pointHoverRadius: 5,
       tension: 0.3,
       fill: false,
-    },
-  ];
+      spanGaps: false,
+    });
+  }
 
   if (showCpi) {
     datasets.push({
@@ -55,6 +74,23 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
     });
   }
 
+  // Kalau kedua invalid, render baseline flat 1.0 sebagai placeholder
+  if (datasets.length === 0) {
+    datasets.push({
+      label: 'baseline',
+      data: data.labels.map(() => 1),
+      borderColor: 'rgba(148, 163, 184, 0.6)',
+      backgroundColor: 'rgba(148, 163, 184, 0.05)',
+      borderWidth: 2,
+      borderDash: [5, 5],
+      pointRadius: 0,
+      tension: 0,
+      fill: false,
+    });
+  }
+
+  const yRange = computeYRange([data.spi, data.cpi]);
+
   const chartData: ChartData<'line'> = {
     labels: data.labels,
     datasets,
@@ -66,7 +102,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
     interaction: { mode: 'index', intersect: false },
     plugins: {
       legend: {
-        display: true,
+        display: datasets.length > 1 || showSpi || showCpi,
         position: 'top',
         align: 'end',
         labels: { boxWidth: 10, boxHeight: 10, font: { size: 10 } },
@@ -83,8 +119,8 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
     },
     scales: {
       y: {
-        suggestedMin: 0.8,
-        suggestedMax: 1.2,
+        min: yRange.min,
+        max: yRange.max,
         ticks: { font: { size: 10 }, callback: (v) => Number(v).toFixed(2) },
         grid: { color: 'rgba(0,0,0,0.05)' },
       },
@@ -101,13 +137,25 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
         <Line data={chartData} options={options} />
       </div>
 
+      {!showSpi && (
+        <div className="flex items-start gap-2 rounded-md border border-slate-200 bg-slate-50 p-2 text-[11px]">
+          <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-600" />
+          <div className="text-slate-900">
+            <div className="font-medium">SPI belum bermakna</div>
+            <div className="text-slate-700">
+              {spiReasonLabel(data.spi_reason, data.pv_ratio)}
+            </div>
+          </div>
+        </div>
+      )}
+
       {!showCpi && (
         <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-[11px]">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
           <div className="text-amber-900">
             <div className="font-medium">CPI belum dapat dihitung</div>
             <div className="text-amber-700">
-              {reasonLabel(data.cpi_reason, data.ac_ratio)}
+              {cpiReasonLabel(data.cpi_reason, data.ac_ratio)}
             </div>
           </div>
         </div>
@@ -116,20 +164,20 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
       <div className="flex items-center justify-between border-t pt-2 text-xs">
         <div>
           <span className="text-muted-foreground">SPI </span>
-          <span className={'font-semibold ' + spiColor(data.current_spi)}>
-            {data.current_spi.toFixed(3)}
-          </span>
+          {showSpi && data.current_spi !== null ? (
+            <span className={'font-semibold ' + spiColor(data.current_spi)}>
+              {data.current_spi.toFixed(3)}
+            </span>
+          ) : (
+            <span className="font-semibold text-muted-foreground">—</span>
+          )}
         </div>
         <div>
           <span className="text-muted-foreground">CPI </span>
           {showCpi && data.current_cpi !== null ? (
             <span
               className={'font-semibold ' + spiColor(data.current_cpi)}
-              title={
-                data.cpi_reason === 'outlier'
-                  ? 'Nilai di luar rentang wajar -- cek input actual cost'
-                  : 'Cost Performance Index'
-              }
+              title={data.cpi_reason === 'outlier' ? 'Nilai di luar rentang wajar' : 'Cost Performance Index'}
             >
               {data.current_cpi.toFixed(3)}
               {data.cpi_reason === 'outlier' && (
@@ -156,39 +204,39 @@ function QualityBadge({ data }: { data: EvmTrendData }) {
     );
   }
   if (data.data_quality === 'ok') {
-    return (
-      <span className="text-[10px] text-emerald-600" title="Data snapshot historis >= 3 bulan">
-        data lengkap
-      </span>
-    );
+    return <span className="text-[10px] text-emerald-600">data lengkap</span>;
   }
   if (data.data_quality === 'partial') {
-    return (
-      <span className="text-[10px] text-amber-600" title="Snapshot < 3 bulan, akurasi meningkat seiring waktu">
-        data parsial
-      </span>
-    );
+    return <span className="text-[10px] text-amber-600">data parsial</span>;
   }
-  return (
-    <span className="text-[10px] text-muted-foreground">data belum lengkap</span>
-  );
+  return <span className="text-[10px] text-muted-foreground">data belum lengkap</span>;
 }
 
-function reasonLabel(reason: string | null, acRatio: number): string {
+function cpiReasonLabel(reason: string | null, acRatio: number): string {
   const pct = (acRatio * 100).toFixed(1);
   switch (reason) {
     case 'no_actual_cost':
-      return 'Actual cost belum diinput sama sekali. Isi biaya realisasi di Task Sheet.';
+      return 'Actual cost belum diinput. Isi biaya realisasi di Task Sheet.';
     case 'no_earned_value':
       return 'Belum ada progress pekerjaan. Update progress % task terlebih dahulu.';
     case 'insufficient_actual_cost':
-      return (
-        'Actual cost baru ' + pct + '% dari nilai progress. Minimal 20% agar CPI akurat. ' +
-        'Lengkapi input actual cost di Task Sheet.'
-      );
-    case 'no_data':
+      return 'Actual cost baru ' + pct + '% dari nilai progress. Minimal 20% agar CPI akurat.';
     default:
       return 'Belum cukup data untuk menghitung CPI.';
+  }
+}
+
+function spiReasonLabel(reason: string | null, pvRatio: number): string {
+  const pct = (pvRatio * 100).toFixed(1);
+  switch (reason) {
+    case 'no_planned_value':
+      return 'Belum ada planned value. Pastikan task punya start & finish date.';
+    case 'early_stage':
+      return 'Proyek masih tahap awal (PV baru ' + pct + '% dari BAC). SPI baru bermakna setelah minimal 5%.';
+    case 'no_budget':
+      return 'Belum ada anggaran task terdaftar.';
+    default:
+      return 'Belum cukup data untuk menghitung SPI.';
   }
 }
 
@@ -197,3 +245,6 @@ function spiColor(v: number): string {
   if (v >= 0.85) return 'text-amber-600';
   return 'text-red-600';
 }
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const _unusedContext = (ctx: ScriptableContext<'line'>) => ctx;

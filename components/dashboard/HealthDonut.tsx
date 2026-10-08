@@ -13,26 +13,33 @@ import { Doughnut } from 'react-chartjs-2';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 interface HealthDonutProps {
+  notStarted: number;
   onTrack: number;
   behind: number;
   critical: number;
 }
 
-export function HealthDonut({ onTrack, behind, critical }: HealthDonutProps) {
-  const sum = onTrack + behind + critical;
+export function HealthDonut({ notStarted, onTrack, behind, critical }: HealthDonutProps) {
+  const sum = notStarted + onTrack + behind + critical;
   const pct = sum > 0 ? Math.round((onTrack / sum) * 100) : 0;
 
   const data: ChartData<'doughnut'> = {
-    labels: ['On Track', 'Behind', 'Critical'],
+    labels: ['Not Started', 'On Track', 'Behind', 'Critical'],
     datasets: [
       {
-        data: [onTrack, behind, critical],
+        data: [notStarted, onTrack, behind, critical],
         backgroundColor: [
+          'rgba(148, 163, 184, 0.85)',
           'rgba(16, 185, 129, 0.85)',
           'rgba(245, 158, 11, 0.85)',
           'rgba(239, 68, 68, 0.85)',
         ],
-        borderColor: ['rgb(16, 185, 129)', 'rgb(245, 158, 11)', 'rgb(239, 68, 68)'],
+        borderColor: [
+          'rgb(148, 163, 184)',
+          'rgb(16, 185, 129)',
+          'rgb(245, 158, 11)',
+          'rgb(239, 68, 68)',
+        ],
         borderWidth: 1,
         hoverOffset: 4,
       },
@@ -75,6 +82,7 @@ export function HealthDonut({ onTrack, behind, critical }: HealthDonutProps) {
         )}
       </div>
       <div className="flex-1 space-y-1.5 text-sm">
+        <LegendRow color="bg-slate-400" label="Not Started" value={notStarted} total={sum} />
         <LegendRow color="bg-emerald-500" label="On Track" value={onTrack} total={sum} />
         <LegendRow color="bg-amber-500" label="Behind" value={behind} total={sum} />
         <LegendRow color="bg-red-500" label="Critical" value={critical} total={sum} />
