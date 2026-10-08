@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
-import { Building2, AlertTriangle, ShieldAlert, Info } from 'lucide-react';
+import { Building2, AlertTriangle, ShieldAlert, Info, Users, ArrowRight } from 'lucide-react';
 import { getVisibleProjects } from '@/lib/projects/queries';
 import { buildPortfolioReport } from '@/lib/ipmr/build-portfolio-report';
 import { PageHeader } from '@/components/shared/page-header';
@@ -42,6 +42,38 @@ export default async function PortfolioReportPage() {
         icon={Building2}
       />
 
+      <div className="grid gap-3 md:grid-cols-2">
+        <Link
+          href="/reports/portfolio/resources"
+          className="group rounded-lg border bg-card p-3 transition hover:border-blue-400 hover:shadow-md"
+        >
+          <div className="flex items-start gap-3">
+            <Users className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold">Cross-Project Resource Capacity</p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
+                Deteksi benturan jadwal SDM & alat antar proyek. Top resource yang dipakai di 2+ proyek.
+              </p>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-blue-600" />
+          </div>
+        </Link>
+        <Link
+          href="/reports/ipmr"
+          className="group rounded-lg border bg-card p-3 transition hover:border-blue-400 hover:shadow-md"
+        >
+          <div className="flex items-start gap-3">
+            <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold">IPMR Report (Per Proyek)</p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
+                Dokumen IPMR resmi Format 1-5 untuk audit. Setiap dokumen mengikat 1 nomor kontrak.
+              </p>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-emerald-600" />
+          </div>
+        </Link>
+      </div>
       <div className="rounded-lg border-2 border-amber-300 bg-amber-50 p-4 text-xs">
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
