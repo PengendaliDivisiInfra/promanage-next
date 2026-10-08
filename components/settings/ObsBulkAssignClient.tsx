@@ -21,7 +21,8 @@ interface RecentCode {
   name: string;
 }
 
-const RECENT_KEY = 'pm_recent_obs_codes';
+// Recent codes di-scope per project supaya tidak bocor antar project
+const RECENT_KEY_BASE = 'pm_recent_obs_codes_';
 
 export function ObsBulkAssignClient({ projectId, tasks, distinctCodes }: Props) {
   const [pending, startTransition] = useTransition();
@@ -36,7 +37,7 @@ export function ObsBulkAssignClient({ projectId, tasks, distinctCodes }: Props) 
   const [recent, setRecent] = useState<RecentCode[]>(() => {
     if (typeof window === 'undefined') return [];
     try {
-      const s = localStorage.getItem(RECENT_KEY);
+      const s = localStorage.getItem(RECENT_KEY_BASE + projectId);
       return s ? JSON.parse(s) : [];
     } catch { return []; }
   });
@@ -120,7 +121,7 @@ export function ObsBulkAssignClient({ projectId, tasks, distinctCodes }: Props) 
           ...recent.filter((r) => r.code !== code),
         ].slice(0, 8);
         setRecent(newRecent);
-        try { localStorage.setItem(RECENT_KEY, JSON.stringify(newRecent)); } catch {}
+        try { localStorage.setItem(RECENT_KEY_BASE + projectId, JSON.stringify(newRecent)); } catch {}
         setSelected(new Set());
         setObsCode('');
         setObsName('');
