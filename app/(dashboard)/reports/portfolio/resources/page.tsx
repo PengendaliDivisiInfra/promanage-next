@@ -1,10 +1,11 @@
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
-import { Users, ShieldAlert, Info, ArrowLeft, AlertTriangle } from 'lucide-react';
+import { Users, ShieldAlert, Info, ArrowLeft, AlertTriangle, CheckCircle2, TrendingUp } from 'lucide-react';
 import { getVisibleProjects } from '@/lib/projects/queries';
 import { buildPortfolioResources } from '@/lib/ipmr/build-portfolio-resources';
 import { PageHeader } from '@/components/shared/page-header';
+import { ResourceOverAllocationChart } from '@/components/reports/ResourceOverAllocationChart';
 
 export default async function PortfolioResourcesPage() {
   const projects = await getVisibleProjects();
@@ -14,6 +15,8 @@ export default async function PortfolioResourcesPage() {
   const fmtRp = (n: number) =>
     'Rp ' + Math.round(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
   const fmtNum = (n: number) => Math.round(n).toLocaleString('id-ID');
+
+  const hasAlerts = data && data.overallocation_summary.total_alerts > 0;
 
   return (
     <div className="container mx-auto max-w-7xl space-y-6 px-4 py-6">
@@ -26,7 +29,7 @@ export default async function PortfolioResourcesPage() {
         </Link>
         <PageHeader
           title="Cross-Project Resource Capacity"
-          description={'Agregat ' + projects.length + ' proyek untuk deteksi konflik SDM / alat - ' + (data?.period_label || '')}
+          description={'Agregat ' + projects.length + ' proyek - deteksi over-allocation - ' + (data?.period_label || '')}
           icon={Users}
         />
       </div>
@@ -56,64 +59,113 @@ export default async function PortfolioResourcesPage() {
         <>
           {/* Category summary */}
           <div className="grid gap-3 md:grid-cols-4">
-            <CatStat
-              label="Upah"
-              count={data.by_category.upah.family_count}
-              units={data.by_category.upah.total_units}
-              cost={data.by_category.upah.total_cost}
-              color="text-blue-700"
-            />
-            <CatStat
-              label="Bahan"
-              count={data.by_category.bahan.family_count}
-              units={data.by_category.bahan.total_units}
-              cost={data.by_category.bahan.total_cost}
-              color="text-amber-700"
-            />
-            <CatStat
-              label="Alat"
-              count={data.by_category.alat.family_count}
-              units={data.by_category.alat.total_units}
-              cost={data.by_category.alat.total_cost}
-              color="text-emerald-700"
-            />
-            <CatStat
-              label="Lain-lain"
-              count={data.by_category.other.family_count}
-              units={data.by_category.other.total_units}
-              cost={data.by_category.other.total_cost}
-              color="text-slate-700"
-            />
+            <CatStat label="Upah" count={data.by_category.upah.family_count} units={data.by_category.upah.total_units} cost={data.by_category.upah.total_cost} color="text-blue-700" />
+            <CatStat label="Bahan" count={data.by_category.bahan.family_count} units={data.by_category.bahan.total_units} cost={data.by_category.bahan.total_cost} color="text-amber-700" />
+            <CatStat label="Alat" count={data.by_category.alat.family_count} units={data.by_category.alat.total_units} cost={data.by_category.alat.total_cost} color="text-emerald-700" />
+            <CatStat label="Lain-lain" count={data.by_category.other.family_count} units={data.by_category.other.total_units} cost={data.by_category.other.total_cost} color="text-slate-700" />
           </div>
 
-          {/* Top overlap warning */}
-          {data.top_overlap.length > 0 && (
-            <div className="rounded-lg border border-red-200 bg-red-50/40 p-4">
+          {/* Overallocation alert */}
+          {hasAlerts ? (
+            <div className="rounded-lg border-2 border-red-300 bg-red-50 p-4">
               <div className="mb-3 flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-red-600" />
-                <h3 className="text-sm font-semibold text-red-900">
-                  Resource Dipakai di Multi-Proyek ({data.top_overlap.length})
+                <AlertTriangle className="h-5 w-5 text-red-600" />
+                <h3 className="text-sm font-bold text-red-900">
+                  RESOURCE OVER-ALLOCATED - {data.overallocation_summary.families_affected} family, {data.overallocation_summary.total_alerts} bulan
                 </h3>
                 <span className="ml-auto text-[10px] text-red-700">
-                  Potensi benturan jadwal
+                  Worst: {data.overallocation_summary.worst_utilization_pct.toFixed(1)}%
                 </span>
+              </div>
+              <p className="mb-3 text-xs text-red-800">
+                Terdeteksi {data.overallocation_summary.total_alerts} bulan dengan utilization &gt; 100%.
+                Family terparah: <strong>{data.overallocation_summary.worst_family_name}</strong>.
+              </p>
+
+              <div className="space-y-2">
+                {data.overallocation_alerts.slice(0, 8).map((a, i) => (
+                  <div key={a.family_key + '-' + a.month_key + '-' + i} className="rounded border border-red-200 bg-white p-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="inline-flex items-center rounded bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-700">
+                        {a.utilization_pct.toFixed(1)}%
+                      </span>
+                      <span className="font-medium">{a.family_name}</span>
+                      <span className="text-[10px] text-muted-foreground">{a.month_label}</span>
+                      <span className="ml-auto font-mono text-[10px]">
+                        {fmtNum(a.allocated_units)} / {fmtNum(a.capacity_units)} {a.category === 'upah' ? 'OH' : ''}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap gap-2 text-[10px]">
+                      {a.project_breakdown.slice(0, 4).map((p, j) => (
+                        <span key={j} className="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5">
+                          <span className="font-medium">{p.project_name.slice(0, 30)}</span>
+                          <span className="text-muted-foreground">{p.pct.toFixed(0)}%</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                {data.overallocation_alerts.length > 8 && (
+                  <p className="text-center text-[10px] text-red-700">
+                    +{data.overallocation_alerts.length - 8} alert lainnya
+                  </p>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-xs">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <div>
+                  <p className="font-medium text-emerald-900">Tidak ada over-allocation terdeteksi</p>
+                  <p className="mt-0.5 text-emerald-800">
+                    Semua resource family berada di bawah kapasitas (&le; 100%). Kapasitas SDM &amp; alat aman untuk semua proyek.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Stacked chart */}
+          <div className="rounded-lg border bg-card p-4">
+            <div className="mb-3 flex items-center gap-2">
+              <TrendingUp className="h-4 w-4 text-blue-600" />
+              <h3 className="text-sm font-semibold">Resource Utilization vs Capacity (Top 3)</h3>
+              <span className="ml-auto text-[10px] text-muted-foreground">
+                Stacked bar per proyek - garis merah = capacity
+              </span>
+            </div>
+            <ResourceOverAllocationChart data={data} />
+          </div>
+
+          {/* Top overlap warning (existing) */}
+          {data.top_overlap.length > 0 && (
+            <div className="rounded-lg border border-blue-200 bg-blue-50/40 p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-blue-600" />
+                <h3 className="text-sm font-semibold text-blue-900">
+                  Resource Dipakai di Multi-Proyek ({data.top_overlap.length})
+                </h3>
+                <span className="ml-auto text-[10px] text-blue-700">Potensi benturan jadwal</span>
               </div>
               <div className="space-y-1.5">
                 {data.top_overlap.map((f) => (
-                  <div key={f.family_key} className="flex flex-wrap items-center gap-3 rounded border border-red-200 bg-white p-2 text-xs">
+                  <div key={f.family_key} className="flex flex-wrap items-center gap-3 rounded border border-blue-200 bg-white p-2 text-xs">
                     <span className={'inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold ' + catBadge(f.category)}>
                       {f.category.toUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1 truncate font-medium">{f.family_name}</span>
-                    <span className="text-[10px] text-muted-foreground">
-                      {f.unit || '-'}
-                    </span>
                     <span className="shrink-0 font-mono text-[11px]">
-                      <strong>{fmtNum(f.total_units)}</strong> unit total
+                      <strong>{fmtNum(f.total_units)}</strong> unit
                     </span>
-                    <span className="shrink-0 inline-flex items-center rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">
+                    <span className="shrink-0 inline-flex items-center rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
                       {f.project_count} proyek
                     </span>
+                    {f.is_overallocated && (
+                      <span className="shrink-0 inline-flex items-center rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">
+                        OVER {f.max_utilization_pct.toFixed(0)}%
+                      </span>
+                    )}
                   </div>
                 ))}
               </div>
@@ -125,7 +177,7 @@ export default async function PortfolioResourcesPage() {
             <div className="border-b bg-gray-50 px-4 py-2">
               <h3 className="text-sm font-semibold">Resource Family Konsolidasi</h3>
               <p className="text-[10px] text-muted-foreground">
-                {data.families.length} family - group by kategori + nama resource (case-insensitive)
+                {data.families.length} family - group by kategori + nama resource
               </p>
             </div>
             <div className="overflow-x-auto">
@@ -134,17 +186,28 @@ export default async function PortfolioResourcesPage() {
                   <tr>
                     <th className="px-3 py-2 text-left font-semibold">Resource</th>
                     <th className="w-20 px-2 py-2 text-center font-semibold">Kategori</th>
-                    <th className="w-20 px-2 py-2 text-right font-semibold">Unit Total</th>
+                    <th className="w-24 px-2 py-2 text-right font-semibold">Unit Total</th>
+                    <th className="w-24 px-2 py-2 text-right font-semibold">Capacity</th>
+                    <th className="w-20 px-2 py-2 text-right font-semibold">Utilisasi</th>
                     <th className="w-20 px-2 py-2 text-right font-semibold">Proyek</th>
-                    <th className="w-24 px-2 py-2 text-right font-semibold">Peak Unit</th>
                     <th className="w-28 px-2 py-2 text-right font-semibold">Biaya Total</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.families.map((f) => (
-                    <tr key={f.family_key} className="border-b last:border-0 hover:bg-slate-50">
+                    <tr
+                      key={f.family_key}
+                      className={'border-b last:border-0 ' + (f.is_overallocated ? 'bg-red-50/40 ' : 'hover:bg-slate-50')}
+                    >
                       <td className="px-3 py-2">
-                        <div className="font-medium">{f.family_name}</div>
+                        <div className="font-medium flex items-center gap-2">
+                          {f.family_name}
+                          {f.is_overallocated && (
+                            <span className="inline-flex items-center rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700">
+                              OVER
+                            </span>
+                          )}
+                        </div>
                         <div className="text-[10px] text-muted-foreground">
                           {f.assignment_count} assignment - {f.unit || 'unit'}
                         </div>
@@ -155,16 +218,12 @@ export default async function PortfolioResourcesPage() {
                         </span>
                       </td>
                       <td className="px-2 py-2 text-right font-mono">{fmtNum(f.total_units)}</td>
-                      <td className={'px-2 py-2 text-right font-mono ' + (f.project_count >= 2 ? 'font-bold text-red-600' : '')}>
-                        {f.project_count}
+                      <td className="px-2 py-2 text-right font-mono text-muted-foreground">{fmtNum(f.capacity_units)}</td>
+                      <td className={'px-2 py-2 text-right font-mono font-semibold ' + (f.max_utilization_pct > 100 ? 'text-red-600' : f.max_utilization_pct > 70 ? 'text-amber-600' : 'text-emerald-600')}>
+                        {f.max_utilization_pct > 0 ? f.max_utilization_pct.toFixed(1) + '%' : '--'}
                       </td>
-                      <td className="px-2 py-2 text-right font-mono text-muted-foreground">
-                        {fmtNum(f.peak_units)}
-                        {data.weeks[f.peak_week_idx] && (
-                          <span className="ml-1 text-[9px] opacity-70">
-                            ({data.weeks[f.peak_week_idx].week_label})
-                          </span>
-                        )}
+                      <td className={'px-2 py-2 text-right font-mono ' + (f.project_count >= 2 ? 'font-bold text-blue-600' : '')}>
+                        {f.project_count}
                       </td>
                       <td className="px-2 py-2 text-right font-mono">{fmtRp(f.total_cost)}</td>
                     </tr>
@@ -178,13 +237,13 @@ export default async function PortfolioResourcesPage() {
             <div className="flex items-start gap-2">
               <Info className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
-                <p className="font-medium text-foreground">Cara pakai halaman ini</p>
+                <p className="font-medium text-foreground">Cara baca halaman ini (Over-Allocation Detection)</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   <li>Resource digabung berdasarkan <strong>kategori + nama</strong> (case-insensitive) untuk deteksi benturan antar proyek.</li>
-                  <li><strong>Proyek</strong> = jumlah proyek yang pakai resource family ini. Kalau &ge; 2, ada potensi konflik jadwal.</li>
-                  <li><strong>Peak Unit</strong> = puncak pemakaian mingguan, dengan label minggu (format "DD Mon").</li>
-                  <li>Untuk detail per proyek, buka <strong>Resource Sheet</strong> / <strong>Resource Graph</strong> di menu Resources.</li>
-                  <li>Halaman ini untuk <em>capacity planning</em> Direksi - identifikasi kapan SDM/alat dipakai bersamaan.</li>
+                  <li><strong>Capacity</strong> = sum <code>max_units</code> dari semua resource dengan nama sama.</li>
+                  <li><strong>Utilisasi</strong> = (units teralokasi / capacity) &times; 100%. <strong>&gt; 100% = OVER-ALLOCATED</strong>.</li>
+                  <li>Perhatian khusus: <strong>Sub-kontraktor utama / alat berat kritis</strong> yang dipakai 2+ proyek pada bulan yang sama.</li>
+                  <li>Untuk detail per proyek: buka <strong>Resource Sheet</strong> atau <strong>Resource Graph</strong>.</li>
                 </ul>
               </div>
             </div>
@@ -195,15 +254,7 @@ export default async function PortfolioResourcesPage() {
   );
 }
 
-function CatStat({
-  label, count, units, cost, color,
-}: {
-  label: string;
-  count: number;
-  units: number;
-  cost: number;
-  color?: string;
-}) {
+function CatStat({ label, count, units, cost, color }: { label: string; count: number; units: number; cost: number; color?: string }) {
   return (
     <div className="rounded-lg border bg-card p-3">
       <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
