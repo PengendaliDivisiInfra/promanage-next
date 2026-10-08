@@ -61,10 +61,13 @@ export function CompactGantt({ tasks }: CompactGanttProps) {
           return (
             <div key={t.id} className="group">
               <div className="mb-0.5 flex items-center justify-between gap-2 text-[10px]">
-                <span className="truncate font-medium text-foreground" title={t.name}>
+                <span
+                  className="min-w-0 flex-1 truncate font-medium text-foreground"
+                  title={t.name}
+                >
                   {t.name}
                 </span>
-                <span className="shrink-0 text-muted-foreground tabular-nums">
+                <span className="shrink-0 pl-2 text-muted-foreground tabular-nums">
                   {t.progress_pct}%
                 </span>
               </div>

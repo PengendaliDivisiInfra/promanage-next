@@ -11,6 +11,7 @@ import {
   getTopTasks,
   getRecentActivity,
   getEvmTrend,
+  recordEvmSnapshot,
 } from '@/app/actions/dashboard';
 import { getDashboardScope } from '@/app/actions/dashboard-scope';
 import { type DashboardScope } from '@/lib/dashboard/scope';
@@ -66,6 +67,10 @@ export default async function DashboardPage() {
     getRecentActivity(projectIds, 6),
     getEvmTrend(projectIds, 6),
   ]);
+
+  // Fire-and-forget: catat snapshot EVM bulan ini
+  // (tidak blocking render; kalau table belum ada, fallback graceful)
+  recordEvmSnapshot(projectIds).catch(() => {});
 
   const totalRab = Object.values(stats).reduce((s: number, p: any) => s + (p.total_rab || 0), 0);
   const totalRap = Object.values(stats).reduce((s: number, p: any) => s + (p.total_rap || 0), 0);

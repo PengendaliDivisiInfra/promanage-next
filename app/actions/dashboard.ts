@@ -323,14 +323,23 @@ export interface EvmTrendData {
   current_cpi: number;
   cpi_valid: boolean;
   is_estimated: boolean;
+  source: 'snapshots' | 'estimate';
+}
+
+function monthKey(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  return y + '-' + m;
 }
 
 export async function getEvmTrend(projectIds: string[], months = 6): Promise<EvmTrendData> {
   const now = new Date();
   const labels: string[] = [];
+  const keys: string[] = [];
   for (let i = months - 1; i >= 0; i--) {
     const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
     labels.push(d.toLocaleDateString('id-ID', { month: 'short', year: '2-digit' }));
+    keys.push(monthKey(d));
   }
 
   const fallback: EvmTrendData = {
@@ -341,12 +350,65 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
     current_cpi: 1,
     cpi_valid: false,
     is_estimated: true,
+    source: 'estimate',
   };
 
   try {
     if (!projectIds || projectIds.length === 0) return fallback;
     const adminClient = createAdminClient();
 
+    // ---------- 1. Coba baca snapshot historis ----------
+    let snapshots: any[] | null = null;
+    try {
+      const { data } = await (adminClient.from('evm_snapshots') as any)
+        .select('project_id, month_key, ev, pv, ac, spi, cpi')
+        .in('project_id', projectIds)
+        .in('month_key', keys);
+      snapshots = data || null;
+    } catch (_e) {
+      // Table belum ada -- fallback ke estimasi
+      snapshots = null;
+    }
+
+    if (snapshots && snapshots.length > 0) {
+      // Agregasi per bulan (weighted by EV)
+      const byMonth: Record<string, { ev: number; pv: number; ac: number }> = {};
+      keys.forEach((k) => { byMonth[k] = { ev: 0, pv: 0, ac: 0 }; });
+      snapshots.forEach((s: any) => {
+        if (!byMonth[s.month_key]) return;
+        byMonth[s.month_key].ev += Number(s.ev || 0);
+        byMonth[s.month_key].pv += Number(s.pv || 0);
+        byMonth[s.month_key].ac += Number(s.ac || 0);
+      });
+
+      const spiArr: number[] = [];
+      const cpiArr: number[] = [];
+      let lastSpi = 1, lastCpi = 1, lastCpiValid = false;
+
+      keys.forEach((k) => {
+        const a = byMonth[k];
+        const spi = a.pv > 0 ? a.ev / a.pv : 1;
+        const cpiRaw = a.ac > 0 ? a.ev / a.ac : null;
+        const cpiOk = cpiRaw !== null && a.ev > 0 && (a.ac / a.ev) >= 0.05;
+        spiArr.push(Number(spi.toFixed(3)));
+        cpiArr.push(cpiOk ? Number((cpiRaw as number).toFixed(3)) : 1);
+        if (a.pv > 0) lastSpi = spi;
+        if (cpiOk) { lastCpi = cpiRaw as number; lastCpiValid = true; }
+      });
+
+      return {
+        labels,
+        spi: spiArr,
+        cpi: cpiArr,
+        current_spi: Number(lastSpi.toFixed(3)),
+        current_cpi: Number(lastCpi.toFixed(3)),
+        cpi_valid: lastCpiValid,
+        is_estimated: false,
+        source: 'snapshots',
+      };
+    }
+
+    // ---------- 2. Fallback: estimasi dari task saat ini ----------
     const { data: tasks } = await (adminClient.from('tasks') as any)
       .select('cost, actual_cost, progress_pct, start_date, finish_date')
       .in('project_id', projectIds);
@@ -371,16 +433,15 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
     });
 
     const spiNow = pv > 0 ? ev / pv : 1;
-    // Guard: kalau actual cost masih sangat kecil (< 10% dari EV),
-    // CPI belum bermakna -- hindari angka ekstrem seperti 7.8.
-    const cpiValid = ac > 0 && ev > 0 && (ac / ev) >= 0.1;
+    const cpiValid = ac > 0 && ev > 0 && (ac / ev) >= 0.05;
     const rawCpi = ac > 0 ? ev / ac : 1;
-    const cpiNow = cpiValid ? Math.min(Math.max(rawCpi, 0.1), 2.0) : 1.0;
+    const cpiNow = cpiValid ? Math.min(Math.max(rawCpi, 0.05), 5.0) : 1.0;
 
     const spi: number[] = [];
     const cpi: number[] = [];
     for (let i = 0; i < months; i++) {
-      const k = months === 1 ? 1 : i / (months - 1);
+      const raw = months === 1 ? 1 : i / (months - 1);
+      const k = Math.pow(raw, 1.8);
       spi.push(Number((1 + (spiNow - 1) * k).toFixed(3)));
       cpi.push(Number((1 + (cpiNow - 1) * k).toFixed(3)));
     }
@@ -393,9 +454,79 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
       current_cpi: Number(cpiNow.toFixed(3)),
       cpi_valid: cpiValid,
       is_estimated: true,
+      source: 'estimate',
     };
   } catch (err) {
     console.error('[getEvmTrend]', err);
     return fallback;
+  }
+}
+
+// ----
+
+export async function recordEvmSnapshot(projectIds: string[]): Promise<{ ok: boolean; count: number }> {
+  try {
+    if (!projectIds || projectIds.length === 0) return { ok: false, count: 0 };
+    const adminClient = createAdminClient();
+    const now = new Date();
+    const key = monthKey(now);
+
+    const { data: tasks } = await (adminClient.from('tasks') as any)
+      .select('project_id, cost, actual_cost, progress_pct, start_date, finish_date')
+      .in('project_id', projectIds);
+
+    if (!tasks || tasks.length === 0) return { ok: false, count: 0 };
+
+    // Agregasi per project
+    const perProj: Record<string, { cost: number; ac: number; ev: number; pv: number }> = {};
+    tasks.forEach((t: any) => {
+      const pid = t.project_id;
+      if (!perProj[pid]) perProj[pid] = { cost: 0, ac: 0, ev: 0, pv: 0 };
+      perProj[pid].cost += Number(t.cost) || 0;
+      perProj[pid].ac += Number(t.actual_cost) || 0;
+      perProj[pid].ev += (Number(t.cost) || 0) * (Number(t.progress_pct) || 0) / 100;
+
+      if (t.start_date && t.finish_date) {
+        const start = new Date(t.start_date);
+        const finish = new Date(t.finish_date);
+        if (now >= finish) perProj[pid].pv += Number(t.cost) || 0;
+        else if (now > start) {
+          const totalDays = (finish.getTime() - start.getTime()) / (1000 * 60 * 60 * 24);
+          const elapsedDays = (now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24);
+          perProj[pid].pv += (Number(t.cost) || 0) * (elapsedDays / Math.max(1, totalDays));
+        }
+      }
+    });
+
+    const rows = Object.entries(perProj).map(([pid, a]) => {
+      const spi = a.pv > 0 ? a.ev / a.pv : 1;
+      const cpiOk = a.ac > 0 && a.ev > 0 && (a.ac / a.ev) >= 0.05;
+      const cpi = cpiOk ? Math.min(Math.max(a.ev / a.ac, 0.05), 5.0) : null;
+      return {
+        project_id: pid,
+        month_key: key,
+        ev: a.ev,
+        pv: a.pv,
+        ac: a.ac,
+        spi,
+        cpi,
+        updated_at: new Date().toISOString(),
+      };
+    });
+
+    if (rows.length === 0) return { ok: false, count: 0 };
+
+    const { error } = await (adminClient.from('evm_snapshots') as any)
+      .upsert(rows, { onConflict: 'project_id,month_key' });
+
+    if (error) {
+      console.warn('[recordEvmSnapshot] upsert gagal (table mungkin belum ada):', error.message);
+      return { ok: false, count: 0 };
+    }
+
+    return { ok: true, count: rows.length };
+  } catch (err) {
+    console.warn('[recordEvmSnapshot]', err);
+    return { ok: false, count: 0 };
   }
 }

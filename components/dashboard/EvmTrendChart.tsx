@@ -97,7 +97,10 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
         <div>
           <span className="text-muted-foreground">CPI </span>
           {data.cpi_valid ? (
-            <span className={'font-semibold ' + spiColor(data.current_cpi)}>
+            <span
+              className={'font-semibold ' + spiColor(data.current_cpi)}
+              title="Cost Performance Index -- nilai > 1 berarti di bawah anggaran"
+            >
               {data.current_cpi.toFixed(3)}
             </span>
           ) : (
