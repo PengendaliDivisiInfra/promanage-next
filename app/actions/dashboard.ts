@@ -701,10 +701,17 @@ export async function recordEvmSnapshot(projectIds: string[]): Promise<{ ok: boo
       .upsert(rows, { onConflict: 'project_id,month_key' });
 
     if (error) {
-      console.warn('[recordEvmSnapshot] upsert gagal:', error.message);
+      console.error('[recordEvmSnapshot] upsert gagal:', error.message);
       return { ok: false, count: 0 };
     }
 
+    try {
+      const { revalidatePath } = await import('next/cache');
+      revalidatePath('/dashboard');
+      revalidatePath('/reports/portfolio');
+    } catch {}
+
+    console.info('[recordEvmSnapshot] OK:', rows.length, 'project snapshots for', key);
     return { ok: true, count: rows.length };
   } catch (err) {
     console.warn('[recordEvmSnapshot]', err);

@@ -71,7 +71,16 @@ export default async function DashboardPage() {
 
   // Fire-and-forget: catat snapshot EVM bulan ini
   // (tidak blocking render; kalau table belum ada, fallback graceful)
-  recordEvmSnapshot(projectIds).catch(() => {});
+  // Cloudflare Workers: fire-and-forget akan ter-kill saat worker selesai.
+  // Await supaya snapshot pasti tertulis. Blocking ~200-500ms, trade-off worth it.
+  try {
+    const snapResult = await recordEvmSnapshot(projectIds);
+    if (!snapResult.ok) {
+      console.warn('[dashboard] recordEvmSnapshot failed:', snapResult.count);
+    }
+  } catch (err) {
+    console.warn('[dashboard] recordEvmSnapshot error:', err);
+  }
 
   const totalRab = Object.values(stats).reduce((s: number, p: any) => s + (p.total_rab || 0), 0);
   const totalRap = Object.values(stats).reduce((s: number, p: any) => s + (p.total_rap || 0), 0);
