@@ -2,7 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronLeft, ShieldAlert, CheckCircle2, Layers } from 'lucide-react';
+import { ChevronLeft, ShieldAlert, CheckCircle2, Layers, Tag } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { buildObsReportData } from '@/lib/ipmr/build-obs-report';
 import { PageHeader } from '@/components/shared/page-header';
@@ -60,7 +60,15 @@ export default async function IpmrObsPage({
             description={data.project.name + ' - [' + data.project.code + '] - Periode ' + data.meta.period_label}
           />
           <div className="shrink-0">
-            <ObsExportButtons data={data} />
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={'/settings/projects/' + projectId + '/obs-codes'}
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-blue-400 hover:bg-blue-50"
+              >
+                <Tag className="h-3.5 w-3.5" /> Atur OBS Code
+              </Link>
+              <ObsExportButtons data={data} />
+            </div>
           </div>
         </div>
       </div>
