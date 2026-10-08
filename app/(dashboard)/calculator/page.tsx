@@ -26,7 +26,8 @@ export default async function CalculatorPage() {
     listWorkingAHSP(),
     (admin.from('master_hsd') as any)
       .select('id, code, name, unit, base_price, actual_price, category')
-      .eq('org_id', profile.org_id)
+      .or(`org_id.is.null,org_id.eq.${profile.org_id}`)
+      .order('category', { ascending: true })
       .order('code', { ascending: true }),
     (admin.from('projects') as any)
       .select('id, code, name')
