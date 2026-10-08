@@ -67,7 +67,7 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
         <Menu className="h-5 w-5" />
       </button>
 
-      <ProjectSwitcher />`n`n      <div className="flex-1">
+      <ProjectSwitcher />      <div className="flex-1">
         <Breadcrumb pathname={pathname} />
       </div>
 
