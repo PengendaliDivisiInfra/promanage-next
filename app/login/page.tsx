@@ -49,7 +49,7 @@ export default async function LoginPage() {
           {/* Logo in white container */}
           <div className="mb-6 h-24 w-24 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-2">
             <Image
-              src="/logo-divisi-infrastruktur.png?v=91d4d6bb"
+              src="/logo-divisi-infrastruktur-91d4d6.png"
               alt="Divisi Infrastruktur"
               width={80}
               height={80}
