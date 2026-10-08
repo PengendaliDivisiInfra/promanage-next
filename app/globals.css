@@ -280,3 +280,129 @@ table th {
   letter-spacing: 0.06em;
   color: var(--muted-foreground);
 }
+/* ============================================================
+   SESSION 39 — Premium UI Utilities
+   ============================================================ */
+
+/* Gradient card (hero, CTA) */
+.card-gradient-emerald {
+  background: linear-gradient(135deg, oklch(0.596 0.145 163.22) 0%, oklch(0.55 0.13 180) 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 8px 24px -8px oklch(0.596 0.145 163.22 / 0.4);
+}
+
+/* Glass surface (overlay) */
+.glass {
+  background: color-mix(in oklch, var(--card) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
+}
+
+/* Ribbon label (di atas card) */
+.ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.ribbon-emerald {
+  background: oklch(0.962 0.044 156.74);
+  color: oklch(0.42 0.13 163);
+  border: 1px solid oklch(0.9 0.06 156.74);
+}
+.dark .ribbon-emerald {
+  background: oklch(0.279 0.041 260.03);
+  color: oklch(0.828 0.14 163);
+  border-color: oklch(0.379 0.041 260.03);
+}
+.ribbon-blue {
+  background: oklch(0.96 0.03 254);
+  color: oklch(0.42 0.19 254);
+  border: 1px solid oklch(0.9 0.05 254);
+}
+.ribbon-amber {
+  background: oklch(0.97 0.05 84);
+  color: oklch(0.45 0.15 84);
+  border: 1px solid oklch(0.9 0.08 84);
+}
+.ribbon-rose {
+  background: oklch(0.96 0.04 15);
+  color: oklch(0.45 0.18 15);
+  border: 1px solid oklch(0.9 0.06 15);
+}
+
+/* Icon circle (untuk page header, empty state) */
+.icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, oklch(0.962 0.044 156.74), oklch(0.94 0.05 163));
+  color: oklch(0.42 0.13 163);
+  border: 1px solid oklch(0.9 0.06 156.74);
+  box-shadow: 0 2px 6px -1px oklch(0.596 0.145 163.22 / 0.15);
+}
+.icon-circle-lg {
+  width: 3rem;
+  height: 3rem;
+}
+.icon-circle-xl {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.25rem;
+}
+.dark .icon-circle {
+  background: linear-gradient(135deg, oklch(0.279 0.041 260.03), oklch(0.32 0.04 260));
+  color: oklch(0.828 0.14 163);
+  border-color: oklch(0.379 0.041 260.03);
+}
+
+/* Accent divider (garis tipis gradient) */
+.accent-line {
+  height: 3px;
+  width: 48px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, oklch(0.596 0.145 163.22), oklch(0.696 0.17 162.48));
+}
+
+/* Section header (label + line) */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+  margin-bottom: 0.75rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Hover lift */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px oklch(0.208 0.042 265.76 / 0.15);
+}
+
+/* Smooth focus ring */
+*:focus-visible {
+  outline: 2px solid oklch(0.596 0.145 163.22 / 0.5);
+  outline-offset: 2px;
+}
