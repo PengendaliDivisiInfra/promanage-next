@@ -203,10 +203,18 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         const isMS = task.is_milestone;
         const isCrit = task.is_critical && !isSum;
         return (
-          <div className={cn('flex items-center gap-1.5 truncate', isSum && 'font-semibold', isCrit && 'text-red-700')} style={{ paddingLeft: `${indent}px` }} title={task.name}>
+          <div className={cn('flex items-center gap-1.5', isSum && 'font-semibold', isCrit && 'text-red-700')} style={{ paddingLeft: `${indent}px` }} title={task.name}>
             {isSum && <span>📁</span>}
             {isMS && <span>💎</span>}
-            <span className="whitespace-normal break-words">{task.name}</span>
+            <div className="flex-1 min-w-0">
+              <EditableTextCell
+                taskId={task.id}
+                field="name"
+                value={task.name}
+                disabled={!!isSum}
+                className="whitespace-normal break-words w-full"
+              />
+            </div>
             {isCrit && <span className="ml-1 badge-soft badge-soft-red">KRITIS</span>}
           </div>
         );
