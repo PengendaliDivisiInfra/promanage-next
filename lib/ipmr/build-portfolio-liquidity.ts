@@ -275,12 +275,14 @@ export async function buildPortfolioLiquidity(
       cumulativePlanned += monthlyPlanned[i];
       cumulativeActual += monthlyActual[i];
 
-      // Forecast: pakai shifted (SPI-aware) untuk bulan depan; actual untuk bulan lewat
-      const forecast = isPast ? monthlyActual[i] : monthlyShifted[i];
-      cumulativeForecast += forecast;
+      // FIX BUG 2: Total cash out = actual (bulan lewat) + forecast (bulan ini+depan)
+      // cumulative_forecast adalah TOTAL cash yang keluar (realitas + proyeksi)
+      const forecastForMonth = isPast ? monthlyActual[i] : monthlyShifted[i];
+      cumulativeForecast += forecastForMonth;
 
       const inflow = monthlyInflow[i];
-      const net = inflow - forecast;
+      // FIX BUG 3: net = inflow - cash out bulan ini (realitas atau proyeksi)
+      const net = inflow - forecastForMonth;
       cumulativeNet += net;
 
       return {
@@ -290,7 +292,7 @@ export async function buildPortfolioLiquidity(
         is_current: isCurrent,
         planned_cash_out: Math.round(monthlyPlanned[i]),
         actual_cash_out: Math.round(monthlyActual[i]),
-        forecast_cash_out: Math.round(forecast),
+        forecast_cash_out: Math.round(forecastForMonth),
         cumulative_planned: Math.round(cumulativePlanned),
         cumulative_actual: Math.round(cumulativeActual),
         cumulative_forecast: Math.round(cumulativeForecast),
@@ -304,6 +306,13 @@ export async function buildPortfolioLiquidity(
     const totalPlanned = monthlyPlanned.reduce((s, v) => s + v, 0);
     const totalActual = monthlyActual.reduce((s, v) => s + v, 0);
     const totalInflow = monthlyInflow.reduce((s, v) => s + v, 0);
+
+    // FIX BUG 2: total cash out = actual (bulan lewat) + forecast (bulan depan)
+    const now = new Date();
+    const currentMk = monthKey(now);
+    const totalCashOut = monthlyActual.reduce((s, v, i) => {
+      return s + (monthKeys[i] < currentMk ? v : monthlyShifted[i]);
+    }, 0);
 
     let peakIdx = 0;
     let peakVal = 0;
@@ -324,13 +333,13 @@ export async function buildPortfolioLiquidity(
       totals: {
         total_planned: Math.round(totalPlanned),
         total_actual: Math.round(totalActual),
-        total_forecast: Math.round(cumulativeForecast),
+        total_forecast: Math.round(totalCashOut),
         total_inflow: Math.round(totalInflow),
         peak_month_key: months[peakIdx]?.month_key || '',
         peak_month_value: Math.round(peakVal),
         avg_monthly: Math.round(avgMonthly),
         shifted_project_count: shiftedProjectCount,
-        net_position: Math.round(totalInflow - cumulativeForecast),
+        net_position: Math.round(totalInflow - totalCashOut),
       },
       spi_policy: {
         on_track_threshold: SPI_ON_TRACK,

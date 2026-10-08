@@ -14,27 +14,53 @@ interface ProjectLite {
   org_id: string;
 }
 
-function computeEacVariants(
+// ============================================================
+// SPI-Adjusted EAC (Bottom-Up consolidation)
+// ============================================================
+// Formula standar ekstrem PMI untuk proyek dengan delay berat:
+//   EAC = AC + (BAC - EV) / (CPI x SPI)
+//
+// Fallback bertingkat:
+//   1. CPI & SPI valid      -> EAC = AC + (BAC - EV) / (CPI x SPI)   [composite]
+//   2. CPI valid, SPI invalid -> EAC = AC + (BAC - EV) / CPI          [typical]
+//   3. CPI invalid, SPI valid -> EAC = AC + (BAC - EV) / SPI          [schedule-adjusted]
+//   4. Dua-duanya invalid    -> EAC = AC + (BAC - EV)                 [atypical]
+function computeEacBottomUp(
   bac: number, ev: number, ac: number,
   spi: number | null, cpi: number | null
-): { eac: number | null; etc: number | null; vac: number | null; method: string } {
-  // Primary: BAC / CPI kalau CPI valid & > 0
-  if (cpi !== null && cpi > 0) {
-    const eac = bac / cpi;
-    return {
-      eac,
-      etc: eac - ac,
-      vac: bac - eac,
-      method: 'BAC / CPI',
-    };
+): { eac: number; etc: number; vac: number; method: string } {
+  const remaining = Math.max(0, bac - ev);
+
+  // Guard: sudah selesai (EV >= BAC) atau belum mulai
+  if (bac <= 0) {
+    return { eac: ac, etc: 0, vac: 0, method: 'No budget' };
   }
-  // Fallback: atypical (AC + BAC - EV) -- selalu valid
-  const eacAtypical = ac + (bac - ev);
+
+  const cpiValid = cpi !== null && cpi > 0;
+  const spiValid = spi !== null && spi > 0;
+
+  let divisor = 1;
+  let method = 'AC + (BAC - EV)';
+
+  if (cpiValid && spiValid) {
+    divisor = cpi! * spi!;
+    method = 'AC + (BAC-EV)/(CPI x SPI)';
+  } else if (cpiValid) {
+    divisor = cpi!;
+    method = 'AC + (BAC-EV)/CPI';
+  } else if (spiValid) {
+    divisor = spi!;
+    method = 'AC + (BAC-EV)/SPI';
+  }
+
+  divisor = Math.max(0.01, divisor);
+  const eac = ac + remaining / divisor;
+
   return {
-    eac: eacAtypical,
-    etc: eacAtypical - ac,
-    vac: bac - eacAtypical,
-    method: 'AC + (BAC - EV)',
+    eac,
+    etc: eac - ac,
+    vac: bac - eac,
+    method,
   };
 }
 
@@ -54,7 +80,7 @@ export async function buildPortfolioReport(
           portfolio_spi: null, portfolio_cpi: null,
           spi_valid: false, cpi_valid: false,
           portfolio_eac: null, portfolio_etc: null, portfolio_vac: null,
-          portfolio_eac_method: 'BAC / CPI',
+          portfolio_eac_method: 'SPI-adjusted bottom-up',
         },
         top_risks: [],
       };
@@ -113,7 +139,8 @@ export async function buildPortfolioReport(
 
       const health = classifyHealth(progressPct, pvRatio * 100, acRatio, pvRatio);
 
-      const eacResult = computeEacVariants(bac, ev, ac, spiVal, cpiVal);
+      // FIX BUG 1: pakai SPI-adjusted EAC
+      const eacResult = computeEacBottomUp(bac, ev, ac, spiVal, cpiVal);
 
       rows.push({
         project_id: pid,
@@ -147,7 +174,7 @@ export async function buildPortfolioReport(
     const portSpi = classifySpi(totalEv, totalPv, totalBac);
     const portCpi = classifyCpi(totalEv, totalAc);
 
-    // Portfolio EAC = sum of project EACs (best estimate konsolidasi)
+    // Portfolio EAC = sum of project EACs (bottom-up)
     const portfolioEac = rows.reduce((s, r) => s + (r.eac || 0), 0);
     const portfolioEtc = portfolioEac - totalAc;
     const portfolioVac = totalBac - portfolioEac;
@@ -167,7 +194,7 @@ export async function buildPortfolioReport(
       portfolio_eac: portfolioEac,
       portfolio_etc: portfolioEtc,
       portfolio_vac: portfolioVac,
-      portfolio_eac_method: 'Sum of project EAC',
+      portfolio_eac_method: 'SPI-adjusted bottom-up (sum of project EAC)',
     };
 
     const topRisks = rows
