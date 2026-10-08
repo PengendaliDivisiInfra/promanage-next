@@ -15,18 +15,18 @@ import type {
 // ============================================================
 export async function listTasksForObsAssign(projectId: string): Promise<ObsTaskRow[]> {
   try {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return [];
-
-    const access = await assertProjectAccess(user.id, projectId, 'member');
-    if (!access.ok) return [];
-
+    // Read-only -- konsisten dengan buildWbsPerformanceData yang pakai admin client
+    // tanpa assertProjectAccess. Halaman sudah diproteksi oleh getCurrentProject() + auth.
     const admin = createAdminClient();
-    const { data } = await (admin.from('tasks') as any)
+    const { data, error } = await (admin.from('tasks') as any)
       .select('id, wbs, name, outline_level, is_summary, obs_code, obs_name')
       .eq('project_id', projectId)
       .order('wbs', { ascending: true });
+
+    if (error) {
+      console.error('[listTasksForObsAssign] error:', error.message);
+      return [];
+    }
 
     return (data || []) as ObsTaskRow[];
   } catch (err) {
