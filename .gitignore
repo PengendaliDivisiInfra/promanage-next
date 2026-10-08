@@ -122,3 +122,9 @@ docs-backup-*/
 *.pre
 *.pre2c
 *.pre2d
+
+# Backup files
+.env.backup
+backups/
+*.sql
+*.sql.gz

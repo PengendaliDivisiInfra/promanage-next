@@ -1,0 +1,78 @@
+name: Weekly Backup
+
+on:
+  schedule:
+    # Setiap Minggu jam 02:00 UTC (09:00 WIB)
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+    # Manual trigger dari GitHub UI
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PostgreSQL Client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-16
+
+      - name: Verify pg_dump
+        run: pg_dump --version
+
+      - name: Check secret exists
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DB_URL" ]; then
+            echo "::error::SUPABASE_DB_URL secret not set"
+            exit 1
+          fi
+          echo "Secret OK (length: ${#DB_URL})"
+
+      - name: Run pg_dump
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir -p backups
+          TIMESTAMP=
+          BACKUP_FILE="backups/promanage-$TIMESTAMP.sql"
+          pg_dump --no-owner --no-privileges --clean --if-exists --no-comments "$DB_URL" > "$BACKUP_FILE"
+          echo "BACKUP_FILE=$BACKUP_FILE" >> $GITHUB_ENV
+          ls -lh "$BACKUP_FILE"
+
+      - name: Compress
+        run: |
+          gzip "${{ env.BACKUP_FILE }}"
+          ls -lh "${{ env.BACKUP_FILE }}.gz"
+
+      - name: Verify size
+        run: |
+          SIZE=$(stat -c%s "${{ env.BACKUP_FILE }}.gz")
+          echo "Backup size: $SIZE bytes"
+          if [ "$SIZE" -lt 100000 ]; then
+            echo "::error::Backup too small (< 100 KB)"
+            exit 1
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: promanage-backup-${{ github.run_number }}
+          path: ${{ env.BACKUP_FILE }}.gz
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Summary
+        run: |
+          echo "## Backup Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **File**: \`${{ env.BACKUP_FILE }}.gz\`" >> $GITHUB_STEP_SUMMARY
+          echo "- **Size**: $(du -h "${{ env.BACKUP_FILE }}.gz" | cut -f1)" >> $GITHUB_STEP_SUMMARY
+          echo "- **Retention**: 90 hari" >> $GITHUB_STEP_SUMMARY
+
