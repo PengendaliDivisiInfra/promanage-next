@@ -213,10 +213,12 @@ export async function getProjectHealth(projectIds: string[]): Promise<ProjectHea
       // Hitung PV/BAC ratio untuk early-stage detection (konsisten dengan SPI guard)
       let pvForRatio = 0;
       let bacForRatio = 0;
+      let acForRatio = 0;
       (tasks || []).forEach((t: any) => {
         if (t.project_id !== p.id) return;
         const cost = Number(t.cost) || 0;
         bacForRatio += cost;
+        acForRatio += Number(t.actual_cost) || 0;
         if (t.start_date && t.finish_date) {
           const s = new Date(t.start_date).getTime();
           const f = new Date(t.finish_date).getTime();
@@ -229,9 +231,15 @@ export async function getProjectHealth(projectIds: string[]): Promise<ProjectHea
         }
       });
       const pvRatioHealth = bacForRatio > 0 ? pvForRatio / bacForRatio : 0;
+      const acRatioHealth = bacForRatio > 0 ? acForRatio / bacForRatio : 0;
+      // Early-stage per PMI: proyek belum bisa dievaluasi kalau:
+      //  - schedule masih 10% pertama DAN progress masih 5%
+      //  - ATAU PV baru < 5% BAC (baru mulai)
+      //  - ATAU AC baru < 5% BAC (data entry actual cost belum lengkap)
       const isEarlyStage =
         (expected <= 10 && progress <= 5) ||
-        pvRatioHealth < 0.05;
+        pvRatioHealth < 0.05 ||
+        acRatioHealth < 0.05;
 
       let health: ProjectHealthItem['health'];
       if (taskNotStarted || (daysSinceCreated < 30 && hasNoActivity) || isEarlyStage) {
