@@ -165,9 +165,11 @@ export async function buildWbsPerformanceData(
       };
     });
 
-    const totalPv = rows.reduce((s, r) => s + r.pv, 0);
-    const totalEv = rows.reduce((s, r) => s + r.ev, 0);
-    const totalAc = rows.reduce((s, r) => s + r.ac, 0);
+    // Total dari LEAF ONLY (summary punya cost pre-computed, jangan dobel)
+    const leafRows = rows.filter((r) => !r.is_summary);
+    const totalPv = leafRows.reduce((s, r) => s + r.pv, 0);
+    const totalEv = leafRows.reduce((s, r) => s + r.ev, 0);
+    const totalAc = leafRows.reduce((s, r) => s + r.ac, 0);
 
     const spiTotals = classifySpi(totalEv, totalPv, totalBac);
     const cpiTotals = classifyCpi(totalEv, totalAc);
