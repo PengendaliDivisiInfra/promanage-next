@@ -59,7 +59,7 @@ export async function freezeEvmSnapshot(
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: 'Unauthorized' };
 
-    // GUARD: butuh role 'owner' di project ini (owner/admin project)
+    // GUARD: Project Owner (PM) atau Super Admin. Cek project_members.role = 'owner'.
     // Super admin bypass via assertProjectAccess
     const access = await assertProjectAccess(user.id, projectId, 'owner');
     if (!access.ok) {
@@ -113,7 +113,7 @@ export async function unfreezeEvmSnapshot(
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: 'Unauthorized' };
 
-    // GUARD: butuh role 'owner' di project ini
+    // GUARD: Project Owner (PM) atau Super Admin.
     const access = await assertProjectAccess(user.id, projectId, 'owner');
     if (!access.ok) {
       return { ok: false, error: 'Unfreeze hanya boleh dilakukan oleh Project Owner / Super Admin.' };

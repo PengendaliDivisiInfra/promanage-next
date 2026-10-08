@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { assertProjectAccess } from '@/lib/auth/project-access';
 import { diffBaselineSlots } from './baseline-compare';
 import type {
   BaselineChangeRow,
@@ -133,6 +134,12 @@ export async function saveBaselineChangeLog(
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: 'Unauthorized' };
 
+    // SECURITY (Fix Review #7): butuh Project Owner / Super Admin
+    const access = await assertProjectAccess(user.id, input.project_id, 'owner');
+    if (!access.ok) {
+      return { ok: false, error: 'Hanya Project Owner / Super Admin yang dapat menyimpan log.' };
+    }
+
     if (!input.sk_number || !input.sk_number.trim()) {
       return { ok: false, error: 'Nomor SK/Adendum wajib diisi' };
     }
@@ -191,9 +198,15 @@ export async function deleteBaselineChangeLog(
   entryId: string
 ): Promise<{ ok: boolean; error?: string }> {
   try {
-    const supabase = await createClient();
+const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: 'Unauthorized' };
+
+    // SECURITY (Fix Review #7): delete juga butuh owner
+    const access = await assertProjectAccess(user.id, projectId, 'owner');
+    if (!access.ok) {
+      return { ok: false, error: 'Hanya Project Owner / Super Admin yang dapat menghapus log.' };
+    }
 
     const admin = createAdminClient();
     const { error } = await (admin.from('baseline_change_log') as any)

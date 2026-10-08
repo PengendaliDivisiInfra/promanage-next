@@ -143,7 +143,7 @@ export async function saveNarrative(
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Unauthorized' };
 
-  // GUARD: member/viewer tidak boleh edit narasi (read-only per NDIA)
+  // GUARD: Project Owner (PM) atau Super Admin. Project Member/Viewer read-only.
   const access = await assertProjectAccess(user.id, input.project_id, 'owner');
   if (!access.ok) {
     return { ok: false, error: 'Hanya Project Owner / Super Admin yang dapat mengedit narasi.' };
@@ -255,7 +255,7 @@ export async function submitNarrativeReport(
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Unauthorized' };
 
-  // GUARD: submit hanya owner/admin
+  // GUARD: submit hanya Project Owner (PM) atau Super Admin.
   const access = await assertProjectAccess(user.id, projectId, 'owner');
   if (!access.ok) {
     return { ok: false, error: 'Hanya Project Owner / Super Admin yang dapat submit laporan.' };

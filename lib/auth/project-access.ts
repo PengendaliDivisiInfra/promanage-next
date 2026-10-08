@@ -1,5 +1,17 @@
 import { createAdminClient } from '@/lib/supabase/admin';
 
+/**
+ * ProjectRole -- role di level PROYEK (dari tabel project_members.role).
+ *
+ * PENTING: jangan bingung dengan profiles.role (Platform-level):
+ *   - ProjectRole = 'owner'  => PEMILIK PROYEK (PM yang ditugaskan)
+ *   - ProjectRole = 'member' => ANGGOTA PROYEK (read-only untuk freeze/narrative)
+ *   - ProjectRole = 'viewer' => AUDITOR / VIEWER (read-only total)
+ *
+ * Platform-level (profiles.role) adalah "owner/admin/member" untuk organisasi.
+ * assertProjectAccess() SELALU cek project-level, BUKAN platform-level.
+ * Kecuali user adalah Super Admin -> otomatis return role 'owner'.
+ */
 export type ProjectRole = 'owner' | 'member' | 'viewer';
 
 const RANK: Record<ProjectRole, number> = { viewer: 1, member: 2, owner: 3 };
@@ -18,8 +30,16 @@ export async function isSuperAdmin(userId: string): Promise<boolean> {
 }
 
 /**
- * Cek akses user ke project.
- * Super admin: selalu ok, role 'owner'.
+ * Cek akses user ke PROJECT (bukan platform).
+ *
+ * Sumber role:
+ *   - Super Admin (profiles.is_super_admin = true) -> bypass, selalu 'owner'
+ *   - Lainnya -> cek project_members.role (owner/member/viewer)
+ *
+ * Catatan: parameter minRole adalah PROJECT role, bukan PLATFORM role.
+ *   minRole = 'owner' -> hanya Project Owner (PM) atau Super Admin
+ *   minRole = 'member' -> Project Owner + Project Member
+ *   minRole = 'viewer' -> semua yang punya akses proyek
  */
 export async function assertProjectAccess(
   userId: string,
