@@ -6,6 +6,7 @@ import { RABImportDialog } from '@/components/import/RABImportDialog';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { getTasksByProject } from '@/lib/supabase/tasks';
 import { getMasterAHSPForMatching } from '@/app/actions/import-rab';
+import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,22 @@ export default async function TasksPage() {
   const project = await getCurrentProject();
 
   if (!project) {
-    redirect('/onboarding');
+    // Cek apakah user punya org
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) redirect('/login');
+
+    const { data: profile } = await (supabase as any)
+      .from('profiles')
+      .select('org_id')
+      .eq('id', user.id)
+      .single();
+
+    // Belum punya org -> onboarding
+    if (!profile?.org_id) redirect('/onboarding');
+
+    // Punya org tapi belum punya project -> kembali ke dashboard
+    redirect('/dashboard');
   }
 
   const [tasks, masterAHSPRes] = await Promise.all([
@@ -27,10 +43,9 @@ export default async function TasksPage() {
     <div className="space-y-6">
       <PageHeader
         title="Task Sheet"
-        description={`${project.name} · ${tasks.length} task`}
+        description={project.name + ' · ' + tasks.length + ' task'}
         icon={ListTodo}
       />
-
       <TaskSheet
         tasks={tasks}
         projectId={project.id}
