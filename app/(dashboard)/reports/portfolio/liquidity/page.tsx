@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
-import { Droplet, ShieldAlert, Info, ArrowLeft, AlertTriangle, TrendingUp, TrendingDown } from 'lucide-react';
+import { Droplet, ShieldAlert, Info, ArrowLeft, AlertTriangle, TrendingUp, TrendingDown, Lightbulb } from 'lucide-react';
 import { getVisibleProjects } from '@/lib/projects/queries';
 import { buildPortfolioLiquidity } from '@/lib/ipmr/build-portfolio-liquidity';
 import { PageHeader } from '@/components/shared/page-header';
@@ -63,6 +63,44 @@ export default async function PortfolioLiquidityPage() {
         </div>
       </div>
 
+      {/* Info Panel: Catatan Asumsi Model */}
+      <div className="rounded-lg border-l-4 border-l-blue-500 border border-blue-200 bg-blue-50/60 p-4 text-xs">
+        <div className="flex items-start gap-3">
+          <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+          <div>
+            <p className="text-sm font-bold text-blue-900">
+              Catatan Asumsi Model Proyeksi (Early Warning System)
+            </p>
+            <ul className="mt-2 space-y-2 text-blue-900">
+              <li className="flex items-start gap-2">
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                <div>
+                  <strong>Proyeksi Inflow:</strong> Menggunakan pendekatan distribusi linear nilai kontrak.
+                  Realisasi penerimaan kas tetap mengikuti termin berita acara progres lapangan
+                  (<em>Progress Billing</em>).
+                </div>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                <div>
+                  <strong>Proyeksi Outflow:</strong> Menggunakan metode perataan beban biaya tugas
+                  (<em>Task Cost Smoothing</em>). Realisasi pengeluaran kas di lapangan dapat bervariasi
+                  tergantung metode pengadaan (seperti pembelian material <em>bulk</em> di awal).
+                </div>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                <div>
+                  <strong>Fungsi Utama:</strong> Dashboard ini dirancang murni sebagai <strong>Alat
+                  Peringatan Dini Penjadwalan Kas</strong> untuk mendeteksi potensi bulan yang membutuhkan
+                  suntikan dana (<em>Cash Injection</em>). Keputusan keuangan final wajib mengacu pada
+                  <strong>Cash Flow Statement</strong> aktual dari Departemen Keuangan perusahaan.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
       {!data || data.months.length === 0 ? (
         <div className="rounded-lg border border-dashed bg-card p-12 text-center">
           <Droplet className="mx-auto h-12 w-12 text-muted-foreground" />
