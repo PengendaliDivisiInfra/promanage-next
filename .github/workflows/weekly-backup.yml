@@ -33,13 +33,14 @@ jobs:
           mkdir -p backups
           TIMESTAMP=$(date +'%Y-%m-%d_%H%M%S')
           BACKUP_FILE="backups/promanage-$TIMESTAMP.sql"
-          # Pakai postgres:17 Docker image (sudah include pg_dump v17)
-          # -v mount folder backups supaya hasil bisa diakses host
+          # Tulis ke /backups/dump.sql inside container (mounted volume)
           docker run --rm \
             -v "$(pwd)/backups:/backups" \
             -e PGURL="$DB_URL" \
             postgres:17 \
-            bash -c 'pg_dump --no-owner --no-privileges --clean --if-exists --no-comments "$PGURL" > "/backups/$(basename $BACKUP_FILE)"'
+            bash -c 'pg_dump --no-owner --no-privileges --clean --if-exists --no-comments "$PGURL" > /backups/dump.sql'
+          # Rename di host (bukan di container)
+          mv backups/dump.sql "$BACKUP_FILE"
           echo "BACKUP_FILE=$BACKUP_FILE" >> $GITHUB_ENV
           ls -lh "$BACKUP_FILE"
 
