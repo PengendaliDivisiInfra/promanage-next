@@ -457,3 +457,63 @@ dan sudah tidak berlaku.
 - https://promanage-next.engineringf.workers.dev/settings/projects/[id]/hsd
 - https://promanage-next.engineringf.workers.dev/calculator/alat
 - https://promanage-next.engineringf.workers.dev/reports/pompa/[projectId]
+
+---
+
+## 2026-10-09 — Session 40K (ACTIVE)
+
+### Changed (no migration needed)
+
+| Area | Change | Impact |
+|------|--------|--------|
+| Resource Graph | Union `task_resources` + `assignments` | Read-only query, no schema change |
+| Task Sheet | Inline edit (name, dur, priority, assignee) | Uses existing `updateTask` action |
+| Task Sheet | Column resize + sticky ID/WBS | UI only, no schema change |
+
+### Commits
+9cf4c4a feat(resource-graph): union AHSP + Manual workload
+ea10692 feat(task-sheet): inline edit + resize + sticky + keyboard (Fase 1)
+c01a844 fix(task-sheet): name cell emoji-safe
+95437a0 fix(editable-cells): Enter save + savingRef + w-full
+
+**No DB migration required.**
+
+---
+
+## 2026-10-09 — Session 40J (CLOSED)
+
+### Bug Fixes (no migration needed)
+
+- createAHSP now inserts `is_master: false` + working copy fields (uses existing columns)
+- bulkDuplicateAHSP removed `notes` column from `ahsp_components` insert
+- calculator page fetches `getKategoriSdaList()` + passes prop
+- master-ahsp filter changed `.is('parent_ahsp_id', null)` → `.eq('is_master', true)`
+- AHSPTabsSwitcher passes `mode="working"` to AHSPCard
+- deleteWorkingAHSP removed `.eq('org_id', orgId)` filter (working copy org_id=NULL)
+- HSD dropdown uses `.or('org_id.is.null,org_id.eq.${orgId}')`
+- HSD dropdown added project filter for isolation
+
+### New Feature
+
+- `updateComponentPrice` — edit harga komponen (manual/shared)
+  - Manual: update `master_hsd` row project-scoped
+  - Shared: upsert `project_hsd_overrides`
+  - Uses existing tables (no new schema)
+
+### Commits
+cb59abf fix(ahsp): createAHSP as working copy + remove notes
+434c00c fix(ahsp): kategori SDA dropdown + master filter + working mode + delete org_id
+72b7cc4 fix(hsd): dropdown include master_hsd.org_id NULL
+cfa4798 feat(hsd): edit harga komponen inline + cleanup
+48bd6da fix(hsd): strict per-project isolation
+
+**No DB migration required** — all fixes use existing schema.
+
+### Existing Migrations Referenced
+
+- `007b_master_kategori_sda.sql`
+- `007d_project_hsd_overrides.sql`
+- `011_hsd_project_specific.sql`
+- `013b_project_hsd_alat_overrides.sql`
+
+---

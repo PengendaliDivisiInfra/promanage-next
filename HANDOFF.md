@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-09 (Session 40J CLOSE - AHSP Working + HSD Per-Project Isolation)**
+**Last updated: 2026-10-09 (Session 40K ACTIVE - Resource Graph + Task Sheet Fase 1)**
 **Status: Vision 100% + Dashboard Premium + IPMR 5-Format + Snapshot Freeze + OBS Bulk-Assign + NDIA Portfolio + Enterprise Portfolio (EAC/VAC + Resource + Trend + Liquidity)**
 
 ---
@@ -33,6 +33,54 @@
 
 ---
 
+## SESSION 40K — IN PROGRESS
+
+Fokus: **Resource Graph Union + Task Sheet Spreadsheet Mode (Fase 1)**
+
+### Commit Terkait
+
+| Commit | Deskripsi |
+|--------|-----------|
+| `9cf4c4a` | feat(resource-graph): union AHSP (task_resources) + Manual (assignments) workload + badge MNL/AHS + gated capacity edit |
+| `ea10692` | feat(task-sheet): inline edit (name/duration/priority/assignee) + column resize + sticky ID/WBS + keyboard nav (Fase 1) |
+| `c01a844` | fix(task-sheet): apply name cell inline edit (patch 2c rerun, emoji-safe match) |
+| `95437a0` | fix(editable-cells): Enter save langsung + savingRef guard + wrapper w-full (input expand) |
+
+### Fitur Baru
+
+**Resource Graph Union:**
+- Union 2 sumber: `task_resources` (AHSP-driven, biru) + `assignments` (Manual, heatmap)
+- Badge `MNL` / `AHS` di setiap row
+- Filter baris kedua: `[Semua | Manual | AHSP]` (ungu)
+- Gate edit capacity: hanya Manual (AHSP tidak overallocated)
+- File: `lib/resources/workload.ts`, `components/resources/ResourceGraphView.tsx`
+
+**Task Sheet Fase 1 (Spreadsheet Mode):**
+- Inline edit per cell: **Name, Duration, Priority, Assignee**
+- Keyboard: Klik 2x / Enter / F2 → edit; Enter save; Esc cancel
+- Column resize: drag border header (TanStack `enableColumnResizing`)
+- Sticky freeze pane: kolom **ID + WBS** tetap kiri saat scroll horizontal
+- Saving guard: `savingRef` mencegah double-save
+- Komponen baru: `components/tasks/editable-cells/{EditableTextCell, EditableNumberCell, EditableSelectCell}.tsx`
+
+### Fase 2-4 Task Sheet Spreadsheet (Roadmap)
+
+| Fase | Fitur | Estimasi |
+|------|-------|----------|
+| 2 | Copy-paste Excel (multi-cell TSV) + Formula bar (D1 — edit bar tanpa eval) | 2-3 jam |
+| 3 | WBS merge cell + indent visual | 2-4 jam |
+| 4 | Gantt spreadsheet mode (sync with Task Sheet) | 3-4 jam |
+
+**Backlog D2** (Real formula engine `=SUM`, `=A1+B1`): proyek terpisah 2-4 minggu, butuh `hyperformula`.
+
+### Backlog Prioritas
+
+1. Backfill 89 missing HSD
+2. Unit conversion seed (`total_normalized` NULL di 37 Upah + 15 Alat)
+3. Monitoring (Sentry + Cloudflare Analytics)
+4. Task Sheet Fase 2 (copy-paste Excel + Formula bar D1)
+
+---
 ## SESSION 40J SUMMARY
 
 Durasi: ~4 jam. Commits: 5.
@@ -379,7 +427,7 @@ Kalau mau lanjut fitur non-IPMR:
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40J CLOSED - AHSP Working + HSD Per-Project Isolation + Edit Harga Komponen Inline LIVE.
+Lanjut ProManage. Session 40K ACTIVE - Resource Graph Union + Task Sheet Fase 1 LIVE.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev
@@ -398,4 +446,4 @@ Buka HANDOFF.md di root repo untuk detail.
 
 ---
 
-Last updated: 2026-10-09 (Session 40J CLOSE)
+Last updated: 2026-10-09 (Session 40K ACTIVE)

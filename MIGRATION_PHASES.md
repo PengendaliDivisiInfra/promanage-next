@@ -170,3 +170,35 @@
 ---
 
 *Archived corrupted version: docs-archive/corrupted-<timestamp>/MIGRATION_PHASES.md*
+
+---
+
+## Update 2026-10-09 — Session 40J + 40K ACTIVE
+
+### Phase Status
+
+| Phase | Status | Notes |
+|-------|--------|-------|
+| Fase 0-8 | ✅ 100% | Production stable |
+| Fase 7.a | ✅ | project_hsd_overrides |
+| Fase 8.k.1 | ✅ | is_project_specific + RLS |
+| IPMR 1-5 | ✅ | Live |
+| **40J: AHSP Isolation** | ✅ | 7 layer guard, cross-project safe |
+| **40K: Resource Union** | ✅ | task_resources + assignments |
+| **40K: Task Sheet Fase 1** | ✅ | Inline edit + resize + sticky |
+| 40K: Task Sheet Fase 2 | 🟡 Pending | Copy-paste Excel + Formula bar D1 |
+| 40K: Task Sheet Fase 3 | ⚪ Backlog | WBS merge |
+| 40K: Task Sheet Fase 4 | ⚪ Backlog | Gantt spreadsheet mode |
+| D2: Real formula engine | ⚪ Separate | 2-4 minggu project |
+
+### Schema Changes
+
+**Tidak ada** — Session 40J/40K hanya menggunakan existing schema.
+
+### Data Integrity Verifikasi
+
+- Cross-project HSD leak: **FIXED** (dropdown + guard)
+- Working copy isolation: **VERIFIED** (7 layer)
+- Master AHSP/HSD untouched: **CONFIRMED**
+
+---
