@@ -1,10 +1,11 @@
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
-import { Droplet, ShieldAlert, Info, ArrowLeft, TrendingUp } from 'lucide-react';
+import { Droplet, ShieldAlert, Info, ArrowLeft, AlertTriangle, TrendingUp, TrendingDown } from 'lucide-react';
 import { getVisibleProjects } from '@/lib/projects/queries';
 import { buildPortfolioLiquidity } from '@/lib/ipmr/build-portfolio-liquidity';
 import { PageHeader } from '@/components/shared/page-header';
+import { LiquidityCashflowChart } from '@/components/reports/LiquidityCashflowChart';
 
 export default async function PortfolioLiquidityPage() {
   const projects = await getVisibleProjects();
@@ -21,6 +22,13 @@ export default async function PortfolioLiquidityPage() {
     return 'Rp ' + Math.round(n);
   };
 
+  const spiColor = (spi: number | null) => {
+    if (spi === null) return 'text-muted-foreground';
+    if (spi >= 1.0) return 'text-emerald-600';
+    if (spi >= 0.9) return 'text-amber-600';
+    return 'text-red-600';
+  };
+
   return (
     <div className="container mx-auto max-w-7xl space-y-6 px-4 py-6">
       <div>
@@ -32,7 +40,7 @@ export default async function PortfolioLiquidityPage() {
         </Link>
         <PageHeader
           title="Portfolio Liquidity Calendar"
-          description={'Proyeksi cash out bulanan ' + projects.length + ' proyek - ' + (data?.period_label || '')}
+          description={'Cash Flow Forward (SPI-aware + Inflow Termijn) - ' + projects.length + ' proyek - ' + (data?.period_label || '')}
           icon={Droplet}
         />
       </div>
@@ -43,9 +51,14 @@ export default async function PortfolioLiquidityPage() {
           <div>
             <p className="text-sm font-bold text-amber-900">PORTFOLIO VIEW - NOT AN OFFICIAL IPMR</p>
             <p className="mt-1 text-amber-800">
-              Estimasi cash out berdasarkan distribusi linear biaya task ke jadwal. Untuk perencanaan likuiditas
-              dan treasury korporat. Data per kontrak tetap acuan IPMR per proyek.
+              Estimasi cash flow konsolidasi dengan <strong>SPI-conditioning</strong> (proyek telat = outflow di-shift).
+              Untuk audit per kontrak tetap acuan IPMR per proyek.
             </p>
+            {data && (
+              <p className="mt-1 text-[10px] text-amber-700">
+                <strong>SPI Policy:</strong> {data.spi_policy.formula}
+              </p>
+            )}
           </div>
         </div>
       </div>
@@ -63,35 +76,66 @@ export default async function PortfolioLiquidityPage() {
           {/* Totals */}
           <div className="grid gap-3 md:grid-cols-4">
             <Stat
-              label="Total Planned"
-              value={fmtRp(data.totals.total_planned)}
-              sub="Cash out sesuai jadwal"
+              label="Total Inflow"
+              value={fmtRp(data.totals.total_inflow)}
+              sub="Termijn dari owner"
+              valueColor="text-emerald-600"
             />
             <Stat
-              label="Total Actual"
-              value={fmtRp(data.totals.total_actual)}
-              sub={'Realisasi ' + ((data.totals.total_planned > 0 ? (data.totals.total_actual / data.totals.total_planned) * 100 : 0).toFixed(1)) + '%'}
-              valueColor="text-amber-600"
+              label="Total Outflow (Forecast)"
+              value={fmtRp(data.totals.total_forecast)}
+              sub="SPI-shifted"
+              valueColor="text-blue-600"
             />
             <Stat
-              label="Peak Month"
-              value={fmtRpShort(data.totals.peak_month_value)}
-              sub={data.months.find((m) => m.month_key === data.totals.peak_month_key)?.month_label || '-'}
-              valueColor="text-red-600"
+              label="Net Position"
+              value={fmtRp(data.totals.net_position)}
+              sub={data.totals.net_position >= 0 ? 'Surplus' : 'Defisit'}
+              valueColor={data.totals.net_position >= 0 ? 'text-emerald-600' : 'text-red-600'}
             />
             <Stat
-              label="Rata-rata/Bulan"
-              value={fmtRpShort(data.totals.avg_monthly)}
-              sub="Rata-rata cash out bulanan"
+              label="Proyek Telat (shifted)"
+              value={data.totals.shifted_project_count + '/' + data.projects.length}
+              sub="SPI < 1.0"
+              valueColor={data.totals.shifted_project_count > 0 ? 'text-amber-600' : 'text-emerald-600'}
             />
           </div>
+
+          {/* Chart */}
+          <div className="rounded-lg border bg-card p-4">
+            <div className="mb-3 flex items-center gap-2">
+              <h3 className="text-sm font-semibold">Cash Flow Forward (Inflow vs Outflow)</h3>
+              <span className="ml-auto text-[10px] text-muted-foreground">
+                Inflow (hijau) - Outflow SPI-shifted (biru) - Actual (oranye) - Net (ungu)
+              </span>
+            </div>
+            <LiquidityCashflowChart data={data} />
+          </div>
+
+          {/* Warning project shifted */}
+          {data.totals.shifted_project_count > 0 && (
+            <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-xs">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <div>
+                  <p className="font-medium text-amber-900">
+                    {data.totals.shifted_project_count} proyek mengalami delay (SPI &lt; 1.0) - outflow di-shift
+                  </p>
+                  <p className="mt-0.5 text-amber-800">
+                    Proyek dengan keterlambatan jadwal diproyeksikan menggeser pengeluaran kas ke bulan-bulan berikutnya.
+                    Lihat detail per proyek di tabel di bawah.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Monthly table */}
           <div className="overflow-hidden rounded-lg border bg-white">
             <div className="border-b bg-gray-50 px-4 py-2">
-              <h3 className="text-sm font-semibold">Cash Out Bulanan</h3>
+              <h3 className="text-sm font-semibold">Cash Flow Bulanan</h3>
               <p className="text-[10px] text-muted-foreground">
-                {data.months.length} bulan - {data.projects.length} proyek aktif
+                {data.months.length} bulan - inflow (termijn) vs outflow (SPI-shifted) + net
               </p>
             </div>
             <div className="overflow-x-auto">
@@ -100,17 +144,17 @@ export default async function PortfolioLiquidityPage() {
                   <tr>
                     <th className="px-3 py-2 text-left font-semibold">Bulan</th>
                     <th className="w-16 px-2 py-2 text-center font-semibold">Status</th>
-                    <th className="w-32 px-3 py-2 text-right font-semibold">Planned</th>
-                    <th className="w-32 px-3 py-2 text-right font-semibold">Actual</th>
-                    <th className="w-32 px-3 py-2 text-right font-semibold">Forecast</th>
-                    <th className="w-32 px-3 py-2 text-right font-semibold">Cum. Planned</th>
-                    <th className="w-32 px-3 py-2 text-right font-semibold">Cum. Forecast</th>
-                    <th className="w-16 px-2 py-2 text-center font-semibold">Proyek</th>
+                    <th className="w-28 px-3 py-2 text-right font-semibold text-emerald-700">Inflow</th>
+                    <th className="w-28 px-3 py-2 text-right font-semibold text-blue-700">Outflow Fcst</th>
+                    <th className="w-28 px-3 py-2 text-right font-semibold text-amber-700">Actual</th>
+                    <th className="w-28 px-3 py-2 text-right font-semibold text-purple-700">Net</th>
+                    <th className="w-32 px-3 py-2 text-right font-semibold">Cum. Net</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.months.map((m) => {
                     const isPeak = m.month_key === data.totals.peak_month_key;
+                    const netPositive = m.net_cash_flow >= 0;
                     return (
                       <tr
                         key={m.month_key}
@@ -142,38 +186,46 @@ export default async function PortfolioLiquidityPage() {
                             <span className="text-[10px] text-amber-600">Future</span>
                           )}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono">{fmtRp(m.planned_cash_out)}</td>
+                        <td className="px-3 py-2 text-right font-mono text-emerald-700">
+                          {m.inflow_termijn > 0 ? fmtRp(m.inflow_termijn) : '-'}
+                        </td>
+                        <td className="px-3 py-2 text-right font-mono text-blue-700">
+                          {m.forecast_cash_out > 0 ? fmtRp(m.forecast_cash_out) : '-'}
+                        </td>
                         <td className="px-3 py-2 text-right font-mono text-amber-700">
                           {m.actual_cash_out > 0 ? fmtRp(m.actual_cash_out) : '-'}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-blue-700">{fmtRp(m.forecast_cash_out)}</td>
-                        <td className="px-3 py-2 text-right font-mono text-muted-foreground">
-                          {fmtRp(m.cumulative_planned)}
+                        <td className={'px-3 py-2 text-right font-mono font-semibold ' + (netPositive ? 'text-emerald-600' : 'text-red-600')}>
+                          {netPositive ? '+' : ''}{fmtRp(m.net_cash_flow)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono">{fmtRp(m.cumulative_forecast)}</td>
-                        <td className="px-2 py-2 text-center text-muted-foreground">{m.project_count}</td>
+                        <td className={'px-3 py-2 text-right font-mono ' + (m.cumulative_net >= 0 ? 'text-emerald-700' : 'text-red-700')}>
+                          {m.cumulative_net >= 0 ? '+' : ''}{fmtRp(m.cumulative_net)}
+                        </td>
                       </tr>
                     );
                   })}
                   <tr className="border-t-2 border-slate-300 bg-slate-100 font-semibold">
                     <td colSpan={2} className="px-3 py-2 text-right">TOTAL</td>
-                    <td className="px-3 py-2 text-right font-mono">{fmtRp(data.totals.total_planned)}</td>
-                    <td className="px-3 py-2 text-right font-mono text-amber-700">{fmtRp(data.totals.total_actual)}</td>
+                    <td className="px-3 py-2 text-right font-mono text-emerald-700">{fmtRp(data.totals.total_inflow)}</td>
                     <td className="px-3 py-2 text-right font-mono text-blue-700">{fmtRp(data.totals.total_forecast)}</td>
-                    <td colSpan={3}></td>
+                    <td className="px-3 py-2 text-right font-mono text-amber-700">{fmtRp(data.totals.total_actual)}</td>
+                    <td className={'px-3 py-2 text-right font-mono ' + (data.totals.net_position >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                      {data.totals.net_position >= 0 ? '+' : ''}{fmtRp(data.totals.net_position)}
+                    </td>
+                    <td></td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          {/* Per-project breakdown */}
+          {/* Per-project breakdown dengan SPI + shift */}
           {data.projects.length > 0 && (
             <div className="overflow-hidden rounded-lg border bg-white">
               <div className="border-b bg-gray-50 px-4 py-2">
-                <h3 className="text-sm font-semibold">Breakdown Per Proyek</h3>
+                <h3 className="text-sm font-semibold">Breakdown Per Proyek (SPI-aware)</h3>
                 <p className="text-[10px] text-muted-foreground">
-                  Distribusi BAC per bulan (linear terhadap jadwal task)
+                  Proyek dengan SPI &lt; 1.0 di-shift ke bulan berikutnya sesuai tingkat keterlambatan
                 </p>
               </div>
               <div className="overflow-x-auto">
@@ -181,12 +233,10 @@ export default async function PortfolioLiquidityPage() {
                   <thead className="border-b bg-gray-50 text-[10px] uppercase tracking-wide">
                     <tr>
                       <th className="px-3 py-2 text-left font-semibold">Proyek</th>
-                      <th className="w-28 px-2 py-2 text-right font-semibold">BAC</th>
-                      {data.months.map((m) => (
-                        <th key={m.month_key} className="w-20 px-1 py-2 text-right font-semibold text-[9px]">
-                          {m.month_label.split(' ')[0]}
-                        </th>
-                      ))}
+                      <th className="w-20 px-2 py-2 text-right font-semibold">BAC</th>
+                      <th className="w-16 px-2 py-2 text-right font-semibold">SPI</th>
+                      <th className="w-16 px-2 py-2 text-center font-semibold">Shift</th>
+                      <th className="w-28 px-2 py-2 text-right font-semibold">Contract</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -199,11 +249,23 @@ export default async function PortfolioLiquidityPage() {
                           <div className="text-[10px] text-muted-foreground">[{p.project_code}]</div>
                         </td>
                         <td className="px-2 py-2 text-right font-mono">{fmtRp(p.bac)}</td>
-                        {p.monthly_planned.map((v, i) => (
-                          <td key={i} className="px-1 py-2 text-right font-mono text-[10px]">
-                            {v > 0 ? fmtRpShort(v) : '-'}
-                          </td>
-                        ))}
+                        <td className={'px-2 py-2 text-right font-mono font-semibold ' + spiColor(p.spi)}>
+                          {p.spi !== null ? p.spi.toFixed(3) : '--'}
+                        </td>
+                        <td className="px-2 py-2 text-center">
+                          {p.spi_shift_months === 0 ? (
+                            <span className="inline-flex rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                              On Track
+                            </span>
+                          ) : (
+                            <span className="inline-flex rounded bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-700">
+                              +{p.spi_shift_months} bln
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-2 py-2 text-right font-mono text-muted-foreground">
+                          {p.contract_value ? fmtRp(p.contract_value) : '--'}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -216,13 +278,19 @@ export default async function PortfolioLiquidityPage() {
             <div className="flex items-start gap-2">
               <Info className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
-                <p className="font-medium text-foreground">Cara baca halaman ini</p>
+                <p className="font-medium text-foreground">Cara baca halaman ini (Cash Flow Forward)</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
-                  <li><strong>Planned Cash Out</strong> = distribusi BAC per bulan sesuai jadwal task (linear).</li>
-                  <li><strong>Actual Cash Out</strong> = realisasi biaya yang terdistribusi ke bulan.</li>
-                  <li><strong>Forecast</strong> = untuk bulan lewat pakai actual, untuk bulan ini+depan pakai planned.</li>
-                  <li><strong>PEAK</strong> = bulan dengan cash out terbesar — perlu antisipasi likuiditas.</li>
-                  <li>Data ini untuk <em>treasury planning</em> Direksi. Untuk per kontrak tetap IPMR per proyek.</li>
+                  <li><strong>Inflow (Termijn)</strong> = proyeksi penerimaan dari owner (distribusi linear contract value).</li>
+                  <li><strong>Outflow SPI-shifted</strong> = pengeluaran kas sesuai jadwal, <em>disesuaikan dengan tingkat keterlambatan</em>:
+                    <ul className="mt-1 ml-4 list-circle text-[11px]">
+                      <li>SPI &ge; 1.0 (On Track): sesuai jadwal asli</li>
+                      <li>SPI 0.90 - 1.00 (Minor delay): shift <strong>1 bulan</strong></li>
+                      <li>SPI 0.75 - 0.90 (Moderate): shift <strong>2 bulan</strong></li>
+                      <li>SPI &lt; 0.75 (Severe): shift <strong>ceil((1-SPI) x 4)</strong> bulan, max 6</li>
+                    </ul>
+                  </li>
+                  <li><strong>Net Cash Flow</strong> = Inflow - Outflow. Positif = surplus, negatif = butuh cash injection.</li>
+                  <li><strong>PEAK</strong> = bulan dengan kebutuhan kas terbesar (setelah shift SPI).</li>
                 </ul>
               </div>
             </div>
