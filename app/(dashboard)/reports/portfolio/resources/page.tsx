@@ -1,16 +1,41 @@
-import { redirect } from 'next/navigation';
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
-import { Users, ShieldAlert, Info, ArrowLeft, AlertTriangle, CheckCircle2, TrendingUp } from 'lucide-react';
+import { redirect } from 'next/navigation';
+import { Users, ShieldAlert, Info, ArrowLeft, AlertTriangle, CheckCircle2, TrendingUp, Building2 } from 'lucide-react';
 import { getVisibleProjects, userIsSuperAdmin } from '@/lib/projects/queries';
 import { buildPortfolioResources } from '@/lib/ipmr/build-portfolio-resources';
 import { PageHeader } from '@/components/shared/page-header';
 import { ResourceOverAllocationChart } from '@/components/reports/ResourceOverAllocationChart';
+import { ResourceProjectFilter } from '@/components/reports/ResourceProjectFilter';
 
-export default async function PortfolioResourcesPage() {
+export default async function PortfolioResourcesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ project?: string }>;
+}) {
+  // RBAC: Cross-Project Resource hanya untuk SuperAdmin
+  const isSuperAdmin = await userIsSuperAdmin();
+  if (!isSuperAdmin) {
+    redirect('/resources');
+  }
+
+  const sp = await searchParams;
+  const selectedProjectId = sp?.project?.trim() || null;
+
   const projects = await getVisibleProjects();
-  const projectIds = projects.map((p) => p.id);
+
+  // Validasi: project harus ada di list visible projects
+  const validProject = selectedProjectId
+    ? projects.find((p) => p.id === selectedProjectId)
+    : null;
+  const activeProjectId = validProject ? validProject.id : null;
+
+  // Filter: kalau ada selected -> 1 project saja; kalau tidak -> semua
+  const projectIds = activeProjectId
+    ? [activeProjectId]
+    : projects.map((p) => p.id);
+
   const data = await buildPortfolioResources(projectIds);
 
   const fmtRp = (n: number) =>
@@ -29,20 +54,54 @@ export default async function PortfolioResourcesPage() {
           <ArrowLeft className="h-3 w-3" /> Kembali ke Portfolio Report
         </Link>
         <PageHeader
-          title="Cross-Project Resource Capacity"
-          description={'Agregat ' + projects.length + ' proyek - deteksi over-allocation - ' + (data?.period_label || '')}
+          title={activeProjectId && validProject ? 'Resource Utilization & Capacity' : 'Cross-Project Resource Capacity'}
+          description={
+            (activeProjectId && validProject
+              ? 'Per Proyek: ' + validProject.name + ' - Resource Utilization & Capacity - '
+              : 'Cross-Project Aggregate - ' + projects.length + ' proyek - deteksi over-allocation - '
+            ) + (data?.period_label || '')
+          }
           icon={Users}
         />
       </div>
 
+      {/* Project Filter Dropdown */}
+      <div className="rounded-lg border bg-card p-3">
+        <ResourceProjectFilter
+          projects={projects.map((p) => ({ id: p.id, name: p.name, code: p.code || '-' }))}
+          currentProjectId={activeProjectId}
+        />
+      </div>
+
+      {/* Banner Mode Isolasi Proyek */}
+      {activeProjectId && validProject && (
+        <div className="rounded-lg border border-blue-300 bg-blue-50 p-3 text-xs">
+          <div className="flex items-start gap-3">
+            <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
+            <div>
+              <p className="font-medium text-blue-900">
+                Mode Per Proyek: {validProject.name} [{validProject.code || '-'}]
+              </p>
+              <p className="mt-0.5 text-blue-800">
+                Tampilan <strong>resource utilization &amp; capacity lokal</strong> — hanya proyek ini.
+                Berguna untuk PM menjadwalkan kapan alat berat/tim disewa atau dipulangkan.
+                Untuk deteksi benturan lintas-portofolio, pilih <strong>&quot;Semua Proyek (Cross-Project Aggregate)&quot;</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Disclaimer */}
       <div className="rounded-lg border-2 border-amber-300 bg-amber-50 p-4 text-xs">
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
           <div>
             <p className="text-sm font-bold text-amber-900">PORTFOLIO VIEW - NOT AN OFFICIAL IPMR</p>
             <p className="mt-1 text-amber-800">
-              Halaman ini menggabungkan resource dari semua proyek untuk deteksi benturan jadwal SDM/alat.
-              Untuk analisa per kontrak, gunakan halaman <strong>Resource Sheet</strong> atau <strong>Resource Graph</strong> per proyek.
+              {activeProjectId
+                ? 'Tampilan resource lokal untuk 1 proyek. Untuk audit per kontrak, gunakan Resource Sheet / Resource Graph.'
+                : 'Halaman ini menggabungkan resource dari semua proyek untuk deteksi benturan jadwal SDM/alat. Untuk analisa per kontrak, gunakan halaman Resource Sheet atau Resource Graph per proyek.'}
             </p>
           </div>
         </div>
@@ -53,7 +112,9 @@ export default async function PortfolioResourcesPage() {
           <Users className="mx-auto h-12 w-12 text-muted-foreground" />
           <p className="mt-3 text-sm font-medium">Belum ada resource ter-assign</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Resource akan muncul setelah task punya assignment (AHSP explosion atau manual).
+            {activeProjectId
+              ? 'Proyek ini belum punya assignment resource. Isi task + AHSP explosion dulu.'
+              : 'Resource akan muncul setelah task punya assignment (AHSP explosion atau manual).'}
           </p>
         </div>
       ) : (
@@ -120,7 +181,7 @@ export default async function PortfolioResourcesPage() {
                 <div>
                   <p className="font-medium text-emerald-900">Tidak ada over-allocation terdeteksi</p>
                   <p className="mt-0.5 text-emerald-800">
-                    Semua resource family berada di bawah kapasitas (&le; 100%). Kapasitas SDM &amp; alat aman untuk semua proyek.
+                    Semua resource family berada di bawah kapasitas (&le; 100%). Kapasitas SDM &amp; alat aman.
                   </p>
                 </div>
               </div>
@@ -139,8 +200,8 @@ export default async function PortfolioResourcesPage() {
             <ResourceOverAllocationChart data={data} />
           </div>
 
-          {/* Top overlap warning (existing) */}
-          {data.top_overlap.length > 0 && (
+          {/* Top overlap warning - HANYA tampil kalau cross-project mode */}
+          {!activeProjectId && data.top_overlap.length > 0 && (
             <div className="rounded-lg border border-blue-200 bg-blue-50/40 p-4">
               <div className="mb-3 flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 text-blue-600" />
@@ -176,7 +237,9 @@ export default async function PortfolioResourcesPage() {
           {/* Full table */}
           <div className="overflow-hidden rounded-lg border bg-white">
             <div className="border-b bg-gray-50 px-4 py-2">
-              <h3 className="text-sm font-semibold">Resource Family Konsolidasi</h3>
+              <h3 className="text-sm font-semibold">
+                {activeProjectId ? 'Resource Family - Proyek Ini' : 'Resource Family Konsolidasi'}
+              </h3>
               <p className="text-[10px] text-muted-foreground">
                 {data.families.length} family - group by kategori + nama resource
               </p>
@@ -238,13 +301,25 @@ export default async function PortfolioResourcesPage() {
             <div className="flex items-start gap-2">
               <Info className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
-                <p className="font-medium text-foreground">Cara baca halaman ini (Over-Allocation Detection)</p>
+                <p className="font-medium text-foreground">
+                  {activeProjectId ? 'Cara baca (Mode Per Proyek)' : 'Cara baca (Mode Cross-Project)'}
+                </p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
-                  <li>Resource digabung berdasarkan <strong>kategori + nama</strong> (case-insensitive) untuk deteksi benturan antar proyek.</li>
-                  <li><strong>Capacity</strong> = sum <code>max_units</code> dari semua resource dengan nama sama.</li>
-                  <li><strong>Utilisasi</strong> = (units teralokasi / capacity) &times; 100%. <strong>&gt; 100% = OVER-ALLOCATED</strong>.</li>
-                  <li>Perhatian khusus: <strong>Sub-kontraktor utama / alat berat kritis</strong> yang dipakai 2+ proyek pada bulan yang sama.</li>
-                  <li>Untuk detail per proyek: buka <strong>Resource Sheet</strong> atau <strong>Resource Graph</strong>.</li>
+                  {activeProjectId ? (
+                    <>
+                      <li>Tampilan ini untuk <strong>PM menjadwalkan resource lokal proyek</strong>.</li>
+                      <li><strong>Utilisasi</strong> = (units / capacity) x 100%. Kalau &gt; 100% = over-allocated.</li>
+                      <li>Berguna untuk cek kapan alat berat / tim harus disewa atau dipulangkan.</li>
+                      <li>Untuk melihat benturan lintas-proyek, switch dropdown ke &quot;Semua Proyek (Cross-Project Aggregate)&quot;.</li>
+                    </>
+                  ) : (
+                    <>
+                      <li>Resource digabung berdasarkan <strong>kategori + nama</strong> (case-insensitive) untuk deteksi benturan antar proyek.</li>
+                      <li><strong>Capacity</strong> = sum <code>max_units</code> dari semua resource dengan nama sama.</li>
+                      <li><strong>Utilisasi</strong> = (units teralokasi / capacity) x 100%. &gt; 100% = OVER-ALLOCATED.</li>
+                      <li>Perhatian khusus: <strong>Sub-kontraktor utama / alat berat kritis</strong> yang dipakai 2+ proyek pada bulan yang sama.</li>
+                    </>
+                  )}
                 </ul>
               </div>
             </div>
