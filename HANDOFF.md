@@ -17,9 +17,13 @@
 | IPMR Format 1 (WBS) | LIVE -- PDF + XLSX |
 | IPMR Format 2 (OBS) | LIVE -- PDF + XLSX |
 | IPMR Format 3 (Baseline Log) | LIVE -- PDF + XLSX + Hybrid SK/Adendum |
-| IPMR Format 4 (Narrative) | LIVE -- PDF + XLSX + Mandatory Enforcement |
 | IPMR Format 3 (Baseline Log) | LIVE -- PDF + XLSX + Hybrid SK/Adendum |
 | IPMR Format 4 (Narrative) | LIVE -- PDF + XLSX + Mandatory Enforcement |
+| Snapshot Freeze (ANSI-748) | LIVE -- Immutable monthly |
+| IPMR Format 3 (Baseline Log) | LIVE -- PDF + XLSX + Hybrid SK/Adendum |
+| IPMR Format 3 (Baseline Log) | LIVE -- PDF + XLSX + Hybrid SK/Adendum |
+| IPMR Format 4 (Narrative) | LIVE -- PDF + XLSX + Mandatory Enforcement |
+| Snapshot Freeze (ANSI-748) | LIVE -- Immutable monthly |
 | IPMR Format 5 (Executive) | LIVE -- PDF + XLSX |
 | Super Admin Console | Live |
 | Global Master Data | 508 AHSP + 111 HSD + 10 Kategori SDA + 15 Faktor |
