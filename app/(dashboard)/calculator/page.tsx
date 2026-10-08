@@ -7,6 +7,7 @@ import { AHSPImportDialog } from '@/components/ahsp/AHSPImportDialog';
 import { BulkAddAHSPDialog } from '@/components/ahsp/BulkAddAHSPDialog';
 import { AHSPFormDialog } from '@/components/ahsp/AHSPFormDialog';
 import { getCurrentProject } from '@/lib/supabase/project';
+import { getKategoriSdaList } from '@/app/actions/kategori-sda';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +21,7 @@ export default async function CalculatorPage() {
     .select('org_id, role').eq('id', user.id).single();
   if (!profile?.org_id) redirect('/onboarding');
 
-  const [masterList, workingList, hsdRes, projRes] = await Promise.all([
+  const [masterList, workingList, hsdRes, projRes, kategoriList] = await Promise.all([
     listMasterAHSP(),
     listWorkingAHSP(),
     (admin.from('master_hsd') as any)
@@ -31,6 +32,7 @@ export default async function CalculatorPage() {
       .select('id, code, name')
       .eq('org_id', profile.org_id)
       .order('created_at', { ascending: false }),
+    getKategoriSdaList(),
   ]);
 
   const hsdList = hsdRes.data || [];
@@ -54,6 +56,7 @@ export default async function CalculatorPage() {
             mode="working"
             projects={projects as any}
             hsdList={hsdList}
+            kategoriList={kategoriList as any}
             defaultProjectId={currentProject?.id || ''}
           />
           <BulkAddAHSPDialog projectId={currentProject?.id || ''} />

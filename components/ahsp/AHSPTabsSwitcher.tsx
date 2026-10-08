@@ -133,7 +133,7 @@ export function AHSPTabsSwitcher({
           </div>
         ) : (
           filteredWorking.map((a: any) => (
-            <AHSPCard key={a.id} ahsp={a} hsdList={hsdList} />
+            <AHSPCard key={a.id} ahsp={a} hsdList={hsdList} mode="working" />
           ))
         )}
       </div>

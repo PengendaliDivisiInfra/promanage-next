@@ -174,15 +174,29 @@ export async function deleteWorkingAHSP(id: string) {
   try {
     const ctx = await getOrgAndUser();
     if ('error' in ctx) return { ok: false, error: ctx.error };
-    const { orgId, user, adminClient } = ctx;
+    const { user, adminClient } = ctx;
 
-    const { data: target } = await (adminClient.from('master_ahsp') as any)
-      .select('*').eq('id', id).eq('org_id', orgId).single();
-    if (!target) return { ok: false, error: 'AHSP tidak ditemukan' };
+    // FIX: jangan filter org_id — working copy dari global master punya org_id = NULL
+    const { data: target, error: getErr } = await (adminClient.from('master_ahsp') as any)
+      .select('*').eq('id', id).single();
+    if (getErr || !target) return { ok: false, error: 'AHSP tidak ditemukan' };
     if (target.is_master) return { ok: false, error: 'Master AHSP tidak bisa dihapus dari sini' };
 
-    const access = await assertProjectAccess(user.id, target.project_id, 'member');
-    if (!access.ok) return { ok: false, error: access.error };
+    // Ownership: owner working copy ATAU member proyek terkait
+    let allowed = target.working_owner_id === user.id;
+    if (!allowed && target.project_id) {
+      const access = await assertProjectAccess(user.id, target.project_id, 'member');
+      allowed = access.ok;
+    }
+    if (!allowed) return { ok: false, error: 'Tidak punya akses hapus working copy ini' };
+
+    // Info: berapa task RAB yang pakai (FK tasks.ahsp_id = SET NULL, jadi task tetap aman)
+    const { count: taskCount } = await (adminClient.from('tasks') as any)
+      .select('id', { count: 'exact', head: true })
+      .eq('ahsp_id', id);
+
+    // Hapus komponen dulu (aman baik CASCADE maupun RESTRICT)
+    await (adminClient.from('ahsp_components') as any).delete().eq('ahsp_id', id);
 
     const { error } = await (adminClient.from('master_ahsp') as any).delete().eq('id', id);
     if (error) return { ok: false, error: error.message };
@@ -196,7 +210,7 @@ export async function deleteWorkingAHSP(id: string) {
     });
 
     revalidatePath('/calculator');
-    return { ok: true };
+    return { ok: true, taskCount: taskCount || 0 };
   } catch (err: any) {
     return { ok: false, error: err.message };
   }

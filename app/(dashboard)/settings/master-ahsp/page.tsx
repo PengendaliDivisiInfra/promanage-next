@@ -22,7 +22,7 @@ export default async function MasterAHSPPage() {
   // Master AHSP sekarang global (org_id = NULL). Tidak filter org_id.
   const { data: masterAHSP } = await (admin.from('master_ahsp') as any)
     .select('id, ahsp_code, description, unit, sda_category, is_normative, estimated')
-    .is('parent_ahsp_id', null)
+    .eq('is_master', true)
     .order('ahsp_code', { ascending: true });
 
   const list = (masterAHSP as any[]) || [];
