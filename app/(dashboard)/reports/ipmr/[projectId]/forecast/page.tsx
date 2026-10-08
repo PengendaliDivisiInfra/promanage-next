@@ -223,7 +223,7 @@ export default async function IpmrForecastPage({
           <li><strong>VAC</strong> (Variance at Completion) = BAC - EAC. Positif = di bawah budget, negatif = over budget.</li>
           <li><strong>TCPI (BAC)</strong> = efisiensi biaya agar selesai sesuai BAC. Murni sisi biaya, TIDAK memperhitungkan jadwal.</li>
           <li><strong>TCPI (EAC)</strong> = efisiensi terhadap proyeksi EAC. Lebih realistis ketika CPI sudah terdegradasi.</li>
-          <li><strong>TCPI (Schedule-Adjusted)</strong> = TCPI yang memperhitungkan SPI: (BAC-EV)/((BAC-AC) x SPI). Untuk proyek delay berat (SPI &lt; 0.85), angka ini bisa jauh &gt; 1.0.</li>
+          <li><strong>TCPI (Schedule-Adjusted)</strong> = efisiensi biaya yang harus dicapai untuk mengejar jadwal: (BAC-EV)/((BAC-AC) x SPI).<ul className="mt-1 ml-4 list-circle space-y-0.5 text-[11px]"><li><strong>Mengapa bisa &gt; 1.0?</strong> Penyebut mengandung SPI. Ketika jadwal sangat mundur (SPI kecil), penyebut mengecil sehingga TCPI melonjak.</li><li><strong>Contoh:</strong> SPI = 0.13 artinya setiap Rp 1 yang dibelanjakan hanya menghasilkan 13% nilai yang direncanakan. Tim harus bekerja ~7-8 kali lebih efisien untuk mengejar target awal.</li><li><strong>Implikasi:</strong> TCPI Sched-Adj &gt; 1.5 biasanya jadi sinyal bahwa target awal tidak lagi achievable tanpa re-baseline / tambah sumber daya.</li></ul></li>
           <li>Metode <strong>BAC/CPI</strong> (typical) = asumsi variance biaya berlanjut. Ini default.</li>
           <li>Metode <strong>AC+(BAC-EV)</strong> (atypical) = asumsi variance satu kali, sisa dikerjakan sesuai budget.</li>
           <li>Metode <strong>composite</strong> = asumsi variance biaya &amp; jadwal keduanya berlanjut (paling konservatif).</li>
