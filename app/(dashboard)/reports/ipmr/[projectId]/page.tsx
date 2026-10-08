@@ -2,10 +2,11 @@ export const dynamic = 'force-dynamic';
 
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronLeft, ShieldAlert, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { buildWbsPerformanceData } from '@/lib/ipmr/build-wbs-performance';
 import { PageHeader } from '@/components/shared/page-header';
+import { IpmrExportButtons } from '@/components/reports/IpmrExportButtons';
 
 export default async function IpmrProjectPage({
   params,
@@ -181,16 +182,16 @@ export default async function IpmrProjectPage({
         </div>
       </div>
 
-      <div className="rounded-lg border bg-muted/30 p-4 text-xs">
-        <div className="flex items-start gap-2">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 text-amber-600" />
+      <div className="rounded-lg border bg-muted/30 p-4">
+        <div className="mb-2 flex items-center justify-between">
           <div>
-            <p className="font-medium">Export PDF &amp; XLSX -- coming next (Script 40-8 / 40-9)</p>
-            <p className="mt-0.5 text-muted-foreground">
-              Tombol export PDF dan XLSX dengan formula live akan ditambahkan setelah data layer stabil.
+            <p className="text-sm font-medium">Export Dokumen</p>
+            <p className="text-[11px] text-muted-foreground">
+              PDF: print-ready dengan watermark + signature block. XLSX: formula live untuk auditor.
             </p>
           </div>
         </div>
+        <IpmrExportButtons data={data} />
       </div>
     </div>
   );
