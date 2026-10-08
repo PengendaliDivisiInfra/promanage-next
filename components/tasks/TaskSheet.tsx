@@ -18,6 +18,9 @@ import {
 import { cn } from '@/lib/utils';
 import { TaskFormDialog } from './TaskFormDialog';
 import { InlineDateCell } from './InlineDateCell';
+import { EditableTextCell } from './editable-cells/EditableTextCell';
+import { EditableNumberCell } from './editable-cells/EditableNumberCell';
+import { EditableSelectCell } from './editable-cells/EditableSelectCell';
 import { TaskAssignmentPanel } from './TaskAssignmentPanel';
 import { TaskCostDetailDialog } from './TaskCostDetailDialog';
 import { DeleteConfirmDialog } from './DeleteConfirmDialog';
@@ -74,6 +77,16 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
   const [resourcesTask, setResourcesTask] = useState<Task | null>(null);
   const [costTask, setCostTask] = useState<Task | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
+  const [columnSizing, setColumnSizing] = useState({});
+
+  // Kolom yang di-freeze (sticky kiri): offset akumulatif dari kiri
+  const FROZEN_OFFSETS: Record<string, number> = { task_code: 0, wbs: 80 };
+  const frozenBg = (rowType: 'head' | 'body' | 'sum' | 'crit') => {
+    if (rowType === 'head') return 'bg-gray-50';
+    if (rowType === 'sum') return 'bg-blue-50';
+    if (rowType === 'crit') return 'bg-red-50';
+    return 'bg-white';
+  };
 
   const handleRecalculate = async () => {
     setIsCalculating(true);
@@ -229,11 +242,27 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      accessorKey: 'duration_days', header: 'DUR', size: 55,
+      accessorKey: 'duration_days', header: 'DUR', size: 60,
       cell: (info) => {
         const task = info.row.original as any;
-        const dur = getSummaryDuration(task);
-        return <span className="text-center block font-mono">{dur}d</span>;
+        const isSum = !!task.is_summary;
+        if (isSum) {
+          const dur = getSummaryDuration(task);
+          return <span className="text-center block font-mono text-[11px]">{dur}d</span>;
+        }
+        return (
+          <EditableNumberCell
+            taskId={task.id}
+            field="duration_days"
+            value={Number(task.duration_days) || 0}
+            min={0}
+            max={3650}
+            step={1}
+            isInteger
+            suffix="d"
+            className="font-mono text-[11px] text-center"
+          />
+        );
       },
     },
     {
@@ -300,23 +329,49 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      accessorKey: 'priority', header: 'PRI', size: 65,
+      accessorKey: 'priority', header: 'PRI', size: 75,
       cell: (info) => {
+        const task = info.row.original as any;
         const p = String(info.getValue() || 'medium');
         const colors: Record<string, string> = {
           urgent: 'badge-soft badge-soft-red', high: 'badge-soft badge-soft-amber',
           medium: 'badge-soft badge-soft-amber', low: 'badge-soft badge-soft-emerald',
           none: 'badge-soft badge-soft-gray',
         };
-        return <span className={cn('rounded px-1.5 py-0.5 text-[10px] font-semibold capitalize', colors[p] || colors.medium)}>{p}</span>;
+        return (
+          <EditableSelectCell
+            taskId={task.id}
+            field="priority"
+            value={p}
+            options={[
+              { value: 'urgent', label: 'Urgent' },
+              { value: 'high', label: 'High' },
+              { value: 'medium', label: 'Medium' },
+              { value: 'low', label: 'Low' },
+              { value: 'none', label: 'None' },
+            ]}
+            renderDisplay={(v) => (
+              <span className={cn('rounded px-1.5 py-0.5 text-[10px] font-semibold capitalize', colors[v] || colors.medium)}>
+                {v || 'medium'}
+              </span>
+            )}
+          />
+        );
       },
     },
     {
-      accessorKey: 'assignee', header: 'ASSIGNEE', size: 100,
+      accessorKey: 'assignee', header: 'ASSIGNEE', size: 120,
       cell: (info) => {
-        const v = info.getValue() as string;
-        if (!v) return <span className="text-gray-300 text-xs">-</span>;
-        return <span className="text-xs truncate">{v}</span>;
+        const task = info.row.original as any;
+        return (
+          <EditableTextCell
+            taskId={task.id}
+            field="assignee"
+            value={info.getValue() as string | null}
+            placeholder="-"
+            className="text-xs"
+          />
+        );
       },
     },
     {
@@ -418,8 +473,13 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
 
   const table = useReactTable({
     data: visibleTasks, columns,
-    state: { sorting, globalFilter },
-    onSortingChange: setSorting, onGlobalFilterChange: setGlobalFilter,
+    state: { sorting, globalFilter, columnSizing },
+    onSortingChange: setSorting,
+    onGlobalFilterChange: setGlobalFilter,
+    onColumnSizingChange: setColumnSizing,
+    columnResizeMode: 'onChange',
+    enableColumnResizing: true,
+    defaultColumn: { minSize: 55, maxSize: 600, size: 110 },
     getCoreRowModel: getCoreRowModel(), getSortedRowModel: getSortedRowModel(), getFilteredRowModel: getFilteredRowModel(),
   });
 
@@ -486,8 +546,11 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
                   {hg.headers.map((header) => {
                     const sorted = header.column.getIsSorted();
                     const canSort = header.column.getCanSort() && header.id !== 'actions';
+                    const colId = header.column.id;
+                    const isFrozen = colId in FROZEN_OFFSETS;
+                    const style = { width: header.getSize(), position: isFrozen ? ('sticky' as const) : ('relative' as const), left: isFrozen ? FROZEN_OFFSETS[colId] : undefined, zIndex: isFrozen ? 20 : 1 };
                     return (
-                      <th key={header.id} style={{ width: header.getSize() }} className={cn('px-2 py-2.5 text-left font-semibold text-[10px] uppercase tracking-wider text-muted-foreground', canSort && 'cursor-pointer select-none hover:bg-gray-100')} onClick={canSort ? header.column.getToggleSortingHandler() : undefined}>
+                      <th key={header.id} style={style} className={cn('px-2 py-2.5 text-left font-semibold text-[10px] uppercase tracking-wider text-muted-foreground group', canSort && 'cursor-pointer select-none hover:bg-gray-100', isFrozen && 'bg-gray-50 border-r')} onClick={canSort ? header.column.getToggleSortingHandler() : undefined}>
                         <div className="flex items-center gap-1">
                           {flexRender(header.column.columnDef.header, header.getContext())}
                           {canSort && (
@@ -496,6 +559,16 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
                             </span>
                           )}
                         </div>
+                        <div
+                          onMouseDown={header.getResizeHandler()}
+                          onTouchStart={header.getResizeHandler()}
+                          onClick={(e) => e.stopPropagation()}
+                          className={cn(
+                            'absolute right-0 top-0 h-full w-1 cursor-col-resize select-none touch-none hover:bg-blue-400 transition-colors',
+                            header.column.getIsResizing() && 'bg-blue-500 w-1.5',
+                          )}
+                          title="Drag untuk resize kolom"
+                        />
                       </th>
                     );
                   })}
@@ -508,11 +581,27 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
                 const isSum = task.is_summary;
                 const isCrit = task.is_critical && !isSum;
                 const isCollapsed = collapsedIds.has(task.id);
+                const rowBg = isSum ? 'bg-blue-50/60' : isCrit ? 'bg-red-50/40' : (idx % 2 === 1 ? 'bg-gray-50/50' : 'bg-white');
+                const rowBgHover = 'group-hover:bg-blue-50';
                 return (
-                  <tr key={row.id} className={cn('border-b transition-colors hover:bg-blue-50', idx % 2 === 1 && 'bg-gray-50/50', isSum && 'bg-blue-50/60', isCrit && 'bg-red-50/40', isCollapsed && isSum && 'border-b-2 border-blue-200')}>
-                    {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-3 py-2.5 align-middle">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                    ))}
+                  <tr key={row.id} className={cn('border-b transition-colors hover:bg-blue-50 group', idx % 2 === 1 && 'bg-gray-50/50', isSum && 'bg-blue-50/60', isCrit && 'bg-red-50/40', isCollapsed && isSum && 'border-b-2 border-blue-200')}>
+                    {row.getVisibleCells().map((cell) => {
+                      const colId = cell.column.id;
+                      const isFrozen = colId in FROZEN_OFFSETS;
+                      const style = { width: cell.column.getSize(), position: isFrozen ? ('sticky' as const) : ('relative' as const), left: isFrozen ? FROZEN_OFFSETS[colId] : undefined, zIndex: isFrozen ? 10 : 1 };
+                      return (
+                        <td
+                          key={cell.id}
+                          style={style}
+                          className={cn(
+                            'px-3 py-2.5 align-middle',
+                            isFrozen && cn(rowBg, rowBgHover, 'border-r'),
+                          )}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </td>
+                      );
+                    })}
                   </tr>
                 );
               })}
