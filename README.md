@@ -8,7 +8,7 @@ Aplikasi web multi-user & multi-project untuk perencanaan, penjadwalan, dan esti
 
 **🌐 Production:** https://promanage-next.engineringf.workers.dev
 
-**📅 Last updated:** 2026-10-08 · **💰 Biaya:** Rp 0/bulan (Free Tier)
+**📅 Last updated:** 2026-10-08 (Session 40B CLOSE) · **💰 Biaya:** Rp 0/bulan (Free Tier)
 
 </div>
 
@@ -230,7 +230,7 @@ Rules coding:
 
 ---
 
-## Session 40B - IPMR Format 2 (OBS) + Format 5 (Executive) - IN PROGRESS
+## Session 40B - IPMR Format 2 (OBS) + Format 5 (Executive) - LIVE
 
 **Tanggal:** 2026-10-08 (ongoing)
 
@@ -243,13 +243,13 @@ Rules coding:
 - app/(dashboard)/reports/ipmr/[projectId]/obs/page.tsx
 - Migration 033_obs_code.sql - kolom obs_code + obs_name di tasks
 
-**Format 5 - Executive Forecasting (server-side DONE, UI pending):**
+**Format 5 - Executive Forecasting (LIVE):**
 
 - lib/ipmr/types-forecast.ts + build-executive-forecast.ts
 - EAC variants: BAC/CPI (typical), AC+(BAC-EV) (atypical), AC+(BAC-EV)/(CPI x SPI) (composite)
 - TCPI_BAC + TCPI_EAC, proyeksi 6 bulan (SPI/CPI-based)
 - getExecutiveForecasting(projectId) di app/actions/evm.ts
-- Pending: UI + PDF + XLSX + sidebar link
+- Live: forecast page + PDF + XLSX + tabs di layout
 
 ---
 

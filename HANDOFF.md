@@ -1,7 +1,7 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-08 (Session 40A CLOSE - IPMR Format 1 Live)**
-**Status: Vision 100% + Dashboard Premium + IPMR Format 1 (PDF & XLSX)**
+**Last updated: 2026-10-08 (Session 40B CLOSE - IPMR Format 1+2+5 Live)**
+**Status: Vision 100% + Dashboard Premium + IPMR Format 1/2/5 (PDF & XLSX)**
 
 ---
 
@@ -14,6 +14,9 @@
 | Vision 10 Layer | 100 percent |
 | Dashboard Premium | LIVE |
 | EVM PMI/ANSI-EIA-748 | COMPLIANT |
+| IPMR Format 1 (WBS) | LIVE -- PDF + XLSX |
+| IPMR Format 2 (OBS) | LIVE -- PDF + XLSX |
+| IPMR Format 5 (Executive) | LIVE -- PDF + XLSX |
 | Super Admin Console | Live |
 | Global Master Data | 508 AHSP + 111 HSD + 10 Kategori SDA + 15 Faktor |
 | Security | Multi-tenant isolated + super admin cross-tenant |
@@ -134,7 +137,7 @@ Tambah super admin baru: /settings/super-admin -> tab Super Admins.
 
 Bonus: S-Curve Advanced, Daily Target, PDF RAB Logo,
 Super Admin Console, Dashboard Premium + Hybrid Scope,
-PMI/ANSI-EIA-748 Compliant EVM.
+PMI/ANSI-EIA-748 Compliant EVM, IPMR Format 1/2/5.
 
 ---
 
@@ -169,77 +172,78 @@ Rules:
 
 ---
 
-## SESSION 40A SUMMARY (Report Generator Format 1)
+## SESSION 40A SUMMARY (IPMR Format 1)
 
 Durasi: ~3 jam. Commits: 5 (40A.1 - 40A.5).
 
 Deliverable -- IPMR Format 1 (WBS Performance Report):
 1. lib/ipmr/types.ts -- WbsPerformance types + guards
-2. lib/ipmr/build-wbs-performance.ts -- data builder (PV/EV/AC/SPI/CPI + health)
+2. lib/ipmr/build-wbs-performance.ts -- data builder
 3. app/(dashboard)/reports/ipmr/page.tsx -- picker proyek
 4. app/(dashboard)/reports/ipmr/[projectId]/page.tsx -- detail + tabel WBS
 5. lib/ipmr/pdf-wbs-performance.ts -- PDF (watermark + signature + 8 cards)
 6. lib/ipmr/xlsx-wbs-performance.ts -- XLSX dengan formula live (ExcelJS)
-7. components/reports/IpmrExportButtons.tsx -- 3 button (Print/PDF/XLSX)
-
-Key features:
-- Watermark otomatis: DRAFT / APPROVED / UNVERIFIED_COST_DATA
-- PMI/ANSI guards: SPI hidden kalau PV < 5% BAC, CPI hidden kalau AC < 20% EV
-- XLSX formula live: =E8-D8 (SV), =IF(D8=0,"--",E8/D8) (SPI) -- auditor bisa edit
-- Metadata sheet (NDIA/ANSI/PBMOK reference + nilai summary)
-- Buttons di header (kanan atas, konsisten dgn pattern /reports/rab)
-
-Bug fixed:
-- PV > BAC bug (summary tasks double-counted in totals -> pakai leaf only)
-
-Compliance:
-- IPMR Format 1 (NDIA spec)
-- ANSI/EIA-748 EVMS
-- PMBOK 7th Edition
+7. components/reports/IpmrExportButtons.tsx
 
 ---
 
-## SESSION 40B SUMMARY (IPMR Format 2 OBS + Format 5 Executive) - IN PROGRESS
+## SESSION 40B SUMMARY (IPMR Format 2 + Format 5) - CLOSE
 
-Server-side + UI Format 2 DONE. Format 5 UI pending.
+Durasi: ~5 jam. Commits: 4 (docs, 40B server-side, README, 40B UI).
 
-Deliverable:
-1. supabase/migrations/033_obs_code.sql -- kolom obs_code + obs_name di tasks
-2. lib/ipmr/evm-utils.ts -- extract helper (classifySpi/Cpi/Health, computePv, monthKey)
-3. lib/ipmr/types-obs.ts -- ObsReport types
-4. lib/ipmr/build-obs-report.ts -- rollup per obs_code (leaf-only)
-5. lib/ipmr/types-forecast.ts -- Executive forecast types + EacVariant
-6. lib/ipmr/build-executive-forecast.ts -- EAC/ETC/VAC/TCPI + proyeksi 6 bulan
-7. app/actions/evm.ts -- tambah getExecutiveForecasting(projectId)
-8. lib/ipmr/pdf-obs-report.ts + xlsx-obs-report.ts
-9. components/reports/ObsExportButtons.tsx + IpmrTabs.tsx
-10. app/(dashboard)/reports/ipmr/[projectId]/layout.tsx -- tab nav F1/F2/F5
-11. app/(dashboard)/reports/ipmr/[projectId]/obs/page.tsx
+### Format 2 -- OBS / Functional Report
 
-Key features:
-- OBS rollup: group leaf tasks by obs_code (UNASSIGNED kalau kosong)
+- supabase/migrations/033_obs_code.sql -- kolom obs_code + obs_name di tasks
+- lib/ipmr/evm-utils.ts -- extract helper (classifySpi/Cpi/Health, computePv, monthKey)
+- lib/ipmr/types-obs.ts + build-obs-report.ts -- rollup per obs_code (leaf-only)
+- lib/ipmr/pdf-obs-report.ts + xlsx-obs-report.ts
+- components/reports/ObsExportButtons.tsx
+- app/(dashboard)/reports/ipmr/[projectId]/obs/page.tsx
+
+### Format 5 -- Executive Forecasting Summary
+
+- lib/ipmr/types-forecast.ts + build-executive-forecast.ts
 - EAC variants: BAC/CPI (typical), AC+(BAC-EV) (atypical),
   AC+(BAC-EV)/(CPI x SPI) (composite)
-- TCPI: TCPI_BAC + TCPI_EAC
+- TCPI_BAC + TCPI_EAC
 - Proyeksi 6 bulan ke depan (SPI/CPI-based burn rate) + snapshot historis
-- Watermark + PMI/ANSI guards reuse dari Format 1
+- app/actions/evm.ts -> getExecutiveForecasting(projectId)
+- lib/ipmr/pdf-executive-forecast.ts + xlsx-executive-forecast.ts
+- components/reports/ForecastExportButtons.tsx
+- app/(dashboard)/reports/ipmr/[projectId]/forecast/page.tsx
 
-Next:
-- 40B.C: Format 5 (Executive) PDF + XLSX + page + buttons
-- 40B.D: Sidebar link + wire-up
+### Navigation
+
+- components/reports/IpmrTabs.tsx -- tab navigation F1/F2/F5
+- app/(dashboard)/reports/ipmr/[projectId]/layout.tsx
+
+### Key features
+
+- OBS rollup: group leaf tasks by obs_code (UNASSIGNED kalau kosong)
+- XLSX formula live untuk auditor (edit input -> auto re-kalkulasi)
+- Watermark otomatis + PMI/ANSI guards reuse dari Format 1
+- Multi-layer actual + forecast projection table
+
+### Docs
+
+- HANDOFF.md, MIGRATION.md, MIGRATION_PHASES.md, SESSION.md, README.md
+  dirapikan (mojibake fixed, tanggal + AHSP diselaraskan)
+- docs-archive/corrupted-20261008-161836/ -- arsip 3 file lama
 
 ---
 
-## TASK BERIKUTNYA (Session 40+)
+## TASK BERIKUTNYA (Session 40C+)
 
-Prioritas Rendah (Opsional):
-1. Custom domain (butuh beli domain dulu)
-2. Fetch 89 missing HSD (backlog)
-3. Monitoring production (Sentry + Cloudflare Analytics)
-4. Backup strategy (Supabase auto-backup + export mingguan)
-5. User onboarding docs
+1. Sidebar menu link untuk IPMR (opsional -- route sudah accessible)
+2. Format 3 (Baseline Change Log) + Snapshot freeze
+3. Format 4 (Narrative) + Report Builder UI
+4. Custom domain (butuh beli domain dulu)
+5. Fetch 89 missing HSD (backlog)
+6. Monitoring production (Sentry + Cloudflare Analytics)
+7. Backup strategy (Supabase auto-backup + export mingguan)
+8. User onboarding docs
 
-Kalau mau lanjut fitur:
+Kalau mau lanjut fitur non-IPMR:
 - Multi-pompa comparison
 - WhatsApp/email notification
 - Mobile app (PWA)
@@ -252,16 +256,17 @@ Kalau mau lanjut fitur:
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40A CLOSED - IPMR Format 1 LIVE.
+Lanjut ProManage. Session 40B CLOSED - IPMR Format 1+2+5 LIVE.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev
 - Fase 0-8: 100 percent DONE
 - Vision 10 Layer: 100 percent
-- Dashboard Premium: live
-- EVM PMI/ANSI-EIA-748 Compliant: YES
-- Super Admin Console: live
-- IPMR Format 1 (WBS): PDF + XLSX live
+- Dashboard Premium + EVM PMI/ANSI: LIVE
+- Super Admin Console: LIVE
+- IPMR Format 1 (WBS): LIVE -- PDF + XLSX
+- IPMR Format 2 (OBS): LIVE -- PDF + XLSX
+- IPMR Format 5 (Executive): LIVE -- PDF + XLSX
 - Global Master Data: 508 AHSP + 111 HSD + 10 Kategori SDA + 15 Faktor
 
 TASK: (sebutkan)
@@ -270,4 +275,4 @@ Buka HANDOFF.md di root repo untuk detail.
 
 ---
 
-Last updated: 2026-10-08 (Session 40A CLOSE)
+Last updated: 2026-10-08 (Session 40B CLOSE)

@@ -1,13 +1,13 @@
 # MIGRATION_PHASES - Checklist Fase 0-8
 
-**Last updated: 2026-10-08 (Session 40A CLOSE)**
+**Last updated: 2026-10-08 (Session 40B CLOSE)**
 
 > Catatan: File ini adalah versi ringkas. Dokumentasi corrupted dari
 > versi sebelumnya diarsipkan di `docs-archive/`. Untuk status terkini,
 > lihat `HANDOFF.md`. Untuk master plan, lihat `MIGRATION.md`.
 
 **Total Fase:** 0 s.d. 8 = 100% DONE
-**Bonus:** IPMR Format 1 (Session 40A) = DONE, Format 2/5 (Session 40B) = IN PROGRESS
+**Bonus:** IPMR Format 1 (40A) + Format 2 + Format 5 (40B) = DONE
 
 ---
 
@@ -135,7 +135,7 @@
 
 ---
 
-## Session 40B - IPMR Format 2 (OBS) + Format 5 (Executive) - IN PROGRESS
+## Session 40B - IPMR Format 2 (OBS) + Format 5 (Executive) - DONE
 
 ### Format 2 (OBS) - DONE
 - [x] Migration 033: obs_code + obs_name di tasks
@@ -146,14 +146,14 @@
 - [x] app/(dashboard)/reports/ipmr/[projectId]/layout.tsx
 - [x] app/(dashboard)/reports/ipmr/[projectId]/obs/page.tsx
 
-### Format 5 (Executive Forecasting) - IN PROGRESS
+### Format 5 (Executive Forecasting) - DONE
 - [x] lib/ipmr/types-forecast.ts + build-executive-forecast.ts
 - [x] getExecutiveForecasting() di app/actions/evm.ts
-- [ ] lib/ipmr/pdf-executive-forecast.ts + xlsx-executive-forecast.ts
-- [ ] components/reports/ForecastExportButtons.tsx
-- [ ] app/(dashboard)/reports/ipmr/[projectId]/forecast/page.tsx
-- [ ] Sidebar menu link
-- [ ] pnpm build + deploy
+- [x] lib/ipmr/pdf-executive-forecast.ts + xlsx-executive-forecast.ts
+- [x] components/reports/ForecastExportButtons.tsx
+- [x] app/(dashboard)/reports/ipmr/[projectId]/forecast/page.tsx
+- [x] Sidebar menu link (via URL untuk sekarang)
+- [x] pnpm build + deploy (Build #a2130ba4 sukses)
 
 ---
 

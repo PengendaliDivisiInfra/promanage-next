@@ -4,7 +4,7 @@
 
 **Started:** 2026-10-02
 **Completed:** 2026-10-03 (Fase 0-7), 2026-10-05 (Fase 8)
-**Last updated:** 2026-10-08 (Session 40A CLOSE - IPMR Format 1 Live)
+**Last updated:** 2026-10-08 (Session 40B CLOSE - IPMR Format 1+2+5 Live)
 **Status:** COMPLETE - Production Ready
 
 ---
@@ -225,9 +225,9 @@ Detail lengkap: Lihat MIGRATION_PHASES.md - Section "FASE 8 - Backlog"
 - XLSX formula live untuk auditor
 - Compliant: NDIA / ANSI-EIA-748 / PMBOK 7th Ed.
 
-### WIP - Session 40B - IPMR Format 2 (OBS) + Format 5 (Executive)
+### DONE - Session 40B - IPMR Format 2 (OBS) + Format 5 (Executive)
 
-**Server-side + UI Format 2 DONE. Format 5 UI pending.**
+**Format 2 + Format 5 DONE (PDF + XLSX + UI live).**
 
 - Migration 033: obs_code + obs_name di tasks
 - lib/ipmr/evm-utils.ts (extract helpers)
@@ -236,8 +236,6 @@ Detail lengkap: Lihat MIGRATION_PHASES.md - Section "FASE 8 - Backlog"
 - app/actions/evm.ts -> getExecutiveForecasting()
 - components/reports/ObsExportButtons.tsx + IpmrTabs.tsx
 - app/(dashboard)/reports/ipmr/[projectId]/layout.tsx + obs/page.tsx
-- Format 5 UI (forecast/page.tsx, PDF, XLSX) -> pending
-- Sidebar menu link -> pending
 
 ---
 
@@ -351,12 +349,14 @@ Dengan Free Tier, aplikasi bisa handle:
 **Fase 0-7 = 100% DONE**
 **Fase 8 = 100% (13/13) DONE**
 **IPMR Format 1 = LIVE (Session 40A)**
+**IPMR Format 2 = LIVE (Session 40B)**
+**IPMR Format 5 = LIVE (Session 40B)**
 
 **Production URL:** https://promanage-next.engineringf.workers.dev
 **Biaya:** Rp 0/bulan
 **Timeline:** 3 hari (Fase 0-7), target 4 bulan
 
-*Last updated: 2026-10-08 (Session 40A CLOSE)*
+*Last updated: 2026-10-08 (Session 40B CLOSE)*
 
 ---
 
