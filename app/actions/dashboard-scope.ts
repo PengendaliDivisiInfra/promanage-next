@@ -2,9 +2,7 @@
 
 import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
-
-export const DASHBOARD_SCOPE_COOKIE = 'pm_dashboard_scope';
-export type DashboardScope = 'all' | 'current';
+import { DASHBOARD_SCOPE_COOKIE, type DashboardScope } from '@/lib/dashboard/scope';
 
 export async function getDashboardScope(): Promise<DashboardScope> {
   const cookieStore = await cookies();
@@ -12,7 +10,7 @@ export async function getDashboardScope(): Promise<DashboardScope> {
   return v === 'current' ? 'current' : 'all';
 }
 
-export async function setDashboardScope(scope: DashboardScope) {
+export async function setDashboardScope(scope: DashboardScope): Promise<{ ok: boolean }> {
   const cookieStore = await cookies();
   cookieStore.set(DASHBOARD_SCOPE_COOKIE, scope, {
     path: '/',

@@ -3,7 +3,8 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Layers, FolderOpen, Loader2 } from 'lucide-react';
-import { setDashboardScope, type DashboardScope } from '@/app/actions/dashboard-scope';
+import { setDashboardScope } from '@/app/actions/dashboard-scope';
+import type { DashboardScope } from '@/lib/dashboard/scope';
 import { cn } from '@/lib/utils';
 
 export function ScopeToggle({ initial }: { initial: DashboardScope }) {

@@ -13,6 +13,7 @@ import {
   getEvmTrend,
 } from '@/app/actions/dashboard';
 import { getDashboardScope } from '@/app/actions/dashboard-scope';
+import { type DashboardScope } from '@/lib/dashboard/scope';
 import { getVisibleProjects, getUserRole } from '@/lib/projects/queries';
 import { CURRENT_PROJECT_COOKIE } from '@/lib/supabase/project';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
