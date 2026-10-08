@@ -97,14 +97,14 @@ export default function DashboardLayout({
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       <div className="hidden md:flex">
-        <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} isSuperAdmin={isSuperAdmin} />
+        <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
       </div>
 
       {mobileOpen && (
         <>
           <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setMobileOpen(false)} />
           <div className="fixed inset-y-0 left-0 z-50 flex md:hidden">
-            <Sidebar onNavigate={() => setMobileOpen(false)} role={role} isSuperAdmin={isSuperAdmin} />
+            <Sidebar onNavigate={() => setMobileOpen(false)} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
             <button
               type="button"
               className="absolute -right-10 top-4 rounded-md bg-white p-2 shadow-lg"
