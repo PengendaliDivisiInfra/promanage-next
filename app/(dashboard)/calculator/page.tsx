@@ -21,12 +21,14 @@ export default async function CalculatorPage() {
     .select('org_id, role').eq('id', user.id).single();
   if (!profile?.org_id) redirect('/onboarding');
 
+  const currentProjectEarly = await getCurrentProject();
   const [masterList, workingList, hsdRes, projRes, kategoriList] = await Promise.all([
     listMasterAHSP(),
     listWorkingAHSP(),
     (admin.from('master_hsd') as any)
-      .select('id, code, name, unit, base_price, actual_price, category')
+      .select('id, code, name, unit, base_price, actual_price, category, org_id, project_id, is_project_specific')
       .or(`org_id.is.null,org_id.eq.${profile.org_id}`)
+      .or(`is_project_specific.is.null,is_project_specific.eq.false,project_id.is.null,project_id.eq.${currentProjectEarly?.id || 'NONE'}`)
       .order('category', { ascending: true })
       .order('code', { ascending: true }),
     (admin.from('projects') as any)
@@ -39,8 +41,8 @@ export default async function CalculatorPage() {
   const hsdList = hsdRes.data || [];
   const projects = projRes.data || [];
 
-  // Project switcher sync: kalau ada project aktif di cookie, filter default ke project ini
-  const currentProject = await getCurrentProject();
+  // Project switcher sync: currentProject sudah di-hoist di atas Promise.all
+  const currentProject = currentProjectEarly;
   const defaultProjectId = currentProject?.id || null;
 
   return (

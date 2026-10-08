@@ -257,10 +257,23 @@ export async function updateComponentPrice(componentId: string, newPrice: number
 
     // 4. Branch: project-specific vs shared
     if (hsd.is_project_specific) {
-      // Manual HSD → edit master_hsd row itu (project-scoped, aman)
+      // ISOLASI PER-PROYEK: guard ketat — HSD manual hanya boleh diubah dari project asalnya
+      const { data: hsdFull } = await (admin.from('master_hsd') as any)
+        .select('id, project_id, is_project_specific')
+        .eq('id', hsd.id).single();
+
+      if (!hsdFull || !hsdFull.is_project_specific) {
+        return { ok: false, error: 'HSD tidak valid' };
+      }
+      if (!hsdFull.project_id || hsdFull.project_id !== ahsp.project_id) {
+        return { ok: false, error: 'HSD manual milik proyek lain — tidak bisa diubah dari proyek ini' };
+      }
+
       const { error } = await (admin.from('master_hsd') as any)
         .update({ base_price: price, actual_price: price })
-        .eq('id', hsd.id).eq('is_project_specific', true);
+        .eq('id', hsd.id)
+        .eq('is_project_specific', true)
+        .eq('project_id', ahsp.project_id);
       if (error) return { ok: false, error: error.message };
       return { ok: true, mode: 'manual_updated' };
     }
