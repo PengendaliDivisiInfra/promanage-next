@@ -1,14 +1,15 @@
-# ProManage v27 ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ Next.js + Supabase + Cloudflare Workers
+# ProManage v27 - Next.js + Supabase + Cloudflare Workers
 
 **Migration Master Plan & Progress Tracker**
 
 **Started:** 2026-10-02
-**Completed:** 2026-10-03
-**Status:** ÃƒÂ¢Ã…â€œaâ‚¬Â¦ **COMPLETE** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Production Ready
+**Completed:** 2026-10-03 (Fase 0-7), 2026-10-05 (Fase 8)
+**Last updated:** 2026-10-08 (Session 40A CLOSE - IPMR Format 1 Live)
+**Status:** COMPLETE - Production Ready
 
 ---
 
-## ÃƒdegÃ…Â¸aâ‚¬Å“aâ‚¬Ëœ Daftar Isi
+## Daftar Isi
 
 1. [Objective](#1-objective)
 2. [Target Architecture](#2-target-architecture)
@@ -23,15 +24,15 @@
 
 ## 1. Objective
 
-Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ **Tier 3 Decoupled Architecture** (production-grade, scalable).
+Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ke **Tier 3 Decoupled Architecture** (production-grade, scalable).
 
 **Alasan migrasi:**
-- ÃƒdegÃ…Â¸Ã…Â¡aâ€šÂ¬ Performance ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Edge deployment global, response < 100ms
-- ÃƒdegÃ…Â¸Ã…Â½Ã‚Â¨ UI/UX modern ÃƒÂ¢aâ€šÂ¬aâ‚¬Â React 19 + Tailwind v4 (bukan Apps Script HTML)
-- ÃƒdegÃ…Â¸aâ‚¬ÂÃ‚Â Security ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Row Level Security di database
-- ÃƒdegÃ…Â¸aâ‚¬â„¢Ã‚deg Biaya ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Rp 0/bulan (Free Tier, scalable sampai ribuan user)
-- ÃƒdegÃ…Â¸Ã…'Ã‚Â Multi-tenant ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Siap untuk multi-org & multi-project
-- ÃƒdegÃ…Â¸aâ‚¬Å“Ã‚Â¦ Maintainability ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Type-safe, modular, testable
+- Performance - Edge deployment global, response < 100ms
+- UI/UX modern - React 19 + Tailwind v4 (bukan Apps Script HTML)
+- Security - Row Level Security di database
+- Biaya - Rp 0/bulan (Free Tier, scalable sampai ribuan user)
+- Multi-tenant - Siap untuk multi-org & multi-project
+- Maintainability - Type-safe, modular, testable
 
 ---
 
@@ -41,184 +42,202 @@ Migrasi dari **Google Apps Script (monolith `promanage-v27`)** ÃƒÂ¢aâ‚¬ 
 
 | Layer | Target | Status |
 |-------|--------|:------:|
-| **Frontend** | Next.js 16.3.8 + Tailwind v4 + shadcn/ui | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
-| **Deployment** | Cloudflare Workers (via OpenNext) | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
-| **Backend** | Supabase (PostgreSQL + Auth + Realtime) | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
-| **Database** | PostgreSQL (dari Google Sheets) | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
-| **Auth** | Supabase Auth (Google OAuth) | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
-| **Monitoring** | Sentry | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
-| **Billing** | ~~Stripe~~ ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ **Free Multi-User** | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
-| **Email** | Resend (opsional, tidak dipakai) | ÃƒÂ¢Ã…Â¡Ã‚Âª |
+| **Frontend** | Next.js 16.3.8 + Tailwind v4 + shadcn/ui | DONE |
+| **Deployment** | Cloudflare Workers (via OpenNext) | DONE |
+| **Backend** | Supabase (PostgreSQL + Auth + Realtime) | DONE |
+| **Database** | PostgreSQL (dari Google Sheets) | DONE |
+| **Auth** | Supabase Auth (Google OAuth) | DONE |
+| **Monitoring** | Sentry | DONE |
+| **Billing** | Free Multi-User (bukan Stripe) | DONE |
+| **Email** | Resend (opsional, tidak dipakai) | N/A |
 
-
-> **Update Session 20 (2026-10-05):** Layer 2, 5, 9, 10 = 100%. Vision ~90%. Detail Cost Dialog (auto-detect), Live RAB + RAP (plan vs actual + variance), Resource Graph edit capacity, PDF dengan kolom Harsat RAB + RAP + VAR. Migrations 020 & 021 (auto-recompute triggers).
-
-> **Update Session 14 (2026-10-05):** Migrations `004`-`007g` (10 files) sudah
-> di-backfill ke `supabase/migrations/`. Migration history 001-017 sekarang
-> **LENGKAP** (25 files). Semua gap terisi, idempotent, siap re-run.
-
-> **ðŸ“ Update Session 13 (2026-10-05):** Migrations `013a`-`017` sudah
-> di-commit ke `supabase/migrations/`. Semua SQL pakai `IF NOT EXISTS` +
-> `DROP POLICY IF EXISTS` (idempotent). Lihat `MIGRATION_LOG.md` ->
-> "Session 13" untuk detail.
 ### Perubahan dari Rencana Awal
 
 | Aspek | Rencana Awal | Realisasi |
 |---|---|---|
-| **Hosting** | Cloudflare Pages | **Cloudflare Workers** (via OpenNext) |
-| **Billing** | Stripe subscription | **Free Multi-User** (tanpa payment) |
-| **Monitoring** | Sentry + PostHog | **Sentry saja** (PostHog tidak dipakai) |
+| **Hosting** | Cloudflare Pages | Cloudflare Workers (via OpenNext) |
+| **Billing** | Stripe subscription | Free Multi-User (tanpa payment) |
+| **Monitoring** | Sentry + PostHog | Sentry saja (PostHog tidak dipakai) |
 | **Email** | Resend transaksional | Tidak dipakai (OAuth cukup) |
-| **Timeline** | 4 bulan | **3 hari** (aktual) |
+| **Timeline** | 4 bulan | 3 hari (aktual untuk Fase 0-7) |
 
 ---
 
 ## 3. Progress Overview
 
-### ÃƒdegÃ…Â¸aâ‚¬Å“Ã…  Fase 0ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“7 = 100% DONE ÃƒÂ¢Ã…â€œaâ‚¬Â¦
+### Fase 0-8 = 100% DONE
 
 | Fase | Nama | Mulai | Selesai | Status | Progress |
 |:----:|------|:-----:|:-------:|:------:|:--------:|
-| 0 | Persiapan + CI/CD | 2026-10-02 | 2026-10-02 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
-| 1 | Auth + Layout + Multi-Tenant | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
-| 2 | Task Management | 2026-10-02 | 2026-10-02 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
-| 3 | CPM Scheduler | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
-| 4 | Gantt Chart | 2026-10-03 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
-| 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
-| 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
-| 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | ÃƒÂ¢Ã…â€œaâ‚¬Â¦ DONE | 100% |
+| 0 | Persiapan + CI/CD | 2026-10-02 | 2026-10-02 | DONE | 100% |
+| 1 | Auth + Layout + Multi-Tenant | 2026-10-02 | 2026-10-03 | DONE | 100% |
+| 2 | Task Management | 2026-10-02 | 2026-10-02 | DONE | 100% |
+| 3 | CPM Scheduler | 2026-10-02 | 2026-10-03 | DONE | 100% |
+| 4 | Gantt Chart | 2026-10-03 | 2026-10-03 | DONE | 100% |
+| 5 | AHSP & Calculator (SE 47/2026) | 2026-10-02 | 2026-10-03 | DONE | 100% |
+| 6 | Reports + Multi-Project + Access Control | 2026-10-02 | 2026-10-03 | DONE | 100% |
+| 7 | Resource Explosion + HSD Override + Density | 2026-10-03 | 2026-10-03 | DONE | 100% |
 | **8** | **Backlog (Multi-User, Enrichment, Fitur Baru)** | 2026-10-03 | 2026-10-05 | DONE | **100% (13/13)** |
 
-**Legend:** ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Done Ãƒâ€šÃ‚Â· ÃƒdegÃ…Â¸Ã…Â¸Ã‚Â¡ In Progress/Pending Ãƒâ€šÃ‚Â· ÃƒÂ¢Ã…Â¡Ã‚Âª Not Started Ãƒâ€šÃ‚Â· ÃƒdegÃ…Â¸aâ‚¬ÂÃ‚Â´ Blocked
+**Legend:** DONE / WIP / NOT-STARTED / BLOCKED
 
-### ÃƒdegÃ…Â¸Ã‚Âaâ‚¬  Milestone Tercapai
+### Milestone Tercapai
 
 | Milestone | Tanggal | Bukti |
 |---|---|---|
-| First deploy Cloudflare Workers | 2026-10-02 | `promanage-next.engineringf.workers.dev` |
-| Google OAuth working | 2026-10-02 | Login flow E2E ÃƒÂ¢Ã…â€œaâ‚¬Â¦ |
-| 51 tasks migrated dari Sheets | 2026-10-02 | Supabase `tasks` table |
+| First deploy Cloudflare Workers | 2026-10-02 | promanage-next.engineringf.workers.dev |
+| Google OAuth working | 2026-10-02 | Login flow E2E OK |
+| 51 tasks migrated dari Sheets | 2026-10-02 | Supabase tasks table |
 | CPM Scheduler 17 unit tests | 2026-10-03 | Vitest passing |
-| 125 AHSP + 660 komponen imported | 2026-10-03 | Batch import 10 detik |
-| Working copy architecture | 2026-10-03 | `parent_ahsp_id` + guards |
+| 508 AHSP + komponen imported | 2026-10-04 | Batch import (317 verified + 191 estimated) |
+| Working copy architecture | 2026-10-03 | parent_ahsp_id + guards |
 | Resource Explosion verified | 2026-10-03 | L.01 = 1,332.38 OH |
-| Multi-project isolation | 2026-10-03 | `assertProjectAccess` |
-| HSD Book + Density UI | 2026-10-03 | `/settings/projects/[id]/hsd` + `/units` |
+| Multi-project isolation | 2026-10-03 | assertProjectAccess |
+| HSD Book + Density UI | 2026-10-03 | /settings/projects/[id]/hsd + /units |
 | AHSP v6 import (508 AHSP) | 2026-10-04 | 317 verified + 191 estimated |
 | Multi-user invite + RBAC | 2026-10-03 | Owner/Admin/Member hierarchy |
-| **PDF RAB dengan logo perusahaan** | **2026-10-04** | **`/reports/rab/[projectId]`** |
-| **UI Cleanup: AHSP rename + Topbar per-user** | **2026-10-04** | **Commit 1c9c80b + 87e1e63** |
-| **Audit Log AHSP + auto-logging 8 actions** | **2026-10-04** | **`/settings/audit/ahsp` + Commit f3b69a1 + 3f5ff37** |
-| **Working Copy manual input (8.n)** | **2026-10-04** | **`/calculator` tab Working + Commit d561938 + 66f76e0** |
-| **HSD Alat Otomatis (8.m)** | **2026-10-05** | **Commit 848e803 + 10 unit tests** |
-| **Kalkulator Produktivitas Alat (8.i)** | **2026-10-05** | **Commit 7432a69 + 21127e8 + 15 unit tests** |
-| **Simulator Head Loss Pompa (8.h)** | **2026-10-05** | **Commit cc4e3e3 + 2616816 + 10 unit tests** |
+| PDF RAB dengan logo perusahaan | 2026-10-04 | /reports/rab/[projectId] |
+| UI Cleanup: AHSP rename + Topbar per-user | 2026-10-04 | Commit 1c9c80b + 87e1e63 |
+| Audit Log AHSP + auto-logging 8 actions | 2026-10-04 | /settings/audit/ahsp + Commit f3b69a1 + 3f5ff37 |
+| Working Copy manual input (8.n) | 2026-10-04 | /calculator tab Working + Commit d561938 + 66f76e0 |
+| HSD Alat Otomatis (8.m) | 2026-10-05 | Commit 848e803 + 10 unit tests |
+| Kalkulator Produktivitas Alat (8.i) | 2026-10-05 | Commit 7432a69 + 21127e8 + 15 unit tests |
+| Simulator Head Loss Pompa (8.h) | 2026-10-05 | Commit cc4e3e3 + 2616816 + 10 unit tests |
+| IPMR Format 1 (WBS Performance) | 2026-10-08 | Commit 40A.1-40A.5 + PDF/XLSX live |
 
 ---
 
 ## 4. Roadmap Detail
 
-### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 0 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Persiapan + CI/CD
+### DONE - Fase 0 - Persiapan + CI/CD
 
 **Deliverable:** Project Next.js jalan lokal, terhubung Supabase, auto-deploy Cloudflare.
 
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Supabase project (Singapore, 15 tabel, 16 RLS policies)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ GitHub repo + Cloudflare Workers auto-deploy
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ CI/CD pipeline (GitHub Actions + Cloudflare Git Integration)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Sentry monitoring
+- Next.js 16.3.8 + TypeScript + Tailwind v4 + shadcn/ui
+- Supabase project (Singapore, 15 tabel, 16 RLS policies)
+- GitHub repo + Cloudflare Workers auto-deploy
+- CI/CD pipeline (GitHub Actions + Cloudflare Git Integration)
+- Sentry monitoring
 
-### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 1 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Auth + Layout + Multi-Tenant
+### DONE - Fase 1 - Auth + Layout + Multi-Tenant
 
 **Deliverable:** Login/logout, layout dashboard, deploy production.
 
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Google OAuth E2E
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Sidebar + Topbar responsive
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 11 placeholder pages
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Organization + Profile settings
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Onboarding flow
+- Google OAuth E2E
+- Sidebar + Topbar responsive
+- 11 placeholder pages
+- Organization + Profile settings
+- Onboarding flow
 
-### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 2 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Task Management
+### DONE - Fase 2 - Task Management
 
 **Deliverable:** Task Sheet + CRUD + WBS + Realtime.
 
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 51 tasks migrated dari Google Sheets
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ TanStack Table v8
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ CRUD + Import/Export CSV/XLSX/TSV
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ WBS hierarchy + collapse
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Realtime sync + toast
+- 51 tasks migrated dari Google Sheets
+- TanStack Table v8
+- CRUD + Import/Export CSV/XLSX/TSV
+- WBS hierarchy + collapse
+- Realtime sync + toast
 
-### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 3 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â CPM Scheduler
+### DONE - Fase 3 - CPM Scheduler
 
 **Deliverable:** Backend CPM dengan 17 unit tests passing.
 
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Port dari `scheduler.gs`
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 7 constraint types
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Auto-trigger saat task CRUD
+- Port dari scheduler.gs
+- 7 constraint types
+- Auto-trigger saat task CRUD
 
-### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 4 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Gantt Chart
+### DONE - Fase 4 - Gantt Chart
 
 **Deliverable:** Gantt Chart interactive.
 
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Custom implementation (React + SVG)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 3 zoom levels + today line
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Dependencies (FS) + arrow markers
+- Custom implementation (React + SVG)
+- 3 zoom levels + today line
+- Dependencies (FS) + arrow markers
 
-### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 5 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â AHSP & Calculator (SE 47/2026)
+### DONE - Fase 5 - AHSP & Calculator (SE 47/2026)
 
 **Deliverable:** AHSP system lengkap sesuai SE 47/2026.
 
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 507 AHSP (125 dengan komponen)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Batch import optimization (785 ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ 10 query)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 110 kode HSD (L/M/E/To)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ P0 Compliance: guard `is_normative` + badge "Tidak Patuh"
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Working copy architecture
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 10 kategori SDA
+- 508 AHSP (317 verified + 191 estimated)
+- Batch import optimization (785 -> 10 query)
+- 111 kode HSD (L/M/E/To)
+- P0 Compliance: guard is_normative + badge "Tidak Patuh"
+- Working copy architecture
+- 10 kategori SDA
 
-### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 6 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Reports + Multi-Project + Access Control
+### DONE - Fase 6 - Reports + Multi-Project + Access Control
 
 **Deliverable:** Reports + multi-project + role-based access.
 
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ S-Curve, EVM, Lookahead
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Export PDF/Excel
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Extended project fields (kontrak, owner, logo)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Project CRUD UI + Sidebar menu
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ `project_members` + `assertProjectAccess`
+- S-Curve, EVM, Lookahead
+- Export PDF/Excel
+- Extended project fields (kontrak, owner, logo)
+- Project CRUD UI + Sidebar menu
+- project_members + assertProjectAccess
 
-### ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Fase 7 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Resource Explosion + HSD Override + Density
+### DONE - Fase 7 - Resource Explosion + HSD Override + Density
 
 **Deliverable:** Auto-hitung resource + override per project.
 
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Resource Explosion Engine (volume ÃƒÆ’aâ‚¬" koefisien)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Auto-convert satuan (JamÃƒÂ¢aâ‚¬ aâ‚¬â„¢OH, kgÃƒÂ¢aâ‚¬ aâ‚¬â„¢mÃƒâ€šÃ‚Â³)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Project HSD Book UI (3 tab)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Density Config UI per project
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Resource Sheet rollup + export CSV
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ Isolasi antar project verified
+- Resource Explosion Engine (volume x koefisien)
+- Auto-convert satuan (Jam->OH, kg->m3)
+- Project HSD Book UI (3 tab)
+- Density Config UI per project
+- Resource Sheet rollup + export CSV
+- Isolasi antar project verified
 
-### ÃƒdegÃ…Â¸Ã…Â¸Ã‚Â¡ Fase 8 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Backlog (IN PROGRESS ÃƒÂ¢aâ€šÂ¬aâ‚¬Â 7/13 DONE)
+### DONE - Fase 8 - Backlog (13/13 DONE)
 
-**Deliverable:** Bervariasi ÃƒÂ¢aâ€šÂ¬aâ‚¬Â quick wins + fitur lanjutan.
+**Deliverable:** Bervariasi - quick wins + fitur lanjutan.
 
-**Quick Wins (1ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“2 jam):**
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.d Cache busting (DONE 2026-10-03)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.e Fix static route (DONE 2026-10-03)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.b Enrich HSD names dari PUPR (PARTIAL ÃƒÂ¢aâ€šÂ¬aâ‚¬Â 78.8% coverage)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.c Import 382 AHSP kosong (DONE 2026-10-04)
+**Quick Wins (1-2 jam):**
+- [DONE] 8.d Cache busting (2026-10-03)
+- [DONE] 8.e Fix static route (2026-10-03)
+- [DONE] 8.b Enrich HSD names dari PUPR (PARTIAL - 78.8% coverage)
+- [DONE] 8.c Import 382 AHSP kosong (2026-10-04)
 
-**Medium (2ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“6 jam):**
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.a Multi-user invite flow (DONE 2026-10-03)
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.g Print/PDF RAB dengan logo (DONE 2026-10-04)
-- 8.f Import RAB dari Excel
-- ÃƒÂ¢Ã…â€œaâ‚¬Â¦ 8.j UI Audit Log AHSP (DONE 2026-10-04)
-- 8.l Master faktor referensi
+**Medium (2-6 jam):**
+- [DONE] 8.a Multi-user invite flow (2026-10-03)
+- [DONE] 8.g Print/PDF RAB dengan logo (2026-10-04)
+- [DONE] 8.f Import RAB dari Excel
+- [DONE] 8.j UI Audit Log AHSP (2026-10-04)
+- [DONE] 8.l Master faktor referensi
 
 **Large (6+ jam):**
-- 8.h Simulator Head Loss Pompa
-- 8.i Kalkulator produktivitas alat
-- 8.k Generator AHSP baru
+- [DONE] 8.h Simulator Head Loss Pompa
+- [DONE] 8.i Kalkulator produktivitas alat
+- [DONE] 8.k Generator AHSP baru
+- [DONE] 8.m HSD Alat Otomatis
 
-ÃƒdegÃ…Â¸aâ‚¬Å“Ã…Â½ **Detail lengkap:** Lihat `MIGRATION_PHASES.md` ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ Section "FASE 8 ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Backlog"
+Detail lengkap: Lihat MIGRATION_PHASES.md - Section "FASE 8 - Backlog"
+
+### DONE - Session 40A - IPMR Format 1 (WBS Performance)
+
+**Deliverable:** Report generator IPMR Format 1 lengkap (PDF + XLSX).
+
+- lib/ipmr/types.ts, build-wbs-performance.ts
+- lib/ipmr/pdf-wbs-performance.ts, xlsx-wbs-performance.ts
+- app/(dashboard)/reports/ipmr/ (picker + [projectId] detail)
+- components/reports/IpmrExportButtons.tsx
+- Watermark otomatis: DRAFT / APPROVED / UNVERIFIED_COST_DATA
+- PMI/ANSI guards (SPI hidden kalau PV < 5% BAC, CPI hidden kalau AC < 20% EV)
+- XLSX formula live untuk auditor
+- Compliant: NDIA / ANSI-EIA-748 / PMBOK 7th Ed.
+
+### WIP - Session 40B - IPMR Format 2 (OBS) + Format 5 (Executive)
+
+**Server-side + UI Format 2 DONE. Format 5 UI pending.**
+
+- Migration 033: obs_code + obs_name di tasks
+- lib/ipmr/evm-utils.ts (extract helpers)
+- lib/ipmr/types-obs.ts + build-obs-report.ts + pdf + xlsx
+- lib/ipmr/types-forecast.ts + build-executive-forecast.ts
+- app/actions/evm.ts -> getExecutiveForecasting()
+- components/reports/ObsExportButtons.tsx + IpmrTabs.tsx
+- app/(dashboard)/reports/ipmr/[projectId]/layout.tsx + obs/page.tsx
+- Format 5 UI (forecast/page.tsx, PDF, XLSX) -> pending
+- Sidebar menu link -> pending
 
 ---
 
@@ -229,7 +248,7 @@ Prinsip yang dipegang selama migrasi (untuk reference future projects):
 | # | Prinsip | Penerapan |
 |---|---|---|
 | 1 | **Dual-Run** | GAS tetap production, Next.js staging selama migrasi |
-| 2 | **Data First** | Backup Sheets ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ CSV sebelum migrasi |
+| 2 | **Data First** | Backup Sheets -> CSV sebelum migrasi |
 | 3 | **Vertical Slices** | Migrasi per fitur, bukan per layer |
 | 4 | **Zero Downtime** | User tidak boleh tahu ada migrasi |
 | 5 | **Rollback Ready** | Bisa balik ke GAS 3 bulan pertama |
@@ -239,13 +258,14 @@ Prinsip yang dipegang selama migrasi (untuk reference future projects):
 | # | Lesson | Detail |
 |---|---|---|
 | 1 | **Batch > Sequential** | 785 sequential queries timeout di Cloudflare Workers (30 detik limit). Batch jadi 10 queries, selesai 10 detik. |
-| 2 | **Reference + Override** | Jangan duplikasi data (110 HSD ÃƒÆ’aâ‚¬" 10 project = 1100 baris). Pakai reference + override per project. |
+| 2 | **Reference + Override** | Jangan duplikasi data (111 HSD x 10 project = 1110 baris). Pakai reference + override per project. |
 | 3 | **Master vs Working** | Data master (SE 47/2026) harus immutable. Working copy per project untuk custom. |
-| 4 | **Guard di Server** | Client-side UI hide tidak cukup. Butuh server-side guard (`assertProjectAccess`). |
-| 5 | **Type Cast Strategy** | Kolom baru Supabase sebelum regenerate types ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ cast `supabase: any` di server action. |
-| 6 | **PowerShell Bracket Trap** | Path `[id]` di `New-Item` dianggap character class. Pakai `[System.IO.Directory]::CreateDirectory()`. |
-| 7 | **Upsert by Composite Key** | Re-import AHSP by `(org_id, ahsp_code)` ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ update, bukan duplicate. Komponen di-delete + re-insert untuk hindari orphan. |
-| 8 | **PowerShell Paren Trap** | Path `(dashboard)` di `git add` dianggap command grouping. Pakai single quote `'app/(dashboard)/...'`. |
+| 4 | **Guard di Server** | Client-side UI hide tidak cukup. Butuh server-side guard (assertProjectAccess). |
+| 5 | **Type Cast Strategy** | Kolom baru Supabase sebelum regenerate types -> cast supabase: any di server action. |
+| 6 | **PowerShell Bracket Trap** | Path [id] di New-Item dianggap character class. Pakai [System.IO.Directory]::CreateDirectory(). |
+| 7 | **Upsert by Composite Key** | Re-import AHSP by (org_id, ahsp_code) -> update, bukan duplicate. Komponen di-delete + re-insert untuk hindari orphan. |
+| 8 | **PowerShell Paren Trap** | Path (dashboard) di git add dianggap command grouping. Pakai single quote 'app/(dashboard)/...'. |
+| 9 | **PowerShell CWD Trap** | [System.IO.File]::WriteAllText pakai .NET CWD (bukan PowerShell CWD). Selalu JOIN-PATH dengan $ROOT absolute. |
 
 ---
 
@@ -259,13 +279,13 @@ Prinsip yang dipegang selama migrasi (untuk reference future projects):
 | **Supabase** | Free | 500 MB DB, 2 GB bandwidth | Rp 0 |
 | **GitHub** | Free | Unlimited private repos | Rp 0 |
 | **Sentry** | Free | 5k errors/bulan | Rp 0 |
-| **TOTAL** | ÃƒÂ¢aâ€šÂ¬aâ‚¬Â | ÃƒÂ¢aâ€šÂ¬aâ‚¬Â | **Rp 0/bulan** |
+| **TOTAL** | -- | -- | **Rp 0/bulan** |
 
 ### Model Bisnis
 
-- **Free Multi-User Platform** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Gratis untuk semua
-- **Tanpa Stripe** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Tidak ada payment gateway (dihapus dari rencana awal)
-- **Siap launch publik** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Begitu fitur stabil
+- **Free Multi-User Platform** - Gratis untuk semua
+- **Tanpa Stripe** - Tidak ada payment gateway (dihapus dari rencana awal)
+- **Siap launch publik** - Begitu fitur stabil
 
 ### Kapasitas
 
@@ -281,21 +301,18 @@ Dengan Free Tier, aplikasi bisa handle:
 
 | File | Fungsi | Untuk Siapa |
 |---|---|---|
-| **`README.md`** | Onboarding + semua dokumentasi (consolidated) | Developer baru & Bapak |
-| **`MIGRATION_PHASES.md`** | Checklist detail per sub-fase (Fase 0ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“8) | Project manager |
-| **`MIGRATION.md`** | Master plan (file ini) ÃƒÂ¢aâ€šÂ¬aâ‚¬Â Objective, principle, milestone | Stakeholder |
-| **`MIGRATION_LOG.md`** | Log commit chronological per sesi | Audit & traceability |
+| **README.md** | Onboarding + semua dokumentasi (consolidated) | Developer baru & stakeholder |
+| **MIGRATION_PHASES.md** | Checklist detail per sub-fase (Fase 0-8) | Project manager |
+| **MIGRATION.md** | Master plan (file ini) - Objective, principle, milestone | Stakeholder |
+| **MIGRATION_LOG.md** | Log commit chronological per sesi | Audit & traceability |
+| **HANDOFF.md** | Status terkini + cara mulai chat baru | Developer / AI assistant |
 
 **Hierarki dokumentasi:**
-MIGRATION.md (file ini)
-ÃƒÂ¢aâ‚¬ aâ‚¬Å“ (high-level overview, principle, milestone)
-MIGRATION_PHASES.md
-ÃƒÂ¢aâ‚¬ aâ‚¬Å“ (detail checklist per fase)
-MIGRATION_LOG.md
-ÃƒÂ¢aâ‚¬ aâ‚¬Å“ (per-commit traceability)
-README.md
-(complete documentation, gabungan semua)
-
+- MIGRATION.md (high-level overview, principle, milestone)
+- MIGRATION_PHASES.md (detail checklist per fase)
+- MIGRATION_LOG.md (per-commit traceability)
+- HANDOFF.md (status terkini + cara mulai chat baru)
+- README.md (complete documentation, gabungan semua)
 
 ---
 
@@ -305,45 +322,56 @@ README.md
 
 | Resource | URL |
 |---|---|
-| ÃƒdegÃ…Â¸Ã…'Ã‚Â **Production** | https://promanage-next.engineringf.workers.dev |
-| ÃƒdegÃ…Â¸aâ‚¬"aâ‚¬Å¾ÃƒÂ¯Ã‚Â¸Ã‚Â **Supabase Dashboard** | https://supabase.com/dashboard/project/zhcfwpkwbwarlzgqcsua |
-| ÃƒÂ¢Ã‹Å“Ã‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â **Cloudflare Dashboard** | https://dash.cloudflare.com (Workers & Pages ÃƒÂ¢aâ‚¬ aâ‚¬â„¢ `promanage-next`) |
-| ÃƒdegÃ…Â¸aâ‚¬Å“Ã‚Â¦ **GitHub Repo** | https://github.com/PengendaliDivisiInfra/promanage-next |
+| **Production** | https://promanage-next.engineringf.workers.dev |
+| **Supabase Dashboard** | https://supabase.com/dashboard/project/zhcfwpkwbwarlzgqcsua |
+| **Cloudflare Dashboard** | https://dash.cloudflare.com (Workers & Pages -> promanage-next) |
+| **GitHub Repo** | https://github.com/PengendaliDivisiInfra/promanage-next |
 
 ### IDs
 
 | Field | Value |
 |---|---|
-| Supabase Project ID | `zhcfwpkwbwarlzgqcsua` |
-| Org ID | `fbeeaae6-59f3-4187-a0be-2f4b5d1af800` |
-| User ID | `f9e14c00-d618-4727-af7e-5d20003d1261` |
-| Region | `ap-southeast-1` (Singapore) |
+| Supabase Project ID | zhcfpwkwbwarlzgqcsua |
+| Org ID | fbeeaae6-59f3-4187-a0be-2f4b5d1af800 |
+| User ID | f9e14c00-d618-4727-af7e-5d20003d1261 |
+| Region | ap-southeast-1 (Singapore) |
 
 ### Referensi
 
-- **SE DJBK No. 47/SE/Dk/2026** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â AHSP SDA (compliance utama)
-- **Next.js 16** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â https://nextjs.org/docs
-- **Supabase** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â https://supabase.com/docs
-- **Cloudflare Workers** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â https://developers.cloudflare.com/workers
-- **OpenNext** ÃƒÂ¢aâ€šÂ¬aâ‚¬Â https://opennext.js.org/cloudflare
+- **SE DJBK No. 47/SE/Dk/2026** - AHSP SDA (compliance utama)
+- **Next.js 16** - https://nextjs.org/docs
+- **Supabase** - https://supabase.com/docs
+- **Cloudflare Workers** - https://developers.cloudflare.com/workers
+- **OpenNext** - https://opennext.js.org/cloudflare
 
 ---
 
-## ÃƒdegÃ…Â¸aâ‚¬Å“Ã…' Status Akhir
+## Status Akhir
 
-<div align="center">
-
-**Fase 0ÃƒÂ¢aâ€šÂ¬aâ‚¬Å“7 = 100% DONE** ÃƒÂ¢Ã…â€œaâ‚¬Â¦
-**Fase 8 = 100% (13/13)** DONE ÃƒdegÃ…Â¸Ã…Â¸Ã‚Â¡
+**Fase 0-7 = 100% DONE**
+**Fase 8 = 100% (13/13) DONE**
+**IPMR Format 1 = LIVE (Session 40A)**
 
 **Production URL:** https://promanage-next.engineringf.workers.dev
 **Biaya:** Rp 0/bulan
-**Timeline:** 3 hari (target 4 bulan)
+**Timeline:** 3 hari (Fase 0-7), target 4 bulan
 
-*Last updated: 2026-10-05*
+*Last updated: 2026-10-08 (Session 40A CLOSE)*
 
-</div>
+---
 
+## Global Master Data (konsisten di seluruh dokumen)
+
+| Kategori | Jumlah |
+|---|---|
+| AHSP | **508** (317 verified + 191 estimated) |
+| HSD | **111** kode |
+| Kategori SDA | **10** |
+| Faktor Referensi | **15** |
+
+Catatan: angka di atas adalah sumber tunggal kebenaran (single source of truth).
+Kalau ada dokumen yang menyebut angka lain (125 / 507 / 110), itu adalah snapshot historis
+dan sudah tidak berlaku.
 
 ---
 
@@ -361,39 +389,39 @@ README.md
 
 | # | Nama | Isi |
 |---|---|---|
-| 013a | `hsd_alat_detail` extend | 18 kolom baru untuk formula Tabel II.1 |
-| 013b | `project_hsd_alat_overrides` | Tabel override + RLS |
-| 014 | `master_alat_produktivitas` | 15 alat seed (Excavator, DT, WL, Bulldozer, Roller, Grader, Crane, Mixer, Pump) |
-| 015 | `master_faktor_alat` | 24 faktor (Fa, Fb, Fd, D) |
+| 013a | hsd_alat_detail extend | 18 kolom baru untuk formula Tabel II.1 |
+| 013b | project_hsd_alat_overrides | Tabel override + RLS |
+| 014 | master_alat_produktivitas | 15 alat seed (Excavator, DT, WL, Bulldozer, Roller, Grader, Crane, Mixer, Pump) |
+| 015 | master_faktor_alat | 24 faktor (Fa, Fb, Fd, D) |
 | 016 | Extend kolom alat | 10 kolom baru (blade, roller, grader, pump) |
-| 017 | `pompa_simulasi` | Tabel simulasi + JSONB config |
+| 017 | pompa_simulasi | Tabel simulasi + JSONB config |
 
 ### File Baru (23+)
 
 **HSD Alat (8.m):**
-- `lib/ahsp/hsd-alat.ts`, `hsd-alat-types.ts`
-- `app/actions/hsd-alat.ts`
-- `components/settings/HsdAlatCalculator.tsx`, `HsdAlatOverrideDialog.tsx`
-- `tests/hsd-alat.test.ts` (10 test)
+- lib/ahsp/hsd-alat.ts, hsd-alat-types.ts
+- app/actions/hsd-alat.ts
+- components/settings/HsdAlatCalculator.tsx, HsdAlatOverrideDialog.tsx
+- tests/hsd-alat.test.ts (10 test)
 
 **Kalkulator Produktivitas (8.i):**
-- `lib/alat/produktivitas.ts`, `types.ts`
-- `app/actions/alat.ts`
-- `components/calculator/AlatProduktivitasClient.tsx`
-- `app/(dashboard)/calculator/alat/page.tsx`
-- `tests/alat-produktivitas.test.ts` (15 test)
+- lib/alat/produktivitas.ts, types.ts
+- app/actions/alat.ts
+- components/calculator/AlatProduktivitasClient.tsx
+- app/(dashboard)/calculator/alat/page.tsx
+- tests/alat-produktivitas.test.ts (15 test)
 
 **Simulator Pompa (8.h):**
-- `lib/pompa/head-loss.ts`, `types.ts`, `fitting-k.ts`
-- `app/actions/pompa.ts`
-- `components/pompa/PompaSimulatorClient.tsx`, `SystemCurveChart.tsx`
-- `app/(dashboard)/reports/pompa/page.tsx`, `[projectId]/page.tsx`
-- `tests/pompa-head-loss.test.ts` (10 test)
+- lib/pompa/head-loss.ts, types.ts, fitting-k.ts
+- app/actions/pompa.ts
+- components/pompa/PompaSimulatorClient.tsx, SystemCurveChart.tsx
+- app/(dashboard)/reports/pompa/page.tsx, [projectId]/page.tsx
+- tests/pompa-head-loss.test.ts (10 test)
 
 ### Navigation Menu Baru
 
-- **Cost & Estimation** -> **Kalkulator Alat** (`/calculator/alat`, icon Wrench)
-- **Reports** -> **Simulator Pompa** (`/reports/pompa`, icon Droplet)
+- **Cost & Estimation** -> **Kalkulator Alat** (/calculator/alat, icon Wrench)
+- **Reports** -> **Simulator Pompa** (/reports/pompa, icon Droplet)
 
 ### Statistik Session 12
 
@@ -411,23 +439,21 @@ README.md
 
 **Fase 8 = 100% (13/13 core DONE)**
 
-- 8.a âœ… Multi-User Invite
-- 8.b âœ… HSD Enrichment (78.8% - partial, 8.b.2 opsional)
-- 8.c âœ… AHSP Coverage (508 AHSP)
-- 8.d âœ… Chunk Error Auto-Reload
-- 8.e âœ… Force-dynamic 5 routes
-- 8.f âœ… Import RAB dari Excel
-- 8.g âœ… PDF RAB + Logo
-- 8.h âœ… Simulator Head Loss Pompa
-- 8.i âœ… Kalkulator Produktivitas Alat
-- 8.j âœ… UI Audit Log AHSP
-- 8.k âœ… Generator AHSP baru
-- 8.l âœ… Master Faktor Referensi
-- 8.m âœ… HSD Alat Otomatis
+- 8.a Multi-User Invite
+- 8.b HSD Enrichment (78.8% - partial, 8.b.2 opsional)
+- 8.c AHSP Coverage (508 AHSP)
+- 8.d Chunk Error Auto-Reload
+- 8.e Force-dynamic 5 routes
+- 8.f Import RAB dari Excel
+- 8.g PDF RAB + Logo
+- 8.h Simulator Head Loss Pompa
+- 8.i Kalkulator Produktivitas Alat
+- 8.j UI Audit Log AHSP
+- 8.k Generator AHSP baru
+- 8.l Master Faktor Referensi
+- 8.m HSD Alat Otomatis
 
 **Production URLs:**
 - https://promanage-next.engineringf.workers.dev/settings/projects/[id]/hsd
 - https://promanage-next.engineringf.workers.dev/calculator/alat
 - https://promanage-next.engineringf.workers.dev/reports/pompa/[projectId]
-
----

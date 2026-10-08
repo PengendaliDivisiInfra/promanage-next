@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-09 (Session 40A CLOSE - IPMR Format 1 Live)**
+**Last updated: 2026-10-08 (Session 40A CLOSE - IPMR Format 1 Live)**
 **Status: Vision 100% + Dashboard Premium + IPMR Format 1 (PDF & XLSX)**
 
 ---
@@ -15,7 +15,7 @@
 | Dashboard Premium | LIVE |
 | EVM PMI/ANSI-EIA-748 | COMPLIANT |
 | Super Admin Console | Live |
-| Global Master Data | 508 AHSP + 111 HSD + 10 Kategori + 15 Faktor |
+| Global Master Data | 508 AHSP + 111 HSD + 10 Kategori SDA + 15 Faktor |
 | Security | Multi-tenant isolated + super admin cross-tenant |
 | Build | Sukses ~2 menit per deploy |
 | Biaya | Rp 0 per bulan (Free Tier) |
@@ -153,6 +153,9 @@ Multi-line here-string:
 - content = at-quote, baris isi, quote-at
 - System.IO.File.WriteAllText dengan UTF8Encoding false
 
+CATATAN PENTING: [System.IO.File]::WriteAllText memakai .NET CWD,
+bukan PowerShell CWD. Selalu pakai JOIN-PATH dengan $ROOT absolute.
+
 Path dengan bracket id atau (dashboard): pakai single quote atau LiteralPath.
 
 Rules:
@@ -163,9 +166,6 @@ Rules:
   -> Type/constant taruh di lib/ terpisah
 - TS closure narrowing di forEach callback: pakai state object
   atau cast as number di return
-
----
-
 
 ---
 
@@ -197,13 +197,39 @@ Compliance:
 - ANSI/EIA-748 EVMS
 - PMBOK 7th Edition
 
+---
+
+## SESSION 40B SUMMARY (IPMR Format 2 OBS + Format 5 Executive) - IN PROGRESS
+
+Server-side + UI Format 2 DONE. Format 5 UI pending.
+
+Deliverable:
+1. supabase/migrations/033_obs_code.sql -- kolom obs_code + obs_name di tasks
+2. lib/ipmr/evm-utils.ts -- extract helper (classifySpi/Cpi/Health, computePv, monthKey)
+3. lib/ipmr/types-obs.ts -- ObsReport types
+4. lib/ipmr/build-obs-report.ts -- rollup per obs_code (leaf-only)
+5. lib/ipmr/types-forecast.ts -- Executive forecast types + EacVariant
+6. lib/ipmr/build-executive-forecast.ts -- EAC/ETC/VAC/TCPI + proyeksi 6 bulan
+7. app/actions/evm.ts -- tambah getExecutiveForecasting(projectId)
+8. lib/ipmr/pdf-obs-report.ts + xlsx-obs-report.ts
+9. components/reports/ObsExportButtons.tsx + IpmrTabs.tsx
+10. app/(dashboard)/reports/ipmr/[projectId]/layout.tsx -- tab nav F1/F2/F5
+11. app/(dashboard)/reports/ipmr/[projectId]/obs/page.tsx
+
+Key features:
+- OBS rollup: group leaf tasks by obs_code (UNASSIGNED kalau kosong)
+- EAC variants: BAC/CPI (typical), AC+(BAC-EV) (atypical),
+  AC+(BAC-EV)/(CPI x SPI) (composite)
+- TCPI: TCPI_BAC + TCPI_EAC
+- Proyeksi 6 bulan ke depan (SPI/CPI-based burn rate) + snapshot historis
+- Watermark + PMI/ANSI guards reuse dari Format 1
+
 Next:
-- 40B: Format 2 (OBS) + Format 5 (Executive Forecasting)
-- 40C: Format 3 (Baseline Change Log) + Snapshot freeze
-- 40D: Format 4 (Narrative) + Report Builder UI
-- Sidebar menu link
+- 40B.C: Format 5 (Executive) PDF + XLSX + page + buttons
+- 40B.D: Sidebar link + wire-up
 
 ---
+
 ## TASK BERIKUTNYA (Session 40+)
 
 Prioritas Rendah (Opsional):
@@ -226,7 +252,7 @@ Kalau mau lanjut fitur:
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 39 CLOSED - PRODUCTION READY.
+Lanjut ProManage. Session 40A CLOSED - IPMR Format 1 LIVE.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev
@@ -235,6 +261,8 @@ STATUS:
 - Dashboard Premium: live
 - EVM PMI/ANSI-EIA-748 Compliant: YES
 - Super Admin Console: live
+- IPMR Format 1 (WBS): PDF + XLSX live
+- Global Master Data: 508 AHSP + 111 HSD + 10 Kategori SDA + 15 Faktor
 
 TASK: (sebutkan)
 
@@ -242,4 +270,4 @@ Buka HANDOFF.md di root repo untuk detail.
 
 ---
 
-Last updated: 2026-10-08 (Session 39 CLOSE)
+Last updated: 2026-10-08 (Session 40A CLOSE)
