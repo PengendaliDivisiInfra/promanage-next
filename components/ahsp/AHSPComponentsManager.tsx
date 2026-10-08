@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { addAHSPComponent, removeAHSPComponent, updateAHSPComponent } from '@/app/actions/ahsp';
+import { updateComponentPrice } from '@/app/actions/hsd';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Loader2, Plus, Trash2, Pencil, Check, X, Lock } from 'lucide-react';
@@ -38,6 +39,8 @@ export function AHSPComponentsManager({
   const [selectedHsd, setSelectedHsd] = useState('');
   const [coefficient, setCoefficient] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingPriceId, setEditingPriceId] = useState<string | null>(null);
+  const [editPriceValue, setEditPriceValue] = useState('');
   const [editValue, setEditValue] = useState('');
 
   const handleAdd = () => {
@@ -91,6 +94,33 @@ export function AHSPComponentsManager({
   const cancelEdit = () => {
     setEditingId(null);
     setEditValue('');
+  };
+
+  const beginEditPrice = (componentId: string, currentPrice: number) => {
+    if (isNormative) { toast.error('AHSP Normatif tidak boleh diubah'); return; }
+    setEditingPriceId(componentId);
+    setEditPriceValue(String(currentPrice));
+  };
+
+  const cancelEditPrice = () => {
+    setEditingPriceId(null);
+    setEditPriceValue('');
+  };
+
+  const commitEditPrice = (componentId: string) => {
+    const price = Number(editPriceValue);
+    if (!isFinite(price) || price < 0) { toast.error('Harga harus >= 0'); return; }
+    startTransition(async () => {
+      const result = await updateComponentPrice(componentId, price);
+      if (result.ok) {
+        toast.success(result.mode === 'override_created' ? 'Override harga proyek disimpan' : 'Harga diupdate');
+        setEditingPriceId(null);
+        setEditPriceValue('');
+        onUpdate?.();
+      } else {
+        toast.error(result.error || 'Gagal update harga');
+      }
+    });
   };
 
   const commitEdit = (componentId: string) => {
@@ -209,7 +239,38 @@ export function AHSPComponentsManager({
                           Number(c.coefficient).toFixed(4)
                         )}
                       </td>
-                      <td className="px-3 py-1.5 text-right font-mono w-32">{formatCurrency(Number(c.hsd.base_price))}</td>
+                      <td className="px-3 py-1.5 text-right font-mono w-32">
+                        {editingPriceId === c.id ? (
+                          <div className="flex gap-1 justify-end">
+                            <input
+                              type="number"
+                              step="1"
+                              value={editPriceValue}
+                              onChange={(e) => setEditPriceValue(e.target.value)}
+                              className="w-full h-6 rounded border border-input bg-white px-1 text-right text-xs"
+                              autoFocus
+                            />
+                            <button type="button" onClick={() => commitEditPrice(c.id)} disabled={isPending}
+                              className="text-green-600 hover:text-green-800" title="Simpan">
+                              {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+                            </button>
+                            <button type="button" onClick={cancelEditPrice}
+                              className="text-gray-500 hover:text-gray-700" title="Batal">
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="flex gap-1 justify-end items-center">
+                            <span>{formatCurrency(Number(c.hsd.base_price))}</span>
+                            {!isNormative && (
+                              <button type="button" onClick={() => beginEditPrice(c.id, Number(c.hsd.base_price))}
+                                className="text-blue-500 hover:text-blue-700" title="Edit harga">
+                                <Pencil className="h-3 w-3" />
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </td>
                       <td className="px-3 py-1.5 text-right font-mono w-32 text-blue-600 font-semibold">
                         {formatCurrency(c.coefficient * Number(c.hsd.base_price))}
                       </td>

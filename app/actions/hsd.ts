@@ -211,3 +211,103 @@ export async function getProjectHSDFromComponents(): Promise<{
     return { items: [], summary: { total: 0, upah: 0, bahan: 0, alat: 0 } };
   }
 }
+
+
+// ============================================================
+// PATCH Q3: updateComponentPrice — edit harga komponen
+// Manual (is_project_specific=true) → update master_hsd row itu
+// Shared (dari Master global) → upsert project_hsd_overrides
+// ============================================================
+export async function updateComponentPrice(componentId: string, newPrice: number) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+
+    // 1. Fetch component + hsd + ahsp
+    const { data: comp, error: cErr } = await (admin.from('ahsp_components') as any)
+      .select(`
+        id, coefficient,
+        master_ahsp:ahsp_id (id, is_master, is_normative, project_id),
+        master_hsd:hsd_id (id, is_project_specific, base_price, actual_price)
+      `)
+      .eq('id', componentId).single();
+
+    if (cErr || !comp) return { ok: false, error: 'Komponen tidak ditemukan' };
+
+    const ahsp = (comp as any).master_ahsp;
+    const hsd = (comp as any).master_hsd;
+    if (!ahsp || !hsd) return { ok: false, error: 'Referensi komponen tidak lengkap' };
+
+    // 2. Guard normatif
+    if (ahsp.is_master && ahsp.is_normative) {
+      return { ok: false, error: 'AHSP Normatif tidak boleh diubah' };
+    }
+
+    // 3. Guard akses proyek
+    if (ahsp.project_id) {
+      const access = await assertProjectAccess(user.id, ahsp.project_id, 'member');
+      if (!access.ok) return { ok: false, error: access.error };
+    }
+
+    const price = Number(newPrice);
+    if (!isFinite(price) || price < 0) return { ok: false, error: 'Harga harus angka >= 0' };
+
+    // 4. Branch: project-specific vs shared
+    if (hsd.is_project_specific) {
+      // Manual HSD → edit master_hsd row itu (project-scoped, aman)
+      const { error } = await (admin.from('master_hsd') as any)
+        .update({ base_price: price, actual_price: price })
+        .eq('id', hsd.id).eq('is_project_specific', true);
+      if (error) return { ok: false, error: error.message };
+      return { ok: true, mode: 'manual_updated' };
+    }
+
+    // Shared HSD → upsert project_hsd_overrides
+    if (!ahsp.project_id) {
+      return { ok: false, error: 'Komponen master tidak bisa diubah tanpa konteks proyek' };
+    }
+
+    const { error: ovErr } = await (admin.from('project_hsd_overrides') as any)
+      .upsert(
+        {
+          project_id: ahsp.project_id,
+          hsd_id: hsd.id,
+          override_base_price: Number(hsd.base_price || 0),
+          override_actual_price: price,
+        },
+        { onConflict: 'project_id,hsd_id' }
+      );
+    if (ovErr) return { ok: false, error: ovErr.message };
+
+    return { ok: true, mode: 'override_created' };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+// ============================================================
+// PATCH Q5: getAllMasterHSD — untuk tab "Semua Master HSD" di /hsd
+// Ambil 115 global + org-specific (TIDAK termasuk project-specific).
+// ============================================================
+export async function getAllMasterHSD() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
+  const admin = createAdminClient();
+  const { data: profile } = await (admin.from('profiles') as any)
+    .select('org_id').eq('id', user.id).single();
+  if (!profile?.org_id) return [];
+
+  const { data } = await (admin.from('master_hsd') as any)
+    .select('id, code, name, unit, base_price, actual_price, category, org_id, is_project_specific')
+    .or(`org_id.is.null,org_id.eq.${profile.org_id}`)
+    .or('is_project_specific.is.null,is_project_specific.eq.false')
+    .order('category', { ascending: true })
+    .order('code', { ascending: true });
+
+  return data || [];
+}
