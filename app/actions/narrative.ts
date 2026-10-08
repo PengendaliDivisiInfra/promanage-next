@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { assertProjectAccess } from '@/lib/auth/project-access';
 import { buildWbsPerformanceData } from '@/lib/ipmr/build-wbs-performance';
 import {
   classifyThreshold,
@@ -142,6 +143,12 @@ export async function saveNarrative(
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Unauthorized' };
 
+  // GUARD: member/viewer tidak boleh edit narasi (read-only per NDIA)
+  const access = await assertProjectAccess(user.id, input.project_id, 'owner');
+  if (!access.ok) {
+    return { ok: false, error: 'Hanya Project Owner / Super Admin yang dapat mengedit narasi.' };
+  }
+
   if (!input.root_cause || !input.root_cause.trim()) {
     return { ok: false, error: 'Root cause wajib diisi' };
   }
@@ -247,6 +254,12 @@ export async function submitNarrativeReport(
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Unauthorized' };
+
+  // GUARD: submit hanya owner/admin
+  const access = await assertProjectAccess(user.id, projectId, 'owner');
+  if (!access.ok) {
+    return { ok: false, error: 'Hanya Project Owner / Super Admin yang dapat submit laporan.' };
+  }
 
   const status = await getReportBlockStatus(projectId, mk);
   if (!status.can_export) {

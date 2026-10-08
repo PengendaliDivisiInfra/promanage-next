@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { assertProjectAccess } from '@/lib/auth/project-access';
 import type { EvmSnapshotRow, SnapshotListData, FreezeResult } from '@/lib/ipmr/types-snapshot';
 
 function currentMonthKey(): string {
@@ -12,6 +13,14 @@ function currentMonthKey(): string {
 
 export async function listEvmSnapshots(projectId: string): Promise<SnapshotListData | null> {
   try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return null;
+
+    // Guard: minimal viewer (member bisa lihat)
+    const access = await assertProjectAccess(user.id, projectId, 'viewer');
+    if (!access.ok) return null;
+
     const admin = createAdminClient();
 
     const { data: project } = await (admin.from('projects') as any)
@@ -49,6 +58,13 @@ export async function freezeEvmSnapshot(
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: 'Unauthorized' };
+
+    // GUARD: butuh role 'owner' di project ini (owner/admin project)
+    // Super admin bypass via assertProjectAccess
+    const access = await assertProjectAccess(user.id, projectId, 'owner');
+    if (!access.ok) {
+      return { ok: false, error: 'Freeze hanya boleh dilakukan oleh Project Owner / Super Admin.' };
+    }
 
     // Guard: tidak boleh freeze bulan berjalan
     if (monthKey >= currentMonthKey()) {
@@ -97,17 +113,13 @@ export async function unfreezeEvmSnapshot(
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: 'Unauthorized' };
 
-    const admin = createAdminClient();
-
-    // Guard: super admin only
-    const { data: profile } = await (admin.from('profiles') as any)
-      .select('role')
-      .eq('id', user.id)
-      .maybeSingle();
-
-    if (profile?.role !== 'owner' && profile?.role !== 'admin') {
-      return { ok: false, error: 'Unfreeze hanya boleh dilakukan oleh owner/admin.' };
+    // GUARD: butuh role 'owner' di project ini
+    const access = await assertProjectAccess(user.id, projectId, 'owner');
+    if (!access.ok) {
+      return { ok: false, error: 'Unfreeze hanya boleh dilakukan oleh Project Owner / Super Admin.' };
     }
+
+    const admin = createAdminClient();
 
     const { error } = await (admin.from('evm_snapshots') as any)
       .update({
