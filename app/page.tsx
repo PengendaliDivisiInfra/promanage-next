@@ -17,9 +17,9 @@ export default function LandingPage() {
           <div className="flex justify-between h-[72px] items-center">
 
             <Link href="/" className="flex items-center gap-3.5 group py-2">
-              <div className="w-12 h-12 rounded-xl bg-white shadow-md ring-1 ring-slate-200 flex items-center justify-center p-1.5 group-hover:shadow-lg group-hover:ring-emerald-300 transition-all">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center.5 group-hover:shadow-lg group-hover:ring-emerald-300 transition-all">
                 <Image
-                  src="/logo-divisi-infrastruktur-91d4d6.png"
+                  src="/logo-divisi-infrastruktur-45103c.png"
                   alt="Divisi Infrastruktur"
                   width={40}
                   height={40}
@@ -96,9 +96,9 @@ export default function LandingPage() {
           <div className="text-center max-w-3xl mx-auto">
 
             <div className="flex flex-col items-center mb-12">
-              <div className="w-24 h-24 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-3 mb-8">
+              <div className="w-24 h-24 rounded-2xl ring-white/20 flex items-center justify-center mb-8">
                 <Image
-                  src="/logo-divisi-infrastruktur-91d4d6.png"
+                  src="/logo-divisi-infrastruktur-45103c.png"
                   alt="Divisi Infrastruktur"
                   width={80}
                   height={80}
@@ -304,8 +304,8 @@ export default function LandingPage() {
                     />
 
                     <div className="w-full flex flex-col items-center pt-2">
-                      <div className="w-16 h-16 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 flex items-center justify-center p-2 mb-3">
-                        <Image src="/logo-divisi-infrastruktur-91d4d6.png" alt="Divisi Infrastruktur" width={50} height={50} className="object-contain logo-3d" />
+                      <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-3">
+                        <Image src="/logo-divisi-infrastruktur-45103c.png" alt="Divisi Infrastruktur" width={50} height={50} className="object-contain logo-3d" />
                       </div>
                       <div className="text-[8px] font-bold text-emerald-700 uppercase tracking-[0.25em]">
                         Divisi
@@ -417,8 +417,8 @@ export default function LandingPage() {
         />
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-2 mx-auto mb-8">
-            <Image src="/logo-divisi-infrastruktur-91d4d6.png" alt="Divisi Infrastruktur" width={52} height={52} className="object-contain logo-3d" />
+          <div className="w-16 h-16 rounded-2xl ring-white/20 flex items-center justify-center mx-auto mb-8">
+            <Image src="/logo-divisi-infrastruktur-45103c.png" alt="Divisi Infrastruktur" width={52} height={52} className="object-contain logo-3d" />
           </div>
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-5 tracking-tight">
             Siap Memulai?
@@ -450,8 +450,8 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div className="md:col-span-2">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 ring-1 ring-white/20">
-                  <Image src="/logo-divisi-infrastruktur-91d4d6.png" alt="Divisi Infrastruktur" width={36} height={36} className="object-contain logo-3d" />
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center.5 ring-white/20">
+                  <Image src="/logo-divisi-infrastruktur-45103c.png" alt="Divisi Infrastruktur" width={36} height={36} className="object-contain logo-3d" />
                 </div>
                 <div>
                   <div className="text-[10px] font-bold text-emerald-300 uppercase tracking-[0.22em] leading-none mb-1">

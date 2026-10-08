@@ -142,7 +142,7 @@ function PreviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-8 w-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors shrink-0"
+            className="h-8 w-8 rounded-lg/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors shrink-0"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
@@ -379,9 +379,9 @@ function PreviewOutput() {
         {/* Header with Logo */}
         <div className="border-b-[3px] border-emerald-600 px-6 py-4 flex items-center justify-between bg-gradient-to-r from-slate-50 to-white">
           <div className="flex items-center gap-3">
-            <div className="h-14 w-14 rounded-lg bg-white shadow-sm ring-1 ring-slate-200 flex items-center justify-center p-1">
+            <div className="h-14 w-14 rounded-lg flex items-center justify-center">
               <img
-                src="/logo-divisi-infrastruktur-91d4d6.png"
+                src="/logo-divisi-infrastruktur-45103c.png"
                 alt="Divisi Infrastruktur"
                 className="h-full w-full object-contain"
               />

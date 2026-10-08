@@ -49,9 +49,9 @@ export default async function OnboardingPage() {
         <div className="flex flex-col items-center text-center mb-8 animate-in fade-in slide-in-from-top-4 duration-700">
 
           {/* Logo */}
-          <div className="mb-5 h-20 w-20 rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 flex items-center justify-center p-2">
+          <div className="mb-5 h-20 w-20 rounded-2xl ring-white/20 flex items-center justify-center">
             <Image
-              src="/logo-divisi-infrastruktur-91d4d6.png"
+              src="/logo-divisi-infrastruktur-45103c.png"
               alt="Divisi Infrastruktur"
               width={64}
               height={64}
@@ -137,7 +137,7 @@ export default async function OnboardingPage() {
 
             {/* Step 2 — Active */}
             <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded-full bg-white shadow-lg flex items-center justify-center text-xs font-bold text-emerald-700">
+              <div className="h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold text-emerald-700">
                 2
               </div>
               <span className="text-xs font-semibold text-white">Organisasi</span>
@@ -148,7 +148,7 @@ export default async function OnboardingPage() {
 
             {/* Step 3 — Pending */}
             <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-xs font-medium text-emerald-100/60">
+              <div className="h-7 w-7 rounded-full/10 border border-white/20 flex items-center justify-center text-xs font-medium text-emerald-100/60">
                 3
               </div>
               <span className="text-xs font-medium text-emerald-100/50">Proyek</span>

@@ -74,7 +74,7 @@ export function Sidebar({
           >
             <div className="flex items-center justify-center">
               <Image
-                src="/logo-divisi-infrastruktur-91d4d6.png"
+                src="/logo-divisi-infrastruktur-45103c.png"
                 alt="Divisi Infrastruktur"
                 width={28}
                 height={28}
@@ -97,7 +97,7 @@ export function Sidebar({
             className="flex items-center justify-center"
           >
             <Image
-              src="/logo-divisi-infrastruktur-91d4d6.png"
+              src="/logo-divisi-infrastruktur-45103c.png"
               alt="Divisi Infrastruktur"
               width={28}
               height={28}
