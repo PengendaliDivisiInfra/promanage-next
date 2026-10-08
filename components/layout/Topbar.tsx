@@ -61,7 +61,7 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
+    <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b bg-background/95 backdrop-blur-md px-4 md:px-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       <button
         type="button"
         onClick={onMobileMenuToggle}
@@ -79,11 +79,11 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
             <button
               type="button"
               onClick={() => { setBellOpen((v) => !v); setMenuOpen(false); }}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent transition-colors relative"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground transition-colors relative"
               aria-label="Notifications"
             >
-              <Bell className="h-5 w-5" />
-              <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <Bell className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-background" />
             </button>
             {bellOpen && (
               <NotificationDropdown onClose={() => setBellOpen(false)} />
@@ -92,12 +92,12 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
                 <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="hidden items-center gap-2 rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:border-emerald-300 md:inline-flex"
+            className="hidden items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground transition-all hover:bg-accent hover:border-emerald-300 md:inline-flex w-64"
             title="Cari (Ctrl+K)"
           >
-            <Search className="h-3.5 w-3.5" />
-            <span>Cari</span>
-            <kbd className="ml-1 rounded border bg-muted px-1 py-0.5 text-[10px] font-mono">Ctrl K</kbd>
+            <Search className="h-3.5 w-3.5 shrink-0" />
+            <span className="flex-1 text-left">Cari halaman, fitur...</span>
+            <kbd className="rounded border bg-background px-1.5 py-0.5 text-[10px] font-mono">Ctrl K</kbd>
           </button>
 
       <div className="relative" ref={menuRef}>
@@ -118,10 +118,15 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
               {initials}
             </div>
           )}
-          <span className="hidden text-sm font-medium md:inline">
-            {displayName}
-          </span>
-          <ChevronDown className="h-4 w-4 text-muted-foreground" />
+          <div className="hidden md:flex flex-col items-start leading-none">
+            <span className="text-[13px] font-semibold text-foreground">
+              {displayName}
+            </span>
+            <span className="text-[10px] text-muted-foreground mt-0.5">
+              Super Admin
+            </span>
+          </div>
+          <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
         </button>
 
         {menuOpen ? (
