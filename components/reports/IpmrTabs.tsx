@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FileText, Layers, TrendingUp } from 'lucide-react';
+import { FileText, Layers, TrendingUp, AlertTriangle } from 'lucide-react';
 
 interface Props {
   projectId: string;
@@ -16,6 +16,7 @@ export function IpmrTabs({ projectId }: Props) {
     { href: base, label: 'Format 1 - WBS', icon: FileText, match: (p: string) => p === base || p === base + '/' },
     { href: base + '/obs', label: 'Format 2 - OBS', icon: Layers, match: (p: string) => p.startsWith(base + '/obs') },
     { href: base + '/forecast', label: 'Format 5 - Executive', icon: TrendingUp, match: (p: string) => p.startsWith(base + '/forecast') },
+    { href: base + '/narrative', label: 'Format 4 - Narrative', icon: AlertTriangle, match: (p: string) => p.startsWith(base + '/narrative') },
   ];
 
   return (
