@@ -1,7 +1,7 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-08 (Session 40C CLOSE - IPMR Format 1+2+3+4+5 Live + Snapshot Freeze)**
-**Status: Vision 100% + Dashboard Premium + IPMR 5-Format (PDF & XLSX) + Snapshot Freeze**
+**Last updated: 2026-10-08 (Session 40D CLOSE - OBS Bulk-Assign + NDIA Portfolio Compliance)**
+**Status: Vision 100% + Dashboard Premium + IPMR 5-Format + Snapshot Freeze + OBS Bulk-Assign + NDIA Portfolio Compliance**
 
 ---
 
@@ -283,4 +283,4 @@ Buka HANDOFF.md di root repo untuk detail.
 
 ---
 
-Last updated: 2026-10-08 (Session 40C CLOSE)
+Last updated: 2026-10-08 (Session 40D CLOSE)
