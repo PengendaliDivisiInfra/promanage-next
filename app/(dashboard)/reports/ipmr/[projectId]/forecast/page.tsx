@@ -2,12 +2,12 @@ export const dynamic = 'force-dynamic';
 
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronLeft, ShieldAlert, CheckCircle2, TrendingUp, TrendingDown, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, ShieldAlert, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { buildExecutiveForecastData } from '@/lib/ipmr/build-executive-forecast';
 import { PageHeader } from '@/components/shared/page-header';
-import { humanizeIndexReason } from '@/lib/ipmr/format-utils';
 import { ForecastExportButtons } from '@/components/reports/ForecastExportButtons';
+import { humanizeIndexReason } from '@/lib/ipmr/format-utils';
 
 export default async function IpmrForecastPage({
   params,
@@ -39,6 +39,7 @@ export default async function IpmrForecastPage({
 
   const vacPositive = cur.vac_primary !== null && cur.vac_primary >= 0;
   const eacOver = cur.eac_primary !== null && cur.bac > 0 && cur.eac_primary > cur.bac;
+  const spiCritical = cur.spi_valid && cur.spi !== null && (cur.spi as number) < 0.85;
 
   return (
     <div className="container mx-auto max-w-7xl space-y-6 px-4 py-6">
@@ -75,6 +76,19 @@ export default async function IpmrForecastPage({
         </div>
       </div>
 
+      {spiCritical && (
+        <div className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-900">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <div>
+            <p className="font-medium">Peringatan Jadwal Berat (SPI = {fmtIdx(cur.spi)})</p>
+            <p className="mt-0.5">
+              Proyek mengalami keterlambatan signifikan. TCPI(BAC) = {fmtIdx(cur.tcpi_bac)} hanya merefleksikan sisi biaya.
+              Lihat <strong>TCPI Schedule-Adjusted</strong> di bawah untuk melihat tekanan jadwal terhadap target efisiensi.
+            </p>
+          </div>
+        </div>
+      )}
+
       {eacOver && (
         <div className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-900">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -106,7 +120,7 @@ export default async function IpmrForecastPage({
         />
       </div>
 
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="grid gap-3 md:grid-cols-5">
         <Stat
           label="CPI"
           value={fmtIdx(cur.cpi)}
@@ -121,6 +135,12 @@ export default async function IpmrForecastPage({
         />
         <Stat label="TCPI (BAC)" value={fmtIdx(cur.tcpi_bac)} sub="To-complete perf. index" />
         <Stat label="TCPI (EAC)" value={fmtIdx(cur.tcpi_eac)} sub="TCPI terhadap EAC" />
+        <Stat
+          label="TCPI (Sched. Adj.)"
+          value={fmtIdx(cur.tcpi_schedule_adjusted)}
+          sub="Adjust. schedule pressure"
+          valueColor={cur.tcpi_schedule_adjusted !== null && cur.tcpi_schedule_adjusted > 1.10 ? 'text-red-600' : 'text-amber-600'}
+        />
       </div>
 
       <div className="overflow-hidden rounded-lg border bg-white">
@@ -201,10 +221,13 @@ export default async function IpmrForecastPage({
           <li><strong>EAC</strong> (Estimate at Completion) = proyeksi total biaya akhir proyek.</li>
           <li><strong>ETC</strong> (Estimate to Complete) = perkiraan biaya untuk menyelesaikan sisa pekerjaan.</li>
           <li><strong>VAC</strong> (Variance at Completion) = BAC - EAC. Positif = di bawah budget, negatif = over budget.</li>
-          <li><strong>TCPI</strong> (To-Complete Performance Index) = efisiensi biaya yang harus dicapai untuk menyelesaikan sisa pekerjaan sesuai target (BAC atau EAC).</li>
+          <li><strong>TCPI (BAC)</strong> = efisiensi biaya agar selesai sesuai BAC. Murni sisi biaya, TIDAK memperhitungkan jadwal.</li>
+          <li><strong>TCPI (EAC)</strong> = efisiensi terhadap proyeksi EAC. Lebih realistis ketika CPI sudah terdegradasi.</li>
+          <li><strong>TCPI (Schedule-Adjusted)</strong> = TCPI yang memperhitungkan SPI: (BAC-EV)/((BAC-AC) x SPI). Untuk proyek delay berat (SPI &lt; 0.85), angka ini bisa jauh &gt; 1.0.</li>
           <li>Metode <strong>BAC/CPI</strong> (typical) = asumsi variance biaya berlanjut. Ini default.</li>
           <li>Metode <strong>AC+(BAC-EV)</strong> (atypical) = asumsi variance satu kali, sisa dikerjakan sesuai budget.</li>
-          <li>Metode <strong>composite</strong> = asumsi variance biaya & jadwal keduanya berlanjut (paling konservatif).</li>
+          <li>Metode <strong>composite</strong> = asumsi variance biaya &amp; jadwal keduanya berlanjut (paling konservatif).</li>
+          <li className="text-amber-700"><strong>Catatan penting:</strong> TCPI(BAC) &lt; 1.0 BUKAN berarti proyek santai. Wajib cross-check dengan SPI dan TCPI Schedule-Adjusted.</li>
         </ul>
       </div>
     </div>

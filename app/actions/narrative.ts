@@ -149,6 +149,10 @@ export async function saveNarrative(
     return { ok: false, error: 'Corrective action wajib diisi' };
   }
 
+  // Validasi: target selesai wajib diisi (mandatory sesuai review audit)
+  if (!input.target_resolution_date || !String(input.target_resolution_date).trim()) {
+    return { ok: false, error: 'Target selesai wajib diisi' };
+  }
   // Validasi: target selesai tidak boleh masa lalu
   if (input.target_resolution_date) {
     const target = new Date(input.target_resolution_date);

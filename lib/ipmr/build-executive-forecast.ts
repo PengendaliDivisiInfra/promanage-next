@@ -102,8 +102,20 @@ export async function buildExecutiveForecastData(
     const vacPrimary = primary.vac;
 
     const tcpiBac = bac - ac > 0 ? (bac - ev) / (bac - ac) : null;
-    const tcpiEac = eacPrimary !== null && eacPrimary - ac > 0
-      ? (bac - ev) / (eacPrimary - ac)
+
+    // TCPI EAC: pakai EAC primary kalau valid; fallback ke atypical EAC (AC + BAC - EV)
+    const eacForTcpi = eacPrimary !== null
+      ? eacPrimary
+      : (ac + (bac - ev));
+    const tcpiEac = eacForTcpi - ac > 0
+      ? (bac - ev) / (eacForTcpi - ac)
+      : null;
+
+    // TCPI Schedule-Adjusted: merefleksikan tekanan jadwal (extended metric,
+    // bukan standar PMI core tapi dipakai auditor untuk proyek dengan delay berat).
+    // Formula: (BAC - EV) / ((BAC - AC) x SPI)
+    const tcpiScheduleAdjusted = (bac - ac > 0 && spi && spi > 0)
+      ? (bac - ev) / ((bac - ac) * spi)
       : null;
 
     const projections: ProjectionRow[] = [];
@@ -237,6 +249,7 @@ export async function buildExecutiveForecastData(
         cpi_reason: cpiCls.reason,
         tcpi_bac: tcpiBac !== null ? Number(tcpiBac.toFixed(3)) : null,
         tcpi_eac: tcpiEac !== null ? Number(tcpiEac.toFixed(3)) : null,
+        tcpi_schedule_adjusted: tcpiScheduleAdjusted !== null ? Number(tcpiScheduleAdjusted.toFixed(3)) : null,
         eac_primary: eacPrimary,
         eac_primary_method: primary.label,
         etc_primary: etcPrimary,

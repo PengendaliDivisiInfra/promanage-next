@@ -53,6 +53,7 @@ export interface ExecutiveForecastData {
     cpi_reason: string | null;
     tcpi_bac: number | null;
     tcpi_eac: number | null;
+    tcpi_schedule_adjusted: number | null;
     eac_primary: number | null;
     eac_primary_method: string;
     etc_primary: number | null;

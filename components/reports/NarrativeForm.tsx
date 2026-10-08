@@ -70,6 +70,10 @@ export function NarrativeForm({ projectId, monthKey, triggers, narratives, allFi
       toast.error('Corrective action wajib diisi');
       return;
     }
+    if (!state.target_resolution_date || !String(state.target_resolution_date).trim()) {
+      toast.error('Target Selesai wajib diisi');
+      return;
+    }
     startTransition(async () => {
       const res = await saveNarrative({
         project_id: projectId,
@@ -209,7 +213,7 @@ export function NarrativeForm({ projectId, monthKey, triggers, narratives, allFi
                     <div className="grid gap-3 md:grid-cols-2">
                       <div>
                         <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                          Target Selesai
+                          Target Selesai <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="date"
@@ -236,7 +240,7 @@ export function NarrativeForm({ projectId, monthKey, triggers, narratives, allFi
                         size="sm"
                         variant={isSaved ? 'outline' : 'default'}
                         onClick={() => handleSaveOne(t)}
-                        disabled={pending}
+                        disabled={pending || !state.target_resolution_date}
                         className="gap-1.5"
                       >
                         {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
