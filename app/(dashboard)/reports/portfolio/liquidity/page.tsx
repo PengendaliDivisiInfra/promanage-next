@@ -1,15 +1,34 @@
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
-import { Droplet, ShieldAlert, Info, ArrowLeft, AlertTriangle, TrendingUp, TrendingDown, Lightbulb } from 'lucide-react';
+import { Droplet, ShieldAlert, Info, ArrowLeft, AlertTriangle, TrendingUp, TrendingDown, Lightbulb , Building2 } from 'lucide-react';
 import { getVisibleProjects } from '@/lib/projects/queries';
 import { buildPortfolioLiquidity } from '@/lib/ipmr/build-portfolio-liquidity';
 import { PageHeader } from '@/components/shared/page-header';
 import { LiquidityCashflowChart } from '@/components/reports/LiquidityCashflowChart';
+import { LiquidityProjectFilter } from '@/components/reports/LiquidityProjectFilter';
 
-export default async function PortfolioLiquidityPage() {
+export default async function PortfolioLiquidityPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ project?: string }>;
+}) {
+  const sp = await searchParams;
+  const selectedProjectId = sp?.project?.trim() || null;
+
   const projects = await getVisibleProjects();
-  const projectIds = projects.map((p) => p.id);
+
+  // Validasi: project harus ada di list visible projects
+  const validProject = selectedProjectId
+    ? projects.find((p) => p.id === selectedProjectId)
+    : null;
+  const activeProjectId = validProject ? validProject.id : null;
+
+  // Filter projectIds: kalau ada selected, hanya 1; kalau tidak, semua
+  const projectIds = activeProjectId
+    ? [activeProjectId]
+    : projects.map((p) => p.id);
+
   const data = await buildPortfolioLiquidity(projectIds);
 
   const fmtRp = (n: number) =>
@@ -40,8 +59,21 @@ export default async function PortfolioLiquidityPage() {
         </Link>
         <PageHeader
           title="Portfolio Liquidity Calendar"
-          description={'Cash Flow Forward (SPI-aware + Inflow Termijn) - ' + projects.length + ' proyek - ' + (data?.period_label || '')}
+          description={
+            (activeProjectId && validProject
+              ? 'Proyek: ' + validProject.name + ' - Cash Flow Forward (SPI-aware) - '
+              : 'Konsolidasi ' + projects.length + ' proyek - Cash Flow Forward (SPI-aware) - '
+            ) + (data?.period_label || '')
+          }
           icon={Droplet}
+        />
+      </div>
+
+            {/* Project Filter Dropdown */}
+      <div className="rounded-lg border bg-card p-3">
+        <LiquidityProjectFilter
+          projects={projects.map((p) => ({ id: p.id, name: p.name, code: p.code || '-' }))}
+          currentProjectId={activeProjectId}
         />
       </div>
 
@@ -101,6 +133,23 @@ export default async function PortfolioLiquidityPage() {
           </div>
         </div>
       </div>
+      {/* Banner Mode Isolasi Proyek */}
+      {activeProjectId && validProject && (
+        <div className="rounded-lg border border-blue-300 bg-blue-50 p-3 text-xs">
+          <div className="flex items-start gap-3">
+            <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
+            <div>
+              <p className="font-medium text-blue-900">
+                Mode Isolasi Proyek: {validProject.name} [{validProject.code || '-'}]
+              </p>
+              <p className="mt-0.5 text-blue-800">
+                Grafik dan tabel di bawah menampilkan <strong>simulasi kas khusus 1 proyek ini saja</strong>.
+                Untuk melihat konsolidasi portofolio, pilih <strong>"Semua Proyek (Konsolidasi)"</strong> di dropdown filter atas.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
       {!data || data.months.length === 0 ? (
         <div className="rounded-lg border border-dashed bg-card p-12 text-center">
           <Droplet className="mx-auto h-12 w-12 text-muted-foreground" />
