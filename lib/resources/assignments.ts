@@ -31,11 +31,8 @@ export interface TaskAssignment {
 export async function getTaskAssignments(taskId: string): Promise<TaskAssignment[]> {
   const admin = createAdminClient();
 
-  // Fetch task's ahsp_id (untuk lookup harsat_override)
-  const { data: task } = await (admin.from('tasks') as any)
-    .select('ahsp_id').eq('id', taskId).single();
-
-  const { data } = await (admin.from('assignments') as any)
+  // Base query — KEEP AS ORIGINAL (no hsd_id to avoid PostgREST regression)
+  const { data, error } = await (admin.from('assignments') as any)
     .select(`
       id, task_id, resource_id, units, work_hours, effort_driven, over_allocated,
       notes, source, override_coefficient,
@@ -43,19 +40,29 @@ export async function getTaskAssignments(taskId: string): Promise<TaskAssignment
     `)
     .eq('task_id', taskId);
 
-  if (!data) return [];
+  if (error) {
+    console.error('[getTaskAssignments] query error:', error);
+    return [];
+  }
+  if (!data || data.length === 0) return [];
 
-  // Build harsat_override map dari ahsp_components (kalau task punya AHSP)
+  // SAFE harsat override lookup (isolated try/catch — tidak crash kalau gagal)
   const harsatMap: Record<string, number> = {};
-  if (task?.ahsp_id) {
-    const { data: comps } = await (admin.from('ahsp_components') as any)
-      .select('hsd_id, harsat_override')
-      .eq('ahsp_id', task.ahsp_id);
-    (comps || []).forEach((c: any) => {
-      if (c.harsat_override != null && Number(c.harsat_override) > 0) {
-        harsatMap[c.hsd_id] = Number(c.harsat_override);
-      }
-    });
+  try {
+    const { data: task } = await (admin.from('tasks') as any)
+      .select('ahsp_id').eq('id', taskId).maybeSingle();
+    if (task?.ahsp_id) {
+      const { data: comps } = await (admin.from('ahsp_components') as any)
+        .select('hsd_id, harsat_override')
+        .eq('ahsp_id', task.ahsp_id);
+      (comps || []).forEach((c: any) => {
+        if (c.harsat_override != null && Number(c.harsat_override) > 0) {
+          harsatMap[c.hsd_id] = Number(c.harsat_override);
+        }
+      });
+    }
+  } catch (e) {
+    console.warn('[getTaskAssignments] harsat lookup skipped:', e);
   }
 
   return data.map((a: any) => {
