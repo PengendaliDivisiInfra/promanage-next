@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { AHSPComponentsManager } from './AHSPComponentsManager';
 import { DuplicateAHSPDialog } from './DuplicateAHSPDialog';
+import { EstimatedBadge } from './EstimatedBadge';
 import type { AHSPWithComponents } from '@/lib/ahsp/types';
 import { MAX_OVERHEAD_PCT, MAX_SMKK_PCT } from '@/lib/ahsp/types';
 
@@ -102,6 +103,15 @@ export function AHSPCard({ ahsp, hsdList, projects = [], mode = 'master' }: AHSP
                 )}
               </Badge>
             )}
+            {!isMaster && (
+              <EstimatedBadge
+                ahspId={ahsp.id}
+                estimated={!!(ahsp as any).estimated}
+                estimatedFrom={(ahsp as any).estimated_from || null}
+                onUpdated={() => router.refresh()}
+              />
+            )}
+
             {notCompliant && (
               <Badge variant="destructive" className="text-[10px] px-1.5 py-0 h-5 gap-1">
                 <ShieldAlert className="h-3 w-3" /> Tidak Patuh

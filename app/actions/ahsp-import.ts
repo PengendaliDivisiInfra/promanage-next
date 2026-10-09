@@ -16,6 +16,7 @@ export interface ImportAHSPRow {
   component_type: 'Bahan' | 'Upah' | 'Alat' | 'INFORMATIONAL';
   hsd_code: string;
   coefficient: number;
+  harsat?: number;      // Harga Satuan — dipakai untuk auto-create HSD jika nama tidak match
   // NEW â€” Fase 8.c.2
   estimated?: boolean;
   estimated_from?: string;
@@ -272,7 +273,7 @@ export async function importAHSPFromRows(
     // ----- 6b. AUTO-CREATE HSD untuk nama yang belum ada (mode: working)
     // Strategi: kumpulkan semua HSD name unik yang tidak match, insert sekaligus
     // dengan is_project_specific=true + project_id (scoped, TIDAK ganggu Master global).
-    const unmatchedMap: Record<string, { name: string; unit: string; category: string }> = {};
+    const unmatchedMap: Record<string, { name: string; unit: string; category: string; harsat: number }> = {};
     if (mode === 'working') {
       for (const code of codes) {
         for (const c of grouped[code].components) {
@@ -284,6 +285,7 @@ export async function importAHSPFromRows(
               name: key,
               unit: String((c as any).unit || '').trim() || 'unit',
               category: c.component_type, // Upah/Bahan/Alat
+              harsat: Number((c as any).harsat) || 0,
             };
           }
         }
@@ -320,8 +322,8 @@ export async function importAHSPFromRows(
           name: u.name,
           unit: u.unit,
           category: u.category,
-          base_price: 0,
-          actual_price: 0,
+          base_price: Number((u as any).harsat) || 0,
+          actual_price: Number((u as any).harsat) || 0,
           is_project_specific: true,
           project_id: projectId,
           created_by: user.id,

@@ -127,6 +127,7 @@ export function AHSPImportDialog({ mode = 'master', projectId }: Props) {
           component_type: c.component_type,
           hsd_code: c.name,
           coefficient: c.coefficient,
+          harsat: Number(c.unit_price) || 0,
           estimated: false,
           estimated_from: undefined,
         } as any);
@@ -220,6 +221,7 @@ export function AHSPImportDialog({ mode = 'master', projectId }: Props) {
             : (component_type as ImportAHSPRow["component_type"]),
           hsd_code: isInformational ? "" : hsd_code,
           coefficient: isInformational ? 0 : Number(r.coefficient ?? 0),
+          harsat: isInformational ? 0 : Number(r.harsat ?? 0) || 0,
           estimated,
           estimated_from,
         })
