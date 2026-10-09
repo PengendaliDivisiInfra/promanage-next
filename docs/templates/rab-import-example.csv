@@ -1,0 +1,7 @@
+No,Uraian,Satuan,Volume,Harga Satuan,Pajak %,Harga + Pajak,Jumlah Harga
+1,Pekerjaan Persiapan,ls,1,"25,000,000",11,"27,750,000","27,750,000"
+1.1,Mobilisasi,ls,1,"10,000,000",11,"11,100,000","11,100,000"
+1.2,Pembersihan lahan,m2,500,"30,000",11,"33,300","16,650,000"
+2,Pekerjaan Tanah,m3,200,"85,000",11,"94,350","18,870,000"
+2.1,Galian tanah biasa,m3,150,"75,000",11,"83,250","12,487,500"
+2.2,Urugan pasir,m3,50,"120,000",11,"133,200","6,660,000"
