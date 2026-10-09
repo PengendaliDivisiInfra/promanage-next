@@ -84,13 +84,13 @@ export function EditableHSDPrice({ projectId, hsdId, currentPrice, hasOverride }
       <span className="font-mono text-xs">
         {currentPrice > 0 ? fmtRp(currentPrice) : <span className="text-gray-400">-</span>}
       </span>
-      {hasOverride && (
-        <span className="badge-soft badge-soft-amber text-[9px]">OVR</span>
+      {hasOverride && currentPrice > 0 && (
+        <span className="text-[9px] px-1 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">OVR</span>
       )}
       <button
         type="button"
         onClick={() => setEditing(true)}
-        className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-500 hover:text-blue-700 ml-1"
+        className="text-blue-500 hover:text-blue-700 ml-1 transition-opacity opacity-60 hover:opacity-100"
         title="Edit harga aktual (project override)"
       >
         <Pencil className="h-3 w-3" />
