@@ -1,4 +1,5 @@
 import { createClient } from './server';
+import { unstable_noStore as noStore } from 'next/cache';
 
 // Fase 7: extend Task dengan field AHSP + Volume + enriched fields dari JOIN
 export interface Task {
@@ -67,6 +68,9 @@ export interface Task {
 }
 
 export async function getTasksByProject(projectId: string, useAdminClient = false): Promise<Task[]> {
+  // FORCE dynamic — bypass Next.js RSC router cache + fetch cache
+  noStore();
+
   const supabase: any = useAdminClient
     ? (await import('./admin')).createAdminClient()
     : await createClient();

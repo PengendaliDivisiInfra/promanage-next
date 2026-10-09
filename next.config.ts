@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Disable Next.js Router Cache (RSC client cache) — penting untuk app realtime
+  experimental: {
+    staleTimes: {
+      dynamic: 0,
+      static: 0,
+    },
+  },
   async headers() {
     return [
-      // Static assets: cache aggressively (immutable, hash-based)
       {
         source: "/_next/static/:path*",
         headers: [
@@ -16,7 +22,6 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=86400" },
         ],
       },
-      // Dynamic/app pages: NEVER cache (auth-aware, per-user, live data)
       {
         source: "/:path*",
         headers: [
