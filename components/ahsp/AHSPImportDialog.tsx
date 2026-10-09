@@ -20,6 +20,7 @@ import {
   importAHSPFromRows,
   type ImportAHSPRow,
 } from "@/app/actions/ahsp-import"
+import { DownloadTemplateButton } from '@/components/shared/DownloadTemplateButton';
 
 const REQUIRED_COLUMNS = [
   "ahsp_code", "description", "unit", "component_type", "hsd_code", "coefficient",
@@ -258,7 +259,7 @@ export function AHSPImportDialog({ mode = 'master', projectId }: Props) {
               <Input
                 ref={fileInputRef}
                 type="file"
-                accept=".csv,.xlsx,.xls,text/csv"
+                accept=".csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
                 onChange={(e) => {
                   const f = e.target.files?.[0]
                   if (f) void handleFile(f)
@@ -355,6 +356,18 @@ export function AHSPImportDialog({ mode = 'master', projectId }: Props) {
               disabled={importing}
             >
               Batal
+            </Button>
+            <DownloadTemplateButton type="ahsp" className="mr-auto" />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                const input = document.querySelector<HTMLInputElement>('input[type=file]')
+                input?.click()
+              }}
+              disabled={importing}
+            >
+              Pilih File
             </Button>
             <Button
               type="button"

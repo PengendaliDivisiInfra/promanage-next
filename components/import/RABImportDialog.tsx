@@ -10,6 +10,7 @@ import { parseRABExcel } from '@/lib/import/parse-rab-excel';
 import { matchAHSPBatch } from '@/lib/import/match-ahsp';
 import type { ParsedRABResult, AHSPMatch } from '@/lib/import/types';
 import { importRABToTasks } from '@/app/actions/import-rab';
+import { DownloadTemplateButton } from '@/components/shared/DownloadTemplateButton';
 
 interface MasterAHSPItem {
   id: string;
@@ -132,12 +133,15 @@ export function RABImportDialog({ projectId, masterAHSP, onSuccess }: Props) {
                   <FileSpreadsheet className="h-5 w-5" />
                   Import RAB dari Excel
                 </h2>
-                <button
+                <div className="flex items-center gap-2">
+                  <DownloadTemplateButton type="rab" />
+                  <button
                   type="button"
                   onClick={() => setOpen(false)}
                   disabled={isPending}
                   className="text-gray-400 hover:text-gray-600 text-xl leading-none"
                 >×</button>
+                </div>
               </div>
 
               {/* STEP 1: Upload */}
@@ -153,8 +157,7 @@ export function RABImportDialog({ projectId, masterAHSP, onSuccess }: Props) {
                   </p>
                   <label className="mt-4 inline-block">
                     <input
-                      type="file"
-                      accept=".xlsx,.xls"
+                      type="file" accept=".csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
                       onChange={handleFileInput}
                       className="hidden"
                     />

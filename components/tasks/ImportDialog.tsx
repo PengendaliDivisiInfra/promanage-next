@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useRef } from 'react';
 import * as XLSX from 'xlsx';
@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Upload, FileSpreadsheet, Loader2, AlertCircle, CheckCircle2, XCircle } from 'lucide-react';
 import { parseImportRows, type ParsedImport } from '@/lib/tasks-io';
 import { bulkImportTasks } from '@/app/actions/tasks-import';
+import { DownloadTemplateButton } from '@/components/shared/DownloadTemplateButton';
 
 interface ImportDialogProps {
   open: boolean;
@@ -125,14 +126,17 @@ export function ImportDialog({
               Upload file CSV, Excel (.xlsx/.xls), atau TSV
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handleClose}
-            disabled={importing}
-            className="rounded-md p-1 hover:bg-gray-100 disabled:opacity-50"
-          >
-            <XCircle className="h-5 w-5 text-gray-400" />
-          </button>
+          <div className="flex items-center gap-2">
+            <DownloadTemplateButton type="task" />
+            <button
+              type="button"
+              onClick={handleClose}
+              disabled={importing}
+              className="rounded-md p-1 hover:bg-gray-100 disabled:opacity-50"
+            >
+              <XCircle className="h-5 w-5 text-gray-400" />
+            </button>
+          </div>
         </div>
 
         {/* Body */}
