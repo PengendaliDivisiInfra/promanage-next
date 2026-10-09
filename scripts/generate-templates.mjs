@@ -122,8 +122,89 @@ const files = [
   { name: 'rab-example',   rows: RAB_EXAMPLE,               kind: 'both' },
 ];
 
+// ============================================================
+// AHSP PUPR FORMAT
+// ============================================================
+const PUPR_TEMPLATE = [
+  ['Kode Analisa', ''],
+  ['Nama Pekerjaan', ''],
+  ['Satuan', ''],
+  ['', ''],
+  ['No.', 'Komponen', 'Satuan', 'Koefisien', 'Harga Satuan', 'Jumlah Harga'],
+  ['', 'A. TENAGA', '', '', '', ''],
+  [1, 'Pekerja', 'OH', 1.3636, 157000, 214085.20],
+  [2, 'Tukang', 'OH', 0.6818, 160000, 109088.00],
+  [3, 'Mandor', 'OH', 0.1364, 175000, 23863.00],
+  ['', 'JUMLAH HARGA TENAGA', '', '', '', 347036.20],
+  ['', 'B. BAHAN', '', '', '', ''],
+  [1, 'Batu belah', 'm3', 1.2, 350000, 420000.00],
+  [2, 'Pasir pasang', 'm3', 0.52, 360000, 187200.00],
+  [3, 'Semen PC', 'kg', 163, 1450, 236350.00],
+  ['', 'JUMLAH HARGA BAHAN', '', '', '', 843550.00],
+  ['', 'C. PERALATAN', '', '', '', ''],
+  [1, 'Concrete mixer', 'hari', 0.0345, 110000, 3795.00],
+  ['', 'JUMLAH HARGA PERALATAN', '', '', '', 3795.00],
+  ['', 'D. JUMLAH HARGA TENAGA, BAHAN DAN PERALATAN (A + B + C)', '', '', '', 1194381.20],
+  ['', 'E. Biaya Umum', '', 0.03, '', 35831.44],
+  ['', 'Keuntungan', '', 0.07, '', 83606.68],
+  ['', 'F. HARGA SATUAN PEKERJAAN (D + E)', '', '', '', 1313819.00],
+  ['', ''],
+];
+
+const PUPR_EXAMPLE = [
+  ['Kode Analisa', 'A.3.1.1.a.1.b'],
+  ['Nama Pekerjaan', '1m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi Mekanis'],
+  ['Satuan', 'm3'],
+  ['', ''],
+  ['No.', 'Komponen', 'Satuan', 'Koefisien', 'Harga Satuan', 'Jumlah Harga'],
+  ['', 'A. TENAGA', '', '', '', ''],
+  [1, 'Pekerja', 'OH', 1.3636, 157000, 214085.20],
+  [2, 'Tukang', 'OH', 0.6818, 160000, 109088.00],
+  [3, 'Mandor', 'OH', 0.1364, 175000, 23863.00],
+  ['', 'JUMLAH HARGA TENAGA', '', '', '', 347036.20],
+  ['', 'B. BAHAN', '', '', '', ''],
+  [1, 'Batu belah', 'm3', 1.2, 350000, 420000.00],
+  [2, 'Pasir pasang', 'm3', 0.52, 360000, 187200.00],
+  [3, 'Semen PC', 'kg', 163, 1450, 236350.00],
+  ['', 'JUMLAH HARGA BAHAN', '', '', '', 843550.00],
+  ['', 'C. PERALATAN', '', '', '', ''],
+  [1, 'Concrete mixer', 'hari', 0.0345, 110000, 3795.00],
+  ['', 'JUMLAH HARGA PERALATAN', '', '', '', 3795.00],
+  ['', 'D. JUMLAH HARGA TENAGA, BAHAN DAN PERALATAN (A + B + C)', '', '', '', 1194381.20],
+  ['', 'E. Biaya Umum', '', 0.03, '', 35831.44],
+  ['', 'Keuntungan', '', 0.07, '', 83606.68],
+  ['', 'F. HARGA SATUAN PEKERJAAN (D + E)', '', '', '', 1313819.00],
+  ['', ''],
+  ['Kode Analisa', 'A.3.1.1.b.1'],
+  ['Nama Pekerjaan', '1m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual'],
+  ['Satuan', 'm3'],
+  ['', ''],
+  ['No.', 'Komponen', 'Satuan', 'Koefisien', 'Harga Satuan', 'Jumlah Harga'],
+  ['', 'A. TENAGA', '', '', '', ''],
+  [1, 'Pekerja', 'OH', 1.5, 157000, 235500.00],
+  [2, 'Mandor', 'OH', 0.15, 175000, 26250.00],
+  ['', 'JUMLAH HARGA TENAGA', '', '', '', 261750.00],
+  ['', 'B. BAHAN', '', '', '', ''],
+  [1, 'Batu belah', 'm3', 1.2, 350000, 420000.00],
+  [2, 'Pasir pasang', 'm3', 0.52, 360000, 187200.00],
+  [3, 'Semen PC', 'kg', 163, 1450, 236350.00],
+  ['', 'JUMLAH HARGA BAHAN', '', '', '', 843550.00],
+  ['', 'C. PERALATAN', '', '', '', ''],
+  ['', 'JUMLAH HARGA PERALATAN', '', '', '', 0],
+  ['', 'D. JUMLAH HARGA TENAGA, BAHAN DAN PERALATAN (A + B + C)', '', '', '', 1105300.00],
+  ['', 'E. Biaya Umum', '', 0.03, '', 33159.00],
+  ['', 'Keuntungan', '', 0.07, '', 77371.00],
+  ['', 'F. HARGA SATUAN PEKERJAAN (D + E)', '', '', '', 1215830.00],
+  ['', ''],
+];
+
+const PUPR_FILES = [
+  { name: 'ahsp-pupr-template', rows: PUPR_TEMPLATE },
+  { name: 'ahsp-pupr-example',  rows: PUPR_EXAMPLE },
+];
+
 let written = 0;
-for (const f of files) {
+for (const f of [...files, ...PUPR_FILES.map(p => ({...p, kind: 'both'}))]) {
   if (f.kind === 'both' || f.kind === 'xlsx') {
     writeXlsx(join(OUT, f.name + '.xlsx'), f.rows);
     written++;

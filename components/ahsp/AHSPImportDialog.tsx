@@ -20,7 +20,8 @@ import {
   importAHSPFromRows,
   type ImportAHSPRow,
 } from "@/app/actions/ahsp-import"
-import { DownloadTemplateButton } from '@/components/shared/DownloadTemplateButton';
+import { DownloadTemplateButton } from '@/components/shared/DownloadTemplateButton'
+import { parseAHSPPupr } from '@/lib/import/parse-ahsp-pupr';
 
 const REQUIRED_COLUMNS = [
   "ahsp_code", "description", "unit", "component_type", "hsd_code", "coefficient",
@@ -102,11 +103,53 @@ export function AHSPImportDialog({ mode = 'master', projectId }: Props) {
     if (!next) reset()
   }
 
+  const handlePUPRParse = async (buffer: ArrayBuffer): Promise<boolean> => {
+    const puprResult = parseAHSPPupr(buffer);
+    if (puprResult.format !== 'pupr') return false;
+
+    if (puprResult.errors.length > 0) {
+      throw new Error(puprResult.errors[0]);
+    }
+    if (puprResult.ahsp_list.length === 0) {
+      return false;
+    }
+
+    const converted: ImportAHSPRow[] = [];
+    for (const b of puprResult.ahsp_list) {
+      for (const c of b.components) {
+        converted.push({
+          ahsp_code: b.ahsp_code,
+          description: b.description,
+          unit: b.unit,
+          sda_category: undefined,
+          overhead_pct: b.biaya_umum_pct + b.keuntungan_pct || 10,
+          smkk_pct: 0,
+          component_type: c.component_type,
+          hsd_code: c.name,
+          coefficient: c.coefficient,
+          estimated: false,
+          estimated_from: undefined,
+        } as any);
+      }
+    }
+    setRows(converted);
+    toast.success(
+      `Format PUPR terdeteksi: ${puprResult.ahsp_list.length} AHSP, ${converted.length} komponen`
+    );
+    return true;
+  };
+
   const handleFile = async (file: File) => {
     setError(null); setRows([]); setFileName(file.name)
 
     try {
       const buf = await file.arrayBuffer()
+
+      // Coba PUPR format dulu
+      const isPUPR = await handlePUPRParse(buf)
+      if (isPUPR) return
+
+      // Fallback: long format (CSV/XLSX dengan kolom ahsp_code, dll)
       const wb = XLSX.read(buf, { type: "array" })
       const sheetName = wb.SheetNames[0]
       if (!sheetName) throw new Error("File CSV kosong atau tidak valid.")

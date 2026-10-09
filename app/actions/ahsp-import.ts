@@ -238,12 +238,36 @@ export async function importAHSPFromRows(
 
     // ----- 6. Fetch HSD mapping
     const hsdCodes = [...new Set(rows.map(r => String(r.hsd_code || '').trim()).filter(Boolean))];
+    const hsdNames = [...new Set(rows.map(r => String(r.hsd_code || '').trim().toLowerCase()).filter(Boolean))];
+
+    // Fetch by code OR by name (name match untuk PUPR format)
     const { data: hsdList } = await (adminClient.from('master_hsd') as any)
-      .select('id, code')
-      .eq('org_id', orgId)
-      .in('code', hsdCodes);
-    const hsdMap: Record<string, string> = {};
-    (hsdList || []).forEach((h: any) => { hsdMap[h.code] = h.id; });
+      .select('id, code, name')
+      .or(`org_id.is.null,org_id.eq.${orgId}`)
+      .or(`code.in.(${hsdCodes.map((c) => `"${c}"`).join(',') || '""'}),name.ilike.*${(hsdNames[0] || '').replace(/[%_]/g, '\\$&')}*`);
+
+    // Manual map: code + name (lowercase trimmed)
+    const hsdByCode: Record<string, string> = {};
+    const hsdByName: Record<string, string> = {};
+    (hsdList || []).forEach((h: any) => {
+      if (h.code) hsdByCode[h.code] = h.id;
+      if (h.name) hsdByName[String(h.name).toLowerCase().trim()] = h.id;
+    });
+
+    const resolveHSD = (key: string): string | null => {
+      if (!key) return null;
+      const k = String(key).trim();
+      // try exact code
+      if (hsdByCode[k]) return hsdByCode[k];
+      // try exact name (lowercase)
+      const kl = k.toLowerCase();
+      if (hsdByName[kl]) return hsdByName[kl];
+      // try partial contains
+      for (const [name, id] of Object.entries(hsdByName)) {
+        if (name.includes(kl) || kl.includes(name)) return id;
+      }
+      return null;
+    };
 
     // ----- 7. Build components array
     const componentRows: any[] = [];
@@ -251,9 +275,9 @@ export async function importAHSPFromRows(
       const ahspId = codeToId[code];
       if (!ahspId) continue;
       for (const c of grouped[code].components) {
-        const hsdId = hsdMap[String(c.hsd_code).trim()];
+        const hsdId = resolveHSD(String(c.hsd_code).trim());
         if (!hsdId) {
-          result.errors.push({ row: 0, message: `[${code}] HSD "${c.hsd_code}" tidak ditemukan di master_hsd` });
+          result.errors.push({ row: 0, message: `[${code}] HSD "${c.hsd_code}" tidak ditemukan di master_hsd (by code/name)` });
           continue;
         }
         componentRows.push({
