@@ -42,7 +42,12 @@ type GroupedAHSP = {
   hasComponents: boolean
 }
 
-export function AHSPImportDialog() {
+interface Props {
+  mode?: 'master' | 'working';
+  projectId?: string;
+}
+
+export function AHSPImportDialog({ mode = 'master', projectId }: Props) {
   const router = useRouter()
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -198,7 +203,7 @@ export function AHSPImportDialog() {
     if (rows.length === 0) return
     setImporting(true)
     try {
-      const result = await importAHSPFromRows(rows)
+      const result = await importAHSPFromRows(rows, { mode, projectId })
 
       if (!result.ok) {
         const first = result.errors[0]?.message ?? "Import gagal."
@@ -239,7 +244,7 @@ export function AHSPImportDialog() {
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-2xl flex max-h-[90vh] flex-col gap-4">
           <DialogHeader className="shrink-0">
-            <DialogTitle>Import AHSP dari CSV</DialogTitle>
+            <DialogTitle>Import AHSP dari CSV {mode === 'working' ? '(Working Copy)' : '(Master)'}</DialogTitle>
             <DialogDescription>
               Unggah file CSV dengan header: ahsp_code, description, unit,
               sda_category, overhead_pct, smkk_pct, component_type, hsd_code,

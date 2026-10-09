@@ -63,7 +63,7 @@ export default async function CalculatorPage() {
             defaultProjectId={currentProject?.id || ''}
           />
           <BulkAddAHSPDialog projectId={currentProject?.id || ''} />
-          <AHSPImportDialog />
+          <AHSPImportDialog mode="working" projectId={currentProject?.id || undefined} />
         </div>
       </div>
 

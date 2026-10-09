@@ -35,7 +35,12 @@ export interface ImportResult {
 // BATCH import â€” ~10 query bulk total.
 // Fase 8.c.2: terima AHSP tanpa komponen + simpan flag estimated/estimated_from.
 // ============================================================================
-export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportResult> {
+export async function importAHSPFromRows(
+  rows: ImportAHSPRow[],
+  opts?: { mode?: 'master' | 'working'; projectId?: string }
+): Promise<ImportResult> {
+  const mode = opts?.mode || 'master';
+  const projectId = opts?.projectId || null;
   const result: ImportResult = {
     ok: false,
     total: rows.length,
@@ -58,6 +63,18 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
 
     const orgId = profile.org_id;
 
+    // GUARD: working copy butuh projectId + akses verifikasi
+    if (mode === 'working') {
+      if (!projectId) {
+        return { ...result, errors: [{ row: 0, message: 'Import working copy butuh projectId' }] };
+      }
+      const { assertProjectAccess } = await import('@/lib/auth/project-access');
+      const access = await assertProjectAccess(user.id, projectId, 'member');
+      if (!access.ok) {
+        return { ...result, errors: [{ row: 0, message: access.error }] };
+      }
+    }
+
     // ----- 1. Group rows by ahsp_code
     const grouped: Record<string, { header: any; components: ImportAHSPRow[] }> = {};
     rows.forEach((r, idx) => {
@@ -78,8 +95,18 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
             overhead_pct: Math.min(Number(r.overhead_pct) || 10, MAX_OVERHEAD_PCT),
             smkk_pct: Math.min(Number(r.smkk_pct) || 0, MAX_SMKK_PCT),
             regulation_ref: 'SE DJBK No. 47/SE/Dk/2026',
-            is_template: true,
-            // NEW â€” audit trail (Fase 8.c.2)
+            // MODE-AWARE: master vs working copy
+            is_master: mode === 'master',
+            is_template: mode === 'master',
+            is_normative: false,
+            parent_ahsp_id: null,
+            ...(mode === 'working' ? {
+              working_owner_id: user.id,
+              project_id: projectId,
+              version: 1,
+              related_ahsp_code: null,
+            } : {}),
+            // audit trail (Fase 8.c.2)
             estimated: isEstimated,
             estimated_from: isEstimated ? (r.estimated_from || null) : null,
           },
@@ -105,27 +132,63 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
     }
 
     // ----- 2. Cek existing untuk laporan ahsp_created yang akurat
-    const { data: existingList } = await (adminClient.from('master_ahsp') as any)
+    let existingQuery = (adminClient.from('master_ahsp') as any)
       .select('ahsp_code')
       .eq('org_id', orgId)
       .in('ahsp_code', codes);
+    if (mode === 'working') {
+      existingQuery = existingQuery.eq('project_id', projectId).eq('is_master', false);
+    } else {
+      existingQuery = existingQuery.eq('is_master', true);
+    }
+    const { data: existingList } = await existingQuery;
     const existingCodes = new Set((existingList || []).map((x: any) => x.ahsp_code));
     result.ahsp_created = codes.filter((c) => !existingCodes.has(c)).length;
 
-    // ----- 3. BULK UPSERT master_ahsp
+    // ----- 3. BULK INSERT/UPSERT master_ahsp (mode-aware)
+    // NOTE: unique constraint di DB hanya (org_id, ahsp_code) — TIDAK ADA (org_id, project_id, ahsp_code)
+    // Master mode  → upsert by (org_id, ahsp_code) — constraint ada
+    // Working mode → manual: delete existing by (project_id, code) lalu insert fresh
     const headers = codes.map((c) => grouped[c].header);
-    const { error: upsertErr } = await (adminClient.from('master_ahsp') as any)
-      .upsert(headers, { onConflict: 'org_id,ahsp_code', ignoreDuplicates: false });
+    let upsertErr: any = null;
+
+    if (mode === 'master') {
+      const { error } = await (adminClient.from('master_ahsp') as any)
+        .upsert(headers, { onConflict: 'org_id,ahsp_code', ignoreDuplicates: false });
+      upsertErr = error;
+    } else {
+      // Working: hapus working copy lama dengan kode sama di project ini (idempotent)
+      const { error: delOldErr } = await (adminClient.from('master_ahsp') as any)
+        .delete()
+        .eq('org_id', orgId)
+        .eq('project_id', projectId)
+        .eq('is_master', false)
+        .in('ahsp_code', codes);
+      if (delOldErr) {
+        result.errors.push({ row: 0, message: `Delete existing working copies: ${delOldErr.message}` });
+        return result;
+      }
+      // Insert fresh
+      const { error } = await (adminClient.from('master_ahsp') as any).insert(headers);
+      upsertErr = error;
+    }
+
     if (upsertErr) {
-      result.errors.push({ row: 0, message: `Upsert master_ahsp: ${upsertErr.message}` });
+      result.errors.push({ row: 0, message: `Save master_ahsp (${mode}): ${upsertErr.message}` });
       return result;
     }
 
     // ----- 4. Ambil semua ahsp_id
-    const { data: ahspList, error: fetchErr } = await (adminClient.from('master_ahsp') as any)
+    let ahspFetchQuery = (adminClient.from('master_ahsp') as any)
       .select('id, ahsp_code')
       .eq('org_id', orgId)
       .in('ahsp_code', codes);
+    if (mode === 'working') {
+      ahspFetchQuery = ahspFetchQuery.eq('project_id', projectId).eq('is_master', false);
+    } else {
+      ahspFetchQuery = ahspFetchQuery.eq('is_master', true);
+    }
+    const { data: ahspList, error: fetchErr } = await ahspFetchQuery;
     if (fetchErr || !ahspList) {
       result.errors.push({ row: 0, message: `Fetch ahsp_ids: ${fetchErr?.message}` });
       return result;
@@ -152,7 +215,7 @@ export async function importAHSPFromRows(rows: ImportAHSPRow[]): Promise<ImportR
         newValue: snapshotAhsp({
           ...grouped[code].header,
           id: ahspId,
-          is_master: true,
+          is_master: mode === 'master',
           is_normative: false,
         }),
       });

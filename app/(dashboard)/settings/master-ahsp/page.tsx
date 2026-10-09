@@ -38,7 +38,7 @@ export default async function MasterAHSPPage() {
           icon={Layers}
         />
         <div className="flex items-center gap-2 self-start">
-          <AHSPImportDialog />
+          <AHSPImportDialog mode="master" />
           <Badge variant="secondary" className="gap-1.5">
             <Lock className="h-3 w-3" /> Master Reference
           </Badge>
