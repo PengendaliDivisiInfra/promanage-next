@@ -113,7 +113,8 @@ export async function getTasksByProject(projectId: string, useAdminClient = fals
     .in('task_id', taskIds);
 
   // 3b. Fetch task_resources (AHSP-driven explosion output)
-  const { data: taskRes } = await supabase
+  // Robust: coba dengan unit_price dulu; kalau PostgREST belum kenal kolomnya, fallback tanpa unit_price.
+  let taskResQuery: any = await supabase
     .from('task_resources')
     .select(`
       task_id, hsd_id, component_type, coefficient, volume,
@@ -121,6 +122,20 @@ export async function getTasksByProject(projectId: string, useAdminClient = fals
       hsd:master_hsd (id, category, unit, base_price)
     `)
     .in('task_id', taskIds);
+
+  let taskRes: any[] | null = taskResQuery.data;
+  if (taskResQuery.error) {
+    console.warn('[getTasksByProject] unit_price query failed — fallback:', taskResQuery.error.message);
+    const fallback = await supabase
+      .from('task_resources')
+      .select(`
+        task_id, hsd_id, component_type, coefficient, volume,
+        total_native, total_normalized,
+        hsd:master_hsd (id, category, unit, base_price)
+      `)
+      .in('task_id', taskIds);
+    taskRes = fallback.data || [];
+  }
 
   // 3c. Fetch ahsp_components.harsat_override untuk ahsp yang dipakai task
   const harsatMap: Record<string, number> = {};
