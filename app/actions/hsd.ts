@@ -324,3 +324,79 @@ export async function getAllMasterHSD() {
 
   return data || [];
 }
+
+
+// ============================================================
+// CREATE MANUAL PROJECT HSD — tambah HSD manual per-project
+// Isolasi: is_project_specific=true + project_id. Auto-terbaca
+// oleh dropdown AHSP + Resource explosion (via FK hsd_id).
+// ============================================================
+export async function createManualProjectHSD(input: {
+  projectId: string;
+  category: 'Upah' | 'Bahan' | 'Alat';
+  code: string;
+  name: string;
+  unit: string;
+  base_price: number;
+  actual_price?: number;
+}) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false as const, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+    const { data: profile } = await (admin.from('profiles') as any)
+      .select('org_id').eq('id', user.id).single();
+    if (!profile?.org_id) return { ok: false as const, error: 'No organization' };
+
+    // Guard: project access
+    const access = await assertProjectAccess(user.id, input.projectId, 'member');
+    if (!access.ok) return { ok: false as const, error: access.error };
+
+    const code = String(input.code || '').trim().toUpperCase();
+    const name = String(input.name || '').trim();
+    const unit = String(input.unit || '').trim() || 'unit';
+    const basePrice = Number(input.base_price) || 0;
+    const actualPrice = Number(input.actual_price) || basePrice;
+
+    if (!code) return { ok: false as const, error: 'Kode wajib diisi' };
+    if (!name) return { ok: false as const, error: 'Nama wajib diisi' };
+    if (!['Upah', 'Bahan', 'Alat'].includes(input.category)) {
+      return { ok: false as const, error: 'Kategori tidak valid' };
+    }
+
+    // Cek duplikat kode di project ini
+    const { data: existing } = await (admin.from('master_hsd') as any)
+      .select('id')
+      .eq('org_id', profile.org_id)
+      .eq('project_id', input.projectId)
+      .eq('is_project_specific', true)
+      .eq('code', code)
+      .maybeSingle();
+    if (existing) return { ok: false as const, error: `Kode "${code}" sudah ada di proyek ini` };
+
+    const { data: inserted, error: insErr } = await (admin.from('master_hsd') as any)
+      .insert([{
+        org_id: profile.org_id,
+        project_id: input.projectId,
+        code,
+        name,
+        unit,
+        category: input.category,
+        base_price: basePrice,
+        actual_price: actualPrice,
+        is_project_specific: true,
+        created_by: user.id,
+      }])
+      .select('id').single();
+
+    if (insErr) return { ok: false as const, error: insErr.message };
+
+    revalidatePath('/hsd');
+    revalidatePath('/calculator');
+    return { ok: true as const, id: inserted.id, code };
+  } catch (err: any) {
+    return { ok: false as const, error: err.message };
+  }
+}

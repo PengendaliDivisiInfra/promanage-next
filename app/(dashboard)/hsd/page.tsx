@@ -1,6 +1,7 @@
 import { getProjectHSDFromComponents } from '@/app/actions/hsd';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { PageHeader } from '@/components/shared/page-header';
+import { AddManualHSDDialog } from '@/components/hsd/AddManualHSDDialog';
 import { EmptyState } from '@/components/shared/empty-state';
 import { FileSpreadsheet, DollarSign, AlertCircle } from 'lucide-react';
 
@@ -30,11 +31,16 @@ export default async function HSDPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <PageHeader
-        title="HSD Proyek"
-        description={'Harga Satuan Dasar yang dipakai di AHSP proyek: ' + (project?.name || '-')}
-        icon={DollarSign}
-      />
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <PageHeader
+          title="HSD Proyek"
+          description={'Harga Satuan Dasar yang dipakai di AHSP proyek: ' + (project?.name || '-')}
+          icon={DollarSign}
+        />
+        {project && (
+          <AddManualHSDDialog projectId={project.id} projectName={project.name} />
+        )}
+      </div>
 
       {/* Info: hanya HSD yang dipakai AHSP */}
       <div className="card-accent card-accent-blue p-3 flex items-start gap-2 text-xs">
