@@ -9,6 +9,8 @@ import { getMasterAHSPForMatching } from '@/app/actions/import-rab';
 import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
 
 export default async function TasksPage() {
   const project = await getCurrentProject();
