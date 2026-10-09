@@ -746,3 +746,59 @@ export async function bulkDuplicateAHSP(
     return { ok: false, error: err?.message || 'Unknown error' };
   }
 }
+
+
+// ============================================================
+// UPDATE AHSP ESTIMATED FLAG — working copy only, member access
+// Tidak menyentuh Master AHSP global. Isolasi per-project utuh.
+// ============================================================
+export async function updateAHSPEstimated(
+  ahspId: string,
+  input: { estimated: boolean; estimated_from?: string | null }
+) {
+  try {
+    const ctx = await getOrgAndUser();
+    if ('error' in ctx) return { ok: false, error: ctx.error };
+    const { user, adminClient } = ctx;
+
+    const { data: row, error: getErr } = await (adminClient.from('master_ahsp') as any)
+      .select('id, is_master, project_id, estimated, estimated_from')
+      .eq('id', ahspId)
+      .single();
+
+    if (getErr || !row) return { ok: false, error: 'AHSP tidak ditemukan' };
+    if (row.is_master) return { ok: false, error: 'Master AHSP tidak bisa diubah dari sini' };
+
+    // Guard: project member access
+    let allowed = false;
+    if (row.project_id) {
+      const access = await assertProjectAccess(user.id, row.project_id, 'member');
+      allowed = access.ok;
+    }
+    if (!allowed) return { ok: false, error: 'Tidak punya akses ubah AHSP ini' };
+
+    const estimated = !!input.estimated;
+    const source = estimated
+      ? (input.estimated_from && input.estimated_from.trim()) || 'Manual entry'
+      : null;
+
+    const { error } = await (adminClient.from('master_ahsp') as any)
+      .update({ estimated, estimated_from: source })
+      .eq('id', ahspId);
+
+    if (error) return { ok: false, error: error.message };
+
+    logAhspAudit({
+      ahspId,
+      action: 'UPDATE',
+      changedBy: user.id,
+      oldValue: { estimated: row.estimated, estimated_from: row.estimated_from },
+      newValue: { estimated, estimated_from: source },
+    });
+
+    revalidatePath('/calculator');
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
