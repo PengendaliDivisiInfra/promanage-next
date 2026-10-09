@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { addAHSPComponent, removeAHSPComponent, updateAHSPComponent, addManualAHSPComponent } from '@/app/actions/ahsp';
-import { updateComponentPrice } from '@/app/actions/hsd';
+import { updateComponentPrice, updateComponentHarsat } from '@/app/actions/hsd';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -143,7 +143,10 @@ export function AHSPComponentsManager({
   const beginEditPrice = (componentId: string, currentPrice: number) => {
     if (isNormative) { toast.error('AHSP Normatif tidak boleh diubah'); return; }
     setEditingPriceId(componentId);
-    setEditPriceValue(String(currentPrice));
+    // Prioritas: harsat_override → HSD base_price
+    const comp = components.find((x: any) => x.id === componentId);
+    const harsatVal = (comp as any)?.harsat_override;
+    setEditPriceValue(String(harsatVal != null ? harsatVal : currentPrice));
   };
 
   const cancelEditPrice = () => {
@@ -155,14 +158,14 @@ export function AHSPComponentsManager({
     const price = Number(editPriceValue);
     if (!isFinite(price) || price < 0) { toast.error('Harga harus >= 0'); return; }
     startTransition(async () => {
-      const result = await updateComponentPrice(componentId, price);
+      const result = await updateComponentHarsat(componentId, price);
       if (result.ok) {
-        toast.success(result.mode === 'override_created' ? 'Override harga proyek disimpan' : 'Harga diupdate');
+        toast.success('Harsat komponen disimpan (isolated, tidak affect HSD)');
         setEditingPriceId(null);
         setEditPriceValue('');
         onUpdate?.();
       } else {
-        toast.error(result.error || 'Gagal update harga');
+        toast.error(result.error || 'Gagal update harsat');
       }
     });
   };

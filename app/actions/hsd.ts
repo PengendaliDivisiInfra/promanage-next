@@ -481,3 +481,63 @@ export async function updateProjectHSDPrice(input: {
     return { ok: false as const, error: err.message };
   }
 }
+
+
+// ============================================================
+// UPDATE COMPONENT HARSAT — override harga per-komponen
+// Isolated: hanya update ahsp_components.harsat_override.
+// Tidak menyentuh master_hsd, project_hsd_overrides, atau proyek lain.
+// ============================================================
+export async function updateComponentHarsat(componentId: string, harsat: number) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false as const, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+
+    // Fetch component + parent AHSP (untuk guard)
+    const { data: comp, error: cErr } = await (admin.from('ahsp_components') as any)
+      .select(`
+        id, harsat_override,
+        master_ahsp:ahsp_id (id, is_master, is_normative, project_id)
+      `)
+      .eq('id', componentId).single();
+
+    if (cErr || !comp) return { ok: false as const, error: 'Komponen tidak ditemukan' };
+
+    const ahsp = (comp as any).master_ahsp;
+    if (!ahsp) return { ok: false as const, error: 'AHSP induk tidak ditemukan' };
+
+    // Guard normatif (hanya master normatif yang terkunci)
+    if (ahsp.is_master && ahsp.is_normative) {
+      return { ok: false as const, error: 'AHSP Normatif tidak boleh diubah — duplikat dulu ke working copy' };
+    }
+
+    // Guard akses proyek
+    if (ahsp.project_id) {
+      const access = await assertProjectAccess(user.id, ahsp.project_id, 'member');
+      if (!access.ok) return { ok: false as const, error: access.error };
+    }
+
+    const price = Number(harsat);
+    if (!isFinite(price) || price < 0) {
+      return { ok: false as const, error: 'Harsat harus angka >= 0' };
+    }
+
+    // Update kolom baru — ISOLATED
+    const { error } = await (admin.from('ahsp_components') as any)
+      .update({ harsat_override: price > 0 ? price : null })
+      .eq('id', componentId);
+
+    if (error) return { ok: false as const, error: error.message };
+
+    revalidatePath('/calculator');
+    revalidatePath('/tasks');
+    revalidatePath('/gantt');
+    revalidatePath('/resources');
+    return { ok: true as const };
+  } catch (err: any) {
+    return { ok: false as const, error: err.message };
+  }
+}
