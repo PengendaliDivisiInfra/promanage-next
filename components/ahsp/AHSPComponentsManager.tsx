@@ -446,7 +446,12 @@ export function AHSPComponentsManager({
                           </div>
                         ) : (
                           <div className="flex gap-1 justify-end items-center">
-                            <span>{formatCurrency(Number(c.hsd.base_price))}</span>
+                            {(c as any).harsat_override != null && Number((c as any).harsat_override) > 0 && (
+                              <span className="text-[9px] px-1 py-0.5 rounded bg-amber-100 text-amber-700 font-bold" title="Harsat override (isolated)">OVR</span>
+                            )}
+                            <span>{(c as any).harsat_override != null && Number((c as any).harsat_override) > 0
+                              ? formatCurrency(Number((c as any).harsat_override))
+                              : formatCurrency(Number(c.hsd.base_price))}</span>
                             {!isNormative && (
                               <button type="button" onClick={() => beginEditPrice(c.id, Number(c.hsd.base_price))}
                                 className="text-blue-500 hover:text-blue-700" title="Edit harga">
