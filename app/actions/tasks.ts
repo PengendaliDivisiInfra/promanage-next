@@ -279,9 +279,13 @@ export async function listAHSPForTask(projectId: string) {
     .select('org_id').eq('id', user.id).single();
   if (!profile?.org_id) return [];
 
+  // FIX Session 40K: working copy dari master global punya org_id=NULL.
+  // .eq('org_id', orgId) akan exclude mereka → dropdown kosong.
+  // Solusi: include org_id NULL (master global) + org user sendiri.
+  // Isolasi per-project tetap terjaga via filter project_id di .or() kedua.
   const { data } = await (admin.from('master_ahsp') as any)
     .select('id, ahsp_code, description, unit, is_master, project_id, project_label')
-    .eq('org_id', profile.org_id)
+    .or(`org_id.is.null,org_id.eq.${profile.org_id}`)
     .or(`is_master.eq.true,project_id.eq.${projectId}`)
     .order('is_master', { ascending: false })
     .order('ahsp_code', { ascending: true });
