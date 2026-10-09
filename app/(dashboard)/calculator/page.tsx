@@ -10,6 +10,7 @@ import { getCurrentProject } from '@/lib/supabase/project';
 import { getKategoriSdaList } from '@/app/actions/kategori-sda';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function CalculatorPage() {
   const supabase = await createClient();

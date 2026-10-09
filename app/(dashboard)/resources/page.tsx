@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { Users } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function ResourcesPage() {
   const project = await getCurrentProject();

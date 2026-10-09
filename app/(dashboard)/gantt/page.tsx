@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import GanttShell from '@/components/gantt/GanttShell';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function GanttPage() {
   const project = await getCurrentProject();

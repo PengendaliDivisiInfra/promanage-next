@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 import { FileSpreadsheet, DollarSign, AlertCircle } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 function fmtRp(v: number | null | undefined): string {
   if (v == null) return '-';
