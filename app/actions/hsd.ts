@@ -532,11 +532,27 @@ export async function updateComponentHarsat(componentId: string, harsat: number)
 
     if (error) return { ok: false as const, error: error.message };
 
+    // AUTO-RECALC: re-explode semua task yang pakai AHSP ini
+    const { data: affectedTasks } = await (admin.from('tasks') as any)
+      .select('id').eq('ahsp_id', ahsp.id);
+    const taskIds = (affectedTasks || []).map((t: any) => t.id);
+
+    if (taskIds.length > 0) {
+      const { explodeTaskResources } = await import('@/lib/ahsp/resource-explosion');
+      for (const tid of taskIds) {
+        try {
+          await explodeTaskResources(tid);
+        } catch (e) {
+          console.warn(`[updateComponentHarsat] re-explode failed for ${tid}:`, e);
+        }
+      }
+    }
+
     revalidatePath('/calculator');
     revalidatePath('/tasks');
     revalidatePath('/gantt');
     revalidatePath('/resources');
-    return { ok: true as const };
+    return { ok: true as const, affected_tasks: taskIds.length };
   } catch (err: any) {
     return { ok: false as const, error: err.message };
   }

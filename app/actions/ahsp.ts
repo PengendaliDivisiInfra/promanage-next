@@ -57,7 +57,7 @@ export async function listMasterAHSP() {
 
   const ahspIds = ahspList.map((a: any) => a.id);
   const { data: components } = await (adminClient.from('ahsp_components') as any)
-    .select('id, ahsp_id, hsd_id, component_type, coefficient, hsd:master_hsd(id, code, name, unit, base_price, actual_price, category)')
+    .select('id, ahsp_id, hsd_id, component_type, coefficient, harsat_override, hsd:master_hsd(id, code, name, unit, base_price, actual_price, category)')
     .in('ahsp_id', ahspIds);
   return attachCalculations(ahspList, components || []);
 }
@@ -88,7 +88,7 @@ export async function listWorkingAHSP(projectId?: string) {
 
   const ahspIds = ahspList.map((a: any) => a.id);
   const { data: components } = await (adminClient.from('ahsp_components') as any)
-    .select('id, ahsp_id, hsd_id, component_type, coefficient, hsd:master_hsd(id, code, name, unit, base_price, actual_price, category)')
+    .select('id, ahsp_id, hsd_id, component_type, coefficient, harsat_override, hsd:master_hsd(id, code, name, unit, base_price, actual_price, category)')
     .in('ahsp_id', ahspIds);
   return attachCalculations(ahspList, components || []);
 }
