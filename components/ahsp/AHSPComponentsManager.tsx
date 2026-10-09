@@ -462,7 +462,11 @@ export function AHSPComponentsManager({
                         )}
                       </td>
                       <td className="px-3 py-1.5 text-right font-mono w-32 text-blue-600 font-semibold">
-                        {formatCurrency(c.coefficient * Number(c.hsd.base_price))}
+                        {formatCurrency(c.coefficient * (
+                          (c as any).harsat_override != null && Number((c as any).harsat_override) > 0
+                            ? Number((c as any).harsat_override)
+                            : Number(c.hsd.base_price)
+                        ))}
                       </td>
                       <td className="px-3 py-1.5 text-center w-20">
                         {isEditing ? (

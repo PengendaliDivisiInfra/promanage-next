@@ -31,20 +31,39 @@ export interface TaskAssignment {
 export async function getTaskAssignments(taskId: string): Promise<TaskAssignment[]> {
   const admin = createAdminClient();
 
+  // Fetch task's ahsp_id (untuk lookup harsat_override)
+  const { data: task } = await (admin.from('tasks') as any)
+    .select('ahsp_id').eq('id', taskId).single();
+
   const { data } = await (admin.from('assignments') as any)
     .select(`
       id, task_id, resource_id, units, work_hours, effort_driven, over_allocated,
       notes, source, override_coefficient,
-      resource:resources (id, code, name, category, unit, std_rate, source)
+      resource:resources (id, code, name, category, unit, std_rate, source, hsd_id)
     `)
     .eq('task_id', taskId);
 
   if (!data) return [];
 
+  // Build harsat_override map dari ahsp_components (kalau task punya AHSP)
+  const harsatMap: Record<string, number> = {};
+  if (task?.ahsp_id) {
+    const { data: comps } = await (admin.from('ahsp_components') as any)
+      .select('hsd_id, harsat_override')
+      .eq('ahsp_id', task.ahsp_id);
+    (comps || []).forEach((c: any) => {
+      if (c.harsat_override != null && Number(c.harsat_override) > 0) {
+        harsatMap[c.hsd_id] = Number(c.harsat_override);
+      }
+    });
+  }
+
   return data.map((a: any) => {
     const r = a.resource || {};
     const units = Number(a.units) || 0;
-    const rate = Number(r.std_rate) || 0;
+    // PRIORITY: harsat_override > resource.std_rate
+    const harsat = r.hsd_id ? harsatMap[r.hsd_id] : null;
+    const rate = (harsat != null && harsat > 0) ? harsat : (Number(r.std_rate) || 0);
     return {
       id: a.id,
       task_id: a.task_id,
@@ -64,6 +83,7 @@ export async function getTaskAssignments(taskId: string): Promise<TaskAssignment
         unit: r.unit,
         std_rate: rate,
         source: r.source,
+        has_harsat_override: harsat != null && harsat > 0,
       },
       total_cost: units * rate,
     };
