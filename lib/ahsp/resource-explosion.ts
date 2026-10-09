@@ -22,9 +22,9 @@ export async function explodeTaskResources(taskId: string): Promise<{
   if (!task.ahsp_id) return { ok: false, task_id: taskId, resources_count: 0, error: 'Task belum punya AHSP' };
   if (!task.volume || Number(task.volume) <= 0) return { ok: false, task_id: taskId, resources_count: 0, error: 'Volume tidak valid' };
 
-  // 2. Fetch AHSP components + HSD
+  // 2. Fetch AHSP components + HSD + harsat_override
   const { data: components } = await (admin.from('ahsp_components') as any)
-    .select('id, component_type, coefficient, hsd:master_hsd(id, code, name, category, unit)')
+    .select('id, component_type, coefficient, harsat_override, hsd:master_hsd(id, code, name, category, unit, base_price)')
     .eq('ahsp_id', task.ahsp_id);
 
   if (!components || components.length === 0) {
@@ -44,6 +44,12 @@ export async function explodeTaskResources(taskId: string): Promise<{
     const targetInfo = getNormalizedUnit(hsd.category, hsd.name, hsd.unit);
     const conv = convertUnit(totalNative, hsd.unit, targetInfo.unit, targetInfo.material, conversions);
 
+    // PRIORITY: harsat_override > master_hsd.base_price
+    const hasHarsat = (c as any).harsat_override != null && Number((c as any).harsat_override) > 0;
+    const unitPrice = hasHarsat
+      ? Number((c as any).harsat_override)
+      : (Number(hsd.base_price) || 0);
+
     resources.push({
       task_id: taskId,
       project_id: task.project_id,
@@ -56,6 +62,7 @@ export async function explodeTaskResources(taskId: string): Promise<{
       total_normalized: conv.found ? conv.value : null,
       normalized_unit: conv.found ? targetInfo.unit : null,
       conversion_factor: conv.factor || null,
+      unit_price: unitPrice,
     });
   }
 
