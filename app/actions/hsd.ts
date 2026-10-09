@@ -539,12 +539,11 @@ export async function updateComponentHarsat(componentId: string, harsat: number)
 
     if (taskIds.length > 0) {
       const { explodeTaskResources } = await import('@/lib/ahsp/resource-explosion');
-      for (const tid of taskIds) {
-        try {
-          await explodeTaskResources(tid);
-        } catch (e) {
-          console.warn(`[updateComponentHarsat] re-explode failed for ${tid}:`, e);
-        }
+      // PARALLEL dengan batched (limit 5 concurrent) — anti rate-limit
+      const BATCH = 5;
+      for (let i = 0; i < taskIds.length; i += BATCH) {
+        const batch = taskIds.slice(i, i + BATCH);
+        await Promise.allSettled(batch.map((tid: string) => explodeTaskResources(tid)));
       }
     }
 

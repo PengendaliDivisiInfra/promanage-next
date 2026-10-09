@@ -30,11 +30,17 @@ function attachCalculations(ahspList: any[], components: any[]) {
   return ahspList.map((ahsp: any) => {
     const comps = grouped[ahsp.id] || [];
     const calc = calculateHSP(
-      comps.map((c: any) => ({
-        coefficient: Number(c.coefficient) || 0,
-        base_price: Number(c.hsd?.base_price) || 0,
-        actual_price: Number(c.hsd?.actual_price) || 0,
-      })),
+      comps.map((c: any) => {
+        // Harsat override priority (isolated per-komponen, tidak affect HSD)
+        const hasHarsat = c.harsat_override != null && Number(c.harsat_override) > 0;
+        const baseFromHsd = Number(c.hsd?.base_price) || 0;
+        const actualFromHsd = Number(c.hsd?.actual_price) || baseFromHsd;
+        return {
+          coefficient: Number(c.coefficient) || 0,
+          base_price: hasHarsat ? Number(c.harsat_override) : baseFromHsd,
+          actual_price: hasHarsat ? Number(c.harsat_override) : actualFromHsd,
+        };
+      }),
       Number(ahsp.overhead_pct) || 10,
       Number(ahsp.smkk_pct) || 0
     );
