@@ -5,6 +5,7 @@ import { addAHSPComponent, removeAHSPComponent, updateAHSPComponent, addManualAH
 import { updateComponentPrice } from '@/app/actions/hsd';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { Loader2, Plus, Trash2, Pencil, Check, X, Lock, Sparkles } from 'lucide-react';
 import type { AHSPComponentWithHSD } from '@/lib/ahsp/types';
 
@@ -210,40 +211,178 @@ export function AHSPComponentsManager({
 
       {/* Add Form */}
       {!isNormative && (
-        <div className="flex gap-2 items-end bg-gray-50 p-3 rounded-md border">
-          <div className="flex-1">
-            <label className="block text-xs font-medium mb-1">HSD</label>
-            <select
-              value={selectedHsd}
-              onChange={e => setSelectedHsd(e.target.value)}
-              className="w-full flex h-8 rounded-md border border-input bg-white px-2 text-xs"
+        <div className="space-y-2 bg-gray-50 p-3 rounded-md border">
+          {/* Mode toggle */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setManualMode(false)}
+              className={cn(
+                'px-3 py-1 text-xs font-medium rounded transition-colors',
+                !manualMode ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-600 hover:bg-gray-100 border',
+              )}
             >
-              <option value="">— Pilih HSD —</option>
-              {['Bahan', 'Upah', 'Alat'].map(cat => (
-                <optgroup key={cat} label={cat}>
-                  {hsdList.filter(h => h.category === cat).map(h => (
-                    <option key={h.id} value={h.id}>
-                      [{h.code}] {h.name} ({h.unit}) — {formatCurrency(h.base_price)}
-                    </option>
+              Pilih dari HSD
+            </button>
+            <button
+              type="button"
+              onClick={() => { setManualMode(true); resetManual(); }}
+              className={cn(
+                'px-3 py-1 text-xs font-medium rounded transition-colors inline-flex items-center gap-1',
+                manualMode ? 'bg-amber-500 text-white' : 'bg-white text-gray-600 hover:bg-gray-100 border',
+              )}
+            >
+              <Sparkles className="h-3 w-3" />
+              Input Manual HSD
+            </button>
+            {manualMode && (
+              <span className="text-[10px] text-muted-foreground italic ml-auto">
+                HSD baru otomatis dibuat (project-specific)
+              </span>
+            )}
+          </div>
+
+          {/* Form dropdown HSD */}
+          {!manualMode && (
+            <div className="flex gap-2 items-end">
+              <div className="flex-1">
+                <label className="block text-xs font-medium mb-1">HSD</label>
+                <select
+                  value={selectedHsd}
+                  onChange={e => setSelectedHsd(e.target.value)}
+                  className="w-full flex h-8 rounded-md border border-input bg-white px-2 text-xs"
+                >
+                  <option value="">-- Pilih HSD --</option>
+                  {['Bahan', 'Upah', 'Alat'].map(cat => (
+                    <optgroup key={cat} label={cat}>
+                      {hsdList.filter(h => h.category === cat).map(h => (
+                        <option key={h.id} value={h.id}>
+                          [{h.code}] {h.name} ({h.unit}) - {formatCurrency(h.base_price)}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
-                </optgroup>
-              ))}
-            </select>
-          </div>
-          <div className="w-32">
-            <label className="block text-xs font-medium mb-1">Koefisien</label>
-            <input
-              type="number"
-              step="0.000001"
-              value={coefficient}
-              onChange={e => setCoefficient(e.target.value)}
-              placeholder="0.5"
-              className="w-full flex h-8 rounded-md border border-input bg-white px-2 text-xs"
-            />
-          </div>
-          <Button type="button" size="sm" onClick={handleAdd} disabled={isPending}>
-            {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
-          </Button>
+                </select>
+              </div>
+              <div className="w-32">
+                <label className="block text-xs font-medium mb-1">Koefisien</label>
+                <input
+                  type="number"
+                  step="0.000001"
+                  value={coefficient}
+                  onChange={e => setCoefficient(e.target.value)}
+                  placeholder="0.5"
+                  className="w-full flex h-8 rounded-md border border-input bg-white px-2 text-xs"
+                />
+              </div>
+              <Button type="button" size="sm" onClick={handleAdd} disabled={isPending}>
+                {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
+              </Button>
+            </div>
+          )}
+
+          {/* Form manual */}
+          {manualMode && (
+            <div className="space-y-2">
+              <div className="flex gap-1 rounded-md border p-0.5 bg-white">
+                {(['Upah', 'Bahan', 'Alat'] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setManualCategory(cat);
+                      setManualUnit(cat === 'Upah' ? 'OH' : cat === 'Bahan' ? 'm3' : 'Jam');
+                    }}
+                    className={cn(
+                      'flex-1 rounded px-2 py-1 text-xs font-medium transition-colors',
+                      manualCategory === cat ? 'bg-primary text-primary-foreground' : 'hover:bg-gray-100 text-gray-600',
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-[10px] font-medium mb-1">Kode *</label>
+                  <input
+                    type="text"
+                    value={manualCode}
+                    onChange={(e) => setManualCode(e.target.value.toUpperCase())}
+                    placeholder={manualCategory === 'Upah' ? 'L-001' : manualCategory === 'Bahan' ? 'M-001' : 'E-001'}
+                    className="w-full h-8 rounded-md border border-input bg-white px-2 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-medium mb-1">Satuan *</label>
+                  <input
+                    type="text"
+                    value={manualUnit}
+                    onChange={(e) => setManualUnit(e.target.value)}
+                    className="w-full h-8 rounded-md border border-input bg-white px-2 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-medium mb-1">Nama HSD *</label>
+                <input
+                  type="text"
+                  value={manualName}
+                  onChange={(e) => setManualName(e.target.value)}
+                  placeholder="mis. Pekerja terampil"
+                  className="w-full h-8 rounded-md border border-input bg-white px-2 text-xs"
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                <div className="col-span-2">
+                  <label className="block text-[10px] font-medium mb-1">Harga Satuan (Rp)</label>
+                  <input
+                    type="number"
+                    value={manualPrice}
+                    onChange={(e) => setManualPrice(e.target.value)}
+                    placeholder="0"
+                    className="w-full h-8 rounded-md border border-input bg-white px-2 text-xs text-right"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-medium mb-1">Koefisien *</label>
+                  <input
+                    type="number"
+                    step="0.000001"
+                    value={coefficient}
+                    onChange={(e) => setCoefficient(e.target.value)}
+                    placeholder="0.5"
+                    className="w-full h-8 rounded-md border border-input bg-white px-2 text-xs text-right"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-1">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => { resetManual(); setManualMode(false); }}
+                  disabled={isPending}
+                >
+                  Batal
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={handleAddManual}
+                  disabled={isPending}
+                  className="bg-amber-500 hover:bg-amber-600 text-white"
+                >
+                  {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : <Plus className="h-3.5 w-3.5 mr-1" />}
+                  Tambah Manual
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
