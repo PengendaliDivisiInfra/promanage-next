@@ -400,3 +400,84 @@ export async function createManualProjectHSD(input: {
     return { ok: false as const, error: err.message };
   }
 }
+
+
+// ============================================================
+// UPDATE HSD PRICE (per-project override)
+// - HSD project-specific (dari manual input) → update master_hsd row
+// - HSD shared (dari master global) → upsert project_hsd_overrides
+// Auto-trigger recompute cost RAP untuk semua task terkait.
+// ============================================================
+export async function updateProjectHSDPrice(input: {
+  projectId: string;
+  hsdId: string;
+  actual_price: number;
+}) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false as const, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+
+    // Guard project access
+    const access = await assertProjectAccess(user.id, input.projectId, 'member');
+    if (!access.ok) return { ok: false as const, error: access.error };
+
+    // Get HSD
+    const { data: hsd } = await (admin.from('master_hsd') as any)
+      .select('id, is_project_specific, project_id, base_price, actual_price')
+      .eq('id', input.hsdId).single();
+
+    if (!hsd) return { ok: false as const, error: 'HSD tidak ditemukan' };
+
+    const price = Number(input.actual_price) || 0;
+
+    if (hsd.is_project_specific) {
+      // Manual HSD → update row langsung (guard: project_id match)
+      if (hsd.project_id !== input.projectId) {
+        return { ok: false as const, error: 'HSD milik proyek lain' };
+      }
+      const { error } = await (admin.from('master_hsd') as any)
+        .update({ actual_price: price })
+        .eq('id', input.hsdId)
+        .eq('is_project_specific', true)
+        .eq('project_id', input.projectId);
+      if (error) return { ok: false as const, error: error.message };
+    } else {
+      // Shared → upsert project_hsd_overrides
+      const { error } = await (admin.from('project_hsd_overrides') as any)
+        .upsert(
+          {
+            project_id: input.projectId,
+            hsd_id: input.hsdId,
+            override_base_price: Number(hsd.base_price) || 0,
+            override_actual_price: price,
+          },
+          { onConflict: 'project_id,hsd_id' },
+        );
+      if (error) return { ok: false as const, error: error.message };
+    }
+
+    // Trigger recompute untuk semua task yang pakai HSD ini
+    const { data: affectedTasks } = await (admin.from('task_resources') as any)
+      .select('task_id')
+      .eq('project_id', input.projectId)
+      .eq('hsd_id', input.hsdId);
+    const taskIds = [...new Set((affectedTasks || []).map((x: any) => x.task_id))];
+
+    // Import re-explode helper secara dinamis
+    const { explodeTaskResources } = await import('@/lib/ahsp/resource-explosion');
+    for (const tid of taskIds) {
+      await explodeTaskResources(tid as string);
+    }
+
+    revalidatePath('/hsd');
+    revalidatePath('/tasks');
+    revalidatePath('/gantt');
+    revalidatePath('/resources');
+    return { ok: true as const, affected_tasks: taskIds.length };
+  } catch (err: any) {
+    return { ok: false as const, error: err.message };
+  }
+}

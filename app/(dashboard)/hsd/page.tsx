@@ -2,6 +2,7 @@ import { getProjectHSDFromComponents } from '@/app/actions/hsd';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { PageHeader } from '@/components/shared/page-header';
 import { AddManualHSDDialog } from '@/components/hsd/AddManualHSDDialog';
+import { EditableHSDPrice } from '@/components/hsd/EditableHSDPrice';
 import { EmptyState } from '@/components/shared/empty-state';
 import { FileSpreadsheet, DollarSign, AlertCircle } from 'lucide-react';
 
@@ -123,8 +124,13 @@ export default async function HSDPage() {
                         <td className="text-right font-mono text-xs">
                           {fmtRp(item.effective_base)}
                         </td>
-                        <td className="text-right font-mono text-xs">
-                          {item.effective_actual > 0 ? fmtRp(item.effective_actual) : '-'}
+                        <td className="text-right">
+                          <EditableHSDPrice
+                            projectId={project.id}
+                            hsdId={item.id}
+                            currentPrice={item.effective_actual}
+                            hasOverride={item.has_override}
+                          />
                         </td>
                       </tr>
                     ))}
