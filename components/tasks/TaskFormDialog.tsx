@@ -290,7 +290,7 @@ export function TaskFormDialog({ open, onOpenChange, projectId, task, onSuccess 
                   disabled={loading || loadingAhsp}
                   className={inputCls}
                 >
-                  <option value="">— Pilih AHSP (opsional) —</option>
+                  <option value="">-- Pilih AHSP Working Copy (opsional) --</option>
                   {loadingAhsp && <option disabled>Loading...</option>}
                   {ahspList.filter(a => a.is_master).length > 0 && (
                     <optgroup label="📚 Master SE 47/2026">
