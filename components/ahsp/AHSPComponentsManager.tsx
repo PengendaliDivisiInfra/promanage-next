@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { addAHSPComponent, removeAHSPComponent, updateAHSPComponent } from '@/app/actions/ahsp';
+import { addAHSPComponent, removeAHSPComponent, updateAHSPComponent, addManualAHSPComponent } from '@/app/actions/ahsp';
 import { updateComponentPrice } from '@/app/actions/hsd';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Loader2, Plus, Trash2, Pencil, Check, X, Lock } from 'lucide-react';
+import { Loader2, Plus, Trash2, Pencil, Check, X, Lock, Sparkles } from 'lucide-react';
 import type { AHSPComponentWithHSD } from '@/lib/ahsp/types';
 
 interface HSDOption {
@@ -39,6 +39,12 @@ export function AHSPComponentsManager({
   const [selectedHsd, setSelectedHsd] = useState('');
   const [coefficient, setCoefficient] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [manualMode, setManualMode] = useState(false);
+  const [manualCategory, setManualCategory] = useState<'Upah' | 'Bahan' | 'Alat'>('Upah');
+  const [manualCode, setManualCode] = useState('');
+  const [manualName, setManualName] = useState('');
+  const [manualUnit, setManualUnit] = useState('OH');
+  const [manualPrice, setManualPrice] = useState('');
   const [editingPriceId, setEditingPriceId] = useState<string | null>(null);
   const [editPriceValue, setEditPriceValue] = useState('');
   const [editValue, setEditValue] = useState('');
@@ -61,6 +67,43 @@ export function AHSPComponentsManager({
         onUpdate?.();
       } else {
         toast.error(result.error || 'Gagal tambah komponen');
+      }
+    });
+  };
+
+  const resetManual = () => {
+    setManualCode('');
+    setManualName('');
+    setManualPrice('');
+    setManualUnit(manualCategory === 'Upah' ? 'OH' : manualCategory === 'Bahan' ? 'm3' : 'Jam');
+  };
+
+  const handleAddManual = () => {
+    if (isNormative) {
+      toast.error('AHSP Normatif tidak boleh diubah');
+      return;
+    }
+    if (!manualCode.trim() || !manualName.trim() || !coefficient) {
+      toast.error('Kode, nama, dan koefisien wajib diisi');
+      return;
+    }
+    startTransition(async () => {
+      const result = await addManualAHSPComponent({
+        ahspId,
+        component_type: manualCategory,
+        hsd_code: manualCode.trim(),
+        hsd_name: manualName.trim(),
+        hsd_unit: manualUnit.trim() || 'unit',
+        hsd_price: Number(manualPrice) || 0,
+        coefficient: Number(coefficient),
+      });
+      if (result.ok) {
+        toast.success(`HSD "${result.code}" ditambahkan`);
+        resetManual();
+        setCoefficient('');
+        onUpdate?.();
+      } else {
+        toast.error(result.error || 'Gagal tambah komponen manual');
       }
     });
   };

@@ -802,3 +802,113 @@ export async function updateAHSPEstimated(
     return { ok: false, error: err.message };
   }
 }
+
+
+// ============================================================
+// ADD MANUAL AHSP COMPONENT — input manual HSD + koefisien
+// Buat HSD project-specific + insert ke ahsp_components.
+// Auto-terbaca oleh Resource explosion + dropdown HSD lain.
+// ============================================================
+export async function addManualAHSPComponent(input: {
+  ahspId: string;
+  component_type: 'Upah' | 'Bahan' | 'Alat';
+  hsd_code: string;
+  hsd_name: string;
+  hsd_unit: string;
+  hsd_price: number;
+  coefficient: number;
+}) {
+  try {
+    const ctx = await getOrgAndUser();
+    if ('error' in ctx) return { ok: false, error: ctx.error };
+    const { orgId, user, adminClient } = ctx;
+
+    // Guard AHSP + access
+    const { data: ahsp } = await (adminClient.from('master_ahsp') as any)
+      .select('id, is_master, is_normative, project_id').eq('id', input.ahspId).single();
+    if (!ahsp) return { ok: false, error: 'AHSP tidak ditemukan' };
+    if (ahsp.is_master && ahsp.is_normative) {
+      return { ok: false, error: 'AHSP master Normatif tidak boleh diubah' };
+    }
+    if (!ahsp.project_id) return { ok: false, error: 'AHSP tidak punya project context' };
+
+    const access = await assertProjectAccess(user.id, ahsp.project_id, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    const code = String(input.hsd_code || '').trim().toUpperCase();
+    const name = String(input.hsd_name || '').trim();
+    const unit = String(input.hsd_unit || '').trim() || 'unit';
+    const price = Number(input.hsd_price) || 0;
+    const coef = Number(input.coefficient) || 0;
+
+    if (!code) return { ok: false, error: 'Kode HSD wajib diisi' };
+    if (!name) return { ok: false, error: 'Nama HSD wajib diisi' };
+    if (coef <= 0) return { ok: false, error: 'Koefisien harus > 0' };
+    if (!['Upah', 'Bahan', 'Alat'].includes(input.component_type)) {
+      return { ok: false, error: 'Kategori tidak valid' };
+    }
+
+    // Cek duplikat kode HSD di project ini
+    const { data: existing } = await (adminClient.from('master_hsd') as any)
+      .select('id')
+      .eq('org_id', orgId)
+      .eq('project_id', ahsp.project_id)
+      .eq('is_project_specific', true)
+      .eq('code', code)
+      .maybeSingle();
+
+    let hsdId: string;
+    if (existing) {
+      hsdId = existing.id;
+    } else {
+      const { data: newHsd, error: hsdErr } = await (adminClient.from('master_hsd') as any)
+        .insert([{
+          org_id: orgId,
+          project_id: ahsp.project_id,
+          code,
+          name,
+          unit,
+          category: input.component_type,
+          base_price: price,
+          actual_price: price,
+          is_project_specific: true,
+          created_by: user.id,
+        }])
+        .select('id').single();
+      if (hsdErr) return { ok: false, error: hsdErr.message };
+      hsdId = newHsd.id;
+    }
+
+    // Cek duplikat komponen di AHSP ini
+    const { data: existingComp } = await (adminClient.from('ahsp_components') as any)
+      .select('id').eq('ahsp_id', input.ahspId).eq('hsd_id', hsdId).maybeSingle();
+    if (existingComp) {
+      return { ok: false, error: 'HSD ini sudah dipakai di AHSP ini' };
+    }
+
+    // Insert komponen
+    const { error: compErr } = await (adminClient.from('ahsp_components') as any)
+      .insert([{
+        ahsp_id: input.ahspId,
+        hsd_id: hsdId,
+        component_type: input.component_type,
+        coefficient: coef,
+      }]);
+    if (compErr) return { ok: false, error: compErr.message };
+
+    logAhspAudit({
+      ahspId: input.ahspId,
+      action: 'UPDATE',
+      changedBy: user.id,
+      oldValue: null,
+      newValue: { manual_component: { code, name, unit, price, coef, type: input.component_type } },
+    });
+
+    revalidatePath('/calculator');
+    revalidatePath('/hsd');
+    revalidatePath('/resources');
+    return { ok: true, hsd_id: hsdId, code };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
