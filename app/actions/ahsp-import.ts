@@ -107,8 +107,8 @@ export async function importAHSPFromRows(
               related_ahsp_code: null,
             } : {}),
             // audit trail (Fase 8.c.2)
-            estimated: isEstimated,
-            estimated_from: isEstimated ? (r.estimated_from || null) : null,
+            estimated: isEstimated || false,
+            estimated_from: isEstimated ? (r.estimated_from || 'Import file') : null,
           },
           components: [],
         };

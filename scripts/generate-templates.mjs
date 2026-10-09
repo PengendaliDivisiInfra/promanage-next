@@ -19,18 +19,18 @@ mkdirSync(OUT, { recursive: true });
 // ============================================================
 const AHSP_HEADERS = [
   'ahsp_code','description','unit','sda_category','overhead_pct','smkk_pct',
-  'component_type','hsd_code','coefficient','estimated','estimated_from',
+  'component_type','hsd_code','coefficient',
 ];
 
 const AHSP_EXAMPLE = [
   AHSP_HEADERS,
-  ['A.2.1','Pembersihan lahan dan pohon','m2','SDA-01',10,0,'Upah','L.01',0.05,'false',''],
-  ['A.2.1','Pembersihan lahan dan pohon','m2','SDA-01',10,0,'Alat','E.15',0.002,'false',''],
-  ['A.2.2','Galian tanah biasa sedalam 1m','m3','SDA-01',10,0,'Upah','L.01',0.65,'false',''],
-  ['A.2.2','Galian tanah biasa sedalam 1m','m3','SDA-01',10,0,'Alat','E.11',0.01,'false',''],
-  ['A.2.3','Urugan pasir bawah pondasi','m3','SDA-01',10,0,'Bahan','M.02',1.05,'false',''],
-  ['A.2.3','Urugan pasir bawah pondasi','m3','SDA-01',10,0,'Upah','L.01',0.3,'false',''],
-  ['X.99','Survey dan pengukuran awal','lumpsum','SDA-01',5,0,'INFORMATIONAL','',0,'true','Estimasi internal'],
+  ['A.2.1','Pembersihan lahan dan pohon','m2','SDA-01',10,0,'Upah','L.01',0.05],
+  ['A.2.1','Pembersihan lahan dan pohon','m2','SDA-01',10,0,'Alat','E.15',0.002],
+  ['A.2.2','Galian tanah biasa sedalam 1m','m3','SDA-01',10,0,'Upah','L.01',0.65],
+  ['A.2.2','Galian tanah biasa sedalam 1m','m3','SDA-01',10,0,'Alat','E.11',0.01],
+  ['A.2.3','Urugan pasir bawah pondasi','m3','SDA-01',10,0,'Bahan','M.02',1.05],
+  ['A.2.3','Urugan pasir bawah pondasi','m3','SDA-01',10,0,'Upah','L.01',0.3],
+  ['X.99','Survey dan pengukuran awal','lumpsum','SDA-01',5,0,'INFORMATIONAL','',0],
 ];
 
 // ============================================================
