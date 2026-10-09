@@ -517,3 +517,24 @@ cfa4798 feat(hsd): edit harga komponen inline + cleanup
 - `013b_project_hsd_alat_overrides.sql`
 
 ---
+
+---
+
+## 2026-10-09 - Session 40K
+
+### DB Migrations (Manual, sudah dijalankan)
+
+ALTER TABLE public.ahsp_components ADD COLUMN IF NOT EXISTS harsat_override NUMERIC NULL;
+ALTER TABLE public.task_resources ADD COLUMN IF NOT EXISTS unit_price NUMERIC NULL;
+NOTIFY pgrst, 'reload schema';
+
+### Code Changes
+- updateComponentHarsat, updateProjectHSDPrice, createManualProjectHSD, addManualAHSPComponent
+- listAHSPForTask filter working copy only
+- getTasksByProject cost rollup + robust fallback
+- Cache: no-store headers, staleTimes 0, noStore()
+
+### Known Bug
+Task row Cost RAB masih base price. Detail lengkap di SESSION.md dan HANDOFF.md.
+
+---

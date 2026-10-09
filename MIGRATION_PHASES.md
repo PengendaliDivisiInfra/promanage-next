@@ -202,3 +202,25 @@
 - Master AHSP/HSD untouched: **CONFIRMED**
 
 ---
+
+---
+
+## Update 2026-10-09 - Session 40K ACTIVE
+
+| Phase | Status | Notes |
+|-------|--------|-------|
+| Task Sheet Fase 1 | LIVE | Inline edit + resize + sticky |
+| Task Sheet Fase 2-4 | Backlog | Copy-paste Excel / WBS merge / Gantt spreadsheet |
+| Resource Graph Union | LIVE | task_resources + assignments |
+| Harsat Override | LIVE | Per-komponen isolated |
+| Import Templates | LIVE | AHSP panjang + PUPR + Task + RAB |
+| Cache optimization | LIVE | no-store + staleTimes 0 |
+| AHSP Working isolation | LIVE | 7 layer guard |
+| HSD Per-Project | LIVE | Manual + override + inline edit |
+| Bug T5 Cost RAB | OPEN | Debug Session 40L |
+
+Schema changes:
+ALTER TABLE ahsp_components ADD COLUMN harsat_override NUMERIC NULL;
+ALTER TABLE task_resources ADD COLUMN unit_price NUMERIC NULL;
+
+---
