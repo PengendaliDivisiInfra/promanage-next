@@ -269,6 +269,86 @@ export async function importAHSPFromRows(
       return null;
     };
 
+    // ----- 6b. AUTO-CREATE HSD untuk nama yang belum ada (mode: working)
+    // Strategi: kumpulkan semua HSD name unik yang tidak match, insert sekaligus
+    // dengan is_project_specific=true + project_id (scoped, TIDAK ganggu Master global).
+    const unmatchedMap: Record<string, { name: string; unit: string; category: string }> = {};
+    if (mode === 'working') {
+      for (const code of codes) {
+        for (const c of grouped[code].components) {
+          const key = String(c.hsd_code || '').trim();
+          if (!key) continue;
+          if (resolveHSD(key)) continue; // sudah match
+          if (!unmatchedMap[key.toLowerCase()]) {
+            unmatchedMap[key.toLowerCase()] = {
+              name: key,
+              unit: String((c as any).unit || '').trim() || 'unit',
+              category: c.component_type, // Upah/Bahan/Alat
+            };
+          }
+        }
+      }
+    }
+
+    const unmatchedKeys = Object.keys(unmatchedMap);
+    if (unmatchedKeys.length > 0) {
+      // Generate kode HSD otomatis: prefix L/M/E + timestamp suffix
+      const prefixFor = (cat: string) =>
+        cat === 'Upah' ? 'L' : cat === 'Bahan' ? 'M' : cat === 'Alat' ? 'E' : 'X';
+
+      // Cek existing kode supaya tidak tabrakan
+      const { data: existingCodes } = await (adminClient.from('master_hsd') as any)
+        .select('code')
+        .or(`org_id.is.null,org_id.eq.${orgId}`)
+        .like('code', '%-PUPR-%');
+      const codeSet = new Set((existingCodes || []).map((x: any) => x.code));
+
+      const newHsdRows = unmatchedKeys.map((k) => {
+        const u = unmatchedMap[k];
+        let code = '';
+        let n = 1;
+        const prefix = prefixFor(u.category);
+        do {
+          code = `${prefix}-PUPR-${String(n).padStart(3, '0')}`;
+          n++;
+        } while (codeSet.has(code));
+        codeSet.add(code);
+
+        return {
+          org_id: orgId,
+          code,
+          name: u.name,
+          unit: u.unit,
+          category: u.category,
+          base_price: 0,
+          actual_price: 0,
+          is_project_specific: true,
+          project_id: projectId,
+          created_by: user.id,
+        };
+      });
+
+      const { data: insertedHsd, error: insHsdErr } = await (adminClient.from('master_hsd') as any)
+        .insert(newHsdRows)
+        .select('id, name');
+
+      if (insHsdErr) {
+        result.errors.push({ row: 0, message: `Auto-create HSD gagal: ${insHsdErr.message}` });
+        return result;
+      }
+
+      // Daftarkan ke hsdByName
+      (insertedHsd || []).forEach((h: any) => {
+        if (h.name) hsdByName[String(h.name).toLowerCase().trim()] = h.id;
+      });
+
+      // Update warn
+      result.errors.push({
+        row: 0,
+        message: `INFO: ${unmatchedKeys.length} HSD baru dibuat sebagai project-specific (harga Rp 0, perlu diisi manual di /hsd)`,
+      });
+    }
+
     // ----- 7. Build components array
     const componentRows: any[] = [];
     for (const code of codes) {
@@ -277,7 +357,7 @@ export async function importAHSPFromRows(
       for (const c of grouped[code].components) {
         const hsdId = resolveHSD(String(c.hsd_code).trim());
         if (!hsdId) {
-          result.errors.push({ row: 0, message: `[${code}] HSD "${c.hsd_code}" tidak ditemukan di master_hsd (by code/name)` });
+          result.errors.push({ row: 0, message: `[${code}] HSD "${c.hsd_code}" tidak bisa di-resolve setelah auto-create` });
           continue;
         }
         componentRows.push({
