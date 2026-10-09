@@ -98,7 +98,7 @@ export async function getTasksByProject(projectId: string, useAdminClient = fals
     (data || []).forEach((a: any) => { ahspMap[a.id] = a; });
   }
 
-  // 3. Fetch assignments + resources
+  // 3. Fetch assignments (manual resource entries)
   const taskIds = tasks.map((t) => t.id);
   const { data: assigns } = await supabase
     .from('assignments')
@@ -108,10 +108,49 @@ export async function getTasksByProject(projectId: string, useAdminClient = fals
     `)
     .in('task_id', taskIds);
 
-  // 4. Fetch master_hsd prices (base + actual)
-  const hsdIds = Array.from(new Set((assigns || [])
-    .map((a: any) => a.resource?.hsd_id)
-    .filter(Boolean)));
+  // 3b. Fetch task_resources (AHSP-driven explosion output)
+  const { data: taskRes } = await supabase
+    .from('task_resources')
+    .select(`
+      task_id, hsd_id, component_type, coefficient, volume,
+      total_native, total_normalized,
+      hsd:master_hsd (id, category, unit)
+    `)
+    .in('task_id', taskIds);
+
+  // 3c. Fetch ahsp_components.harsat_override untuk ahsp yang dipakai task
+  const harsatMap: Record<string, number> = {};
+  if (ahspIds.length > 0) {
+    const { data: ahspComps } = await supabase
+      .from('ahsp_components')
+      .select('ahsp_id, hsd_id, harsat_override')
+      .in('ahsp_id', ahspIds);
+    (ahspComps || []).forEach((c: any) => {
+      if (c.harsat_override != null && Number(c.harsat_override) > 0) {
+        harsatMap[`${c.ahsp_id}:${c.hsd_id}`] = Number(c.harsat_override);
+      }
+    });
+  }
+
+  // 3d. Fetch project_hsd_overrides (per-project HSD overrides)
+  const overrideMap: Record<string, { base: number | null; actual: number | null }> = {};
+  const { data: hsdOvr } = await supabase
+    .from('project_hsd_overrides')
+    .select('hsd_id, override_base_price, override_actual_price')
+    .eq('project_id', projectId);
+  (hsdOvr || []).forEach((o: any) => {
+    overrideMap[o.hsd_id] = {
+      base: o.override_base_price != null ? Number(o.override_base_price) : null,
+      actual: o.override_actual_price != null ? Number(o.override_actual_price) : null,
+    };
+  });
+
+  // 4. Collect all HSD ids + fetch master prices
+  const hsdIdSet = new Set<string>();
+  (assigns || []).forEach((a: any) => { if (a.resource?.hsd_id) hsdIdSet.add(a.resource.hsd_id); });
+  (taskRes || []).forEach((r: any) => { if (r.hsd_id) hsdIdSet.add(r.hsd_id); });
+  const hsdIds = Array.from(hsdIdSet);
+
   const hsdPriceMap: Record<string, { base: number; actual: number }> = {};
   if (hsdIds.length > 0) {
     const { data: hsdData } = await supabase
@@ -127,29 +166,53 @@ export async function getTasksByProject(projectId: string, useAdminClient = fals
   }
 
   // 5. Compute per-task plan + actual
+  // Priority chain:
+  //   Base:   harsat_override → override_base → master.base
+  //   Actual: harsat_override → override_actual → master.actual (if > 0) → base
   const costMap: Record<string, { plan: number; actual: number; upah: number; bahan: number; alat: number }> = {};
+  const ensureCost = (tid: string) => {
+    if (!costMap[tid]) costMap[tid] = { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+    return costMap[tid];
+  };
+
+  // 5a. Manual assignments
   (assigns || []).forEach((a: any) => {
     const r = a.resource;
     if (!r) return;
     const units = Number(a.units) || 0;
     const hsd = r.hsd_id ? hsdPriceMap[r.hsd_id] : null;
-
-    // Plan: base_price (fallback std_rate)
-    const basePrice = (hsd?.base && hsd.base > 0) ? hsd.base : (Number(r.std_rate) || 0);
-    // Actual: actual_price > 0 ? actual_price : base_price
-    const actualPrice = (hsd?.actual && hsd.actual > 0) ? hsd.actual : basePrice;
-
+    const ovr = r.hsd_id ? overrideMap[r.hsd_id] : null;
+    const basePrice = (ovr?.base ?? ((hsd?.base && hsd.base > 0) ? hsd.base : null)) ?? (Number(r.std_rate) || 0);
+    const actualPrice = (ovr?.actual ?? ((hsd?.actual && hsd.actual > 0) ? hsd.actual : null)) ?? basePrice;
     const planCost = units * basePrice;
     const actualCost = units * actualPrice;
+    const cm = ensureCost(a.task_id);
+    cm.plan += planCost;
+    cm.actual += actualCost;
+    if (r.category === 'Upah') cm.upah += planCost;
+    else if (r.category === 'Bahan') cm.bahan += planCost;
+    else if (r.category === 'Alat') cm.alat += planCost;
+  });
 
-    if (!costMap[a.task_id]) {
-      costMap[a.task_id] = { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
-    }
-    costMap[a.task_id].plan += planCost;
-    costMap[a.task_id].actual += actualCost;
-    if (r.category === 'Upah') costMap[a.task_id].upah += planCost;
-    else if (r.category === 'Bahan') costMap[a.task_id].bahan += planCost;
-    else if (r.category === 'Alat') costMap[a.task_id].alat += planCost;
+  // 5b. AHSP task_resources
+  (taskRes || []).forEach((r: any) => {
+    const t = tasks.find((x: any) => x.id === r.task_id);
+    if (!t) return;
+    const qty = Number(r.total_native) || 0;
+    const hsd = r.hsd_id ? hsdPriceMap[r.hsd_id] : null;
+    const ovr = r.hsd_id ? overrideMap[r.hsd_id] : null;
+    const harsat = (t.ahsp_id && r.hsd_id) ? harsatMap[`${t.ahsp_id}:${r.hsd_id}`] : null;
+    const basePrice = (harsat != null && harsat > 0) ? harsat : ((ovr?.base ?? hsd?.base ?? 0) || 0);
+    const actualPrice = (harsat != null && harsat > 0) ? harsat : ((ovr?.actual ?? ((hsd?.actual && hsd.actual > 0) ? hsd.actual : basePrice)) || basePrice);
+    const planCost = qty * basePrice;
+    const actualCost = qty * actualPrice;
+    const cm = ensureCost(r.task_id);
+    cm.plan += planCost;
+    cm.actual += actualCost;
+    const cat = r.component_type;
+    if (cat === 'Upah') cm.upah += planCost;
+    else if (cat === 'Bahan') cm.bahan += planCost;
+    else if (cat === 'Alat') cm.alat += planCost;
   });
 
   // 6. Build hierarchy (parent_task_id + WBS fallback)

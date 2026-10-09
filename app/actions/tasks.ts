@@ -200,11 +200,16 @@ export async function updateTask(taskId: string, data: Partial<TaskFormData>) {
 
   // Auto-trigger
   if (projectId) await triggerCPM(projectId);
-  // Explode kalau AHSP+volume ada, else hapus resource lama
-  const hasAHSP = data.ahsp_id !== undefined ? !!data.ahsp_id : undefined;
-  const hasVolume = data.volume !== undefined ? !!data.volume : undefined;
-  if (hasAHSP === false || hasVolume === false || (data.ahsp_id && data.volume)) {
+  // Fetch fresh state (post-update) untuk decide explosion.
+  // Fix: trigger juga jalan kalau hanya volume yang berubah (bukan ahsp_id).
+  const { data: freshTask } = await supabase.from('tasks').select('ahsp_id, volume').eq('id', taskId).single();
+  if (freshTask?.ahsp_id && freshTask?.volume && Number(freshTask.volume) > 0) {
     await triggerResourceExplosion(taskId);
+  } else {
+    // Clear task_resources kalau AHSP/volume sudah tidak ada
+    try {
+      await (supabase.from('task_resources') as any).delete().eq('task_id', taskId);
+    } catch (e) { console.warn('[updateTask] clear task_resources failed:', e); }
   }
 
   revalidatePath('/tasks');
