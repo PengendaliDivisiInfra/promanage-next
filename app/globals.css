@@ -454,3 +454,45 @@ table th {
     drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
   transform: translateY(-3px) scale(1.03);
 }
+
+
+/* ============================================================
+   PM_THEME_TOKENS_V1 — Session 40S Theme Light/Dark
+   ============================================================ */
+
+:root {
+  --pm-bg: #ffffff;
+  --pm-surface: #ffffff;
+  --pm-surface-muted: #f8fafc;
+  --pm-sidebar: #f8fafc;
+  --pm-border: #e2e8f0;
+  --pm-text: #0f172a;
+  --pm-text-muted: #64748b;
+  --pm-primary: #059669;
+  --pm-primary-fg: #ffffff;
+  --pm-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.dark {
+  --pm-bg: #0f1a2e;
+  --pm-surface: #1a2540;
+  --pm-surface-muted: #15203a;
+  --pm-sidebar: #0a0f1e;
+  --pm-border: #2a3a5a;
+  --pm-text: #e2e8f0;
+  --pm-text-muted: #94a3b8;
+  --pm-primary: #10b981;
+  --pm-primary-fg: #ffffff;
+  --pm-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Utility helpers opsional */
+.pm-bg { background-color: var(--pm-bg); color: var(--pm-text); }
+.pm-surface { background-color: var(--pm-surface); border-color: var(--pm-border); }
+.pm-text-muted { color: var(--pm-text-muted); }
+
+/* Smooth transition saat ganti tema */
+html.theme-transition,
+html.theme-transition * {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
