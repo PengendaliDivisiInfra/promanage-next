@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import "./globals.css";
 import { Toaster } from "sonner";
 import { SentryInit } from "@/components/sentry-init";
+import Script from "next/script";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -32,6 +33,12 @@ export default function RootLayout({
         <SentryInit />
         {children}
         <Toaster richColors position="top-right" />
+        <Script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "11503b8ef24c4762990a0d80f6c8d495"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
