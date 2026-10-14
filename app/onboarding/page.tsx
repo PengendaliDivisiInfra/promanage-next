@@ -9,7 +9,13 @@ import { PremiumBackground } from '@/components/auth/premium-background';
 // PM_ONBOARDING_ADAPTIVE_TEXT
 import { ThemeToggle } from '@/components/theme-toggle';
 
-export default async function OnboardingPage() {
+export default async function OnboardingPage({
+  searchParams,
+}: {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = (await searchParams) ?? {};
+  const isPreview = sp.preview === '1'; // PM_PREVIEW_BYPASS
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -21,7 +27,7 @@ export default async function OnboardingPage() {
       .eq('id', user.id)
       .single();
 
-    if (profile?.org_id) {
+    if (!isPreview && profile?.org_id) {
       redirect('/dashboard');
     }
   } catch (error) {
