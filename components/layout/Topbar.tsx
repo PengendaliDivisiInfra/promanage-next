@@ -6,6 +6,7 @@ import { Menu, Bell, LogOut, User, ChevronDown, Search, X, CheckCircle2, Calenda
 import { useRouter as useRouterNext } from 'next/navigation';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
 import { ProjectSwitcher } from './ProjectSwitcher';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { navigation } from '@/lib/config/navigation';
 
 interface TopbarProps {
@@ -100,6 +101,7 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
             <kbd className="rounded border bg-background px-1.5 py-0.5 text-[10px] font-mono">Ctrl K</kbd>
           </button>
 
+      <ThemeToggle variant="icon" />
       <div className="relative" ref={menuRef}>
         <button
           type="button"
