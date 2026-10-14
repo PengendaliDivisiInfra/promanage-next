@@ -436,7 +436,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      id: 'var_cost', header: 'VAR', size: 70,
+      id: 'var_cost', header: 'Δ RAB', size: 90,
       cell: (info) => {
         const task = info.row.original as any;
         const plan = Number(task.total_cost) || 0;
@@ -454,7 +454,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
             : 'text-gray-500';
         const sign = variancePct > 0.01 ? '+' : '';
         return (
-          <span className={`text-center block font-mono text-[10px] font-semibold ${color}`} title={`Plan: ${fmtCurrency(plan)} | Actual: ${fmtCurrency(actual)}`}>
+          <span className={`text-center block font-mono text-[10px] font-semibold ${color}`} title={`Delta Rencana (pre-procurement)\nRAB = harga katalog PUPR\nRAP = harga supplier proyek\n\nRAB: ${fmtCurrency(plan)}\nRAP: ${fmtCurrency(actual)}\nDelta: ${fmtCurrency(plan - actual)} (${variancePct.toFixed(1)}%)\n\nPositif = HEMAT, Negatif = BOROS`}>
             {sign}{variancePct.toFixed(1)}%
           </span>
         );
