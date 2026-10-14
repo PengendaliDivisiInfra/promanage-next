@@ -7,6 +7,8 @@ import { createClient } from '@/lib/supabase/server';
 import { CheckCircle2, Calculator, FileText } from 'lucide-react';
 import { LoginButton } from './LoginButton';
 import { FeatureShowcase } from '@/components/login/FeatureShowcase';
+import { PremiumBackground } from '@/components/auth/premium-background';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default async function LoginPage() {
   const supabase = await createClient();
@@ -24,21 +26,11 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-900">
-      {/* Decorative blobs */}
-      <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-emerald-400/20 blur-3xl" />
-      <div className="absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-teal-400/15 blur-3xl" />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 h-[400px] w-[400px] rounded-full bg-white/5 blur-3xl" />
-
-      {/* Subtle grid pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-      />
+    <PremiumBackground>
+{/* Theme toggle — kanan atas */}
+      <div className="absolute right-4 top-4 z-20 md:right-6 md:top-6">
+        <ThemeToggle variant="icon" />
+      </div>
 
       {/* Content */}
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
@@ -135,6 +127,6 @@ export default async function LoginPage() {
           </div>
         </div>
       </div>
-    </div>
+    </PremiumBackground>
   );
 }
