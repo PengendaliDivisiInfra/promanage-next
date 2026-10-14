@@ -61,7 +61,7 @@
 - Sentry v10+ pakai Artifact Bundles, BUKAN Release-based -- halaman /releases/ bisa 404, itu normal
 - Verifikasi source maps via: Settings > Projects > promanage-next > Source Maps
 - SENTRY_AUTH_TOKEN pernah terekspos di screenshot -- rotate setelah 1-2 minggu (low priority, scope terbatas)
-- NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY masih ada di env vars -- belum diinvestigasi (di backlog)
+- NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY INVESTIGATED -- dead env var, dihapus dari wrangler.toml + CF Workers (Stripe tidak pernah diimplementasi, "dihapus dari rencana awal" per MIGRATION.md)
 
 ### Commits Session 40P
 
@@ -269,7 +269,7 @@ Fitur:
 ## BACKLOG PRIORITAS (Session 40O+)
 
 1. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy (~3 jam)
-2. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY di CF Workers env vars
+2. Task Sheet Fase 2 -- copy-paste Excel (multi-cell TSV) + formula bar (D1)
 3. Task Sheet Fase 2 -- copy-paste Excel (multi-cell TSV) + formula bar (D1)
 4. Custom domain -- butuh beli domain dulu
 5. Backup strategy -- Supabase auto-backup + export mingguan
@@ -346,7 +346,7 @@ STATUS:
 BACKLOG PRIORITY (Session 40Q):
 1. Migrasi sb_secret_* proper -- upgrade SDK dulu (~3 jam)
 2. Task Sheet Fase 2 -- copy-paste Excel + formula bar (2-3 jam)
-3. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY di CF Workers env vars
+3. Cleanup stale docs-archive/docs-backup folders (~15 menit)
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
