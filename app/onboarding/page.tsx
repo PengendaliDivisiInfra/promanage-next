@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { OnboardingForm } from '@/components/onboarding/OnboardingForm';
 import { Check, Building2 } from 'lucide-react';
 import { PremiumBackground } from '@/components/auth/premium-background';
+// PM_ONBOARDING_ADAPTIVE_TEXT
 import { ThemeToggle } from '@/components/theme-toggle';
 
 export default async function OnboardingPage() {
@@ -41,7 +42,7 @@ export default async function OnboardingPage() {
         <div className="flex flex-col items-center text-center mb-8 animate-in fade-in slide-in-from-top-4 duration-700">
 
           {/* Logo */}
-          <div className="mb-5 h-20 w-20 rounded-2xl ring-white/20 flex items-center justify-center">
+          <div className="mb-5 h-20 w-20 rounded-2xl ring-slate-300/40 dark:ring-white/20 flex items-center justify-center">
             <Image
               src="/logo-divisi-infrastruktur-45103c.png"
               alt="Divisi Infrastruktur"
@@ -55,23 +56,23 @@ export default async function OnboardingPage() {
           {/* Brand */}
           <div className="flex flex-col items-center gap-1.5 mb-6">
             <div className="flex items-center gap-3">
-              <div className="h-px w-8 bg-emerald-200/60" />
-              <div className="text-[11px] font-semibold text-emerald-200 uppercase tracking-[0.3em]">
+              <div className="h-px w-8 bg-emerald-700/40 dark:bg-emerald-200/60" />
+              <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-200 uppercase tracking-[0.3em]">
                 Divisi
               </div>
-              <div className="h-px w-8 bg-emerald-200/60" />
+              <div className="h-px w-8 bg-emerald-700/40 dark:bg-emerald-200/60" />
             </div>
-            <div className="text-xl font-extrabold text-white tracking-[0.15em] leading-none">
+            <div className="text-xl font-extrabold text-slate-900 dark:text-white tracking-[0.15em] leading-none">
               INFRASTRUKTUR
             </div>
           </div>
 
           {/* Hero */}
-          <h1 className="max-w-2xl text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-[1.2] mb-3">
+          <h1 className="max-w-2xl text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.2] mb-3">
             Mulai dengan Workspace Anda
           </h1>
 
-          <p className="max-w-xl text-sm md:text-base text-emerald-50/80 leading-relaxed">
+          <p className="max-w-xl text-sm md:text-base text-slate-600 dark:text-emerald-50/80 leading-relaxed">
             Satu langkah lagi untuk mengelola proyek SDA standar PUPR
           </p>
         </div>
@@ -121,38 +122,38 @@ export default async function OnboardingPage() {
               <div className="h-7 w-7 rounded-full bg-emerald-400/30 border border-emerald-300/50 flex items-center justify-center">
                 <Check className="h-3.5 w-3.5 text-white" />
               </div>
-              <span className="text-xs font-medium text-emerald-100/70">Akun</span>
+              <span className="text-xs font-medium text-slate-500 dark:text-emerald-100/70">Akun</span>
             </div>
 
             {/* Connector */}
-            <div className="h-px w-8 bg-emerald-300/40" />
+            <div className="h-px w-8 bg-emerald-700/40 dark:bg-emerald-300/40" />
 
             {/* Step 2 — Active */}
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold text-emerald-700">
                 2
               </div>
-              <span className="text-xs font-semibold text-white">Organisasi</span>
+              <span className="text-xs font-semibold text-slate-900 dark:text-white">Organisasi</span>
             </div>
 
             {/* Connector */}
-            <div className="h-px w-8 bg-white/20" />
+            <div className="h-px w-8 bg-slate-300/50 dark:bg-white/20" />
 
             {/* Step 3 — Pending */}
             <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded-full/10 border border-white/20 flex items-center justify-center text-xs font-medium text-emerald-100/60">
+              <div className="h-7 w-7 rounded-full bg-slate-200/50 dark:bg-white/10 border border-slate-300/40 dark:border-white/20 flex items-center justify-center text-xs font-medium text-slate-500 dark:text-emerald-100/60">
                 3
               </div>
-              <span className="text-xs font-medium text-emerald-100/50">Proyek</span>
+              <span className="text-xs font-medium text-slate-400 dark:text-emerald-100/50">Proyek</span>
             </div>
           </div>
         </div>
 
         {/* === COPYRIGHT === */}
         <div className="mt-10 text-center animate-in fade-in duration-700 delay-500">
-          <div className="text-xs text-emerald-100/60 flex items-center gap-2 justify-center">
+          <div className="text-xs text-slate-500 dark:text-emerald-100/60 flex items-center gap-2 justify-center">
             <span>© 2026 Divisi Infrastruktur</span>
-            <span className="h-1 w-1 rounded-full bg-emerald-300/50" />
+            <span className="h-1 w-1 rounded-full bg-emerald-700/50 dark:bg-emerald-300/50" />
             <span>ProManage Platform</span>
           </div>
         </div>

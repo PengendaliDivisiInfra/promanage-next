@@ -8,6 +8,7 @@ import { CheckCircle2, Calculator, FileText } from 'lucide-react';
 import { LoginButton } from './LoginButton';
 import { FeatureShowcase } from '@/components/login/FeatureShowcase';
 import { PremiumBackground } from '@/components/auth/premium-background';
+// PM_LOGIN_ADAPTIVE_TEXT
 import { ThemeToggle } from '@/components/theme-toggle';
 
 export default async function LoginPage() {
@@ -39,7 +40,7 @@ export default async function LoginPage() {
         <div className="flex flex-col items-center text-center mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
 
           {/* Logo in white container */}
-          <div className="mb-6 h-24 w-24 rounded-2xl ring-white/20 flex items-center justify-center">
+          <div className="mb-6 h-24 w-24 rounded-2xl ring-slate-300/40 dark:ring-white/20 flex items-center justify-center">
             <Image
               src="/logo-divisi-infrastruktur-45103c.png"
               alt="Divisi Infrastruktur"
@@ -53,27 +54,27 @@ export default async function LoginPage() {
           {/* Brand text */}
           <div className="flex flex-col items-center gap-1.5 mb-8">
             <div className="flex items-center gap-3">
-              <div className="h-px w-8 bg-emerald-200/60" />
-              <div className="text-[11px] font-semibold text-emerald-200 uppercase tracking-[0.3em]">
+              <div className="h-px w-8 bg-emerald-700/40 dark:bg-emerald-200/60" />
+              <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-200 uppercase tracking-[0.3em]">
                 Divisi
               </div>
-              <div className="h-px w-8 bg-emerald-200/60" />
+              <div className="h-px w-8 bg-emerald-700/40 dark:bg-emerald-200/60" />
             </div>
-            <div className="text-2xl font-extrabold text-white tracking-[0.15em] leading-none">
+            <div className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-[0.15em] leading-none">
               INFRASTRUKTUR
             </div>
           </div>
 
           {/* Hero headline */}
-          <h1 className="max-w-2xl text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.15] mb-4">
+          <h1 className="max-w-2xl text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-4">
             Kelola Proyek Konstruksi SDA
             <br />
-            <span className="bg-gradient-to-r from-emerald-200 to-teal-100 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-200 dark:to-teal-100 bg-clip-text text-transparent">
               Standar PUPR
             </span>
           </h1>
 
-          <p className="max-w-xl text-base text-emerald-50/80 leading-relaxed">
+          <p className="max-w-xl text-base text-slate-600 dark:text-emerald-50/80 leading-relaxed">
             Platform terintegrasi sesuai SE DJBK No. 47/SE/Dk/2026
           </p>
         </div>
@@ -120,9 +121,9 @@ export default async function LoginPage() {
 
         {/* === COPYRIGHT === */}
         <div className="mt-10 text-center animate-in fade-in duration-700 delay-500">
-          <div className="text-xs text-emerald-100/60 flex items-center gap-2 justify-center">
+          <div className="text-xs text-slate-500 dark:text-emerald-100/60 flex items-center gap-2 justify-center">
             <span>© 2026 Divisi Infrastruktur</span>
-            <span className="h-1 w-1 rounded-full bg-emerald-300/50" />
+            <span className="h-1 w-1 rounded-full bg-emerald-700/50 dark:bg-emerald-300/50" />
             <span>ProManage Platform</span>
           </div>
         </div>
