@@ -4,6 +4,10 @@ import { createAdminClient } from '@/lib/supabase/admin';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  // Session 40N: Disabled in production (public debug endpoint using service_role)
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ ok: false, error: 'Debug endpoint disabled' }, { status: 404 });
+  }
   try {
     const admin = createAdminClient();
 
