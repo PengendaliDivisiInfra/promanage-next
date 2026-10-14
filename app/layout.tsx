@@ -30,7 +30,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-full flex flex-col antialiased">
         <Script
-          src="https://cdn.jsdelivr.net/npm/@sentry/browser@9/dist/bundle.min.js"
+          src="https://cdn.jsdelivr.net/npm/@sentry/browser@9/build/bundle.min.js"
           strategy="afterInteractive"
           crossOrigin="anonymous"
         />
