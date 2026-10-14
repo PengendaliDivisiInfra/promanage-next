@@ -223,16 +223,8 @@ export async function getTasksByProject(projectId: string, useAdminClient = fals
     // PRIORITY: stored unit_price (dari explode) > harsatMap > project override > master base
     const storedUnitPrice = r.unit_price != null ? Number(r.unit_price) : null;
     const harsat = (t.ahsp_id && r.hsd_id) ? harsatMap[`${t.ahsp_id}:${r.hsd_id}`] : null;
-    const basePrice = (storedUnitPrice != null && storedUnitPrice > 0)
-      ? storedUnitPrice
-      : ((harsat != null && harsat > 0)
-          ? harsat
-          : ((ovr?.base ?? hsd?.base ?? 0) || 0));
-    const actualPrice = (storedUnitPrice != null && storedUnitPrice > 0)
-      ? storedUnitPrice
-      : ((harsat != null && harsat > 0)
-          ? harsat
-          : ((ovr?.actual ?? ((hsd?.actual && hsd.actual > 0) ? hsd.actual : basePrice)) || basePrice));
+    const basePrice = (harsat != null && harsat > 0) ? harsat : ((ovr?.base != null && ovr.base > 0) ? ovr.base : ((storedUnitPrice != null && storedUnitPrice > 0) ? storedUnitPrice : (hsd?.base || 0)));
+    const actualPrice = (harsat != null && harsat > 0) ? harsat : ((ovr?.actual != null && ovr.actual > 0) ? ovr.actual : ((storedUnitPrice != null && storedUnitPrice > 0) ? storedUnitPrice : ((hsd?.actual && hsd.actual > 0) ? hsd.actual : basePrice)));
     const planCost = qty * basePrice;
     const actualCost = qty * actualPrice;
     const cm = ensureCost(r.task_id);

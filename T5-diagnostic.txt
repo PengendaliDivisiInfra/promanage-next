@@ -1,0 +1,1055 @@
+﻿===== T5 DIAGNOSTIC 2026-10-14 20:55 =====
+
+
+===== FILE: lib\supabase\tasks.ts =====
+import { createClient } from './server';
+import { unstable_noStore as noStore } from 'next/cache';
+
+// Fase 7: extend Task dengan field AHSP + Volume + enriched fields dari JOIN
+export interface Task {
+  id: string;
+  project_id: string;
+  parent_task_id: string | null;
+  task_code: string;
+  wbs: string | null;
+  outline_level: number | null;
+  name: string;
+  duration_days: number | null;
+  start_date: string | null;
+  finish_date: string | null;
+  manual_start: string | null;
+  manual_finish: string | null;
+  schedule_mode: string | null;
+  constraint_type: string | null;
+  constraint_date: string | null;
+  progress_pct: number | null;
+  physical_progress_pct: number | null;
+  is_summary: boolean | null;
+  is_milestone: boolean | null;
+  is_critical: boolean | null;
+  slack_days: number | null;
+  es_days: number | null;
+  ef_days: number | null;
+  ls_days: number | null;
+  lf_days: number | null;
+  priority: string | null;
+  tags: string[] | null;
+  assignee: string | null;
+  notes: string | null;
+  wbs_description: string | null;
+  cost: number | null;
+  actual_cost: number | null;
+  baseline_start: string | null;
+  baseline_finish: string | null;
+  baseline_cost: number | null;
+  is_active: boolean | null;
+  deadline: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  early_start: number | null;
+  early_finish: number | null;
+  late_start: number | null;
+  late_finish: number | null;
+  total_slack: number | null;
+  free_slack: number | null;
+  dependencies: any | null;
+  // Fase 7 â€” AHSP + Volume
+  ahsp_id: string | null;
+  volume: number | null;
+  volume_unit: string | null;
+  unit_converted: any | null;
+  resource_exploded_at: string | null;
+  // Enriched dari JOIN master_ahsp
+  ahsp_code?: string | null;
+  ahsp_description?: string | null;
+  ahsp_unit?: string | null;
+  // Enriched dari assignments (Fase C.2)
+  total_cost?: number;
+  total_actual_cost?: number;
+  cost_breakdown?: { upah: number; bahan: number; alat: number };
+  has_children?: boolean;
+  is_effective_summary?: boolean;
+}
+
+export async function getTasksByProject(projectId: string, useAdminClient = false): Promise<Task[]> {
+  // FORCE dynamic â€” bypass Next.js RSC router cache + fetch cache
+  noStore();
+
+  const supabase: any = useAdminClient
+    ? (await import('./admin')).createAdminClient()
+    : await createClient();
+
+  // 1. Fetch tasks
+  const { data: tasksData, error } = await supabase
+    .from('tasks')
+    .select('*')
+    .eq('project_id', projectId)
+    .order('wbs', { ascending: true })
+    .order('task_code', { ascending: true });
+
+  if (error || !tasksData) {
+    console.error('[getTasksByProject]', error?.message);
+    return [];
+  }
+
+  const tasks = tasksData as Task[];
+  if (tasks.length === 0) return tasks;
+
+  // 2. Fetch master_ahsp
+  const ahspIds = Array.from(new Set(tasks.map((t: any) => t.ahsp_id).filter(Boolean)));
+  const ahspMap: Record<string, any> = {};
+  if (ahspIds.length > 0) {
+    const { data } = await supabase
+      .from('master_ahsp')
+      .select('id, ahsp_code, description, unit')
+      .in('id', ahspIds);
+    (data || []).forEach((a: any) => { ahspMap[a.id] = a; });
+  }
+
+  // 3. Fetch assignments (manual resource entries)
+  const taskIds = tasks.map((t) => t.id);
+  const { data: assigns } = await supabase
+    .from('assignments')
+    .select(`
+      task_id, units,
+      resource:resources (id, hsd_id, category, std_rate)
+    `)
+    .in('task_id', taskIds);
+
+  // 3b. Fetch task_resources (AHSP-driven explosion output)
+  // Robust: coba dengan unit_price dulu; kalau PostgREST belum kenal kolomnya, fallback tanpa unit_price.
+  let taskResQuery: any = await supabase
+    .from('task_resources')
+    .select(`
+      task_id, hsd_id, component_type, coefficient, volume,
+      total_native, total_normalized, unit_price,
+      hsd:master_hsd (id, category, unit, base_price)
+    `)
+    .in('task_id', taskIds);
+
+  let taskRes: any[] | null = taskResQuery.data;
+  if (taskResQuery.error) {
+    console.warn('[getTasksByProject] unit_price query failed â€” fallback:', taskResQuery.error.message);
+    const fallback = await supabase
+      .from('task_resources')
+      .select(`
+        task_id, hsd_id, component_type, coefficient, volume,
+        total_native, total_normalized,
+        hsd:master_hsd (id, category, unit, base_price)
+      `)
+      .in('task_id', taskIds);
+    taskRes = fallback.data || [];
+  }
+
+  // 3c. Fetch ahsp_components.harsat_override untuk ahsp yang dipakai task
+  const harsatMap: Record<string, number> = {};
+  if (ahspIds.length > 0) {
+    const { data: ahspComps } = await supabase
+      .from('ahsp_components')
+      .select('ahsp_id, hsd_id, harsat_override')
+      .in('ahsp_id', ahspIds);
+    (ahspComps || []).forEach((c: any) => {
+      if (c.harsat_override != null && Number(c.harsat_override) > 0) {
+        harsatMap[`${c.ahsp_id}:${c.hsd_id}`] = Number(c.harsat_override);
+      }
+    });
+  }
+
+  // 3d. Fetch project_hsd_overrides (per-project HSD overrides)
+  const overrideMap: Record<string, { base: number | null; actual: number | null }> = {};
+  const { data: hsdOvr } = await supabase
+    .from('project_hsd_overrides')
+    .select('hsd_id, override_base_price, override_actual_price')
+    .eq('project_id', projectId);
+  (hsdOvr || []).forEach((o: any) => {
+    overrideMap[o.hsd_id] = {
+      base: o.override_base_price != null ? Number(o.override_base_price) : null,
+      actual: o.override_actual_price != null ? Number(o.override_actual_price) : null,
+    };
+  });
+
+  // 4. Collect all HSD ids + fetch master prices
+  const hsdIdSet = new Set<string>();
+  (assigns || []).forEach((a: any) => { if (a.resource?.hsd_id) hsdIdSet.add(a.resource.hsd_id); });
+  (taskRes || []).forEach((r: any) => { if (r.hsd_id) hsdIdSet.add(r.hsd_id); });
+  const hsdIds = Array.from(hsdIdSet);
+
+  const hsdPriceMap: Record<string, { base: number; actual: number }> = {};
+  if (hsdIds.length > 0) {
+    const { data: hsdData } = await supabase
+      .from('master_hsd')
+      .select('id, base_price, actual_price')
+      .in('id', hsdIds);
+    (hsdData || []).forEach((h: any) => {
+      hsdPriceMap[h.id] = {
+        base: Number(h.base_price) || 0,
+        actual: Number(h.actual_price) || 0,
+      };
+    });
+  }
+
+  // 5. Compute per-task plan + actual
+  // Priority chain:
+  //   Base:   harsat_override â†’ override_base â†’ master.base
+  //   Actual: harsat_override â†’ override_actual â†’ master.actual (if > 0) â†’ base
+  const costMap: Record<string, { plan: number; actual: number; upah: number; bahan: number; alat: number }> = {};
+  const ensureCost = (tid: string) => {
+    if (!costMap[tid]) costMap[tid] = { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+    return costMap[tid];
+  };
+
+  // 5a. Manual assignments
+  (assigns || []).forEach((a: any) => {
+    const r = a.resource;
+    if (!r) return;
+    const units = Number(a.units) || 0;
+    const hsd = r.hsd_id ? hsdPriceMap[r.hsd_id] : null;
+    const ovr = r.hsd_id ? overrideMap[r.hsd_id] : null;
+    const basePrice = (ovr?.base ?? ((hsd?.base && hsd.base > 0) ? hsd.base : null)) ?? (Number(r.std_rate) || 0);
+    const actualPrice = (ovr?.actual ?? ((hsd?.actual && hsd.actual > 0) ? hsd.actual : null)) ?? basePrice;
+    const planCost = units * basePrice;
+    const actualCost = units * actualPrice;
+    const cm = ensureCost(a.task_id);
+    cm.plan += planCost;
+    cm.actual += actualCost;
+    if (r.category === 'Upah') cm.upah += planCost;
+    else if (r.category === 'Bahan') cm.bahan += planCost;
+    else if (r.category === 'Alat') cm.alat += planCost;
+  });
+
+  // 5b. AHSP task_resources
+  (taskRes || []).forEach((r: any) => {
+    const t = tasks.find((x: any) => x.id === r.task_id);
+    if (!t) return;
+    const qty = Number(r.total_native) || 0;
+    const hsd = r.hsd_id ? hsdPriceMap[r.hsd_id] : null;
+    const ovr = r.hsd_id ? overrideMap[r.hsd_id] : null;
+    // PRIORITY: stored unit_price (dari explode) > harsatMap > project override > master base
+    const storedUnitPrice = r.unit_price != null ? Number(r.unit_price) : null;
+    const harsat = (t.ahsp_id && r.hsd_id) ? harsatMap[`${t.ahsp_id}:${r.hsd_id}`] : null;
+    const basePrice = (storedUnitPrice != null && storedUnitPrice > 0)
+      ? storedUnitPrice
+      : ((harsat != null && harsat > 0)
+          ? harsat
+          : ((ovr?.base ?? hsd?.base ?? 0) || 0));
+    const actualPrice = (storedUnitPrice != null && storedUnitPrice > 0)
+      ? storedUnitPrice
+      : ((harsat != null && harsat > 0)
+          ? harsat
+          : ((ovr?.actual ?? ((hsd?.actual && hsd.actual > 0) ? hsd.actual : basePrice)) || basePrice));
+    const planCost = qty * basePrice;
+    const actualCost = qty * actualPrice;
+    const cm = ensureCost(r.task_id);
+    cm.plan += planCost;
+    cm.actual += actualCost;
+    const cat = r.component_type;
+    if (cat === 'Upah') cm.upah += planCost;
+    else if (cat === 'Bahan') cm.bahan += planCost;
+    else if (cat === 'Alat') cm.alat += planCost;
+  });
+
+  // 6. Build hierarchy (parent_task_id + WBS fallback)
+  const childrenMap: Record<string, string[]> = {};
+  const taskById: Record<string, any> = {};
+  tasks.forEach((t) => { taskById[t.id] = t; });
+
+  tasks.forEach((t) => {
+    if (t.parent_task_id) {
+      if (!childrenMap[t.parent_task_id]) childrenMap[t.parent_task_id] = [];
+      childrenMap[t.parent_task_id].push(t.id);
+    }
+  });
+
+  tasks.forEach((t) => {
+    if (t.parent_task_id || !t.wbs) return;
+    const parts = String(t.wbs).split('.');
+    if (parts.length <= 1) return;
+    const parentWbs = parts.slice(0, -1).join('.');
+    const parent = tasks.find((p) => p.wbs === parentWbs);
+    if (parent) {
+      if (!childrenMap[parent.id]) childrenMap[parent.id] = [];
+      if (!childrenMap[parent.id].includes(t.id)) {
+        childrenMap[parent.id].push(t.id);
+      }
+    }
+  });
+
+  // 7. Leaf cost (fallback manual cost)
+  const leafCost: Record<string, { plan: number; actual: number; upah: number; bahan: number; alat: number }> = {};
+  tasks.forEach((t) => {
+    const hasKids = (childrenMap[t.id] || []).length > 0;
+    if (hasKids || t.is_summary) return;
+
+    const c = costMap[t.id];
+    if (c && c.plan > 0) {
+      leafCost[t.id] = c;
+    } else if (Number(t.cost) > 0) {
+      const manual = Number(t.cost);
+      leafCost[t.id] = { plan: manual, actual: manual, upah: 0, bahan: 0, alat: 0 };
+    }
+  });
+
+  // 8. Recursive rollup (plan + actual)
+  const rollupCache: Record<string, { plan: number; actual: number; upah: number; bahan: number; alat: number }> = {};
+
+  function rollup(id: string, visited: Set<string> = new Set()): { plan: number; actual: number; upah: number; bahan: number; alat: number } {
+    if (rollupCache[id]) return rollupCache[id];
+    if (visited.has(id)) return { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+    visited.add(id);
+
+    const t = taskById[id];
+    if (!t) return { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+
+    const hasKids = (childrenMap[id] || []).length > 0;
+    const isSum = hasKids || t.is_summary;
+
+    if (!isSum) {
+      const c = leafCost[id] || { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+      rollupCache[id] = c;
+      return c;
+    }
+
+    const result = { plan: 0, actual: 0, upah: 0, bahan: 0, alat: 0 };
+    (childrenMap[id] || []).forEach((cid) => {
+      const cc = rollup(cid, visited);
+      result.plan += cc.plan;
+      result.actual += cc.actual;
+      result.upah += cc.upah;
+      result.bahan += cc.bahan;
+      result.alat += cc.alat;
+    });
+    rollupCache[id] = result;
+    return result;
+  }
+
+  // 9. Map results
+  return tasks.map((t) => {
+    const cost = rollup(t.id);
+    const ahsp = t.ahsp_id ? ahspMap[t.ahsp_id] : null;
+    return {
+      ...t,
+      ahsp_code: ahsp?.ahsp_code || null,
+      ahsp_description: ahsp?.description || null,
+      ahsp_unit: ahsp?.unit || null,
+      total_cost: cost.plan,
+      total_actual_cost: cost.actual,
+      cost_breakdown: cost.plan > 0 ? { upah: cost.upah, bahan: cost.bahan, alat: cost.alat } : undefined,
+    };
+  });
+}
+
+export async function getTaskById(taskId: string): Promise<Task | null> {
+  const supabase: any = await createClient();
+
+  const { data, error } = await supabase
+    .from('tasks')
+    .select(`
+      *,
+      ahsp:ahsp_id ( ahsp_code, description, unit )
+    `)
+    .eq('id', taskId)
+    .single();
+
+  if (error) {
+    console.error('[getTaskById]', error.message);
+    return null;
+  }
+
+  if (!data) return null;
+
+  return {
+    ...data,
+    ahsp_code: data.ahsp?.ahsp_code || null,
+    ahsp_description: data.ahsp?.description || null,
+    ahsp_unit: data.ahsp?.unit || null,
+  } as Task;
+}
+
+
+
+===== FILE: app\actions\assignments.ts =====
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { assertProjectAccess } from '@/lib/auth/project-access';
+import { getTaskAssignments, getTaskCostSummary } from '@/lib/resources/assignments';
+
+// ============================================================
+// LIST
+// ============================================================
+export async function listTaskAssignments(taskId: string) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: 'Not authenticated', data: [], summary: null };
+
+  const admin = createAdminClient();
+  const { data: task } = await (admin.from('tasks') as any)
+    .select('project_id').eq('id', taskId).single();
+  if (!task) return { ok: false, error: 'Task tidak ditemukan', data: [], summary: null };
+
+  const access = await assertProjectAccess(user.id, task.project_id, 'viewer');
+  if (!access.ok) return { ok: false, error: access.error, data: [], summary: null };
+
+  const [data, summary] = await Promise.all([
+    getTaskAssignments(taskId),
+    getTaskCostSummary(taskId),
+  ]);
+  return { ok: true, data, summary };
+}
+
+// ============================================================
+// UPSERT (edit units / work_hours / notes)
+// ============================================================
+export async function updateAssignment(
+  assignmentId: string,
+  updates: { units?: number; work_hours?: number; notes?: string },
+) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+    const { data: existing } = await (admin.from('assignments') as any)
+      .select('id, task_id, source, tasks:task_id (project_id)')
+      .eq('id', assignmentId)
+      .single();
+    if (!existing) return { ok: false, error: 'Assignment tidak ditemukan' };
+
+    const projectId = (existing as any).tasks?.project_id;
+    const access = await assertProjectAccess(user.id, projectId, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    const patch: any = {};
+    if (updates.units !== undefined) patch.units = Number(updates.units) || 0;
+    if (updates.work_hours !== undefined) patch.work_hours = Number(updates.work_hours) || 0;
+    if (updates.notes !== undefined) patch.notes = updates.notes || null;
+    // Edit dari user = pindah source ke manual
+    if (existing.source === 'ahsp_auto') patch.source = 'manual';
+
+    const { error } = await (admin.from('assignments') as any)
+      .update(patch)
+      .eq('id', assignmentId);
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePath('/tasks');
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+// ============================================================
+// ADD (tambah assignment manual ke task)
+// ============================================================
+export async function addTaskAssignment(
+  taskId: string,
+  resourceId: string,
+  units: number,
+  workHours: number,
+) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+    const { data: task } = await (admin.from('tasks') as any)
+      .select('project_id').eq('id', taskId).single();
+    if (!task) return { ok: false, error: 'Task tidak ditemukan' };
+
+    const access = await assertProjectAccess(user.id, task.project_id, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    // Cek resource milik project yang sama
+    const { data: res } = await (admin.from('resources') as any)
+      .select('id').eq('id', resourceId).eq('project_id', task.project_id).maybeSingle();
+    if (!res) return { ok: false, error: 'Resource tidak ditemukan di project ini' };
+
+    const { error } = await (admin.from('assignments') as any)
+      .upsert({
+        task_id: taskId,
+        resource_id: resourceId,
+        units: Number(units) || 0,
+        work_hours: Number(workHours) || 0,
+        effort_driven: false,
+        source: 'manual',
+      }, { onConflict: 'task_id,resource_id' });
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePath('/tasks');
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+// ============================================================
+// DELETE
+// ============================================================
+export async function deleteAssignment(assignmentId: string) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+    const { data: existing } = await (admin.from('assignments') as any)
+      .select('id, task_id, source, tasks:task_id (project_id)')
+      .eq('id', assignmentId)
+      .single();
+    if (!existing) return { ok: false, error: 'Assignment tidak ditemukan' };
+
+    const projectId = (existing as any).tasks?.project_id;
+    const access = await assertProjectAccess(user.id, projectId, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    if (existing.source === 'ahsp_auto') {
+      return { ok: false, error: 'Assignment otomatis dari AHSP. Klik "Reset ke AHSP" untuk restore semua.' };
+    }
+
+    const { error } = await (admin.from('assignments') as any)
+      .delete()
+      .eq('id', assignmentId);
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePath('/tasks');
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+// ============================================================
+// RESET to AHSP (hapus semua manual + re-explode)
+// ============================================================
+export async function resetTaskToAHSP(taskId: string) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+    const { data: task } = await (admin.from('tasks') as any)
+      .select('project_id, ahsp_id, volume').eq('id', taskId).single();
+    if (!task) return { ok: false, error: 'Task tidak ditemukan' };
+
+    const access = await assertProjectAccess(user.id, task.project_id, 'member');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    if (!task.ahsp_id || !task.volume) {
+      return { ok: false, error: 'Task belum punya AHSP + Volume' };
+    }
+
+    // Hapus semua assignment (auto + manual)
+    await (admin.from('assignments') as any).delete().eq('task_id', taskId);
+
+    // Re-explode via RPC
+    const { error } = await (admin.rpc as any)('sync_task_resources_to_assignments', {
+      p_task_id: taskId,
+    });
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePath('/tasks');
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+// ============================================================
+// LIST project resources untuk picker di AddResourceDialog
+// ============================================================
+export async function listProjectResourcesForPicker(projectId: string) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
+  const access = await assertProjectAccess(user.id, projectId, 'viewer');
+  if (!access.ok) return [];
+
+  const admin = createAdminClient();
+  const { data } = await (admin.from('resources') as any)
+    .select('id, code, name, category, unit, std_rate, source')
+    .eq('project_id', projectId)
+    .eq('is_active', true)
+    .order('category', { ascending: true })
+    .order('code', { ascending: true });
+
+  return data || [];
+}
+// ============================================================
+// GET SUMMARY COST BREAKDOWN â€” untuk summary task & project goal
+// Return: direct children + aggregated resources dari semua descendant
+// ============================================================
+export async function getSummaryCostBreakdown(taskId: string) {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated' };
+
+    const admin = createAdminClient();
+
+    // 1. Get target task
+    const { data: task } = await (admin.from('tasks') as any)
+      .select('id, project_id, task_code, name, wbs, is_summary, outline_level')
+      .eq('id', taskId)
+      .single();
+    if (!task) return { ok: false, error: 'Task tidak ditemukan' };
+
+    const access = await assertProjectAccess(user.id, task.project_id, 'viewer');
+    if (!access.ok) return { ok: false, error: access.error };
+
+    // 2. Get all project tasks
+    const { data: allTasks } = await (admin.from('tasks') as any)
+      .select('id, task_code, name, wbs, parent_task_id, is_summary, outline_level, cost')
+      .eq('project_id', task.project_id)
+      .order('wbs', { ascending: true });
+
+    if (!allTasks) return { ok: false, error: 'Tasks fetch failed' };
+
+    // 3. Build children map (parent_task_id + WBS fallback)
+    const taskById: Record<string, any> = {};
+    allTasks.forEach((t: any) => { taskById[t.id] = t; });
+
+    const childrenMap: Record<string, string[]> = {};
+    allTasks.forEach((t: any) => {
+      if (t.parent_task_id) {
+        if (!childrenMap[t.parent_task_id]) childrenMap[t.parent_task_id] = [];
+        childrenMap[t.parent_task_id].push(t.id);
+      }
+    });
+    // WBS fallback
+    allTasks.forEach((t: any) => {
+      if (t.parent_task_id || !t.wbs) return;
+      const parts = String(t.wbs).split('.');
+      if (parts.length <= 1) return;
+      const parentWbs = parts.slice(0, -1).join('.');
+      const parent = allTasks.find((p: any) => p.wbs === parentWbs);
+      if (parent) {
+        if (!childrenMap[parent.id]) childrenMap[parent.id] = [];
+        if (!childrenMap[parent.id].includes(t.id)) childrenMap[parent.id].push(t.id);
+      }
+    });
+
+    // 4. Collect ALL descendants (recursive)
+    function collectDescendants(id: string, acc: string[] = []): string[] {
+      const children = childrenMap[id] || [];
+      children.forEach((cid) => {
+        acc.push(cid);
+        collectDescendants(cid, acc);
+      });
+      return acc;
+    }
+    const descendantIds = collectDescendants(taskId);
+    const allIds = [taskId, ...descendantIds];
+
+    // 5. Get assignments untuk semua id (target + descendants)
+    const { data: assigns } = await (admin.from('assignments') as any)
+      .select(`
+        task_id, units,
+        resource:resources (id, code, name, category, unit, std_rate)
+      `)
+      .in('task_id', allIds);
+
+    // 6. Cost per leaf task (fallback manual cost untuk leaf tanpa assignment)
+    const leafCost: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+    (assigns || []).forEach((a: any) => {
+      const r = a.resource;
+      if (!r) return;
+      const cost = (Number(a.units) || 0) * (Number(r.std_rate) || 0);
+      if (!leafCost[a.task_id]) leafCost[a.task_id] = { total: 0, upah: 0, bahan: 0, alat: 0 };
+      leafCost[a.task_id].total += cost;
+      if (r.category === 'Upah') leafCost[a.task_id].upah += cost;
+      else if (r.category === 'Bahan') leafCost[a.task_id].bahan += cost;
+      else if (r.category === 'Alat') leafCost[a.task_id].alat += cost;
+    });
+
+    // Fallback manual cost untuk leaf tanpa assignment
+    allTasks.forEach((t: any) => {
+      const hasKids = (childrenMap[t.id] || []).length > 0;
+      if (hasKids || t.is_summary) return;
+      if (!leafCost[t.id]) {
+        const manual = Number(t.cost) || 0;
+        if (manual > 0) leafCost[t.id] = { total: manual, upah: 0, bahan: 0, alat: 0 };
+      }
+    });
+
+    // 7. Rollup cost per task (recursive)
+    const rollupCache: Record<string, { total: number; upah: number; bahan: number; alat: number }> = {};
+    function rollup(id: string): { total: number; upah: number; bahan: number; alat: number } {
+      if (rollupCache[id]) return rollupCache[id];
+      const t = taskById[id];
+      if (!t) return { total: 0, upah: 0, bahan: 0, alat: 0 };
+      const hasKids = (childrenMap[id] || []).length > 0;
+      const isSum = hasKids || t.is_summary;
+      if (!isSum) {
+        const c = leafCost[id] || { total: 0, upah: 0, bahan: 0, alat: 0 };
+        rollupCache[id] = c;
+        return c;
+      }
+      const result = { total: 0, upah: 0, bahan: 0, alat: 0 };
+      (childrenMap[id] || []).forEach((cid) => {
+        const childCost = rollup(cid);
+        result.total += childCost.total;
+        result.upah += childCost.upah;
+        result.bahan += childCost.bahan;
+        result.alat += childCost.alat;
+      });
+      rollupCache[id] = result;
+      return result;
+    }
+
+    // 8. Direct children breakdown
+    const directChildIds = childrenMap[taskId] || [];
+    const totalCost = rollup(taskId).total;
+    const children = directChildIds.map((cid) => {
+      const child = taskById[cid];
+      const childCost = rollup(cid);
+      return {
+        id: cid,
+        task_code: child?.task_code || '',
+        name: child?.name || '',
+        wbs: child?.wbs || '',
+        outline_level: child?.outline_level || 0,
+        is_summary: !!child?.is_summary || (childrenMap[cid] || []).length > 0,
+        cost: childCost.total,
+        percent: totalCost > 0 ? (childCost.total / totalCost) * 100 : 0,
+      };
+    }).sort((a, b) => (a.wbs || '').localeCompare(b.wbs || ''));
+
+    // 9. Aggregated resources dari SEMUA descendants
+    const resAgg: Record<string, { code: string; name: string; category: string; unit: string; std_rate: number; total_units: number; total_cost: number; task_count: Set<string> }> = {};
+    (assigns || []).forEach((a: any) => {
+      const r = a.resource;
+      if (!r) return;
+      const key = r.code || r.id;
+      if (!resAgg[key]) {
+        resAgg[key] = {
+          code: r.code || '',
+          name: r.name || '',
+          category: r.category || 'Bahan',
+          unit: r.unit || '',
+          std_rate: Number(r.std_rate) || 0,
+          total_units: 0,
+          total_cost: 0,
+          task_count: new Set(),
+        };
+      }
+      resAgg[key].total_units += Number(a.units) || 0;
+      resAgg[key].total_cost += (Number(a.units) || 0) * (Number(r.std_rate) || 0);
+      resAgg[key].task_count.add(a.task_id);
+    });
+
+    const resources = Object.values(resAgg).map((r) => ({
+      code: r.code,
+      name: r.name,
+      category: r.category,
+      unit: r.unit,
+      std_rate: r.std_rate,
+      total_units: r.total_units,
+      total_cost: r.total_cost,
+      task_count: r.task_count.size,
+    })).sort((a, b) => (a.category || '').localeCompare(b.category || '') || (a.code || '').localeCompare(b.code || ''));
+
+    const totals = rollup(taskId);
+
+    return {
+      ok: true,
+      task: {
+        id: task.id,
+        task_code: task.task_code,
+        name: task.name,
+        is_summary: task.is_summary,
+      },
+      children,
+      resources,
+      totals,
+      descendant_count: descendantIds.length,
+    };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+}
+
+
+===== FILE: lib\ahsp\resource-explosion.ts =====
+import { createAdminClient } from '@/lib/supabase/admin';
+import { getProjectUnitConversions, convertUnit, getNormalizedUnit } from './project-hsd';
+
+// ============================================================
+// EXPLODE satu task: baca volume + AHSP â†’ task_resources
+// ============================================================
+export async function explodeTaskResources(taskId: string): Promise<{
+  ok: boolean;
+  task_id: string;
+  resources_count: number;
+  error?: string;
+}> {
+  const admin = createAdminClient();
+
+  // 1. Fetch task
+  const { data: task } = await (admin.from('tasks') as any)
+    .select('id, project_id, name, ahsp_id, volume, volume_unit')
+    .eq('id', taskId)
+    .single();
+
+  if (!task) return { ok: false, task_id: taskId, resources_count: 0, error: 'Task tidak ditemukan' };
+  if (!task.ahsp_id) return { ok: false, task_id: taskId, resources_count: 0, error: 'Task belum punya AHSP' };
+  if (!task.volume || Number(task.volume) <= 0) return { ok: false, task_id: taskId, resources_count: 0, error: 'Volume tidak valid' };
+
+  // 2. Fetch AHSP components + HSD + harsat_override
+  const { data: components } = await (admin.from('ahsp_components') as any)
+    .select('id, component_type, coefficient, harsat_override, hsd:master_hsd(id, code, name, category, unit, base_price)')
+    .eq('ahsp_id', task.ahsp_id);
+
+  if (!components || components.length === 0) {
+    return { ok: false, task_id: taskId, resources_count: 0, error: 'AHSP tidak punya komponen' };
+  }
+
+  // 3. Get conversions (project-aware)
+  const conversions = await getProjectUnitConversions(task.project_id);
+
+  // 4. Compute resources array
+  const resources: any[] = [];
+  for (const c of components) {
+    const hsd = (c as any).hsd;
+    if (!hsd) continue;
+
+    const totalNative = Number(task.volume) * Number(c.coefficient);
+    const targetInfo = getNormalizedUnit(hsd.category, hsd.name, hsd.unit);
+    const conv = convertUnit(totalNative, hsd.unit, targetInfo.unit, targetInfo.material, conversions);
+
+    // PRIORITY: harsat_override > master_hsd.base_price
+    const hasHarsat = (c as any).harsat_override != null && Number((c as any).harsat_override) > 0;
+    const unitPrice = hasHarsat
+      ? Number((c as any).harsat_override)
+      : (Number(hsd.base_price) || 0);
+
+    resources.push({
+      task_id: taskId,
+      project_id: task.project_id,
+      hsd_id: hsd.id,
+      component_type: c.component_type,
+      coefficient: Number(c.coefficient),
+      volume: Number(task.volume),
+      total_native: totalNative,
+      native_unit: hsd.unit,
+      total_normalized: conv.found ? conv.value : null,
+      normalized_unit: conv.found ? targetInfo.unit : null,
+      conversion_factor: conv.factor || null,
+      unit_price: unitPrice,
+    });
+  }
+
+  // 5. Delete old + insert new (idempotent)
+  await (admin.from('task_resources') as any).delete().eq('task_id', taskId);
+
+  const CHUNK = 200;
+  for (let i = 0; i < resources.length; i += CHUNK) {
+    const chunk = resources.slice(i, i + CHUNK);
+    const { error: insErr } = await (admin.from('task_resources') as any).insert(chunk);
+    if (insErr) return { ok: false, task_id: taskId, resources_count: 0, error: insErr.message };
+  }
+
+  // 6. Update task marker
+  await (admin.from('tasks') as any)
+    .update({ resource_exploded_at: new Date().toISOString() })
+    .eq('id', taskId);
+
+  return { ok: true, task_id: taskId, resources_count: resources.length };
+}
+
+// ============================================================
+// ROLLUP semua task di project â†’ total kebutuhan resource
+// ============================================================
+export async function rollupProjectResources(projectId: string) {
+  const admin = createAdminClient();
+
+  const { data } = await (admin.from('task_resources') as any)
+    .select(`
+      hsd_id, component_type, native_unit, normalized_unit,
+      total_native, total_normalized,
+      hsd:master_hsd(code, name, category)
+    `)
+    .eq('project_id', projectId);
+
+  if (!data || data.length === 0) return [];
+
+  const grouped: Record<string, any> = {};
+  for (const r of data) {
+    const key = r.hsd_id;
+    const hsd = (r as any).hsd;
+    if (!hsd) continue;
+
+    if (!grouped[key]) {
+      grouped[key] = {
+        hsd_id: r.hsd_id,
+        code: hsd.code,
+        name: hsd.name,
+        category: hsd.category,
+        native_unit: r.native_unit,
+        normalized_unit: r.normalized_unit,
+        total_native: 0,
+        total_normalized: 0,
+        rows_count: 0,
+      };
+    }
+    grouped[key].total_native += Number(r.total_native || 0);
+    grouped[key].total_normalized += Number(r.total_normalized || 0);
+    grouped[key].rows_count += 1;
+  }
+
+  return Object.values(grouped).sort((a: any, b: any) =>
+    a.category.localeCompare(b.category) || a.code.localeCompare(b.code)
+  );
+}
+
+// ============================================================
+// BATCH EXPLODE semua task di project (untuk recalculate massal)
+// ============================================================
+export async function explodeAllProjectTasks(projectId: string): Promise<{
+  ok: boolean;
+  processed: number;
+  failed: number;
+  errors: string[];
+}> {
+  const admin = createAdminClient();
+  const { data: tasks } = await (admin.from('tasks') as any)
+    .select('id')
+    .eq('project_id', projectId)
+    .not('ahsp_id', 'is', null)
+    .gt('volume', 0);
+
+  let processed = 0;
+  let failed = 0;
+  const errors: string[] = [];
+
+  for (const t of tasks || []) {
+    const r = await explodeTaskResources(t.id);
+    if (r.ok) processed++;
+    else {
+      failed++;
+      if (errors.length < 10) errors.push(`[${t.id}] ${r.error}`);
+    }
+  }
+
+  return { ok: failed === 0, processed, failed, errors };
+}
+
+### NOT FOUND: lib\hsd\resolve-price.ts
+
+### NOT FOUND: lib\pricing\resolve-price.ts
+
+### FOLDER: supabase\migrations
+001_initial_schema.sql
+002_rls_policies.sql
+003_project_members_and_invites.sql
+004_master_ahsp_refactor.sql
+005_master_hsd_refactor.sql
+006_ahsp_audit_log.sql
+007a_ahsp_components.sql
+007b_master_kategori_sda.sql
+007c_master_unit_conversion.sql
+007d_project_hsd_overrides.sql
+007e_project_unit_conversion_overrides.sql
+007f_task_resources.sql
+007g_project_audit_log.sql
+008_ahsp_estimated_flag.sql
+009_ahsp_audit_indexes.sql
+009_enrich_hsd_from_v6.sql
+010_master_ahsp_custom_fields.sql
+011_hsd_project_specific.sql
+012_master_faktor_referensi.sql
+013a_hsd_alat_detail_extend.sql
+013b_project_hsd_alat_overrides.sql
+014_master_alat_produktivitas.sql
+015_master_faktor_alat.sql
+016_extend_kolom_alat.sql
+017_pompa_simulasi.sql
+018_resource_assignment.sql
+019_fix_resource_std_rate.sql
+020_auto_recompute_task_cost.sql
+021_auto_compute_task_hierarchy.sql
+022_progress_history.sql
+023_progress_history_trigger.sql
+024_progress_volume.sql
+025_daily_target_project_params.sql
+026_daily_target_calendar.sql
+027_daily_targets.sql
+028_fix_daily_target_rls.sql
+029_project_deletion.sql
+030_task_unit_price.sql
+031_fix_task_resources_explosion.sql
+032_readiness_and_baseline_label.sql
+033_obs_code.sql
+034_variance_narratives.sql
+035_patch_recompute_cost.sql
+035_snapshot_freeze_and_baseline_log.sql
+036_cost_override_rap.sql
+20261008_evm_snapshots.sql
+
+
+===== GREP: total_cost =====
+\app\(dashboard)\reports\ipmr\[projectId]\baseline-log\page.tsx:108: <td className={'px-3 py-2 text-right font-mono ' + ((c.summary?.delta_total_cost || 0) >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+\app\(dashboard)\reports\ipmr\[projectId]\baseline-log\page.tsx:109: {fmtRp(c.summary?.delta_total_cost || 0)}
+\app\(dashboard)\reports\portfolio\resources\page.tsx:124: <CatStat label="Upah" count={data.by_category.upah.family_count} units={data.by_category.upah.total_units} cost={data.by_category.upah.total_cost} color="text-blue-700" />
+\app\(dashboard)\reports\portfolio\resources\page.tsx:125: <CatStat label="Bahan" count={data.by_category.bahan.family_count} units={data.by_category.bahan.total_units} cost={data.by_category.bahan.total_cost} color="text-amber-700" />
+\app\(dashboard)\reports\portfolio\resources\page.tsx:126: <CatStat label="Alat" count={data.by_category.alat.family_count} units={data.by_category.alat.total_units} cost={data.by_category.alat.total_cost} color="text-emerald-700" />
+\app\(dashboard)\reports\portfolio\resources\page.tsx:127: <CatStat label="Lain-lain" count={data.by_category.other.family_count} units={data.by_category.other.total_units} cost={data.by_category.other.total_cost} color="text-slate-700" />
+\app\(dashboard)\reports\portfolio\resources\page.tsx:292: <td className="px-2 py-2 text-right font-mono">{fmtRp(f.total_cost)}</td>
+\app\(dashboard)\reports\rab\[projectId]\page.tsx:98: const pct = data.total_rab > 0 ? (a.total_cost / data.total_rab) * 100 : 0;
+\app\(dashboard)\reports\rab\[projectId]\page.tsx:107: <td className="px-3 py-2 text-right font-mono font-semibold">{fmt(a.total_cost)}</td>
+\app\actions\assignments.ts:354: const resAgg: Record<string, { code: string; name: string; category: string; unit: string; std_rate: number; total_units: number; total_cost: number; task_count: Set<string> }> = {};
+\app\actions\assignments.ts:367: total_cost: 0,
+\app\actions\assignments.ts:372: resAgg[key].total_cost += (Number(a.units) || 0) * (Number(r.std_rate) || 0);
+\app\actions\assignments.ts:383: total_cost: r.total_cost,
+\app\actions\baseline-log.ts:70: delta_total_cost: 0,
+\app\actions\baseline-log.ts:113: delta_total_cost: deltaTotalCost,
+\app\actions\baseline-log.ts:158: delta_total_cost: 0,
+\components\reports\ApplyRebaselineModal.tsx:162: <div><span className="text-muted-foreground">Delta Cost:</span> <strong>Rp {Math.round(preview.summary.delta_total_cost).toLocaleString('id-ID')}</strong></div>
+\components\resources\ResourceGraphView.tsx:25: total_cost: number;
+\components\resources\ResourceGraphView.tsx:359: {r.total_cost > 0
+\components\resources\ResourceGraphView.tsx:360: ? 'Rp ' + (r.total_cost / 1000).toFixed(0) + 'k'
+\components\tasks\TaskAssignmentPanel.tsx:34: total_cost: number;
+\components\tasks\TaskAssignmentPanel.tsx:139: a.total_cost.toFixed(0),
+\components\tasks\TaskAssignmentPanel.tsx:274: {fmtRp(items.reduce((s, a) => s + a.total_cost, 0))}
+\components\tasks\TaskAssignmentPanel.tsx:335: {fmtRp(a.total_cost)}
+\components\tasks\TaskCostDetailDialog.tsx:24: total_cost: number;
+\components\tasks\TaskCostDetailDialog.tsx:52: total_cost: number;
+\components\tasks\TaskCostDetailDialog.tsx:283: {fmtRp(items.reduce((s, r) => s + r.total_cost, 0))}
+\components\tasks\TaskCostDetailDialog.tsx:306: {fmtRp(r.total_cost)}
+\components\tasks\TaskCostDetailDialog.tsx:323: {fmtRp(assignments.reduce((s, a) => s + a.total_cost, 0))}
+\components\tasks\TaskCostDetailDialog.tsx:327: const total = grouped[cat].reduce((s, a) => s + a.total_cost, 0);
+\components\tasks\TaskCostDetailDialog.tsx:376: {fmtRp(a.total_cost)}
+\components\tasks\TaskSheet.tsx:386: accessorKey: 'total_cost', header: 'COST (RAB)', size: 110,
+\components\tasks\TaskSheet.tsx:389: const total = Number((task as any).total_cost) || 0;
+\components\tasks\TaskSheet.tsx:413: const plan = Number((task as any).total_cost) || 0;
+\components\tasks\TaskSheet.tsx:437: const plan = Number(task.total_cost) || 0;
+\components\tasks\TaskSheet.tsx:644: totalCost={Number((costTask as any)?.total_cost) || 0}
+\lib\ipmr\build-portfolio-resources.ts:69: upah: { family_count: 0, total_units: 0, total_cost: 0 },
+\lib\ipmr\build-portfolio-resources.ts:70: bahan: { family_count: 0, total_units: 0, total_cost: 0 },
+\lib\ipmr\build-portfolio-resources.ts:71: alat: { family_count: 0, total_units: 0, total_cost: 0 },
+\lib\ipmr\build-portfolio-resources.ts:72: other: { family_count: 0, total_units: 0, total_cost: 0 },
+\lib\ipmr\build-portfolio-resources.ts:154: total_cost: number;
+\lib\ipmr\build-portfolio-resources.ts:180: total_cost: 0,
+\lib\ipmr\build-portfolio-resources.ts:208: entry.total_cost += units * rate;
+\lib\ipmr\build-portfolio-resources.ts:303: total_cost: f.total_cost,
+\lib\ipmr\build-portfolio-resources.ts:339: upah: { family_count: 0, total_units: 0, total_cost: 0 },
+\lib\ipmr\build-portfolio-resources.ts:340: bahan: { family_count: 0, total_units: 0, total_cost: 0 },
+\lib\ipmr\build-portfolio-resources.ts:341: alat: { family_count: 0, total_units: 0, total_cost: 0 },
+\lib\ipmr\build-portfolio-resources.ts:342: other: { family_count: 0, total_units: 0, total_cost: 0 },
+\lib\ipmr\build-portfolio-resources.ts:348: byCat[key].total_cost += f.total_cost;
+\lib\ipmr\pdf-baseline-log.ts:103: const totalDeltaCost = data.changes.reduce((s, c) => s + (c.summary?.delta_total_cost || 0), 0);
+\lib\ipmr\pdf-baseline-log.ts:136: fmtRp(c.summary?.delta_total_cost || 0),
+\lib\ipmr\types-baseline-log.ts:28: delta_total_cost: number;
+\lib\ipmr\types-portfolio-resources.ts:11: total_cost: number;
+\lib\ipmr\types-portfolio-resources.ts:48: upah: { family_count: number; total_units: number; total_cost: number };
+\lib\ipmr\types-portfolio-resources.ts:49: bahan: { family_count: number; total_units: number; total_cost: number };
+\lib\ipmr\types-portfolio-resources.ts:50: alat: { family_count: number; total_units: number; total_cost: number };
+\lib\ipmr\types-portfolio-resources.ts:51: other: { family_count: number; total_units: number; total_cost: number };
+\lib\ipmr\xlsx-baseline-log.ts:81: c.summary?.delta_total_cost || 0,
+\lib\rab\generate-rab.ts:255: const ahspMap2: Record<string, { ahsp_code: string; ahsp_description: string | null; unit: string | null; task_count: number; total_volume: number; total_cost: number }> = {};
+\lib\rab\generate-rab.ts:271: total_cost: 0,
