@@ -461,6 +461,37 @@ Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA,
 
 ---
 
+## REMINDER KRITIS
+
+<!-- PM_REMINDER_KRITIS_V1 -->
+
+1. **JANGAN revoke legacy service_role JWT** sampai migrasi sb_secret_* proper selesai
+   - Legacy JWT masih dipakai production
+   - Format sb_secret_* butuh @supabase/supabase-js minimum version tertentu (cek dulu sebelum migrate)
+   - Sudah pernah dicoba dan rollback (Session 40N) karena Worker crash Error 1102
+
+2. **PowerShell single-quote TIDAK interpolasi escape sequences**
+   - Karakter backtick-n di dalam single-quote disimpan sebagai 2 karakter literal (backtick + n), bukan newline
+   - Gunakan double-quote untuk escape, atau line-array + join
+   - Contoh aman: bikin array of string lalu join dengan newline
+
+3. **Next.js 16: middleware bernama proxy.ts** (bukan middleware.ts)
+   - Letak: root repo (D:\promanage-next\proxy.ts)
+   - Jalan SEBELUM page.tsx — penting saat debugging redirect
+   - Kalau butuh bypass guard untuk dev/test, patch di 2 layer: proxy.ts + page.tsx
+
+4. **next-themes jangan dipakai** — sudah diganti custom provider
+   - Penyebab: bug bundler OpenNext Cloudflare (helper __name not defined)
+   - Lokasi provider: lib/theme/theme-context.tsx
+
+5. **Semua langkah edit file di sesi 40R/40S dilakukan via PowerShell**
+   - Tidak pakai VS Code manual edit
+   - Pattern yang dipakai: read file + .Replace() + write back UTF-8 no-BOM
+   - Untuk file multi-line: split dengan newline, manipulasi array, join dengan newline
+   - Wajib WriteAllText dengan UTF8Encoding(false) — jangan Out-File
+
+---
+
 ## ATURAN DEPLOY
 
 1. pnpm build (lokal, cek Compiled successfully)
