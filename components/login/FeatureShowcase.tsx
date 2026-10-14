@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { X, Zap, ShieldCheck, FileText, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+// PM_FEATURESHOWCASE_ADAPTIVE
 
 type FeatureKey = 'hemat' | 'standar' | 'output';
 
@@ -13,10 +14,10 @@ export function FeatureShowcase() {
     <>
       {/* Section header */}
       <div className="text-center mb-6">
-        <div className="text-[10px] font-semibold text-emerald-200/70 uppercase tracking-[0.3em] mb-2">
+        <div className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-200/70 uppercase tracking-[0.3em] mb-2">
           Fitur Unggulan
         </div>
-        <div className="text-base font-bold text-white">
+        <div className="text-base font-bold text-slate-900 dark:text-white">
           Satu platform, semua yang Anda butuhkan
         </div>
       </div>
@@ -32,36 +33,36 @@ export function FeatureShowcase() {
               onClick={() => setActiveModal(f.key)}
               className={cn(
                 'group relative text-left rounded-2xl p-5 transition-all duration-200',
-                'bg-white/10 backdrop-blur-md border border-white/15',
-                'hover:bg-white/15 hover:border-white/25 hover:-translate-y-0.5',
-                'hover:shadow-2xl hover:shadow-emerald-900/30',
+                'bg-white/70 dark:bg-white/10 backdrop-blur-md border border-slate-200 dark:border-white/15',
+                'hover:bg-white/95 dark:hover:bg-white/15 hover:border-slate-300 dark:hover:border-white/25 hover:-translate-y-0.5',
+                'hover:shadow-xl dark:hover:shadow-2xl hover:shadow-slate-400/20 dark:hover:shadow-emerald-900/30',
               )}
             >
               {/* Icon */}
-              <div className="h-11 w-11 rounded-xl bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center mb-4">
-                <Icon className="h-5 w-5 text-emerald-100" />
+              <div className="h-11 w-11 rounded-xl bg-emerald-100 dark:bg-emerald-400/20 border border-emerald-300/60 dark:border-emerald-300/30 flex items-center justify-center mb-4">
+                <Icon className="h-5 w-5 text-emerald-700 dark:text-emerald-100" />
               </div>
 
               {/* Headline */}
-              <div className="text-lg font-bold text-white mb-1.5 tracking-tight">
+              <div className="text-lg font-bold text-slate-900 dark:text-white mb-1.5 tracking-tight">
                 {f.headline}
               </div>
-              <div className="text-sm text-emerald-50/80 leading-relaxed mb-4">
+              <div className="text-sm text-slate-600 dark:text-emerald-50/80 leading-relaxed mb-4">
                 {f.sub}
               </div>
 
               {/* Bullet points */}
               <div className="space-y-1.5 mb-5">
                 {f.bullets.map((b) => (
-                  <div key={b} className="flex items-center gap-2 text-xs text-emerald-50/90">
-                    <div className="h-1 w-1 rounded-full bg-emerald-300 shrink-0" />
+                  <div key={b} className="flex items-center gap-2 text-xs text-slate-600 dark:text-emerald-50/90">
+                    <div className="h-1 w-1 rounded-full bg-emerald-600 dark:bg-emerald-300 shrink-0" />
                     <span>{b}</span>
                   </div>
                 ))}
               </div>
 
               {/* CTA */}
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-200 group-hover:text-emerald-100 group-hover:gap-2.5 transition-all">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-200 group-hover:text-emerald-800 dark:group-hover:text-emerald-100 group-hover:gap-2.5 transition-all">
                 <span>Lihat contoh</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </div>
@@ -132,7 +133,7 @@ function PreviewModal({
         <div className="sticky top-0 z-10 bg-slate-900/95 backdrop-blur border-b border-white/10 px-6 py-4 flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-xl bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0">
-              <Icon className="h-5 w-5 text-emerald-100" />
+              <Icon className="h-5 w-5 text-emerald-700 dark:text-emerald-100" />
             </div>
             <div>
               <div className="text-lg font-bold text-white leading-tight">{feature.headline}</div>
