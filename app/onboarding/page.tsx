@@ -21,11 +21,12 @@ export default async function OnboardingPage({
     const { data: { user } } = await supabase.auth.getUser();
     if (!isPreview && !user) redirect('/login');
 
-    const { data: profile } = await supabase
+    const { data: profile } = user ? await supabase
       .from('profiles')
       .select('org_id')
-      .eq('id', user.id)
-      .single();
+      .eq('id', user?.id ?? '')
+      .single()
+      : { data: null };
 
     if (!isPreview && profile?.org_id) {
       redirect('/dashboard');
