@@ -323,3 +323,97 @@ export async function getTasksByProjectAction(projectId: string) {
     return null;
   }
 }
+
+// ============================================================
+// SESSION 40R — Batch update untuk Task Sheet (paste / formula bar)
+// ============================================================
+export async function updateTaskSheetCells(
+  updates: Array<{ taskId: string; field: string; value: any }>,
+): Promise<{ ok: boolean; applied: number; failed: number; error?: string; errors?: string[] }> {
+  if (!updates || updates.length === 0) return { ok: true, applied: 0, failed: 0 };
+
+  const supabase: any = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, applied: 0, failed: 0, error: 'Not authenticated' };
+
+  const byTask: Record<string, Record<string, any>> = {};
+  for (const u of updates) {
+    if (!u?.taskId || !u?.field) continue;
+    if (!byTask[u.taskId]) byTask[u.taskId] = {};
+    byTask[u.taskId][u.field] = u.value;
+  }
+
+  const taskIds = Object.keys(byTask);
+  if (taskIds.length === 0) return { ok: true, applied: 0, failed: 0 };
+
+  const { data: rows } = await supabase
+    .from('tasks').select('id, project_id').in('id', taskIds);
+  const projectByTask: Record<string, string> = {};
+  (rows || []).forEach((r: any) => { projectByTask[r.id] = r.project_id; });
+
+  const errors: string[] = [];
+  let applied = 0;
+  let failed = 0;
+  const touchedProjects = new Set<string>();
+  const volumeChanged: string[] = [];
+
+  for (const taskId of taskIds) {
+    const patch = byTask[taskId];
+    const u: any = {};
+    if (patch.name !== undefined) u.name = String(patch.name ?? '').trim() || null;
+    if (patch.duration_days !== undefined) u.duration_days = Number(patch.duration_days) || 0;
+    if (patch.start_date !== undefined) u.start_date = patch.start_date || null;
+    if (patch.finish_date !== undefined) u.finish_date = patch.finish_date || null;
+    if (patch.actual_start_date !== undefined) u.actual_start_date = patch.actual_start_date || null;
+    if (patch.actual_finish_date !== undefined) u.actual_finish_date = patch.actual_finish_date || null;
+    if (patch.actual_cost !== undefined) u.actual_cost = Number(patch.actual_cost) || 0;
+    if (patch.progress_pct !== undefined) u.progress_pct = Math.max(0, Math.min(100, Number(patch.progress_pct) || 0));
+    if (patch.priority !== undefined) u.priority = patch.priority || 'medium';
+    if (patch.assignee !== undefined) u.assignee = patch.assignee || null;
+    if (patch.volume !== undefined) {
+      u.volume = patch.volume == null ? null : Number(patch.volume);
+      if (u.volume !== null && u.volume > 0) volumeChanged.push(taskId);
+    }
+
+    if (Object.keys(u).length === 0) continue;
+
+    const { error } = await supabase.from('tasks').update(u).eq('id', taskId);
+    if (error) {
+      failed++;
+      errors.push(`${taskId}: ${error.message}`);
+    } else {
+      applied++;
+      const pid = projectByTask[taskId];
+      if (pid) touchedProjects.add(pid);
+    }
+  }
+
+  for (const tid of volumeChanged) {
+    try {
+      const { data: fresh } = await supabase.from('tasks')
+        .select('ahsp_id, volume').eq('id', tid).single();
+      if (fresh?.ahsp_id && fresh?.volume && Number(fresh.volume) > 0) {
+        const { explodeTaskResources } = await import('@/lib/ahsp/resource-explosion');
+        await explodeTaskResources(tid);
+      }
+    } catch (err) {
+      console.warn('[updateTaskSheetCells] explosion failed:', err);
+    }
+  }
+
+  for (const pid of touchedProjects) {
+    await triggerCPM(pid);
+  }
+
+  revalidatePath('/tasks');
+  revalidatePath('/gantt');
+  revalidatePath('/dashboard');
+  revalidatePath('/resources');
+
+  return {
+    ok: failed === 0,
+    applied,
+    failed,
+    errors: errors.length ? errors : undefined,
+  };
+}

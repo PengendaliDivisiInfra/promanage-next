@@ -28,6 +28,12 @@ import { ExportMenu } from './ExportMenu';
 import { ImportDialog } from './ImportDialog';
 import { RABImportDialog } from '@/components/import/RABImportDialog';
 import { getVisibleTasks, hasChildren } from '@/lib/tasks-hierarchy';
+import { FormulaBar } from './FormulaBar';
+import {
+  SHEET_COLUMNS, getColumn, getColumnIndex,
+  parseCellValue, parseTsv, EDITABLE_COLUMN_IDS,
+} from '@/lib/task-sheet/columns';
+import { updateTaskSheetCells } from '@/app/actions/tasks';
 import { useRealtimeTasks } from '@/hooks/useRealtimeTasks';
 import type { Task } from '@/lib/supabase/tasks';
 
@@ -79,6 +85,8 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
   const [isCalculating, setIsCalculating] = useState(false);
   const [columnSizing, setColumnSizing] = useState({});
   const [costMode, setCostMode] = useState<'plan' | 'actual'>('plan');
+  const [activeCell, setActiveCell] = useState<{ rowId: string; colId: string } | null>(null);
+  const tableWrapRef = useRef<HTMLDivElement>(null);
   const openCostDialog = (task: any, mode: 'plan' | 'actual') => {
     setCostMode(mode);
     setCostTask(task);
@@ -534,6 +542,141 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
     getCoreRowModel: getCoreRowModel(), getSortedRowModel: getSortedRowModel(), getFilteredRowModel: getFilteredRowModel(),
   });
 
+  // === SESSION 40R: Cell selection + formula bar + paste ===
+  const _rows = table.getRowModel().rows;
+  const _activeIdx = activeCell ? _rows.findIndex((r) => r.original.id === activeCell.rowId) : -1;
+  const _activeTask: any = _activeIdx >= 0 ? _rows[_activeIdx].original : null;
+
+  const getRawValue = (task: any, colId: string): string => {
+    if (!task) return '';
+    switch (colId) {
+      case 'name': return String(task.name || '');
+      case 'volume': return task.volume == null ? '' : String(task.volume);
+      case 'duration_days': return task.duration_days == null ? '' : String(task.duration_days);
+      case 'start_date': return task.start_date ? String(task.start_date).slice(0, 10) : '';
+      case 'finish_date': return task.finish_date ? String(task.finish_date).slice(0, 10) : '';
+      case 'actual_start_date': return task.actual_start_date ? String(task.actual_start_date).slice(0, 10) : '';
+      case 'actual_finish_date': return task.actual_finish_date ? String(task.actual_finish_date).slice(0, 10) : '';
+      case 'actual_cost': return task.actual_cost == null ? '' : String(task.actual_cost);
+      case 'progress_pct': return task.progress_pct == null ? '' : String(task.progress_pct);
+      case 'priority': return String(task.priority || '');
+      case 'assignee': return String(task.assignee || '');
+      default: return '';
+    }
+  };
+
+  const [isPasting, setIsPasting] = useState(false);
+
+  const handleFormulaCommit = async (value: string) => {
+    if (!activeCell || !_activeTask) return;
+    const colDef = getColumn(activeCell.colId);
+    if (!colDef || colDef.readOnly) return;
+    const current = getRawValue(_activeTask, activeCell.colId);
+    if (current === value) return;
+    const parsed = parseCellValue(colDef, value);
+    if (!parsed.ok) { toast.error(parsed.reason); return; }
+    try {
+      const res = await updateTaskSheetCells([
+        { taskId: _activeTask.id, field: activeCell.colId, value: parsed.value },
+      ]);
+      if (!res.ok) { toast.error(res.error || res.errors?.[0] || 'Gagal simpan'); return; }
+      router.refresh();
+    } catch (err: any) {
+      toast.error(err?.message || 'Error');
+    }
+  };
+
+  const handleCellKeyDown = (e: React.KeyboardEvent) => {
+    const target = e.target as HTMLElement;
+    const tag = (target?.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (!activeCell) return;
+    const idx = _rows.findIndex((r) => r.original.id === activeCell.rowId);
+    if (idx < 0) return;
+    const curPos = getColumnIndex(activeCell.colId);
+
+    const move = (dr: number, dc: number) => {
+      const newRowIdx = Math.max(0, Math.min(_rows.length - 1, idx + dr));
+      const newColPos = Math.max(0, Math.min(SHEET_COLUMNS.length - 1, curPos + dc));
+      const newColId = SHEET_COLUMNS[newColPos].id;
+      setActiveCell({ rowId: _rows[newRowIdx].original.id, colId: newColId });
+      e.preventDefault();
+    };
+
+    if (e.key === 'ArrowDown') move(1, 0);
+    else if (e.key === 'ArrowUp') move(-1, 0);
+    else if (e.key === 'ArrowRight') move(0, 1);
+    else if (e.key === 'ArrowLeft') move(0, -1);
+    else if (e.key === 'Tab') move(0, e.shiftKey ? -1 : 1);
+    else if (e.key === 'Enter') move(e.shiftKey ? -1 : 1, 0);
+  };
+
+  const handlePaste = async (e: React.ClipboardEvent) => {
+    if (!activeCell) return;
+    const text = e.clipboardData.getData('text/plain');
+    if (!text) return;
+    e.preventDefault();
+
+    const rows = parseTsv(text);
+    if (!rows.length) return;
+
+    const startRowIdx = _rows.findIndex((r) => r.original.id === activeCell.rowId);
+    if (startRowIdx < 0) return;
+
+    const startColPos = getColumnIndex(activeCell.colId);
+    const editableCols = EDITABLE_COLUMN_IDS
+      .map((id) => ({ id, pos: getColumnIndex(id) }))
+      .filter((c) => c.pos >= startColPos);
+    if (editableCols.length === 0) {
+      toast.warning('Tidak ada kolom editable dari posisi ini ke kanan.');
+      return;
+    }
+    const maxCols = editableCols.length;
+
+    const updates: Array<{ taskId: string; field: string; value: any }> = [];
+    const invalid: string[] = [];
+
+    for (let r = 0; r < rows.length; r++) {
+      const targetRowIdx = startRowIdx + r;
+      if (targetRowIdx >= _rows.length) break;
+      const t: any = _rows[targetRowIdx].original;
+      if (t.is_summary) continue;
+      const rowCells = rows[r];
+      for (let c = 0; c < Math.min(rowCells.length, maxCols); c++) {
+        const colDef = getColumn(editableCols[c].id);
+        if (!colDef) continue;
+        const parsed = parseCellValue(colDef, rowCells[c]);
+        if (!parsed.ok) { invalid.push(`baris ${r + 1}/${editableCols[c].id}: ${parsed.reason}`); continue; }
+        updates.push({ taskId: t.id, field: editableCols[c].id, value: parsed.value });
+      }
+    }
+
+    if (updates.length === 0) {
+      if (invalid.length) toast.error('Paste ditolak: ' + invalid[0], { duration: 6000 });
+      else toast.info('Tidak ada cell yang bisa di-update dari paste ini.');
+      return;
+    }
+
+    setIsPasting(true);
+    toast.loading(`Paste ${updates.length} cell...`, { id: 'paste' });
+    try {
+      const res = await updateTaskSheetCells(updates);
+      toast.dismiss('paste');
+      if (res.ok) {
+        toast.success(`Paste sukses: ${res.applied} task di-update`);
+      } else {
+        toast.warning(`Paste partial: ${res.applied} ok, ${res.failed} gagal${invalid.length ? ` · ${invalid.length} invalid` : ''}`, { duration: 8000 });
+      }
+      if (invalid.length) console.warn('[paste] invalid:', invalid);
+      router.refresh();
+    } catch (err: any) {
+      toast.dismiss('paste');
+      toast.error('Paste error: ' + (err?.message || 'unknown'));
+    } finally {
+      setIsPasting(false);
+    }
+  };
+
   const totalSummaries = summaryIds.size;
   const collapsedCount = collapsedIds.size;
   const hiddenCount = tasks.length - visibleTasks.length;
@@ -589,7 +732,40 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       </div>
 
       <div className="border rounded-lg overflow-hidden bg-white">
-        <div className="overflow-x-auto">
+
+        <div className="border-b bg-white px-2 py-1.5">
+
+          <FormulaBar
+
+            colId={activeCell?.colId ?? null}
+
+            rowIndex={_activeIdx >= 0 ? _activeIdx + 1 : null}
+
+            rowLabel={_activeTask?.task_code ?? null}
+
+            rawValue={_activeTask && activeCell ? getRawValue(_activeTask, activeCell.colId) : ''}
+
+            onCommit={handleFormulaCommit}
+
+            readOnly={!!getColumn(activeCell?.colId ?? '')?.readOnly}
+
+          />
+
+        </div>
+
+        <div
+
+          ref={tableWrapRef}
+
+          tabIndex={0}
+
+          onPaste={handlePaste}
+
+          onKeyDown={handleCellKeyDown}
+
+          className="overflow-x-auto outline-none"
+
+        >
           <table className="w-full border-collapse text-[12px]">
             <thead className="bg-gray-50 border-b">
               {table.getHeaderGroups().map((hg) => (
@@ -643,9 +819,11 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
                       return (
                         <td
                           key={cell.id}
+                          onClick={() => { setActiveCell({ rowId: task.id, colId }); tableWrapRef.current?.focus(); }}
                           style={style}
                           className={cn(
-                            'px-3 py-2.5 align-middle',
+                            'px-3 py-2.5 align-middle cursor-cell',
+                            activeCell?.rowId === task.id && activeCell?.colId === colId && 'ring-2 ring-blue-500 ring-inset bg-blue-50',
                             isFrozen && cn(rowBg, rowBgHover, 'border-r'),
                           )}
                         >
