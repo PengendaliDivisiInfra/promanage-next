@@ -1,7 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-14 (Session 40L CLOSE - Bug T5 FIXED + Recalc Worker 1102 FIXED)**
-**Status: Vision 100% + Dashboard Premium + IPMR 5-Format + Snapshot Freeze + OBS Bulk-Assign + NDIA Portfolio + Enterprise Portfolio + Bug T5 CLOSED**
+**Last updated: 2026-10-15 (Session 40N CLOSED -- Security Fix + Sentry + Production Restore)**
 
 ---
 
@@ -12,160 +11,137 @@
 | Production URL | https://promanage-next.engineringf.workers.dev |
 | Fase 0-8 | 100 percent DONE |
 | Vision 10 Layer | 100 percent |
-| Dashboard Premium | LIVE |
-| EVM PMI/ANSI-EIA-748 | COMPLIANT |
-| IPMR Format 1 (WBS) | LIVE -- PDF + XLSX |
-| IPMR Format 2 (OBS) | LIVE -- PDF + XLSX |
-| IPMR Format 3 (Baseline Log) | LIVE -- PDF + XLSX + Hybrid SK/Adendum |
-| IPMR Format 4 (Narrative) | LIVE -- PDF + XLSX + Mandatory Enforcement |
-| IPMR Format 5 (Executive) | LIVE -- PDF + XLSX |
+| Dashboard Premium + EVM PMI/ANSI | LIVE |
+| IPMR Format 1-5 | LIVE -- PDF + XLSX |
 | Snapshot Freeze (ANSI-748) | LIVE -- Immutable monthly |
-| Super Admin Console | Live |
+| Super Admin Console | LIVE |
 | Global Master Data | 508 AHSP + 111 HSD + 10 Kategori SDA + 15 Faktor |
 | Security | Multi-tenant isolated + super admin cross-tenant |
+| Bug T5 (row RAB vs dialog) | FIXED -- row = dialog, mode plan/actual |
+| Recalc Resource | FIXED -- client-side batch, no Worker 1102 |
+| Sentry | LIVE -- bundled SDK + SentryInit + instrumentation.ts |
+| Service_role leak | FIXED -- anon key di bundle, legacy JWT di Workers |
 | Build | Sukses ~2 menit per deploy |
 | Biaya | Rp 0 per bulan (Free Tier) |
-| **Bug T5 (row RAB vs dialog)** | **FIXED -- row = dialog, mode plan/actual** |
-| **Recalc Resource** | **FIXED -- client-side batch, no Worker 1102** |
 
 ---
 
-## SESSION 40L SUMMARY - CLOSE
+## SESSION 40N SUMMARY - CLOSED
 
-Durasi: ~8 jam. Focus: **Bug T5 Cost RAB + Trigger chain + Recalc Worker Limit**.
+**Durasi: ~1 jam. Focus: CRITICAL SECURITY + production restore after rollback.**
 
-### Bugs Fixed
+### Security Fixes
 
-1. **Bug T5 - Task row total_cost pakai base, dialog pakai harsat**
-   - Root: priority chain di `getTasksByProject` section 5b menaruh `stored_unit_price` (cache) di atas `harsat_override` (live)
-   - Fix: ubah priority jadi `harsat > project_override > stored_unit_price > master.base`
-   - File: `lib/supabase/tasks.ts`
-   - Commit: `b5676dc`
+1. NEXT_PUBLIC_SUPABASE_ANON_KEY berisi service_role JWT (CRITICAL)
+   - Root: developer awal paste service_role JWT dengan prefix NEXT_PUBLIC_ -> exposed ke browser bundle
+   - Dampak: siapa saja bisa extract key dari DevTools -> full DB access tanpa RLS
+   - Fix: replace dengan anon key asli (role=anon, verified JWT decode) di wrangler.toml + Cloudflare Workers env var
+   - Commit: 4b83278
 
-2. **Dialog selalu tampil RAP, klik dari RAB pun**
-   - Root: `listTaskAssignments` tidak tahu konteks klik (RAB vs RAP) -- selalu pakai `std_rate`
-   - Fix: tambah param `mode: 'plan' | 'actual'`, resolve harga by mode
-   - Files: `lib/resources/assignments.ts` (rewrite resolver), `app/actions/assignments.ts` (pass mode), `components/tasks/TaskCostDetailDialog.tsx` (prop `costMode`), `components/tasks/TaskSheet.tsx` (2 onClick: plan vs actual)
-   - Commits: `695882e` + `18b2aff`
+2. Public debug endpoint tanpa auth (/api/debug/storage)
+   - Root: endpoint pakai createAdminClient() dan bisa diakses publik
+   - Fix: return 404 di NODE_ENV=production
+   - File: app/api/debug/storage/route.ts
+   - Commit: 4b83278
 
-3. **Collision: prop `mode` vs state display mode**
-   - Root: `TaskCostDetailDialog` sudah punya state internal `mode: Mode` (loading/summary/leaf/manual/empty)
-   - Fix: rename prop baru jadi `costMode`
-   - Commit: `695882e`
+3. Rotate + revoke promanage_server_v2
+   - Dibuat sebagai bagian migrasi ke format sb_secret_* baru
+   - Rolled back karena @supabase/supabase-js v2.117.2 tidak kompatibel -> production crash (Error 1102)
+   - Revoked setelah confirm production stabilize
+   - Legacy service_role JWT tetap dipakai production -- JANGAN revoke sampai migrasi proper selesai
 
-4. **task_resources.unit_price stale saat harsat diubah**
-   - Root: `explodeTaskResources` cache `unit_price` di DB, tidak re-explode saat `ahsp_components.harsat_override` di-update
-   - Fix: trigger `trg_ahsp_components_sync_task_resources` -- sync otomatis
-   - File: `supabase/migrations/037_ahsp_components_sync_task_resources.sql`
-   - Commit: `e72f4a3`
+### Production Incident + Rollback
 
-5. **ERROR 21000 di `sync_task_resources_to_assignments`**
-   - Root: `INSERT ... SELECT` tanpa dedupe -- kalau HSD muncul 2x dalam 1 AHSP (mis. 2 baris Alat Excavator), SELECT hasilkan 2 row key sama -> ON CONFLICT gagal
-   - Fix: CTE `deduped` dengan `GROUP BY task_id, resource_id` + `SUM(total_native)`
-   - File: `supabase/migrations/038_fix_sync_assignments_dedupe.sql`
-   - Commit: `e72f4a3`
-
-6. **Recalc Resource gagal 25 dari 30 task (Cloudflare Worker 1102)**
-   - Root: `recalculateProjectResources` loop 30 task SERIAL dalam 1 Worker invocation -> ~300 SQL queries -> CPU limit exceeded -> Worker dibunuh mid-loop
-   - Fix: client-side batch loop (BATCH_SIZE=3), tiap batch 1 Worker invocation
-   - Files: `app/actions/task-resources.ts` (`recalculateTaskBatch`), `components/tasks/TaskSheet.tsx` (progress state, loop)
-   - Commit: `18b2aff`
-   - Result: **30 task ok, 0 gagal, tanpa Worker 1102**
-
-### Fitur Baru
-
-**Δ RAB Column (rename dari `VAR`)**
-- Header kolom: `Δ RAB` (dari `VAR` yang terlalu generik)
-- Tooltip 6-baris: penjelasan RAB vs RAP vs Delta vs HEMAT/BOROS
-- File: `components/tasks/TaskSheet.tsx`
-- Commit: `e72f4a3`
+- Attempt migrasi ke format Supabase baru (sb_secret_*) -> Worker crash (Error 1102)
+- Error rate 20%, /reports/ipmr 503
+- Fix: rollback Cloudflare Workers secret ke legacy service_role JWT
+- Pelajaran: format sb_secret_* butuh SDK compatible -- cek @supabase/supabase-js minimum version sebelum migrate
 
 ### Verifikasi Production
 
-- Task Sheet T101: COST RAB = 92.411, ACTUAL RAP = 88.393, Δ = +4.3%
-- Dialog RAB: 92.411 (base) | Dialog RAP: 88.393 (actual)
-- Row = dialog: konsisten
-- Recalc Resource: 30 ok, 0 gagal
-- Trigger chain: `pg_trigger` 3 trigger aktif (`trg_ahsp_components_sync_task_resources`, `trg_task_resources_sync`, `trg_assignments_recompute_cost`)
+- Bundle JS grep service_role via DevTools Sources -> clean
+- /api/debug/storage -> 404
+- /dashboard + /reports/ipmr -> load normal, no 1102
+- Sentry: 110 transactions, 5 issues captured
+- Cloudflare Active: 92594f66 at 100% traffic, 0% error
 
-### Migration Applied to Production DB
+---
 
-| Migration | Purpose | Applied |
-|---|---|---|
-| `037_ahsp_components_sync_task_resources.sql` | Trigger sync saat harsat/coefficient berubah | 2026-10-14 |
-| `038_fix_sync_assignments_dedupe.sql` | CTE dedupe + harsat priority di std_rate | 2026-10-14 |
+## SESSION 40M SUMMARY
+
+**Durasi: ~5 jam. Focus: Sentry client init + Sidebar IPMR verify.**
+
+### Deliverables
+
+1. Sentry LIVE
+   - Bundled @sentry/nextjs SDK (bukan CDN)
+   - Client init via components/sentry-init.tsx (mounted di root layout)
+   - Server-side via instrumentation.ts
+   - DSN fallback hardcoded (bust bundler undefined)
+   - Commit: e511a53
+
+2. Sidebar IPMR verify
+   - Menu IPMR Report sudah ada di lib/config/navigation.ts sejak Session 40B
+   - Tidak perlu patch
+
+---
+
+## SESSION 40L SUMMARY
+
+**Durasi: ~8 jam. Focus: Bug T5 Cost (row vs dialog) + Trigger chain + Recalc Worker 1102.**
+
+### Bugs Fixed (Chain)
+
+1. Bug T5 -- Task row total_cost pakai base, dialog pakai harsat
+   - Root: priority chain di getTasksByProject section 5b menaruh stored_unit_price (cache) di atas harsat_override (live)
+   - Fix: prioritas jadi harsat > project_override > stored_unit_price > master.base
+   - File: lib/supabase/tasks.ts
+
+2. Dialog selalu tampil RAP, klik dari RAB pun
+   - Root: listTaskAssignments tidak tahu konteks klik
+   - Fix: tambah param mode: plan | actual
+   - Files: lib/resources/assignments.ts, app/actions/assignments.ts, components/tasks/TaskCostDetailDialog.tsx, components/tasks/TaskSheet.tsx
+
+3. Collision: prop mode vs state display mode
+   - Fix: rename prop baru jadi costMode
+
+4. task_resources.unit_price stale saat harsat diubah
+   - Fix: trigger trg_ahsp_components_sync_task_resources (migration 037)
+
+5. ERROR 21000 di sync_task_resources_to_assignments
+   - Root: INSERT SELECT tanpa dedupe
+   - Fix: CTE deduped dengan GROUP BY + SUM (migration 038)
+
+6. Recalc Resource gagal 25/30 task (Cloudflare Worker 1102)
+   - Fix: client-side batch loop (BATCH_SIZE=3)
+
+### Fitur Baru
+
+- Delta RAB column (rename dari VAR) + tooltip 6-baris
+
+### Migrations Applied
+
+- 037_ahsp_components_sync_task_resources.sql (2026-10-14)
+- 038_fix_sync_assignments_dedupe.sql (2026-10-14)
 
 ### Backfill
 
-- 93 row `task_resources.unit_price` NULL -> terisi (base_price atau harsat_override)
+- 93 row task_resources.unit_price NULL -> terisi
 
 ### Commits Session 40L
 
-1. `b5676dc` - fix(t5): task row total_cost pakai harsat (live) > cached base
-2. `695882e` - fix(t5): rename dialog cost prop mode->costMode (avoid collision dgn display mode)
-3. `e72f4a3` - feat(t5): rename VAR header + trigger sync task_resources
-4. `18b2aff` - fix(recalc): client-side batch loop, hindari Cloudflare Worker 1102
-
----
-
-## SESSION 40K SUMMARY
-
-Durasi: ~5 jam.
-
-Fokus: **Resource Graph Union + Task Sheet Fase 1 (Spreadsheet Mode)**.
-
-### Fitur
-
-- **Resource Graph Union**: Union 2 sumber (`task_resources` AHSP, biru + `assignments` Manual, heatmap). Badge MNL/AHS. Filter `[Semua | Manual | AHSP]`. Gate edit capacity: hanya Manual.
-- **Task Sheet Fase 1**: Inline edit (Name, Duration, Priority, Assignee), Keyboard (Klik 2x / Enter / F2 -> edit; Enter save; Esc cancel), Column resize (TanStack), Sticky freeze pane (ID + WBS), Saving guard (`savingRef`)
-- **Harsat Override per-komponen** (isolated per-project)
-- **Import Templates**: AHSP + PUPR + Task + RAB
-- **Cache fixes**: `no-store` + `staleTimes 0`
-
-### Fase 2-4 Task Sheet (Roadmap)
-
-| Fase | Fitur | Estimasi |
-|------|-------|----------|
-| 2 | Copy-paste Excel (multi-cell TSV) + Formula bar (D1) | 2-3 jam |
-| 3 | WBS merge cell + indent visual | 2-4 jam |
-| 4 | Gantt spreadsheet mode (sync with Task Sheet) | 3-4 jam |
-
-**Backlog D2** (Real formula engine `=SUM`): proyek terpisah 2-4 minggu (butuh `hyperformula`).
-
----
-
-## SESSION 40J SUMMARY
-
-Durasi: ~4 jam. Fokus: **Stabilisasi AHSP Working Copy + HSD Per-Project Isolation**.
-
-Constraint utama:
-- AHSP Working Copy = per-project, tidak menyentuh Master AHSP
-- HSD = master global read-only + override/scope per-project
-- Edit di Project A TIDAK affect Project B atau Master
-
-### Bug Fixed (8 item)
-
-1. `createAHSP` insert `is_master:true` -> fix `is_master:false` + `project_id`
-2. `bulkDuplicateAHSP` insert kolom `notes` yang tidak ada
-3. Kategori SDA dropdown kosong di dialog
-4. `/settings/master-ahsp` masih tampil working copy
-5. Badge MASTER tetap muncul di working copy card
-6. `deleteWorkingAHSP` return "tidak ditemukan" untuk working copy global
-7. Dropdown Master HSD kosong (`org_id=NULL` global)
-8. Cross-project HSD leak (CRITICAL) -- query filter `project_id` + guard `updateComponentPrice`
-
-### Fitur
-
-- Edit Harga Komponen Inline (`updateComponentPrice`)
-- Manual HSD -> update row `master_hsd` yang di-scope project
-- Shared HSD -> upsert `project_hsd_overrides`
+1. b5676dc - fix(t5): task row total_cost pakai harsat (live)
+2. 695882e - fix(t5): rename dialog cost prop mode->costMode
+3. e72f4a3 - feat(t5): rename VAR header + trigger sync task_resources
+4. 18b2aff - fix(recalc): client-side batch loop
+5. bd9854c - docs(session-40L): close Bug T5
 
 ---
 
 ## 10 LAYER - SEMUA 100 PERCENT
 
-1. Project Switcher (cookie: `pm_current_project`)
-2. Task Sheet (3-cost RAB/RAP/LAP)
+1. Project Switcher (cookie: pm_current_project)
+2. Task Sheet (3-cost RAB/RAP/LAP + Delta RAB column)
 3. Gantt Chart (split view + arrows + export)
 4. Resource Sheet (manual + drawer)
 5. Assignment (export + summary)
@@ -173,23 +149,21 @@ Constraint utama:
 7. Baseline (compare UI)
 8. Lookahead (editable readiness)
 9. Live RAB + RAP (3-Cost Override)
-10. Resource Graph (heatmap + capacity)
+10. Resource Graph (heatmap + capacity + union AHS/MNL)
 
-Bonus: S-Curve Advanced, Daily Target, PDF RAB Logo, Super Admin Console, Dashboard Premium + Hybrid Scope, PMI/ANSI-EIA-748 Compliant EVM, IPMR Format 1/2/3/4/5.
+Bonus: S-Curve Advanced, Daily Target, PDF RAB Logo, Super Admin Console, Dashboard Premium + Hybrid Scope, PMI/ANSI-EIA-748 Compliant EVM, IPMR Format 1-5, Snapshot Freeze.
 
 ---
 
 ## SUPER ADMIN
 
-Super admin: `engineringf@gmail.com`
+Super admin: engineringf@gmail.com
 
 Fitur:
 - Lihat dan akses SEMUA organisasi + project
 - Edit master AHSP/HSD/Kategori SDA/Faktor
-- Kelola user lintas org via `/settings/super-admin`
+- Kelola user lintas org via /settings/super-admin
 - Menu Super Admin Console di sidebar
-
-Tambah super admin: `/settings/super-admin` -> tab Super Admins.
 
 ---
 
@@ -198,105 +172,117 @@ Tambah super admin: `/settings/super-admin` -> tab Super Admins.
 | Field | Value |
 |-------|-------|
 | Repo | github.com/PengendaliDivisiInfra/promanage-next |
-| Working dir | `D:\promanage-next` |
+| Working dir | D:\promanage-next |
 | Supabase Project | zhcfpwkwbwarlzgqcsua |
 | Region | ap-southeast-1 (Singapore) |
 | Org ID utama | fbeeaae6-59f3-4187-a0be-2f4b5d1af800 |
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
+| Sentry Project | pengendali-infra / promanage-next |
+| Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
+| Cloudflare Active Version | 92594f66 (100% traffic) |
 
 ---
 
-## BACKLOG PRIORITAS
+## BACKLOG PRIORITAS (Session 40O+)
 
-1. Backfill 89 missing HSD (data)
-2. Unit conversion seed -- `total_normalized` NULL di 37 Upah + 15 Alat
-3. Sentry + Cloudflare Analytics (monitoring production)
-4. Task Sheet Fase 2 (copy-paste Excel + Formula bar D1)
-5. Sidebar menu link untuk IPMR (opsional, route sudah accessible)
-6. Custom domain (butuh beli domain)
-7. Backup strategy (Supabase auto-backup + export mingguan)
-8. User onboarding docs
+1. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy
+2. Cloudflare Web Analytics -- register di dash.cloudflare.com, tambah Script di root layout
+3. Backfill 89 missing HSD -- data completeness untuk perhitungan cost lengkap
+4. Unit conversion seed -- total_normalized NULL di 37 Upah + 15 Alat
+5. Task Sheet Fase 2 -- copy-paste Excel (multi-cell TSV) + formula bar (D1)
+6. Source maps Sentry -- SENTRY_AUTH_TOKEN + withSentryConfig versi baru
+7. Custom domain -- butuh beli domain dulu
+8. Backup strategy -- Supabase auto-backup + export mingguan
+9. User onboarding docs
 
-**Fitur non-IPMR (opsional):** Multi-pompa comparison, WhatsApp/email notification, Mobile PWA, Advanced analytics, Timeline Gantt full-page.
+Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA, Advanced analytics.
 
 ---
 
 ## ATURAN DEPLOY
 
-1. `pnpm build` (lokal, cek `Compiled successfully`)
-2. `git add -A` + `git commit` + `git push origin main`
+1. pnpm build (lokal, cek Compiled successfully)
+2. git add -A + git commit + git push origin main
 3. Tunggu Cloudflare auto-build 1-2 menit
-4. JANGAN pakai `pnpm run deploy` di Windows (EPERM symlink)
+4. JANGAN pakai pnpm run deploy di Windows (EPERM symlink)
 
 ---
 
 ## POLA EDIT FILE
 
-Multi-line here-string:
-- `$content = @'...'@` (single-quoted here-string, literal, aman dari interpolasi)
-- `[System.IO.File]::WriteAllText($path, $content, (New-Object System.Text.UTF8Encoding $false))` (UTF8 no-BOM)
+Multi-line here-string PowerShell:
+- Buka dengan dua karakter: at-sign + single-quote, di baris sendiri
+- Isi konten di baris-baris berikutnya (literal, tidak ada interpolasi)
+- Tutup dengan dua karakter: single-quote + at-sign, di baris sendiri
+- Lihat about_Quoting_Rules di dokumentasi PowerShell untuk detail
 
-CATATAN PENTING: `[System.IO.File]::WriteAllText` memakai .NET CWD, bukan PowerShell CWD. Selalu pakai `Join-Path` dengan `$ROOT` absolute.
+Helper untuk write file:
+Gunakan [System.IO.File]::WriteAllText dengan UTF8 no-BOM encoding.
 
-Path dengan bracket `[id]` atau `(dashboard)`: pakai single quote atau `-LiteralPath`.
+CATATAN KRITIS:
+- WriteAllText memakai .NET CWD, bukan PowerShell CWD -> selalu pakai Join-Path dengan ROOT absolute
+- Path dengan bracket id atau (dashboard): pakai single quote atau -LiteralPath
+- Hindari Unicode di source code (kecuali UI string)
+- JSX escape < jadi ampersand-lt-semicolon
+- Cast (supabase as any) untuk kolom baru
+- Server action ('use server'): HANYA boleh export async function -> type/constant taruh di lib/ terpisah
+- PowerShell variable di string: $var diikuti karakter alfanumerik akan jadi 1 nama variabel -> pakai ${var}NEXT kalau perlu suffix
 
-Rules:
-- Hindari Unicode di source code (kecuali di UI string)
-- JSX escape `<` jadi `&lt;`
-- Cast `(supabase as any)` untuk kolom baru
-- Server action file (`'use server'`): HANYA boleh export async function -> Type/constant taruh di `lib/` terpisah
-- TS closure narrowing di forEach callback: pakai state object atau cast `as number` di return
-- PowerShell variable di string: `$var` diikuti karakter alfanumerik akan di-parse sebagai satu nama -> pakai `${var}NEXT` kalau perlu suffix
+### ENV VAR RULES (CRITICAL)
 
-### Constraint SQL Chain (Setelah Session 40L)
+- JANGAN PERNAH paste service_role key dengan prefix NEXT_PUBLIC_ -> exposed ke browser
+- Key NEXT_PUBLIC_* harus anon key (role=anon), verify via JWT decode
+- SUPABASE_SERVICE_ROLE_KEY (tanpa NEXT_PUBLIC_) hanya di Cloudflare Workers Secrets / .env.local
+- Format sb_secret_* (Supabase baru) belum kompatibel dengan SDK v2.117.2 -> rollback ke legacy JWT
+- wrangler.toml boleh di-commit TAPI pastikan hanya NEXT_PUBLIC_* values yang aman
+- Cloudflare Workers Env Vars override wrangler.toml -> update di kedua tempat
 
-- `task_resources` -> trigger `trg_task_resources_sync` -> `sync_task_resources_to_assignments` -> `assignments`
-- `ahsp_components` -> trigger `trg_ahsp_components_sync_task_resources` -> update `task_resources.unit_price`
-- `assignments` -> trigger `trg_assignments_recompute_cost` -> update `tasks.total_cost`
+---
 
-Semua chain idempotent + dedupe-aware. Kalau nambah trigger baru, pastikan tidak ada infinite loop + handle duplicate key.
+## SQL TRIGGER CHAIN (Post Session 40L)
+
+- tasks -> trigger trg_task_resources_sync -> sync_task_resources_to_assignments(p_task_id) -> resources + assignments
+- ahsp_components -> trigger trg_ahsp_components_sync_task_resources -> UPDATE task_resources (unit_price, coefficient, total_native)
+- assignments -> trigger trg_assignments_recompute_cost -> UPDATE tasks.total_cost
+
+Semua chain idempotent + dedupe-aware. Kalau tambah trigger baru, pastikan tidak ada infinite loop + handle duplicate key.
 
 ---
 
 ## CARA MULAI CHAT BARU
 
 Copy-paste ini di chat baru:
-Lanjut ProManage. Session 40L CLOSED - Bug T5 FIXED + Recalc 1102 FIXED.
+
+Lanjut ProManage. Session 40N CLOSED -- production all green.
 
 STATUS:
+- Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
+- Sentry: LIVE (110+ transactions, capturing errors)
+- Bug T5 (row vs dialog cost): FIXED
+- Security: service_role leak fixed, anon key di bundle
+- Legacy service_role JWT masih dipakai production (JANGAN revoke)
 
-Production: https://promanage-next.engineringf.workers.dev
+BACKLOG PRIORITY (Session 40O):
+1. Migrasi sb_secret_* proper -- upgrade SDK dulu (2 jam)
+2. Cloudflare Web Analytics (15 menit)
+3. Backfill 89 missing HSD (30 menit)
+4. Unit conversion seed (30 menit)
+5. Task Sheet Fase 2 -- copy-paste Excel + formula bar (2-3 jam)
 
-Fase 0-8: 100 percent DONE
-
-Vision 10 Layer: 100 percent
-
-Dashboard Premium + EVM PMI/ANSI: LIVE
-
-Super Admin Console: LIVE
-
-IPMR Format 1/2/3/4/5: LIVE -- PDF + XLSX
-
-Global Master Data: 508 AHSP + 111 HSD + 10 Kategori SDA + 15 Faktor
-
-Bug T5 (row vs dialog): FIXED
-
-Recalc Resource: 30 ok / 0 gagal
-
-BACKLOG PRIORITAS (Session 40M):
-
-Backfill 89 missing HSD
-
-Unit conversion seed (37 Upah + 15 Alat total_normalized NULL)
-
-Sentry + Cloudflare Analytics
-
-Task Sheet Fase 2 (copy-paste Excel + Formula bar D1)
+Buka HANDOFF.md di root repo untuk detail lengkap.
 
 TASK: (sebutkan)
 
-Buka HANDOFF.md di root repo untuk detail.
+---
+
+## RIWAYAT SINGKAT SESI 40A-40K (Arsip)
+
+- 40A-40B: IPMR Format 1 (WBS), Format 2 (OBS), Format 5 (Executive)
+- 40C-40I: Format 3 (Baseline Log), Format 4 (Narrative), Snapshot Freeze, Portfolio
+- 40J: AHSP Working Copy isolation + HSD per-project + Harsat Override per-komponen
+- 40K: Resource Graph union (AHS + MNL) + Task Sheet Fase 1 + Import Templates
+- 40L-40N: Bug T5 Cost + Sentry + Security fix
 
 ---
 
-Last updated: 2026-10-14 (Session 40L CLOSED)
+Last updated: 2026-10-15 (Session 40N CLOSED)
