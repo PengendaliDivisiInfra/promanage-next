@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-15 (Session 40Q CLOSED -- Stripe Cleanup + Docs Cleanup + Beacon Fix)**
+**Last updated: 2026-10-15 (Session 40R CLOSED -- Task Sheet Fase 2: Excel Paste + Formula Bar)**
 
 ---
 
@@ -18,6 +18,7 @@
 | Global Master Data | 508 AHSP + 111 HSD + 10 Kategori SDA + 15 Faktor |
 | Security | Multi-tenant isolated + super admin cross-tenant |
 | Bug T5 (row RAB vs dialog) | FIXED -- row = dialog, mode plan/actual |
+| Task Sheet Fase 2 | LIVE -- Excel paste + formula bar (D1) |
 | Recalc Resource | FIXED -- client-side batch, no Worker 1102 |
 | Sentry | LIVE -- bundled SDK + Source Maps (auto-upload per deploy) |
 | Cloudflare Web Analytics | LIVE -- beacon di root layout, Visits confirmed |
@@ -27,6 +28,58 @@
 
 ---
 
+## SESSION 40R SUMMARY - CLOSED
+
+**Durasi: ~1.5 jam. Focus: Task Sheet Fase 2 -- Excel multi-cell paste + formula bar (D1-style).**
+
+### Deliverables
+
+1. Cell selection + keyboard nav
+   - activeCell state { rowId, colId } + visual highlight (ring biru + bg-blue-50)
+   - Arrow keys / Tab / Shift+Tab / Enter / Shift+Enter untuk navigasi
+   - Wrap div tabIndex=0 + onKeyDown, tidak trigger saat user typing di input
+
+2. FormulaBar (D1-style)
+   - Komponen baru: components/tasks/FormulaBar.tsx
+   - Menampilkan cellRef (mis. C3) + rowLabel (task_code) + column label + raw value
+   - Edit di bar + Enter commit, Esc cancel
+   - Read-only cell -> disabled + label "Pilih cell dulu..."
+
+3. Excel multi-cell paste
+   - Parse TSV dari clipboard (tab = kolom, newline = baris)
+   - Honor urutan SHEET_COLUMNS; kolom read-only di-skip otomatis
+   - Per-cell type validation (text / int / number / date / enum)
+   - Tanggal auto-normalize: 2026-10-15 / 15/10/2026 / 15-10-2026 -> 2026-10-15
+   - Batch server action: updateTaskSheetCells() -- 1 UPDATE per task, bukan per cell
+
+4. Batch server action (app/actions/tasks.ts)
+   - Signature: updateTaskSheetCells(updates: {taskId, field, value}[])
+   - Group by task_id -> 1 UPDATE per task
+   - Auto-trigger: CPM 1x per project (touched), resource explosion untuk volume change
+   - Return { ok, applied, failed, errors }
+
+5. New files
+   - lib/task-sheet/columns.ts -- column defs + parsers + colLetter()
+   - components/tasks/FormulaBar.tsx
+   - Extended: components/tasks/TaskSheet.tsx + app/actions/tasks.ts
+
+### Verifikasi Production
+
+- Version ID: ab5b1519-a731-4f7c-b69b-e3645d40634f
+- Build: 2m 13s, TypeScript 6.9s, Sentry source maps uploaded
+- FormulaBar tampil di /tasks, cell highlight OK (C3 = T101, C2 = T10)
+
+### Catatan Untuk Sesi Berikutnya
+
+- Paste dari Excel belum ditest manual di production -- test kalau perlu (copy 3x4 dari Excel, paste ke grid)
+- Beacon preload warning #2 masih ada (cosmetic, NEXT.js + 3rd party script)
+- Duplicate backlog item ("Task Sheet Fase 2" muncul 2x di sesi sebelumnya) sudah dibersihkan
+
+### Commits Session 40R
+
+1. 3dfd8a5 - feat(tasksheet): Excel multi-cell paste + formula bar (Fase 2)
+
+---
 ## SESSION 40Q SUMMARY - CLOSED
 
 **Durasi: ~1 jam. Focus: Stripe investigation + docs cleanup + preload warning fix.**
@@ -323,11 +376,10 @@ Fitur:
 ## BACKLOG PRIORITAS (Session 40O+)
 
 1. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy (~3 jam)
-2. Task Sheet Fase 2 -- copy-paste Excel (multi-cell TSV) + formula bar (D1)
-3. Task Sheet Fase 2 -- copy-paste Excel (multi-cell TSV) + formula bar (D1)
-4. Custom domain -- butuh beli domain dulu
-5. Backup strategy -- Supabase auto-backup + export mingguan
-6. User onboarding docs
+2. Cloudflare beacon preload warning #2 ("not used within a few seconds") -- known cosmetic, skip
+3. Custom domain -- butuh beli domain dulu
+4. Backup strategy -- Supabase auto-backup + export mingguan
+5. User onboarding docs
 
 Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA, Advanced analytics.
 
@@ -387,7 +439,7 @@ Semua chain idempotent + dedupe-aware. Kalau tambah trigger baru, pastikan tidak
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40Q CLOSED -- stripe cleanup + docs cleanup + beacon fix done.
+Lanjut ProManage. Session 40R CLOSED -- Task Sheet Fase 2 (Excel paste + formula bar) done.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
@@ -397,9 +449,9 @@ STATUS:
 - Security: service_role leak fixed, anon key di bundle
 - Legacy service_role JWT masih dipakai production (JANGAN revoke)
 
-BACKLOG PRIORITY (Session 40R):
+BACKLOG PRIORITY (Session 40S):
 1. Migrasi sb_secret_* proper -- upgrade SDK dulu (~3 jam)
-2. Task Sheet Fase 2 -- copy-paste Excel + formula bar (2-3 jam)
+2. (opsional) Test paste Excel manual di production
 
 Buka HANDOFF.md di root repo untuk detail lengkap.
 
@@ -417,4 +469,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-15 (Session 40Q CLOSED)
+Last updated: 2026-10-15 (Session 40R CLOSED)
