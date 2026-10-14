@@ -38,6 +38,7 @@ export default function RootLayout({
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "11503b8ef24c4762990a0d80f6c8d495"}'
           strategy="afterInteractive"
+          crossOrigin="anonymous"
         />
       </body>
     </html>
