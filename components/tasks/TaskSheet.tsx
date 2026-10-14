@@ -78,6 +78,11 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
   const [costTask, setCostTask] = useState<Task | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
   const [columnSizing, setColumnSizing] = useState({});
+  const [costMode, setCostMode] = useState<'plan' | 'actual'>('plan');
+  const openCostDialog = (task: any, mode: 'plan' | 'actual') => {
+    setCostMode(mode);
+    setCostTask(task);
+  };
 
   // Kolom yang di-freeze (sticky kiri): offset akumulatif dari kiri
   const FROZEN_OFFSETS: Record<string, number> = { task_code: 0, wbs: 80 };
@@ -396,7 +401,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         return (
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); setCostTask(task); }}
+            onClick={(e) => { e.stopPropagation(); openCostDialog(task, 'plan'); }}
             className="block w-full text-right font-mono text-[11px] font-semibold text-blue-700 hover:underline cursor-pointer"
             title={breakdown ? `Upah: ${fmtCurrency(breakdown.upah)} | Bahan: ${fmtCurrency(breakdown.bahan)} | Alat: ${fmtCurrency(breakdown.alat)}` : undefined}
           >
@@ -419,7 +424,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         return (
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); setCostTask(task); }}
+            onClick={(e) => { e.stopPropagation(); openCostDialog(task, 'actual'); }}
             className={`block w-full text-right font-mono text-[11px] hover:underline cursor-pointer ${
               isOver ? 'text-red-700' : isUnder ? 'text-emerald-700' : 'text-slate-700'
             }`}
@@ -642,6 +647,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
           isSummary={costTask?.is_summary || false}
           manualCost={Number(costTask?.cost) || 0}
           totalCost={Number((costTask as any)?.total_cost) || 0}
+          costMode={costMode}
         />
     </div>
   );

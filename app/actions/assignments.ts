@@ -9,7 +9,7 @@ import { getTaskAssignments, getTaskCostSummary } from '@/lib/resources/assignme
 // ============================================================
 // LIST
 // ============================================================
-export async function listTaskAssignments(taskId: string) {
+export async function listTaskAssignments(taskId: string, mode: 'plan' | 'actual' = 'plan') {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Not authenticated', data: [], summary: null };
@@ -23,8 +23,8 @@ export async function listTaskAssignments(taskId: string) {
   if (!access.ok) return { ok: false, error: access.error, data: [], summary: null };
 
   const [data, summary] = await Promise.all([
-    getTaskAssignments(taskId),
-    getTaskCostSummary(taskId),
+    getTaskAssignments(taskId, mode),
+    getTaskCostSummary(taskId, mode),
   ]);
   return { ok: true, data, summary };
 }

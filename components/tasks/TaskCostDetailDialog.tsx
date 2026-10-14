@@ -14,6 +14,7 @@ interface Props {
   isSummary?: boolean;
   manualCost?: number;
   totalCost?: number;
+  costMode?: 'plan' | 'actual';
 }
 
 interface Assignment {
@@ -70,6 +71,7 @@ export function TaskCostDetailDialog({
   taskName,
   manualCost = 0,
   totalCost = 0,
+  costMode = 'plan',
 }: Props) {
   const [mode, setMode] = useState<Mode>('loading');
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -106,7 +108,7 @@ export function TaskCostDetailDialog({
         }
 
         // Kalau bukan summary → cek assignments (LEAF mode)
-        const assignRes = await listTaskAssignments(taskId);
+        const assignRes = await listTaskAssignments(taskId, costMode);
         if (assignRes.ok && assignRes.data && assignRes.data.length > 0) {
           setAssignments(assignRes.data as Assignment[]);
           if (assignRes.summary) {
@@ -134,7 +136,7 @@ export function TaskCostDetailDialog({
         setMode('empty');
       }
     })();
-  }, [open, taskId, manualCost, totalCost]);
+  }, [open, taskId, manualCost, totalCost, costMode]);
 
   if (!open) return null;
 
