@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import "./globals.css";
 import { Toaster } from "sonner";
-import { SentryInit } from "@/components/sentry-init";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,9 +27,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-<html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-full flex flex-col antialiased">
-        <SentryInit />
+        <Script
+          src="https://cdn.jsdelivr.net/npm/@sentry/browser@9/dist/bundle.min.js"
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
+        <Script id="sentry-init" strategy="afterInteractive">
+          {`if (window.Sentry && !window.__SENTRY_INIT__) {
+  window.__SENTRY_INIT__ = true;
+  window.Sentry.init({
+    dsn: 'https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616',
+    tracesSampleRate: 1.0,
+    environment: 'production',
+  });
+}`}
+        </Script>
         {children}
         <Toaster richColors position="top-right" />
       </body>
