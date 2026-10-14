@@ -166,6 +166,111 @@
   --sidebar-accent-foreground: oklch(0.696 0.17 162.48);
   --sidebar-border: oklch(0.279 0.041 260.03);
   --sidebar-ring: oklch(0.696 0.17 162.48);
+
+  /* ============================================================ */
+  /* PM_DARK_READABILITY_V1
+     Override default Tailwind palette untuk dark mode.
+     Semua text/bg default (text-gray-700, bg-blue-50, text-emerald-700,
+     dll) jadi tetap terbaca di atas background gelap.
+     ============================================================ */
+
+  /* Semantic: muted foreground lebih terang */
+  --muted-foreground: oklch(0.78 0.02 256);
+
+  /* --- Neutral: gray --- */
+  --color-gray-50: oklch(0.20 0.03 260);
+  --color-gray-100: oklch(0.24 0.04 260);
+  --color-gray-200: oklch(0.28 0.04 260);
+  --color-gray-300: oklch(0.90 0.01 256);
+  --color-gray-400: oklch(0.84 0.01 256);
+  --color-gray-500: oklch(0.76 0.015 256);
+  --color-gray-600: oklch(0.72 0.02 256);
+  --color-gray-700: oklch(0.80 0.02 256);
+  --color-gray-800: oklch(0.88 0.015 256);
+  --color-gray-900: oklch(0.95 0.01 256);
+
+  /* --- Neutral: slate --- */
+  --color-slate-50: oklch(0.19 0.03 260);
+  --color-slate-100: oklch(0.23 0.04 260);
+  --color-slate-200: oklch(0.28 0.04 260);
+  --color-slate-300: oklch(0.90 0.01 256);
+  --color-slate-400: oklch(0.84 0.015 256);
+  --color-slate-500: oklch(0.78 0.02 256);
+  --color-slate-600: oklch(0.74 0.02 256);
+  --color-slate-700: oklch(0.82 0.02 256);
+  --color-slate-800: oklch(0.90 0.015 256);
+  --color-slate-900: oklch(0.96 0.01 256);
+
+  /* --- Blue --- */
+  --color-blue-50: oklch(0.22 0.05 260);
+  --color-blue-100: oklch(0.28 0.06 260);
+  --color-blue-500: oklch(0.74 0.16 259);
+  --color-blue-600: oklch(0.79 0.14 259);
+  --color-blue-700: oklch(0.84 0.12 259);
+  --color-blue-800: oklch(0.88 0.09 259);
+  --color-blue-900: oklch(0.92 0.06 259);
+
+  /* --- Emerald --- */
+  --color-emerald-50: oklch(0.20 0.04 165);
+  --color-emerald-100: oklch(0.26 0.06 165);
+  --color-emerald-500: oklch(0.76 0.15 165);
+  --color-emerald-600: oklch(0.81 0.13 165);
+  --color-emerald-700: oklch(0.86 0.11 165);
+  --color-emerald-800: oklch(0.90 0.08 165);
+  --color-emerald-900: oklch(0.94 0.05 165);
+
+  /* --- Red --- */
+  --color-red-50: oklch(0.20 0.04 22);
+  --color-red-100: oklch(0.26 0.06 22);
+  --color-red-500: oklch(0.74 0.19 22);
+  --color-red-600: oklch(0.79 0.18 22);
+  --color-red-700: oklch(0.84 0.15 22);
+  --color-red-800: oklch(0.88 0.11 22);
+  --color-red-900: oklch(0.92 0.07 22);
+
+  /* --- Amber --- */
+  --color-amber-50: oklch(0.22 0.04 85);
+  --color-amber-100: oklch(0.28 0.06 85);
+  --color-amber-500: oklch(0.84 0.16 85);
+  --color-amber-600: oklch(0.87 0.15 85);
+  --color-amber-700: oklch(0.90 0.12 85);
+  --color-amber-800: oklch(0.93 0.09 85);
+  --color-amber-900: oklch(0.95 0.06 85);
+
+  /* --- Cyan --- */
+  --color-cyan-50: oklch(0.20 0.04 200);
+  --color-cyan-100: oklch(0.26 0.06 200);
+  --color-cyan-500: oklch(0.80 0.13 200);
+  --color-cyan-600: oklch(0.84 0.12 200);
+  --color-cyan-700: oklch(0.88 0.10 200);
+  --color-cyan-800: oklch(0.91 0.07 200);
+  --color-cyan-900: oklch(0.94 0.05 200);
+
+  /* --- Violet / Purple --- */
+  --color-violet-50: oklch(0.22 0.05 295);
+  --color-violet-100: oklch(0.28 0.06 295);
+  --color-violet-500: oklch(0.74 0.17 295);
+  --color-violet-600: oklch(0.79 0.15 295);
+  --color-violet-700: oklch(0.83 0.13 295);
+  --color-violet-800: oklch(0.87 0.10 295);
+  --color-purple-500: oklch(0.74 0.18 300);
+  --color-purple-600: oklch(0.79 0.16 300);
+  --color-purple-700: oklch(0.83 0.13 300);
+
+  /* --- Pink --- */
+  --color-pink-500: oklch(0.76 0.18 355);
+  --color-pink-600: oklch(0.81 0.16 355);
+  --color-pink-700: oklch(0.85 0.13 355);
+
+  /* --- Indigo --- */
+  --color-indigo-500: oklch(0.74 0.16 275);
+  --color-indigo-600: oklch(0.79 0.14 275);
+  --color-indigo-700: oklch(0.83 0.12 275);
+
+  /* --- Teal --- */
+  --color-teal-500: oklch(0.78 0.14 180);
+  --color-teal-600: oklch(0.83 0.12 180);
+  --color-teal-700: oklch(0.87 0.10 180);
 }
 
 @layer base {
