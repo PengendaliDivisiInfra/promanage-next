@@ -6,6 +6,7 @@ import { SentryInit } from "@/components/sentry-init";
 import Script from "next/script";
 import { ThemeProvider } from '@/lib/theme/theme-context';
 import { ThemeScript } from '@/components/theme-script';
+import { AppBackground } from '@/components/layout/app-background';
 
 const inter = Inter({
   variable: "--font-inter",
@@ -32,6 +33,7 @@ export default function RootLayout({
   return (
     <html suppressHydrationWarning lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-full flex flex-col antialiased">
+        <AppBackground />
         <ThemeScript />
         <SentryInit />
         <ThemeProvider>{children}</ThemeProvider>

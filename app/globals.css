@@ -601,3 +601,37 @@ html.theme-transition,
 html.theme-transition * {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
+
+/* ============================================================
+   PM_DARK_BG_WHITE_OVERRIDES_V1
+   Force bg-white (dan opacity variants) jadi surface color
+   di dark mode. Selektif: hanya background utilities, text-white
+   tetap putih.
+   ============================================================ */
+.dark .bg-white { background-color: var(--card); }
+.dark .bg-white\/95 { background-color: color-mix(in oklab, var(--card) 95%, transparent); }
+.dark .bg-white\/90 { background-color: color-mix(in oklab, var(--card) 90%, transparent); }
+.dark .bg-white\/85 { background-color: color-mix(in oklab, var(--card) 85%, transparent); }
+.dark .bg-white\/80 { background-color: color-mix(in oklab, var(--card) 80%, transparent); }
+.dark .bg-white\/70 { background-color: color-mix(in oklab, var(--card) 70%, transparent); }
+.dark .bg-white\/60 { background-color: color-mix(in oklab, var(--card) 60%, transparent); }
+.dark .bg-white\/50 { background-color: color-mix(in oklab, var(--card) 50%, transparent); }
+.dark .bg-white\/40 { background-color: color-mix(in oklab, var(--card) 40%, transparent); }
+.dark .bg-white\/30 { background-color: color-mix(in oklab, var(--card) 30%, transparent); }
+.dark .bg-white\/20 { background-color: color-mix(in oklab, var(--card) 20%, transparent); }
+.dark .bg-white\/15 { background-color: color-mix(in oklab, var(--card) 15%, transparent); }
+.dark .bg-white\/10 { background-color: color-mix(in oklab, var(--card) 10%, transparent); }
+.dark .bg-white\/5  { background-color: color-mix(in oklab, var(--card)  5%, transparent); }
+
+/* hover variants */
+.dark .hover\:bg-white:hover { background-color: var(--card); }
+.dark .hover\:bg-white\/95:hover { background-color: color-mix(in oklab, var(--card) 95%, transparent); }
+.dark .hover\:bg-white\/90:hover { background-color: color-mix(in oklab, var(--card) 90%, transparent); }
+.dark .hover\:bg-white\/80:hover { background-color: color-mix(in oklab, var(--card) 80%, transparent); }
+.dark .hover\:bg-white\/50:hover { background-color: color-mix(in oklab, var(--card) 50%, transparent); }
+
+/* Border-white too */
+.dark .border-white { border-color: var(--border); }
+.dark .border-white\/40 { border-color: color-mix(in oklab, var(--border) 60%, transparent); }
+.dark .border-white\/20 { border-color: color-mix(in oklab, var(--border) 40%, transparent); }
+.dark .border-white\/10 { border-color: color-mix(in oklab, var(--border) 25%, transparent); }
