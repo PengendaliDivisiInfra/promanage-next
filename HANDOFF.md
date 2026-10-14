@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-15 (Session 40O CLOSED -- Cloudflare Analytics + HSD Fix + Backlog Cleanup)**
+**Last updated: 2026-10-15 (Session 40P CLOSED -- Sentry Source Maps + URL Fix)**
 
 ---
 
@@ -19,11 +19,53 @@
 | Security | Multi-tenant isolated + super admin cross-tenant |
 | Bug T5 (row RAB vs dialog) | FIXED -- row = dialog, mode plan/actual |
 | Recalc Resource | FIXED -- client-side batch, no Worker 1102 |
-| Sentry | LIVE -- bundled SDK + SentryInit + instrumentation.ts |
+| Sentry | LIVE -- bundled SDK + Source Maps (1662 files, Artifact Bundles) |
 | Cloudflare Web Analytics | LIVE -- beacon di root layout, Visits confirmed |
 | Service_role leak | FIXED -- anon key di bundle, legacy JWT di Workers |
 | Build | Sukses ~2 menit per deploy |
 | Biaya | Rp 0 per bulan (Free Tier) |
+
+---
+
+## SESSION 40P SUMMARY - CLOSED
+
+**Durasi: ~1 jam. Focus: Sentry source maps upload + env var fix.**
+
+### Deliverables
+
+1. Sentry Source Maps LIVE
+   - withSentryConfig wrapper di next.config.ts
+   - BREAKING: API path pindah ke @sentry/nextjs/config (v11.3.0)
+     - SALAH: import { withSentryConfig } from "@sentry/nextjs"
+     - BENAR: import { withSentryConfig } from "@sentry/nextjs/config"
+   - Config: org/project/authToken dari env, silent=false, widenClientFileUpload=true
+   - sourcemaps.deleteSourcemapsAfterUpload=true (security -- hapus .map dari public bundle)
+   - Commit: 53e3298
+   - Release di Sentry: 53e32982eeb5 (1662 files, 3 upload sessions)
+
+2. Env vars Cloudflare Workers
+   - SENTRY_AUTH_TOKEN (Secret/encrypted)
+   - SENTRY_ORG = pengendali-infra
+   - SENTRY_PROJECT = promanage-next
+   - NEXT_PUBLIC_APP_URL fixed: promanage-next.pages.dev -> promanage-next.engineringf.workers.dev
+
+3. Verifikasi Production
+   - Build log: "Successfully uploaded source maps to Sentry"
+   - Source Maps page Sentry: 3 uploads, 1662 files, release 53e32982eeb5
+   - .js.map di public URL -> 404 (deleteSourcemapsAfterUpload works)
+   - Cloudflare Analytics: Visits 5, Page views 6, LCP 75% Good
+   - Version ID: 97c76675-1f4d-47cc-8727-f6d17864626a
+
+### Catatan Untuk Sesi Berikutnya
+
+- Sentry v10+ pakai Artifact Bundles, BUKAN Release-based -- halaman /releases/ bisa 404, itu normal
+- Verifikasi source maps via: Settings > Projects > promanage-next > Source Maps
+- SENTRY_AUTH_TOKEN pernah terekspos di screenshot -- rotate setelah 1-2 minggu (low priority, scope terbatas)
+- NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY masih ada di env vars -- belum diinvestigasi (di backlog)
+
+### Commits Session 40P
+
+1. 53e3298 - feat(sentry): enable source maps upload (withSentryConfig via /config subpath)
 
 ---
 
@@ -220,19 +262,18 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | ef6a6f4c (100% traffic) |
+| Cloudflare Active Version | 97c76675 (100% traffic) |
 
 ---
 
 ## BACKLOG PRIORITAS (Session 40O+)
 
-1. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy
-2. Source maps Sentry -- SENTRY_AUTH_TOKEN + withSentryConfig (NEXT -- Session 40P)
+1. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy (~3 jam)
+2. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY di CF Workers env vars
 3. Task Sheet Fase 2 -- copy-paste Excel (multi-cell TSV) + formula bar (D1)
-4. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY di CF Workers env vars
-5. Custom domain -- butuh beli domain dulu
-6. Backup strategy -- Supabase auto-backup + export mingguan
-7. User onboarding docs
+4. Custom domain -- butuh beli domain dulu
+5. Backup strategy -- Supabase auto-backup + export mingguan
+6. User onboarding docs
 
 Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA, Advanced analytics.
 
@@ -292,7 +333,7 @@ Semua chain idempotent + dedupe-aware. Kalau tambah trigger baru, pastikan tidak
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40O CLOSED -- Cloudflare Analytics live, HSD fixed.
+Lanjut ProManage. Session 40P CLOSED -- Sentry source maps live, all green.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
@@ -302,11 +343,10 @@ STATUS:
 - Security: service_role leak fixed, anon key di bundle
 - Legacy service_role JWT masih dipakai production (JANGAN revoke)
 
-BACKLOG PRIORITY (Session 40P):
-1. Source maps Sentry -- SENTRY_AUTH_TOKEN + withSentryConfig (30 menit)
-2. Migrasi sb_secret_* proper -- upgrade SDK dulu (~3 jam)
-3. Task Sheet Fase 2 -- copy-paste Excel + formula bar (2-3 jam)
-4. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY di CF Workers env vars
+BACKLOG PRIORITY (Session 40Q):
+1. Migrasi sb_secret_* proper -- upgrade SDK dulu (~3 jam)
+2. Task Sheet Fase 2 -- copy-paste Excel + formula bar (2-3 jam)
+3. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY di CF Workers env vars
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
@@ -315,7 +355,7 @@ STATUS:
 - Security: service_role leak fixed, anon key di bundle
 - Legacy service_role JWT masih dipakai production (JANGAN revoke)
 
-BACKLOG PRIORITY (Session 40P):
+BACKLOG PRIORITY (Session 40Q):
 
 
 Buka HANDOFF.md di root repo untuk detail lengkap.
@@ -334,4 +374,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-15 (Session 40O CLOSED)
+Last updated: 2026-10-15 (Session 40P CLOSED)
