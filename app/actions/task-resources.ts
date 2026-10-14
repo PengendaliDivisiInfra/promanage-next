@@ -130,3 +130,40 @@ export async function recalculateProjectResources(projectId: string) {
     return { ok: false, error: err.message };
   }
 }
+
+// ============================================================
+// RECALCULATE BATCH (Session 40L) — client-loop, hindari Worker 1102
+// ============================================================
+export async function recalculateTaskBatch(taskIds: string[]) {
+  try {
+    if (!taskIds || taskIds.length === 0) {
+      return { ok: true, processed: 0, failed: 0, errors: [] as string[] };
+    }
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { ok: false, error: 'Not authenticated', processed: 0, failed: taskIds.length };
+
+    const admin = createAdminClient();
+    const { data: firstTask } = await (admin.from('tasks') as any)
+      .select('project_id').eq('id', taskIds[0]).single();
+    if (!firstTask) return { ok: false, error: 'Task tidak ditemukan', processed: 0, failed: taskIds.length };
+
+    const access = await assertProjectAccess(user.id, firstTask.project_id, 'member');
+    if (!access.ok) return { ok: false, error: access.error, processed: 0, failed: taskIds.length };
+
+    let processed = 0;
+    let failed = 0;
+    const errors: string[] = [];
+    for (const taskId of taskIds) {
+      const r = await explodeTaskResources(taskId);
+      if (r.ok) processed++;
+      else { failed++; if (errors.length < 3) errors.push(r.error || 'unknown'); }
+    }
+
+    revalidatePath('/resources');
+    revalidatePath(`/settings/projects/${firstTask.project_id}`);
+    return { ok: true, processed, failed, errors };
+  } catch (err: any) {
+    return { ok: false, error: err.message, processed: 0, failed: taskIds.length };
+  }
+}

@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { Loader2, Calculator, Package, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { recalculateSchedule } from '@/app/actions/cpm';
-import { recalculateProjectResources } from '@/app/actions/task-resources';
+import { recalculateProjectResources, recalculateTaskBatch } from '@/app/actions/task-resources';
 import {
   useReactTable, getCoreRowModel, getSortedRowModel, getFilteredRowModel,
   flexRender, type ColumnDef, type SortingState,
@@ -105,16 +105,54 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
   };
 
   const [isRecalcResource, setIsRecalcResource] = useState(false);
+  const [recalcProgress, setRecalcProgress] = useState<{done:number; total:number; ok:number; fail:number} | null>(null);
   const handleRecalcResource = async () => {
-    setIsRecalcResource(true);
-    const result = await recalculateProjectResources(projectId);
-    setIsRecalcResource(false);
-    if (result.ok) {
-      toast.success(`Resource recalculated: ${(result as any).processed} task ok, ${(result as any).failed} gagal`);
-      router.refresh();
-    } else {
-      toast.error(result.error || 'Gagal recalculate resources');
+    const eligible = tasks.filter((t: any) => t.ahsp_id && (t.volume || 0) > 0);
+    if (eligible.length === 0) {
+      toast.info('Tidak ada task dengan AHSP + Volume');
+      return;
     }
+
+    setIsRecalcResource(true);
+    setRecalcProgress({ done: 0, total: eligible.length, ok: 0, fail: 0 });
+
+    const BATCH_SIZE = 3;
+    let ok = 0;
+    let fail = 0;
+    const allErrors: string[] = [];
+
+    for (let i = 0; i < eligible.length; i += BATCH_SIZE) {
+      const batch = eligible.slice(i, i + BATCH_SIZE).map((t: any) => t.id);
+      try {
+        const res: any = await recalculateTaskBatch(batch);
+        if (res.ok) {
+          ok += res.processed || 0;
+          fail += res.failed || 0;
+          if (res.errors && res.errors.length) allErrors.push(...res.errors);
+        } else {
+          fail += batch.length;
+          if (res.error) allErrors.push(res.error);
+        }
+      } catch (err: any) {
+        fail += batch.length;
+        allErrors.push(err?.message || 'batch error');
+      }
+      const done = Math.min(i + BATCH_SIZE, eligible.length);
+      setRecalcProgress({ done, total: eligible.length, ok, fail });
+      toast.loading(`Recalc ${done}/${eligible.length}...`, { id: 'recalc-progress' });
+    }
+
+    setIsRecalcResource(false);
+    setRecalcProgress(null);
+    toast.dismiss('recalc-progress');
+
+    if (fail === 0) {
+      toast.success(`Resource recalculated: ${ok} task ok`);
+    } else {
+      const hint = allErrors.length ? ` — contoh: ${allErrors[0].slice(0, 100)}` : '';
+      toast.warning(`Recalc: ${ok} ok, ${fail} gagal${hint}`, { duration: 8000 });
+    }
+    router.refresh();
   };
 
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
@@ -542,7 +580,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
           </Button>
           <Button variant="outline" size="sm" onClick={handleRecalcResource} disabled={isRecalcResource} title="Hitung ulang semua resource dari AHSP + Volume task">
             {isRecalcResource ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
-            Recalc Resource
+            {recalcProgress ? `Recalc ${recalcProgress.done}/${recalcProgress.total}` : 'Recalc Resource'}
           </Button>
           <button type="button" onClick={handleAdd} className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
             <Plus className="h-4 w-4" /> Tambah Task
