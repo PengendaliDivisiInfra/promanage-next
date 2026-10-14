@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-15 (Session 40P CLOSED -- Sentry Source Maps + URL Fix)**
+**Last updated: 2026-10-15 (Session 40Q CLOSED -- Stripe Cleanup + Docs Cleanup + Beacon Fix)**
 
 ---
 
@@ -19,11 +19,65 @@
 | Security | Multi-tenant isolated + super admin cross-tenant |
 | Bug T5 (row RAB vs dialog) | FIXED -- row = dialog, mode plan/actual |
 | Recalc Resource | FIXED -- client-side batch, no Worker 1102 |
-| Sentry | LIVE -- bundled SDK + Source Maps (1662 files, Artifact Bundles) |
+| Sentry | LIVE -- bundled SDK + Source Maps (auto-upload per deploy) |
 | Cloudflare Web Analytics | LIVE -- beacon di root layout, Visits confirmed |
 | Service_role leak | FIXED -- anon key di bundle, legacy JWT di Workers |
 | Build | Sukses ~2 menit per deploy |
 | Biaya | Rp 0 per bulan (Free Tier) |
+
+---
+
+## SESSION 40Q SUMMARY - CLOSED
+
+**Durasi: ~1 jam. Focus: Stripe investigation + docs cleanup + preload warning fix.**
+
+### Deliverables
+
+1. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY (DEAD ENV VAR)
+   - Method: grep codebase + check package.json + pnpm-lock + wrangler.toml + .env files + browser bundle inspect
+   - Findings: ZERO package stripe, ZERO code usage, hanya false positive di lib/pdf/pdf-template.ts (theme: 'striped' = PDF.js table theme)
+   - Historical docs (4 MIGRATION.md) konfirmasi: Stripe "dihapus dari rencana awal"
+   - Action: hapus dari wrangler.toml [vars] + Cloudflare Workers Settings (Build + Runtime)
+   - Commit: a9c93db
+   - HANDOFF update: 2d8daf3
+
+2. Docs folder cleanup
+   - Removed: docs-archive/corrupted-20261008-161836/ (3 files, tracked)
+   - Removed: docs-backup-20261005-024331/ (4 files, untracked/gitignored)
+   - Removed: docs-backup-20261006-134150/ (6 files, untracked)
+   - Removed: docs-backup-20261009-020646/ (4 files, untracked)
+   - Removed: docs-backup-20261009-130805/ (4 files, untracked)
+   - Root cause: semua backup, redundant dengan HANDOFF.md + MIGRATION.md
+   - Commit: 7079009
+
+3. Cloudflare Beacon Preload Warning Fix
+   - Symptom: console warning "preload ... credentials mode does not match"
+   - Root cause: Next.js <Script> auto-inject preload dengan credentials mode beda dari actual module script
+   - Fix: tambah crossOrigin="anonymous" ke <Script> di app/layout.tsx
+   - Commit: 855409c
+   - Verified: 3 issues -> 2 issues (1 warning resolved)
+   - Known remaining: "preload is found but not used within a few seconds" (cosmetic, tidak di-tackle)
+
+### Verifikasi Production
+
+- Version ID: 5d86a896-b0bc-49e3-9f3c-5b4c7a0da1f8
+- Cloudflare Web Analytics: Visits 11, Page views 12 (double dari 40P)
+- Sentry: source maps auto-upload (5 consecutive successful deploys)
+- Build variables: 12 (clean, no Stripe)
+- Sentry source maps live: pengendali-infra.sentry.io/settings/projects/promanage-next/source-maps/
+
+### Catatan Untuk Sesi Berikutnya
+
+- Preload warning #2 ("not used within a few seconds") = known cosmetic, NEXT.js + 3rd party script. Skip.
+- .gitignore punya duplikasi rule (*.bak 3x) -- optional cleanup
+- Version ID di HANDOFF = snapshot at session close, tidak chase live value (per commit baru = version baru)
+
+### Commits Session 40Q
+
+1. a9c93db - chore(env): remove unused NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY (dead since pre-launch)
+2. 2d8daf3 - docs(handoff): close stripe investigation + update backlog
+3. 7079009 - chore(docs): remove archived + backed-up migration docs (superseded)
+4. 855409c - fix(analytics): add crossOrigin to Cloudflare beacon script (preload match)
 
 ---
 
@@ -262,7 +316,7 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | 97c76675 (100% traffic) |
+| Cloudflare Active Version | 5d86a896 (100% traffic) |
 
 ---
 
@@ -333,30 +387,19 @@ Semua chain idempotent + dedupe-aware. Kalau tambah trigger baru, pastikan tidak
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40P CLOSED -- Sentry source maps live, all green.
+Lanjut ProManage. Session 40Q CLOSED -- stripe cleanup + docs cleanup + beacon fix done.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
-- Cloudflare Web Analytics: LIVE (Visits + PV confirming)
-- Sentry: LIVE (131 transactions, capturing errors)
+- Cloudflare Web Analytics: LIVE (Visits + RUM, LCP 75% Good)
+- Sentry: LIVE + Source Maps (auto-upload per deploy)
 - Bug T5 (row vs dialog cost): FIXED
 - Security: service_role leak fixed, anon key di bundle
 - Legacy service_role JWT masih dipakai production (JANGAN revoke)
 
-BACKLOG PRIORITY (Session 40Q):
+BACKLOG PRIORITY (Session 40R):
 1. Migrasi sb_secret_* proper -- upgrade SDK dulu (~3 jam)
 2. Task Sheet Fase 2 -- copy-paste Excel + formula bar (2-3 jam)
-3. Cleanup stale docs-archive/docs-backup folders (~15 menit)
-
-STATUS:
-- Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
-- Sentry: LIVE (110+ transactions, capturing errors)
-- Bug T5 (row vs dialog cost): FIXED
-- Security: service_role leak fixed, anon key di bundle
-- Legacy service_role JWT masih dipakai production (JANGAN revoke)
-
-BACKLOG PRIORITY (Session 40Q):
-
 
 Buka HANDOFF.md di root repo untuk detail lengkap.
 
@@ -374,4 +417,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-15 (Session 40P CLOSED)
+Last updated: 2026-10-15 (Session 40Q CLOSED)
