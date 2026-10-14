@@ -19,7 +19,7 @@ export default async function OnboardingPage({
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) redirect('/login');
+    if (!isPreview && !user) redirect('/login');
 
     const { data: profile } = await supabase
       .from('profiles')
