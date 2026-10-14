@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-15 (Session 40N CLOSED -- Security Fix + Sentry + Production Restore)**
+**Last updated: 2026-10-15 (Session 40O CLOSED -- Cloudflare Analytics + HSD Fix + Backlog Cleanup)**
 
 ---
 
@@ -20,9 +20,50 @@
 | Bug T5 (row RAB vs dialog) | FIXED -- row = dialog, mode plan/actual |
 | Recalc Resource | FIXED -- client-side batch, no Worker 1102 |
 | Sentry | LIVE -- bundled SDK + SentryInit + instrumentation.ts |
+| Cloudflare Web Analytics | LIVE -- beacon di root layout, Visits confirmed |
 | Service_role leak | FIXED -- anon key di bundle, legacy JWT di Workers |
 | Build | Sukses ~2 menit per deploy |
 | Biaya | Rp 0 per bulan (Free Tier) |
+
+---
+
+## SESSION 40O SUMMARY - CLOSED
+
+**Durasi: ~45 menit. Focus: Cloudflare Web Analytics + HSD backfill + backlog audit.**
+
+### Deliverables
+
+1. Cloudflare Web Analytics LIVE
+   - Site registered: promanage-next.engineringf.workers.dev
+   - Beacon token: 11503b8ef24c4762990a0d80f6c8d495 (VERIFIED -- beda dari siteTag di URL, gunakan token dari snippet)
+   - Injected via next/script di app/layout.tsx (type=module, strategy=afterInteractive)
+   - Commit: 90647a6
+   - Verified: Visits 1, Page views 2, LCP 100 percent Good, P50 1.308ms, Page load 891ms
+   - Build sukses 2m2s, version ID ef6a6f4c
+
+2. Backfill 18 HSD actual_price (NULL/0)
+   - Diagnostik: null_base=0, null_actual=18, total=184
+   - Semua 18 row punya base_price terisi -- yang kosong cuma actual_price
+   - Klasifikasi: Tipe A (row ada, base valid, tinggal isi actual)
+   - Backfill: UPDATE master_hsd SET actual_price=base_price WHERE (actual_price IS NULL OR actual_price=0) AND base_price>0
+   - Verifikasi: remaining=0
+   - Breakdown 18 row: 15 Upah (L.02-L.16) + 1 Alat (E.19.c Jack Hammer) + 2 Material (M.08.b.3 Tanah Liat, M.23 Portland Cement)
+
+### Temuan: HANDOFF Lama Salah Angka
+
+1. Klaim "89 missing HSD" SALAH -- live cuma 18 actual_price kosong, dan base_price semua terisi
+2. Klaim "37 Upah + 15 Alat total_normalized NULL" SALAH -- query live: total_normalized=0, normalized_unit=0
+3. Karena itu 2 dari 3 task Skenario A resolve dalam ~5 menit (bukan 1.5 jam)
+
+### Catatan Untuk Sesi Berikutnya
+
+- NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY (test mode) muncul di CF Workers env vars -- BELUM terdokumentasi di HANDOFF, perlu investigasi apakah fitur WIP atau leftover
+- Version ID production: 92594f66 (post-40N) -> ef6a6f4c (post-40O)
+- Legacy service_role JWT masih dipakai production -- JANGAN revoke sampai migrasi sb_secret_* proper selesai
+
+### Commits Session 40O
+
+1. 90647a6 - feat(analytics): add Cloudflare Web Analytics beacon to root layout
 
 ---
 
@@ -179,21 +220,19 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | 92594f66 (100% traffic) |
+| Cloudflare Active Version | ef6a6f4c (100% traffic) |
 
 ---
 
 ## BACKLOG PRIORITAS (Session 40O+)
 
 1. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy
-2. Cloudflare Web Analytics -- register di dash.cloudflare.com, tambah Script di root layout
-3. Backfill 89 missing HSD -- data completeness untuk perhitungan cost lengkap
-4. Unit conversion seed -- total_normalized NULL di 37 Upah + 15 Alat
-5. Task Sheet Fase 2 -- copy-paste Excel (multi-cell TSV) + formula bar (D1)
-6. Source maps Sentry -- SENTRY_AUTH_TOKEN + withSentryConfig versi baru
-7. Custom domain -- butuh beli domain dulu
-8. Backup strategy -- Supabase auto-backup + export mingguan
-9. User onboarding docs
+2. Source maps Sentry -- SENTRY_AUTH_TOKEN + withSentryConfig (NEXT -- Session 40P)
+3. Task Sheet Fase 2 -- copy-paste Excel (multi-cell TSV) + formula bar (D1)
+4. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY di CF Workers env vars
+5. Custom domain -- butuh beli domain dulu
+6. Backup strategy -- Supabase auto-backup + export mingguan
+7. User onboarding docs
 
 Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA, Advanced analytics.
 
@@ -253,7 +292,21 @@ Semua chain idempotent + dedupe-aware. Kalau tambah trigger baru, pastikan tidak
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40N CLOSED -- production all green.
+Lanjut ProManage. Session 40O CLOSED -- Cloudflare Analytics live, HSD fixed.
+
+STATUS:
+- Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
+- Cloudflare Web Analytics: LIVE (Visits + PV confirming)
+- Sentry: LIVE (131 transactions, capturing errors)
+- Bug T5 (row vs dialog cost): FIXED
+- Security: service_role leak fixed, anon key di bundle
+- Legacy service_role JWT masih dipakai production (JANGAN revoke)
+
+BACKLOG PRIORITY (Session 40P):
+1. Source maps Sentry -- SENTRY_AUTH_TOKEN + withSentryConfig (30 menit)
+2. Migrasi sb_secret_* proper -- upgrade SDK dulu (~3 jam)
+3. Task Sheet Fase 2 -- copy-paste Excel + formula bar (2-3 jam)
+4. Investigasi NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY di CF Workers env vars
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
@@ -262,12 +315,8 @@ STATUS:
 - Security: service_role leak fixed, anon key di bundle
 - Legacy service_role JWT masih dipakai production (JANGAN revoke)
 
-BACKLOG PRIORITY (Session 40O):
-1. Migrasi sb_secret_* proper -- upgrade SDK dulu (2 jam)
-2. Cloudflare Web Analytics (15 menit)
-3. Backfill 89 missing HSD (30 menit)
-4. Unit conversion seed (30 menit)
-5. Task Sheet Fase 2 -- copy-paste Excel + formula bar (2-3 jam)
+BACKLOG PRIORITY (Session 40P):
+
 
 Buka HANDOFF.md di root repo untuk detail lengkap.
 
@@ -285,4 +334,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-15 (Session 40N CLOSED)
+Last updated: 2026-10-15 (Session 40O CLOSED)
