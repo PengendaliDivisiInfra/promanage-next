@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-15 (Session 40R CLOSED -- Task Sheet Fase 2: Excel Paste + Formula Bar)**
+**Last updated: 2026-10-15 (Session 40S CLOSED -- Dark/Light Theme + Premium Background)**
 
 ---
 
@@ -28,6 +28,82 @@
 
 ---
 
+## SESSION 40S SUMMARY - CLOSED
+
+**Durasi: ~4 jam. Focus: Dark/Light theme system + premium background untuk /login & /onboarding + universal app background.**
+
+### Deliverables
+
+1. Custom theme provider (no next-themes)
+   - lib/theme/theme-context.tsx -- provider minimal (~70 baris, murni React + localStorage)
+   - components/theme-script.tsx -- inline script anti-FOUC (set .dark class sebelum hydration)
+   - Kenapa custom: next-themes 0.4.6 kena bug bundler (__name not defined) di OpenNext Cloudflare
+   - Theme attribute: 'class' pada <html>, disimpan di localStorage key 'promanage-theme'
+
+2. ThemeToggle
+   - components/theme-toggle.tsx -- 2 varian: pill (3-mode Terang/Gelap/Sistem) + icon (single toggle)
+   - Terpasang di Topbar (header app) -- selalu accessible dari halaman manapun
+   - Terpasang di /login & /onboarding (kanan atas, variant icon)
+
+3. Premium background (branding image)
+   - components/auth/premium-background.tsx -- 2 image: light/dark, switch via dark: variant
+   - Metode overlay (modern, warna tidak kusam): image 100% + overlay semi-transparan
+   - Light: image login-bg-light.jpg + overlay putih 85%
+   - Dark:  image login-bg-dark.jpg  + overlay navy #0a141e 80%
+   - Asset: public/branding/login-bg-{light,dark}.jpg
+
+4. Dark readability (Tailwind palette override)
+   - globals.css -- PM_DARK_READABILITY_V1: override ~90 color token di .dark scope
+     (gray, slate, blue, emerald, red, amber, cyan, violet, purple, pink, indigo, teal)
+   - PM_DARK_BG_WHITE_OVERRIDES_V1: force bg-white (dan opacity variants) jadi --card di dark
+   - Fix kontras di Task Sheet, Tracking, Baseline, Resources, HSD, Master AHSP/HSD, dll
+
+5. Universal app background
+   - components/layout/app-background.tsx -- fixed layer, dot grid + 2 soft glow, subtle
+   - Mount di app/layout.tsx, pointer-events-none, z-index -10
+   - Opacity rendah agar fokus tetap ke readability data
+
+6. Adaptive text /login + /onboarding
+   - Hero text: text-slate-900 dark:text-white (dulu hardcode text-white)
+   - Card: bg-white/95 (auto-adaptif)
+   - Step indicator: slate untuk light, emerald-white untuk dark
+   - FeatureShowcase cards: bg-white/70 (light) / bg-white/10 (dark)
+   - File: app/login/page.tsx, app/onboarding/page.tsx, components/login/FeatureShowcase.tsx
+
+7. Cleanup
+   - Hapus route /theme-preview (dev only)
+   - Revert preview bypass di /onboarding + proxy.ts (dipakai untuk visual test)
+
+### Known issues resolved selama sesi
+
+- next-themes __name bundler bug -> replaced with custom provider
+- Literal `` `n `` di single-quote PowerShell -> pakai line-based manipulation
+- `proxy.ts` (Next.js 16 middleware) redirect sebelum page.tsx -> preview bypass harus di 2 layer
+- Build TS error 'user possibly null' saat bypass -> null-safe ternary
+
+### Catatan untuk sesi berikutnya
+
+- Tema default: 'system' (ikut OS user). Override via toggle di header.
+- Body-level dark: pastikan `suppressHydrationWarning` tetap ada di <html>
+- AppBackground sengaja subtle (dot grid 3.5% light / 6% dark); jika perlu lebih terlihat, edit opacity di app-background.tsx
+- Dev note: PowerShell single-quote TIDAK interpolasi `` `n ``. Gunakan array line + join, atau double-quote.
+
+### Commits Session 40S (ringkas)
+
+1. 3776531 - feat(theme): dark/light infra + preview route (percobaan awal, di-revert)
+2. b65512f - revert(theme): remove ThemeProvider wrap (next-themes __name issue)
+3. 685c563 - feat(theme): custom theme provider (no next-themes)
+4. adf09e2 - feat(theme): premium background uses branded image + overlay
+5. c5057eb - fix(branding): rename login-bg jpeg -> jpg
+6. ba1a29c - feat(theme): add ThemeToggle in Topbar
+7. 6453e80 - feat(theme): apply PremiumBackground to /login + /onboarding
+8. 55f1197 - fix(theme): adaptive text for /login + /onboarding
+9. e1bc14c - fix(theme): readability bg-white override + universal app background
+10. f65ea45 - fix(theme): FeatureShowcase cards adaptive + remove theme-preview route
+11. e5e5999 - fix(onboarding): complete ternary + literal newline fix
+12. c9fb638 - chore(onboarding): revert preview bypass (visual test passed)
+
+---
 ## SESSION 40R SUMMARY - CLOSED
 
 **Durasi: ~1.5 jam. Focus: Task Sheet Fase 2 -- Excel multi-cell paste + formula bar (D1-style).**
@@ -439,7 +515,7 @@ Semua chain idempotent + dedupe-aware. Kalau tambah trigger baru, pastikan tidak
 
 Copy-paste ini di chat baru:
 
-Lanjut ProManage. Session 40R CLOSED -- Task Sheet Fase 2 (Excel paste + formula bar) done.
+Lanjut ProManage. Session 40S CLOSED -- Dark/Light theme + premium background done.
 
 STATUS:
 - Production: https://promanage-next.engineringf.workers.dev (100% traffic, 0% error)
@@ -449,9 +525,9 @@ STATUS:
 - Security: service_role leak fixed, anon key di bundle
 - Legacy service_role JWT masih dipakai production (JANGAN revoke)
 
-BACKLOG PRIORITY (Session 40S):
+BACKLOG PRIORITY (Session 40T):
 1. Migrasi sb_secret_* proper -- upgrade SDK dulu (~3 jam)
-2. (opsional) Test paste Excel manual di production
+2. (opsional) Custom domain / backup strategy / user onboarding docs
 
 Buka HANDOFF.md di root repo untuk detail lengkap.
 
@@ -469,4 +545,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-15 (Session 40R CLOSED)
+Last updated: 2026-10-15 (Session 40S CLOSED)
