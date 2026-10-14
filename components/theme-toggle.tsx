@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
 import { Sun, Moon, Monitor } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useTheme, type Theme } from '@/lib/theme/theme-context';
 
 interface Props {
   className?: string;
@@ -16,11 +16,8 @@ export function ThemeToggle({ className, variant = 'pill' }: Props) {
 
   useEffect(() => setMounted(true), []);
 
-  // Placeholder saat SSR — hindari hydration mismatch
   if (!mounted) {
-    return (
-      <div className={cn('h-8 w-[120px] rounded-full border bg-muted/40', className)} />
-    );
+    return <div className={cn('h-8 w-[140px] rounded-full border bg-muted/40', className)} />;
   }
 
   if (variant === 'icon') {
@@ -42,8 +39,7 @@ export function ThemeToggle({ className, variant = 'pill' }: Props) {
     );
   }
 
-  // Pill (3-mode)
-  const modes: { value: 'light' | 'dark' | 'system'; label: string; Icon: typeof Sun }[] = [
+  const modes: { value: Theme; label: string; Icon: typeof Sun }[] = [
     { value: 'light', label: 'Terang', Icon: Sun },
     { value: 'dark', label: 'Gelap', Icon: Moon },
     { value: 'system', label: 'Sistem', Icon: Monitor },

@@ -4,6 +4,8 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import { SentryInit } from "@/components/sentry-init";
 import Script from "next/script";
+import { ThemeProvider } from '@/lib/theme/theme-context';
+import { ThemeScript } from '@/components/theme-script';
 
 const inter = Inter({
   variable: "--font-inter",
@@ -30,8 +32,9 @@ export default function RootLayout({
   return (
     <html suppressHydrationWarning lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-full flex flex-col antialiased">
+        <ThemeScript />
         <SentryInit />
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
         <Toaster richColors position="top-right" />
         <Script
           type="module"
