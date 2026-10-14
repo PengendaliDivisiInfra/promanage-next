@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Disable Next.js Router Cache (RSC client cache) — penting untuk app realtime
+  // Disable Next.js Router Cache (RSC client cache) -- penting untuk app realtime
   experimental: {
     staleTimes: {
       dynamic: 0,

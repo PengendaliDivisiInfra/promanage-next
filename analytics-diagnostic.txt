@@ -1,0 +1,148 @@
+﻿===== ANALYTICS DIAGNOSTIC 2026-10-14 22:33 =====
+
+
+===== A. app\layout.tsx =====
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from 'next/font/google';
+import "./globals.css";
+import { Toaster } from "sonner";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "ProManage",
+  description: "Free Multi-User Project Management Platform",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+<html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-full flex flex-col antialiased">
+        {children}
+        <Toaster richColors position="top-right" />
+      </body>
+    </html>
+  );
+}
+
+
+
+===== B. next.config.ts =====
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  // Disable Next.js Router Cache (RSC client cache) â€” penting untuk app realtime
+  experimental: {
+    staleTimes: {
+      dynamic: 0,
+      static: 0,
+    },
+  },
+  async headers() {
+    return [
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/templates/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400" },
+        ],
+      },
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate, proxy-revalidate" },
+          { key: "Pragma", value: "no-cache" },
+          { key: "Expires", value: "0" },
+        ],
+      },
+    ];
+  },
+};
+
+export default nextConfig;
+
+
+===== C. package.json (deps) =====
+dependencies:
+  @base-ui-components/react: 1.0.0-rc.0
+  @base-ui/react: ^1.8.0
+  @hookform/resolvers: ^5.9.1
+  @sentry/nextjs: ^11.3.0
+  @supabase/ssr: ^0.12.7
+  @supabase/supabase-js: ^2.117.2
+  @tanstack/react-table: ^8.21.0
+  chart.js: ^4.5.1
+  class-variance-authority: ^0.7.1
+  clsx: ^2.1.1
+  cn: ^0.4.0
+  date-fns: ^4.4.0
+  exceljs: ^4.4.0
+  html2canvas-pro: ^2.5.1
+  jspdf: ^4.2.1
+  jspdf-autotable: ^5.0.8
+  lucide-react: ^0.554.0
+  next: 16.3.8
+  next-themes: ^0.4.6
+  react: 19.2.0
+  react-chartjs-2: ^5.3.1
+  react-day-picker: ^10.0.2
+  react-dom: 19.2.0
+  react-hook-form: ^7.89.0
+  shadcn: ^4.21.0
+  sonner: ^2.0.8
+  tailwind-merge: ^3.7.0
+  xlsx: ^0.18.5
+  zod: ^4.6.5
+  zustand: ^5.0.15
+
+devDependencies:
+  @opennextjs/cloudflare: ^1.20.7
+  @tailwindcss/postcss: ^4.3.3
+  @types/node: ^20.19.43
+  @types/react: ^19.3.0
+  @types/react-dom: ^19.3.0
+  @vitest/coverage-v8: ^5.0.3
+  csv-parse: ^7.0.3
+  dotenv: ^18.0.5
+  eslint: ^9.39.5
+  eslint-config-next: 16.3.8
+  prettier: ^3.9.9
+  prettier-plugin-tailwindcss: ^0.8.1
+  supabase: ^2.118.0
+  tailwindcss: ^4.3.3
+  tsx: ^4.23.15
+  tw-animate-css: ^1.4.0
+  typescript: ^5.9.3
+  vitest: ^5.0.3
+  wrangler: ^4.145.0
+
+
+===== D. GREP analytics/sentry =====
+\sentry.client.config.ts:1: import * as Sentry from '@sentry/nextjs';
+\sentry.client.config.ts:3: Sentry.init({
+\sentry.client.config.ts:4: dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+\sentry.edge.config.ts:1: import * as Sentry from '@sentry/nextjs';
+\sentry.edge.config.ts:3: Sentry.init({
+\sentry.edge.config.ts:4: dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+\sentry.server.config.ts:1: import * as Sentry from '@sentry/nextjs';
+\sentry.server.config.ts:3: Sentry.init({
+\sentry.server.config.ts:4: dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
