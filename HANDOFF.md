@@ -1,6 +1,6 @@
 ﻿# HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40T CLOSED -- Tier-1 Enterprise UI/UX FINAL)**
+**Last updated: 2026-10-17 (Session 40U CLOSED -- Brand Polish + Design System + Command Palette + WCAG AA)**
 
 ---
 
@@ -32,6 +32,67 @@
 
 ---
 
+## SESSION 40U SUMMARY - CLOSED
+
+**Durasi: ~4 jam. Focus: Brand consistency polish + Design System documentation + Power-user features + WCAG accessibility.**
+
+### Deliverables
+
+1. **BATCH 1A+1B: Brand Consistency**
+   - `pm-kpi-card` utility (PM_KPI_CARD_V1) -- edge glow on hover (cyan-emerald gradient + outer shadow)
+   - Applied ke 4 KPI Cards di Dashboard (pattern: <Card><CardHeader className="flex flex-row items-center...">)
+   - Login page mojibake fix (em-dash, en-dash, right single quote)
+   - Logo hover polish (emerald ring transition)
+
+2. **BATCH 2A: Design System Showcase**
+   - `/design-system` route (static prerendered, 270 baris)
+   - 8 sections: Color Tokens (12 swatches), Typography (5 scale), Buttons (5 variants + 3 sizes), Cards (4 types), Pills & Badges, Form Inputs, Accent Utilities, Spacing & Radius
+   - Living documentation untuk tim developer
+   - Navigation entry di Configuration group (icon: Sparkles)
+
+3. **BATCH 3A: Command Palette**
+   - `components/command-palette/CommandPalette.tsx` (210 baris, no external deps -- bukan cmdk)
+   - Ctrl+K / Cmd+K global shortcut toggle
+   - Filter navigation config by role + isSuperAdmin
+   - Keyboard nav (ArrowUp/Down, Enter, Esc), mouse hover, auto-scroll, backdrop-blur
+   - Mounted di app/(dashboard)/layout.tsx
+   - Verified: 3 test cases (initial, "scurve", "ahsp") semua sukses
+
+4. **BATCH 4A: WCAG Contrast Booster**
+   - PM_WCAG_V1 di globals.css (@layer base + @layer utilities)
+   - --muted-foreground: light 0.554 -> 0.48 (darker), dark 0.704 -> 0.76 (lighter)
+   - Dark mode overrides untuk text-slate-400/500, text-gray-400
+   - Target: WCAG AA (4.5:1 body, 3:1 UI)
+
+### Files Created/Modified
+
+**Created:**
+- app/(dashboard)/design-system/page.tsx (270 lines)
+- components/command-palette/CommandPalette.tsx (210 lines)
+
+**Modified:**
+- app/globals.css (+PM_KPI_CARD_V1, +PM_WCAG_V1)
+- app/(dashboard)/dashboard/page.tsx (4 KPI Cards -> pm-kpi-card)
+- app/login/page.tsx (mojibake fix + logo hover)
+- app/(dashboard)/layout.tsx (+CommandPalette import + mount)
+- lib/config/navigation.ts (+Design System entry + Sparkles import)
+
+### Commits Session 40U
+
+1. ca229ce -- feat(ui): KPI card edge glow + login mojibake fix + logo hover
+2. deb15e3 -- feat(design-system): /design-system showcase page + navigation entry
+3. 49e5155 -- feat(command-palette): Ctrl+K global search with navigation filter
+4. 9d0da27 -- feat(a11y): WCAG AA contrast booster for muted-foreground + dark mode slate-400/500
+
+### Pelajaran Session 40U
+
+- Regex pattern `<Card>(\s*<CardHeader className="flex flex-row...">)` untuk target spesifik 4 KPI Cards tanpa salah match
+- Command Palette bisa dibangun 100% custom tanpa `cmdk` -- cukup useState + useMemo + useEffect
+- Tailwind v4: `@layer utilities` boleh override `.dark .text-slate-400` (more specific wins)
+- Map `Command as CommandIcon` dari lucide-react untuk hindari clash dengan reserved word
+- Fix import missing di navigation.ts: regex `(import\s*\{[\s\S]*?)(\n\}\s*from\s*'lucide-react';)` lebih reliable daripada pattern `(Shield,)`
+
+---
 ## SESSION 40T SUMMARY - CLOSED
 
 **Durasi: ~5 jam. Focus: Tier-1 Enterprise design system + premium watermark background + glowing charts.**
@@ -566,7 +627,7 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | c2e71de9 (Session 40T final) |
+| Cloudflare Active Version | eb1867f5 (Session 40U final) |
 
 ---
 
@@ -722,4 +783,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-17 (Session 40T CLOSED -- Tier-1 Enterprise UI/UX FINAL)
+Last updated: 2026-10-17 (Session 40U CLOSED -- Brand Polish + Design System + Command Palette + WCAG AA)
