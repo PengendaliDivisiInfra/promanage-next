@@ -903,3 +903,48 @@ html.theme-transition * {
   .dark .text-muted-foreground { color: var(--muted-foreground); }
 }
 /* PM_WCAG_V1_END */
+
+
+/* ============================================
+   PM_COLOR_ALIGNMENT_V1 - Token alignment dengan UI/UX Brief v1.0
+   ============================================ */
+:root {
+  /* Light Theme */
+  --pm-bg-app: #F0F4F8;              /* Icy blue/silver base (was #F8F9FA) */
+  --pm-text-primary: #1E293B;        /* Slate gelap (was #0F172A) */
+  --pm-border: rgba(0, 0, 0, 0.08);  /* Neutral black border */
+}
+.dark {
+  /* Dark Theme */
+  --pm-bg-app: #070B14;              /* Deep Void (was #0A141E) */
+  --pm-text-primary: #F8F9FA;        /* Off-white (was #F0F0F0) */
+  --pm-text-secondary: #94A3B8;      /* Slate-400 (was #CBD5E1) */
+  --pm-border: rgba(255, 255, 255, 0.10); /* White alpha (was slate) */
+}
+:root, .dark {
+  /* Accent tokens (dari brief) */
+  --pm-accent-cyan: #00F0FF;         /* Neon Cyan (was #22D3EE) */
+  --pm-accent-rose: #FF3B30;         /* Crimson Red (was #F43F5E) */
+  --pm-accent-electric-blue: #3B82F6;/* NEW: Electric Blue */
+}
+/* PM_COLOR_ALIGNMENT_V1_END */
+
+
+/* ============================================
+   PM_ZEBRA_V1 - Subtle zebra striping per brief
+   Dark: #101626 vs #151D30
+   ============================================ */
+@layer utilities {
+  .dark tbody tr:nth-child(even):not([data-zebra-exempt]) {
+    background-color: rgba(21, 29, 48, 0.4);
+  }
+  .dark tbody tr:hover:not([data-zebra-exempt]) {
+    background-color: rgba(0, 240, 255, 0.04);
+    transition: background-color 0.2s ease;
+  }
+  /* TaskSheet data table zebra spec (light & dark) */
+  tbody tr:hover {
+    transition: background-color 0.2s ease;
+  }
+}
+/* PM_ZEBRA_V1_END */
