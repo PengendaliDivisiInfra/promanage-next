@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40Y CLOSED -- Contract & Adendum Tracker + Financial Revenue Integration)**
+**Last updated: 2026-10-17 (Session 40Z CLOSED -- Uptime Monitoring + Status Page)**
 ---
 
 ## PRODUCTION STATUS
@@ -30,6 +30,74 @@
 | Biaya | Rp 0 per bulan (Free Tier) |
 
 ---
+
+## SESSION 40Z SUMMARY - CLOSED (Uptime Monitoring + Status Page)
+
+**Durasi: ~1.5 jam. Focus: Deteksi downtime proaktif + status page publik.**
+
+### Context
+Sebelumnya belum ada monitoring eksternal -- downtime hanya ketahuan kalau user lapor. Butuh 3rd-party monitoring (di luar Cloudflare) + status page publik untuk transparency ke stakeholder.
+
+### Deliverables
+
+1. **Better Stack Uptime** -- 3 monitors LIVE (100% uptime saat ini)
+   - `ProManage - Root` -> `/` (200/307) @ 3 min interval
+   - `ProManage - Health` -> `/api/health` (200) @ 3 min
+   - `ProManage - Login` -> `/login` (200) @ 5 min
+   - Alert: email engineringf@gmail.com, 2 consecutive failures
+   - Region: Multiple (Asia, US, EU)
+   - Dashboard: https://betterstack.com (bukan incidents.betteruptime.com -- sudah di-rebrand)
+
+2. **Public Status Page** -- https://promanage.betteruptime.com
+   - 3 components dengan uptime history 90 hari
+   - Email subscription enabled
+   - Embeddable badge tersedia (belum di-embed di app -- backlog 40AA)
+
+3. **Health endpoint v2** (`app/api/health/route.ts`)
+   - Response: `{ status: 'ok'|'degraded'|'down', timestamp, version, checks: { database }, region }`
+   - HTTP 200 untuk ok, 503 untuk degraded/down
+   - `Cache-Control: no-store`
+   - Version dari `NEXT_PUBLIC_APP_VERSION`
+
+4. **Sidebar nav entry** (`lib/config/navigation.ts`)
+   - "System Status" di section Configuration (icon Activity)
+   - Posisi antara "Design System" dan "Projects"
+   - Href dari `NEXT_PUBLIC_STATUS_PAGE_URL` env
+
+5. **Env vars** (`wrangler.toml` + Cloudflare Workers Settings)
+   - `NEXT_PUBLIC_STATUS_PAGE_URL = "https://promanage.betteruptime.com"`
+   - `NEXT_PUBLIC_APP_VERSION = "40Z"`
+
+### Verification (Production) -- ALL GREEN
+
+- **Commit**: `f65758a` feat(status): uptime monitoring + health endpoint v2 + status page link
+- **Cloudflare Build**: `#aba50ea8` Success (3m 3s)
+- **Active Version ID**: `2578f9b7-aef8-4cb2-802d-096429bcabb9`
+- `/api/health`: HTTP 200, `{"status":"ok","version":"40Z","checks":{"database":"ok"},"region":"ap-southeast-1"}`
+- Better Stack: 3 monitors 100% uptime, 0 incidents
+- Status page: https://promanage.betteruptime.com -- "All services are online"
+- Sidebar: entry "System Status" muncul di section Configuration
+
+### Lessons Learned
+
+1. **Better Stack rebranding**: dashboard konsol sekarang di `betterstack.com` (dulu `incidents.betteruptime.com`). Status page publik tetap di `*.betteruptime.com`. Kalau link konsol lama 404, itu normal.
+2. **Better Stack free tier**: nomor HP Indonesia tidak bisa test-call -- skip via "Continue without a test call". Email alert tetap berfungsi 100%.
+3. **Cloudflare env vars override wrangler.toml** -- wajib set di 2 tempat (repo + dashboard) supaya build Cloudflare pakai nilai baru.
+4. **`process.env.NEXT_PUBLIC_*` di `lib/config/navigation.ts`** di-bake saat build -- perlu rebuild untuk apply perubahan. Env var baru = butuh deploy baru.
+5. **Health endpoint v2 pakai HTTP status code proper** (200/503) lebih mudah di-monitor dibanding body-based check.
+
+### Backlog Session 40AA
+
+1. **Migrasi sb_secret_* proper** (CRITICAL security, ~3 jam) -- DEFERRED dari 40Y
+2. Embed uptime badge di dashboard footer / Settings page (~30 min)
+3. Sentry -> Better Stack incident forwarding (auto-create incident saat Sentry error) (~30 min)
+4. Contract tracker edit inline + import Excel adendum (~1.5 jam)
+5. Notifikasi reminder adendum jatuh tempo (~1 jam)
+6. Seed HSD override untuk demo RAP < RAB (~30 min)
+7. Custom domain / backup strategy / user onboarding docs
+
+---
+
 
 ## SESSION 40Y SUMMARY - CLOSED (Contract & Adendum Tracker)
 
@@ -996,14 +1064,15 @@ Fitur:
 
 ---
 
-## BACKLOG PRIORITAS (Session 40Z+) - CURRENT
+## BACKLOG PRIORITAS (Session 40AA+) - CURRENT
 
-1. **Migrasi sb_secret_* proper** (CRITICAL security, ~3 jam)
-2. Uptime monitoring + status page (~1 hari)
-3. Contract tracker: edit inline + import Excel (~1.5 jam)
-4. Notifikasi reminder adendum (~1 jam)
-5. Seed HSD override untuk demo RAP < RAB (~30 min)
-6. Custom domain / backup strategy / user onboarding docs
+1. **Migrasi sb_secret_* proper** (CRITICAL security, ~3 jam) -- DEFERRED dari 40Y
+2. Embed uptime badge di dashboard footer (~30 min)
+3. Sentry -> Better Stack incident forwarding (~30 min)
+4. Contract tracker edit inline + import Excel (~1.5 jam)
+5. Notifikasi reminder adendum (~1 jam)
+6. Seed HSD override untuk demo RAP < RAB (~30 min)
+7. Custom domain / backup strategy / user onboarding docs
 
 Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA, Advanced analytics.
 
