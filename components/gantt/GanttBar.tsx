@@ -27,17 +27,57 @@ type Props = {
   onDoubleClick?: () => void;
 };
 
+// PM_GANTT_TOOLTIP_V2: Auto-flip positioning constants
+const TOOLTIP_WIDTH_EST = 260;   // approx; tooltip uses min-width 240 + padding
+const TOOLTIP_HEIGHT_EST = 140;  // approx; varies with content
+const TOOLTIP_OFFSET = 14;
+const VIEWPORT_PADDING = 8;
+
 export function GanttBar({
   leftPx, widthPx, progress, isSummary, isCritical, isMilestone, isSelected,
   isDragging, isSaving, baselineLeftPx, baselineWidthPx, label, showLabel,
   actualLeftPx, actualWidthPx,
   onMouseDown, onResizeStart, onClick, onContextMenu, onDoubleClick,
 }: Props) {
-  // PM_GANTT_TOOLTIP_V1: glassmorphism tooltip state (brief v1.0)
+  // PM_GANTT_TOOLTIP_V2: state
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
+
+  // PM_GANTT_TOOLTIP_V2: auto-flip positioning
+  // Window access is safe — this runs only inside event handler (client-side)
+  const computeTooltipPosition = (cursorX: number, cursorY: number) => {
+    if (typeof window === 'undefined') return { x: cursorX + TOOLTIP_OFFSET, y: cursorY + TOOLTIP_OFFSET };
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    // Try to measure real tooltip size if it's rendered; else use estimates
+    const w = tooltipRef.current?.offsetWidth || TOOLTIP_WIDTH_EST;
+    const h = tooltipRef.current?.offsetHeight || TOOLTIP_HEIGHT_EST;
+
+    // Default: bottom-right of cursor
+    let x = cursorX + TOOLTIP_OFFSET;
+    let y = cursorY + TOOLTIP_OFFSET;
+
+    // Flip X if overflow right
+    if (x + w + VIEWPORT_PADDING > vw) {
+      x = cursorX - w - TOOLTIP_OFFSET;
+    }
+    // Flip Y if overflow bottom
+    if (y + h + VIEWPORT_PADDING > vh) {
+      y = cursorY - h - TOOLTIP_OFFSET;
+    }
+
+    // Clamp to viewport (in case flipped position also overflows)
+    x = Math.max(VIEWPORT_PADDING, Math.min(x, vw - w - VIEWPORT_PADDING));
+    y = Math.max(VIEWPORT_PADDING, Math.min(y, vh - h - VIEWPORT_PADDING));
+
+    return { x, y };
+  };
+
   const onMouseMove = (e: React.MouseEvent) => {
-    setTooltipPos({ x: e.clientX + 14, y: e.clientY - 14 });
+    setTooltipPos(computeTooltipPosition(e.clientX, e.clientY));
   };
 
   // Milestone: diamond
@@ -141,7 +181,7 @@ export function GanttBar({
     />
   ) : null;
 
-  // PM_GANTT_BAR_V2: gradient background (Ocean Blue->Cyan / Crimson->Rose for critical)
+  // PM_GANTT_BAR_V2: gradient background
   const barBackground = isCritical
     ? 'linear-gradient(90deg, #DC2626 0%, #FF3B30 100%)'
     : 'linear-gradient(90deg, #0EA5E9 0%, #06B6D4 100%)';
@@ -150,7 +190,7 @@ export function GanttBar({
     <>
       {actualBar}
 
-      {/* Baseline ghost (dashed) -- preserved from existing */}
+      {/* Baseline ghost (dashed) */}
       {baselineLeftPx != null && baselineWidthPx != null && baselineWidthPx > 0 && (
         <div
           className="absolute z-10 pointer-events-none"
@@ -167,7 +207,7 @@ export function GanttBar({
         />
       )}
 
-      {/* PM_GANTT_BAR_V2: main bar with data-critical + glass tooltip handlers */}
+      {/* Main bar */}
       <div
         onMouseDown={onMouseDown}
         onContextMenu={onContextMenu}
@@ -196,18 +236,15 @@ export function GanttBar({
         }}
         title={label}
       >
-        {/* Progress overlay */}
         <div
           className="h-full bg-black/35 absolute left-0 top-0"
           style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
         />
-        {/* Label */}
         {showLabel && widthPx >= 60 && (
           <span className="absolute inset-0 flex items-center justify-center px-1 text-[10px] font-medium text-white truncate pointer-events-none">
             {progress > 0 ? `${progress}%` : ''}
           </span>
         )}
-        {/* Resize handles (preserved) */}
         <div
           className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 z-30"
           onMouseDown={(e) => { e.stopPropagation(); onResizeStart?.(e, 'left'); }}
@@ -220,11 +257,16 @@ export function GanttBar({
         />
       </div>
 
-      {/* PM_GANTT_TOOLTIP_V1: glassmorphism tooltip (brief v1.0) */}
+      {/* PM_GANTT_TOOLTIP_V2: glassmorphic tooltip with auto-flip */}
       {showTooltip && tooltipPos && (
         <div
+          ref={tooltipRef}
           className="pm-gantt-tooltip"
-          style={{ left: tooltipPos.x, top: tooltipPos.y }}
+          style={{
+            left: tooltipPos.x,
+            top: tooltipPos.y,
+            position: 'fixed', // fixed to viewport for accurate flip calculation
+          }}
           role="tooltip"
         >
           <div className="pm-gantt-tooltip__title">{label || 'Task'}</div>
