@@ -8,6 +8,7 @@ import { X } from 'lucide-react';
 import { Toaster } from 'sonner';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
+import { CommandPalette } from '@/components/command-palette/CommandPalette';
 import { createClient } from '@/lib/supabase/client';
 import type { User } from '@supabase/supabase-js';
 import type { UserRole } from '@/lib/config/navigation';
@@ -121,6 +122,8 @@ export default function DashboardLayout({
         <Topbar user={user} onMobileMenuToggle={() => setMobileOpen(true)} />
         <main className="flex-1 overflow-y-auto p-4 md:p-6">{children}</main>
       </div>
+
+      <CommandPalette role={role} isSuperAdmin={isSuperAdmin} />
 
       <Toaster position="top-right" richColors />
     </div>
