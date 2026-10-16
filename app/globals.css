@@ -732,32 +732,28 @@ html.theme-transition * {
 
 
 /* ============================================
-   PM_SURFACE_V1 - Semi-transparent content layer
-   Tujuan: watermark tembus samar, data tetap readable.
+/* ============================================
+   PM_SURFACE_V2 - Wrapped in @layer components
+   (Tailwind v4 requirement: custom selectors must be layered)
    ============================================ */
-.pm-surface {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
+@layer components {
+  .pm-surface {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+  }
+  .dark .pm-surface {
+    background-color: rgba(16, 22, 38, 0.92);
+  }
+  .pm-surface-soft {
+    background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(6px) saturate(120%);
+    -webkit-backdrop-filter: blur(6px) saturate(120%);
+  }
+  .dark .pm-surface-soft {
+    background-color: rgba(16, 22, 38, 0.75);
+  }
 }
-.dark .pm-surface {
-  background: rgba(16, 22, 38, 0.92);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
-}
-
-/* Untuk container kecil / inline (taskbar, tab bar) */
-.pm-surface-soft {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(6px) saturate(120%);
-  -webkit-backdrop-filter: blur(6px) saturate(120%);
-}
-.dark .pm-surface-soft {
-  background: rgba(16, 22, 38, 0.75);
-  backdrop-filter: blur(6px) saturate(120%);
-  -webkit-backdrop-filter: blur(6px) saturate(120%);
-}
-
-/* PM_SURFACE_V1_END */
+/* PM_SURFACE_V2_END */
 
 
