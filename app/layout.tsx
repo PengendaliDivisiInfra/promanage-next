@@ -7,6 +7,7 @@ import Script from "next/script";
 import { ThemeProvider } from '@/lib/theme/theme-context';
 import { ThemeScript } from '@/components/theme-script';
 import { PremiumBackground } from '@/components/auth/premium-background';
+import '@/lib/charts/chart-defaults';
 
 const inter = Inter({
   variable: "--font-inter",
