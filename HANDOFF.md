@@ -116,6 +116,15 @@
 - PowerShell heredoc (@'...'@) selalu pakai [System.IO.File]::WriteAllText UTF-8 no-BOM
 - Cloudflare 504 di deploy step = transient, retry via dashboard atau empty commit
 
+### Verification (Production Final)
+
+- Watermark tembus konsisten di 8 halaman utama (dashboard, tasks, tracking/daily, scurve, settings, dll)
+- Dark & Light mode: keduanya OK
+- Chart glow + gradient fill LIVE di 8 line charts
+- Sidebar active glow (pm-nav-active) LIVE
+- Design system tokens (--pm-*, .pm-glass, .pm-surface, .pm-pill, .pm-nav-active) LIVE
+- Version final: e39f5599
+
 ### Commits Session 40T (ringkas)
 
 1. fdb359f - feat(design-system): integrate glow plugin to 8 line charts + add WatermarkCard component
@@ -542,7 +551,7 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | 6a6689fe (Session 40T) |
+| Cloudflare Active Version | e39f5599 (Session 40T final) |
 
 ---
 
@@ -698,4 +707,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-17 (Session 40T CLOSED)
+Last updated: 2026-10-17 (Session 40T CLOSED -- Tier-1 Design System + Watermark FULL)
