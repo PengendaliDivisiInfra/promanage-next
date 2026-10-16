@@ -1,6 +1,6 @@
-# HANDOFF - ProManage
+﻿# HANDOFF - ProManage
 
-**Last updated: 2026-10-15 (Session 40S CLOSED -- Dark/Light Theme + Premium Background)**
+**Last updated: 2026-10-17 (Session 40T CLOSED -- Tier-1 Enterprise Design System + Glow Charts)**
 
 ---
 
@@ -12,6 +12,10 @@
 | Fase 0-8 | 100 percent DONE |
 | Vision 10 Layer | 100 percent |
 | Dashboard Premium + EVM PMI/ANSI | LIVE |
+| Dark/Light Theme System | LIVE -- custom provider, toggle di Topbar |
+| Premium Background Watermark | LIVE -- fixed layer, tembus via pm-surface |
+| Chart Glow Plugin V2 | LIVE -- 8 line charts + auto-gradient fill |
+| Design System Tokens (PM_*) | LIVE -- --pm-* CSS variables |
 | IPMR Format 1-5 | LIVE -- PDF + XLSX |
 | Snapshot Freeze (ANSI-748) | LIVE -- Immutable monthly |
 | Super Admin Console | LIVE |
@@ -28,6 +32,99 @@
 
 ---
 
+## SESSION 40T SUMMARY - CLOSED
+
+**Durasi: ~5 jam. Focus: Tier-1 Enterprise design system + premium watermark background + glowing charts.**
+
+### Deliverables
+
+1. Custom theme provider (no next-themes) - inherited dari 40S
+   - lib/theme/theme-context.tsx + components/theme-script.tsx
+   - Toggle di Topbar + /login + /onboarding
+
+2. Design system tokens (PM_THEME_TOKENS_V1)
+   - app/globals.css - CSS variables: --pm-bg-app, --pm-bg-surface, --pm-text-primary, --pm-glass, --pm-border, --pm-shadow-card
+   - Utility classes: .pm-glass, .pm-card, .pm-card-elevated
+   - Pill badges: .pm-pill--{success,warning,danger,info,neutral}
+   - Glow utility: .pm-glow-{cyan,rose,amber}
+   - Dark mode palette: Deep Navy #0A141E, Charcoal #101626
+   - Light mode palette: Icy Silver #F8F9FA, Clean White #FFFFFF
+
+3. Premium Background Watermark
+   - components/auth/premium-background.tsx (rewritten V2)
+   - Fixed layer z-[-1], pointer-events-none, mount di app/layout.tsx
+   - Base solid + img watermark di atasnya (light 10%, dark 15%)
+   - Terlihat samar di area kosong, tembus melalui panel semi-transparan
+
+4. Semi-transparent Content Layer (PM_SURFACE_V2)
+   - app/globals.css - @layer components wrapper (WAJIB untuk Tailwind v4)
+   - .pm-surface: rgba(255,255,255,0.92) + backdrop-blur(8px)
+   - .pm-surface-soft: rgba(255,255,255,0.75) + backdrop-blur(6px)
+   - Dark mode override via .dark .pm-surface
+   - Applied ke: Card (shadcn), TaskSheet wrapper, TabsList
+
+5. Chart Glow Plugin V2 (PM_GLOW_PLUGIN_V2)
+   - lib/charts/glow-plugin.ts
+   - Auto-gradient fill untuk dataset dengan fill:true
+   - Neon glow via shadowBlur (14px) dari borderColor dataset
+   - hexToRgba() helper untuk convert warna
+   - Injected ke 8 line charts: EvmTrendChart, SystemCurveChart, LiquidityCashflowChart, PortfolioTrendChart, ResourceOverAllocationChart, SCurveChart, DailyTrendChart, TrackingChart
+
+6. Chart Defaults Premium (PM_CHART_DEFAULTS_V1)
+   - lib/charts/chart-defaults.ts - import 1x di app/layout.tsx
+   - WAJIB ChartJS.register() dulu sebelum akses defaults.plugins.*
+   - Safe nested setter (setNested) karena Chart.js v4 lazy-init scales
+   - Tooltip: dark bg + chrome border + cornerRadius 8
+   - Legend: point style + boxWidth 8
+   - Grid: subtle rgba(148,163,184,0.06) dark, 0.04 category
+   - Line: tension 0.35, borderWidth 2.5, point radius 0
+
+7. WatermarkCard Component (PM_WATERMARK_CARD_V1)
+   - components/ui/watermark-card.tsx - reusable wrapper
+   - Props: watermarkSrc, watermarkSize, watermarkPosition
+   - Default: /branding/login-bg-dark.jpg, 192px, bottom-right
+   - Opacity adaptive: 0.05 light, 0.08 dark
+
+8. Glassmorphism Refinement
+   - Sidebar + Topbar pakai .pm-glass (backdrop-blur 12px, saturate 140%)
+   - --pm-glass: rgba(10,20,30,0.55) dark, rgba(255,255,255,0.55) light
+
+9. Login/Onboarding Readability
+   - Adaptive text: text-slate-900 dark:text-white
+   - Fix mojibake di FeatureShowcase (Â·, ð, Å)
+   - Modal dark mode contrast improvement
+
+### Known Issues (tidak blocking)
+
+1. Console error `Uncaught SyntaxError: Unexpected token '.'` di VM1100:1:1
+   - Kemungkinan dari inline script (Cloudflare beacon / Sentry / theme-script)
+   - Aplikasi tetap render normal, semua fitur jalan
+   - Perlu investigate (Opsi B next session)
+
+2. Dark mode watermark subtle (base gelap + asset gelap)
+   - Light mode: watermark jelas terlihat
+   - Kalau perlu lebih terlihat: naikkan opacity di premium-background.tsx dari 15% ke 20%
+
+3. `[Realtime] Status: CLOSED` di console (Supabase Realtime)
+   - Normal, bukan crash (koneksi re-establish otomatis)
+
+### Catatan untuk sesi berikutnya
+
+- **WAJIB** ChartJS.register() sebelum set defaults.plugins.* (kalau tidak = error "Cannot set properties of undefined")
+- **WAJIB** wrap custom CSS selector di @layer components untuk Tailwind v4
+- **Path dengan [bracket]** (mis. [projectId]) wajib pakai -LiteralPath
+- PowerShell heredoc (@'...'@) selalu pakai [System.IO.File]::WriteAllText UTF-8 no-BOM
+- Cloudflare 504 di deploy step = transient, retry via dashboard atau empty commit
+
+### Commits Session 40T (ringkas)
+
+1. fdb359f - feat(design-system): integrate glow plugin to 8 line charts + add WatermarkCard component
+2. fe4f81b - fix(charts): use safe nested setter for Chart.js v4 defaults
+3. d6c6e32 - style(design-system): apply pm-surface to Card + TabsList, revert safelist
+4. 4e97e8d - fix(design-system): wrap pm-surface in @layer components for Tailwind v4
+5. (beberapa commit background/layout dari awal sesi)
+
+---
 ## SESSION 40S SUMMARY - CLOSED
 
 **Durasi: ~4 jam. Focus: Dark/Light theme system + premium background untuk /login & /onboarding + universal app background.**
@@ -445,11 +542,25 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | 5d86a896 (100% traffic) |
+| Cloudflare Active Version | 6a6689fe (Session 40T) |
 
 ---
 
-## BACKLOG PRIORITAS (Session 40O+)
+## BACKLOG PRIORITAS (Session 40U+)
+
+1. Investigate console error `Unexpected token '.'` VM1100:1:1 -- kemungkinan inline script, minor (~30 menit)
+2. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy (~3 jam, CRITICAL)
+3. (opsional) Sidebar Active Glow -- polish menu aktif dengan pill indicator + cyan glow
+4. Cloudflare beacon preload warning #2 -- known cosmetic, skip
+5. Custom domain -- butuh beli domain dulu
+6. Backup strategy -- Supabase auto-backup + export mingguan
+
+Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA, Advanced analytics.
+
+---
+
+## BACKLOG PRIORITAS (Session 40O+ - ARCHIVED)
+
 
 1. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy (~3 jam)
 2. Cloudflare beacon preload warning #2 ("not used within a few seconds") -- known cosmetic, skip
@@ -477,18 +588,29 @@ Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA,
 
 3. **Next.js 16: middleware bernama proxy.ts** (bukan middleware.ts)
    - Letak: root repo (D:\promanage-next\proxy.ts)
-   - Jalan SEBELUM page.tsx — penting saat debugging redirect
+   - Jalan SEBELUM page.tsx â€” penting saat debugging redirect
    - Kalau butuh bypass guard untuk dev/test, patch di 2 layer: proxy.ts + page.tsx
 
-4. **next-themes jangan dipakai** — sudah diganti custom provider
+4. **next-themes jangan dipakai** â€” sudah diganti custom provider
    - Penyebab: bug bundler OpenNext Cloudflare (helper __name not defined)
    - Lokasi provider: lib/theme/theme-context.tsx
 
-5. **Semua langkah edit file di sesi 40R/40S dilakukan via PowerShell**
+5. **ChartJS.register() WAJIB dulu** sebelum set defaults.plugins.* (pelajaran Session 40T)
+   - Chart.js v4 butuh register CategoryScale, LinearScale, PointElement, LineElement, dll
+   - Kalau tidak, error: `Cannot set properties of undefined (setting 'backgroundColor')`
+   - Solusi: import semua component di lib/charts/chart-defaults.ts, register() dulu, baru set defaults
+   - Untuk nested defaults (scales.linear.grid.color), pakai safe setter karena lazy-init
+
+6. **@layer components WAJIB untuk custom CSS di Tailwind v4**
+   - Custom selector (.pm-surface, .pm-glass) tanpa layer = tidak ter-generate
+   - Wrap di @layer components { .pm-surface { ... } }
+   - Verifikasi via DevTools Styles panel (bukan assume)
+
+7. **Semua langkah edit file di sesi 40R/40S/40T dilakukan via PowerShell**
    - Tidak pakai VS Code manual edit
    - Pattern yang dipakai: read file + .Replace() + write back UTF-8 no-BOM
    - Untuk file multi-line: split dengan newline, manipulasi array, join dengan newline
-   - Wajib WriteAllText dengan UTF8Encoding(false) — jangan Out-File
+   - Wajib WriteAllText dengan UTF8Encoding(false) â€” jangan Out-File
 
 ---
 
@@ -576,4 +698,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-15 (Session 40S CLOSED)
+Last updated: 2026-10-17 (Session 40T CLOSED)
