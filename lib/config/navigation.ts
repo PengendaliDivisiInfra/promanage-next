@@ -1,4 +1,4 @@
-import {
+﻿import {
   LayoutDashboard,
   GanttChart,
   ListTodo,
@@ -25,6 +25,7 @@ import {
   FileText,
   FileBarChart,
   type LucideIcon,
+  Sparkles,
 } from 'lucide-react';
 
 export type UserRole = 'owner' | 'admin' | 'member';
@@ -94,6 +95,7 @@ export const navigation: NavGroup[] = [
   {
     title: 'Configuration',
     items: [
+      { title: 'Design System', href: '/design-system', icon: Sparkles },
       { title: 'Projects', href: '/settings/projects', icon: FolderKanban },
       { title: 'Profile', href: '/settings/profile', icon: User },
       { title: 'Kategori SDA', href: '/settings/kategori-sda', icon: Tags, superAdminOnly: true },
