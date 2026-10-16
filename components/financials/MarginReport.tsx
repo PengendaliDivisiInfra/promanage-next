@@ -3,6 +3,9 @@ import { cn } from '@/lib/utils';
 
 type Props = {
   revenue: number;
+  revenueSource?: 'Kontrak' | 'RAB';
+  rabTotal?: number;
+  contractTotal?: number;
   direct: number;
   indirect: number;
   contingencyPct: number;
@@ -13,7 +16,7 @@ const fmtPct = (n: number) => n.toFixed(2) + '%';
 
 function pctOf(part: number, whole: number) { return whole > 0 ? (part / whole) * 100 : 0; }
 
-export function MarginReport({ revenue, direct, indirect, contingencyPct }: Props) {
+export function MarginReport({ revenue, revenueSource = 'RAB', rabTotal, contractTotal, direct, indirect, contingencyPct }: Props) {
   const contingency = direct * (contingencyPct / 100);
   const totalCost = direct + indirect + contingency;
   const margin = revenue - totalCost;
@@ -44,6 +47,12 @@ export function MarginReport({ revenue, direct, indirect, contingencyPct }: Prop
             <div className="mt-1 text-sm text-muted-foreground">
               Net: <span className="font-mono">{fmtRp(margin)}</span>
             </div>
+            <div className="mt-2 text-[11px] text-muted-foreground">
+              Revenue source: <span className="font-semibold text-foreground">{revenueSource}</span>
+              {revenueSource === 'Kontrak' && rabTotal !== undefined && rabTotal !== revenue && (
+                <span className="ml-2">(RAB: {fmtRp(rabTotal)})</span>
+              )}
+            </div>
           </div>
           <div className={cn('rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide', tone.bg, tone.text)}>
             {health === 'healthy' ? 'Sehat' : health === 'warning' ? 'Perhatian' : 'Kritis'}
@@ -53,7 +62,7 @@ export function MarginReport({ revenue, direct, indirect, contingencyPct }: Prop
 
       {/* 4-CARD ROW */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Card icon={DollarSign} label="Revenue (RAB)" value={fmtRp(revenue)} sub={fmtPct(100)} />
+        <Card icon={DollarSign} label={`Revenue (${revenueSource})`} value={fmtRp(revenue)} sub={fmtPct(100)} />
         <Card icon={Wallet}     label="Direct Cost (RAP)" value={fmtRp(direct)} sub={fmtPct(pctOf(direct, revenue))} />
         <Card icon={Receipt}    label="Indirect Cost"     value={fmtRp(indirect)} sub={fmtPct(pctOf(indirect, revenue))} />
         <Card icon={ShieldAlert} label={`Contingency ${contingencyPct}%`} value={fmtRp(contingency)} sub={fmtPct(pctOf(contingency, revenue))} />
@@ -63,7 +72,7 @@ export function MarginReport({ revenue, direct, indirect, contingencyPct }: Prop
       <div className="pm-panel rounded-xl p-5 space-y-3">
         <div className="text-sm font-semibold text-foreground">Struktur Biaya vs Revenue</div>
         {[
-          { label: 'Revenue', value: revenue, color: 'bg-sky-500' },
+          { label: `Revenue (${revenueSource})`, value: revenue, color: 'bg-sky-500' },
           { label: 'Direct Cost', value: direct, color: 'bg-cyan-500' },
           { label: 'Indirect Cost', value: indirect, color: 'bg-amber-500' },
           { label: `Contingency (${contingencyPct}%)`, value: contingency, color: 'bg-violet-500' },

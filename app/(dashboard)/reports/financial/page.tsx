@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { TrendingUp } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { getProjectsDashboardStats } from '@/app/actions/dashboard';
 import { listIndirectCosts } from '@/app/actions/indirect-costs';
+import { getProjectContractTotal } from '@/app/actions/contracts';
 import { createClient } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/shared/page-header';
 import { MarginReport } from '@/components/financials/MarginReport';
@@ -21,15 +21,22 @@ export default async function FinancialPage() {
     );
   }
 
-  const [stats, indirectItems, sb] = await Promise.all([
+  const [stats, indirectItems, contractInfo, sb] = await Promise.all([
     getProjectsDashboardStats([project.id]),
     listIndirectCosts(project.id),
+    getProjectContractTotal(project.id),
     createClient(),
   ]);
+
   const s: any = (stats as any)[project.id] || {};
-  const revenue = Number(s.total_rab) || 0;
+  const rabTotal = Number(s.total_rab) || 0;
   const direct = Number(s.total_rap) || 0;
   const indirect = indirectItems.reduce((sum, it) => sum + Number(it.amount || 0), 0);
+
+  // Revenue: pakai total kontrak (awal + adendum) kalau ada, fallback ke RAB
+  const contractTotal = Number(contractInfo.total) || 0;
+  const revenue = contractTotal > 0 ? contractTotal : rabTotal;
+  const revenueSource: 'Kontrak' | 'RAB' = contractTotal > 0 ? 'Kontrak' : 'RAB';
 
   const { data: projRow } = await sb.from('projects')
     .select('contingency_pct').eq('id', project.id).single();
@@ -42,7 +49,15 @@ export default async function FinancialPage() {
         description={`Margin analysis & indirect cost - ${project.name}`}
         icon={TrendingUp}
       />
-      <MarginReport revenue={revenue} direct={direct} indirect={indirect} contingencyPct={contingencyPct} />
+      <MarginReport
+        revenue={revenue}
+        revenueSource={revenueSource}
+        rabTotal={rabTotal}
+        contractTotal={contractTotal}
+        direct={direct}
+        indirect={indirect}
+        contingencyPct={contingencyPct}
+      />
       <IndirectCostForm projectId={project.id} items={indirectItems} />
     </div>
   );
