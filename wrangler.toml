@@ -16,3 +16,5 @@ NEXT_PUBLIC_APP_URL = "https://promanage-next.engineringf.workers.dev"
 NEXT_PUBLIC_SUPABASE_URL = "https://zhcfwpkwbwarlzgqcsua.supabase.co"
 NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpoY2Z3cGt3Yndhcmx6Z3Fjc3VhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NzI1OTAsImV4cCI6MjEwNjQ0ODU5MH0.yrsJp1yEHx3l0z7HVo04dm08c1DNsOJxnlDmyEOZBnw" # anon key (public, safe for browser)
 NEXT_PUBLIC_SENTRY_DSN = "https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616"
+NEXT_PUBLIC_STATUS_PAGE_URL = "https://promanage.betteruptime.com"
+NEXT_PUBLIC_APP_VERSION = "40Z"

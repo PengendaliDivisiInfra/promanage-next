@@ -26,6 +26,7 @@ import {
   FileBarChart,
   type LucideIcon,
   Sparkles,
+  Activity,
 } from 'lucide-react';
 
 export type UserRole = 'owner' | 'admin' | 'member';
@@ -97,6 +98,7 @@ export const navigation: NavGroup[] = [
     title: 'Configuration',
     items: [
       { title: 'Design System', href: '/design-system', icon: Sparkles },
+      { title: 'System Status', href: process.env.NEXT_PUBLIC_STATUS_PAGE_URL ?? 'https://promanage.betteruptime.com', icon: Activity },
       { title: 'Projects', href: '/settings/projects', icon: FolderKanban },
       { title: 'Profile', href: '/settings/profile', icon: User },
       { title: 'Kategori SDA', href: '/settings/kategori-sda', icon: Tags, superAdminOnly: true },
