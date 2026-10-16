@@ -1,6 +1,7 @@
-'use client';
+﻿'use client';
 
 import { Line } from 'react-chartjs-2';
+import { pmGlowPlugin } from '@/lib/charts/glow-plugin';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -105,7 +106,7 @@ export function DailyTrendChart({ series }: Props) {
           Target vs Aktual Harian
         </div>
         <div className="h-64 w-full">
-          <Line data={targetData} options={commonOptions} />
+          <Line data={targetData} options={commonOptions} plugins={[pmGlowPlugin]} />
         </div>
       </div>
 
@@ -114,7 +115,7 @@ export function DailyTrendChart({ series }: Props) {
           Daily Variance (positif = melebihi target)
         </div>
         <div className="h-48 w-full">
-          <Line data={varianceData} options={{ ...commonOptions, plugins: { ...commonOptions.plugins, legend: { display: false } } }} />
+          <Line data={varianceData} options={{ ...commonOptions, plugins: { ...commonOptions.plugins, legend: { display: false } } }} plugins={[pmGlowPlugin]} />
         </div>
       </div>
     </div>

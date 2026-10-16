@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   Chart as ChartJS,
@@ -14,6 +14,7 @@ import {
   type ChartData,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { pmGlowPlugin } from '@/lib/charts/glow-plugin';
 import { AlertCircle, Info } from 'lucide-react';
 import type { EvmTrendData } from '@/app/actions/dashboard';
 
@@ -137,7 +138,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
         callbacks: {
           label: (ctx) => {
             const v = ctx.raw;
-            if (v === null || v === undefined) return ctx.dataset.label + ': —';
+            if (v === null || v === undefined) return ctx.dataset.label + ': â€”';
             return ctx.dataset.label + ': ' + Number(v).toFixed(3);
           },
         },
@@ -164,7 +165,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
   return (
     <div className="space-y-2">
       <div className="h-44">
-        <Line data={chartData} options={options} plugins={[lastValueLabelPlugin]} />
+        <Line data={chartData} options={options} plugins={[pmGlowPlugin, lastValueLabelPlugin]} />
       </div>
 
       {!showSpi && (
@@ -216,7 +217,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
               {data.current_spi.toFixed(3)}
             </span>
           ) : (
-            <span className="font-semibold text-muted-foreground">—</span>
+            <span className="font-semibold text-muted-foreground">â€”</span>
           )}
         </div>
         <div>
@@ -232,7 +233,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
               )}
             </span>
           ) : (
-            <span className="font-semibold text-muted-foreground">—</span>
+            <span className="font-semibold text-muted-foreground">â€”</span>
           )}
         </div>
         <QualityBadge data={data} />

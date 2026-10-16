@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   Chart as ChartJS,
@@ -14,6 +14,7 @@ import {
   type ChartData,
 } from 'chart.js';
 import { Chart } from 'react-chartjs-2';
+import { pmGlowPlugin } from '@/lib/charts/glow-plugin';
 import type { PortfolioResourceData } from '@/lib/ipmr/types-portfolio-resources';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Title, Tooltip, Legend);
@@ -74,7 +75,7 @@ export function ResourceOverAllocationChart({ data }: Props) {
     return {
       label: 'Proyek ' + (pIdx + 1),
       data: interesting.map((f) => {
-        // Distribusi kontribusi per proyek ini (proxy: pakai total_units × apakah project ini ada)
+        // Distribusi kontribusi per proyek ini (proxy: pakai total_units Ã— apakah project ini ada)
         // Karena family-level aggregate tidak punya monthly breakdown, gunakan estimasi proporsional
         if (!f.projects.includes(pid)) return 0;
         // Proporsi sama rata untuk proyek yang sama-sama pakai
@@ -134,7 +135,7 @@ export function ResourceOverAllocationChart({ data }: Props) {
               '',
               'Capacity: ' + f.capacity_units.toLocaleString('id-ID'),
               'Max Util: ' + f.max_utilization_pct.toFixed(1) + '%',
-              f.is_overallocated ? '⚠ OVER-ALLOCATED (' + f.overallocated_months.length + ' bulan)' : '✓ On track',
+              f.is_overallocated ? 'âš  OVER-ALLOCATED (' + f.overallocated_months.length + ' bulan)' : 'âœ“ On track',
             ];
           },
         },

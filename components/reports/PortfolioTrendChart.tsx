@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   Chart as ChartJS,
@@ -15,6 +15,7 @@ import {
   type ChartData,
 } from 'chart.js';
 import { Line, Bar } from 'react-chartjs-2';
+import { pmGlowPlugin } from '@/lib/charts/glow-plugin';
 import type { PortfolioTrendData } from '@/lib/ipmr/types-portfolio-trend';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, Filler);
@@ -204,7 +205,7 @@ export function PortfolioTrendChart({ data }: Props) {
           Portfolio SPI / CPI Trend ({data.points.length} bulan)
         </h4>
         <div className="h-48">
-          <Line data={kpiChartData} options={kpiOptions} plugins={[lastValueLabelPlugin]} />
+          <Line data={kpiChartData} options={kpiOptions} plugins={[pmGlowPlugin, lastValueLabelPlugin]} />
         </div>
       </div>
 

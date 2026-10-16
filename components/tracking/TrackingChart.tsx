@@ -1,7 +1,8 @@
-'use client';
+﻿'use client';
 
 import { useMemo } from 'react';
 import { Line } from 'react-chartjs-2';
+import { pmGlowPlugin } from '@/lib/charts/glow-plugin';
 import {
   Chart as ChartJS, CategoryScale, LinearScale, PointElement,
   LineElement, Title, Tooltip, Legend, Filler,
@@ -65,7 +66,7 @@ export function TrackingChart({ history, taskName }: Props) {
             y: { beginAtZero: true, max: 100, ticks: { stepSize: 25 } },
           },
           plugins: { legend: { display: true, position: 'top' } },
-        }}
+        }} plugins={[pmGlowPlugin]}
       />
     </div>
   );

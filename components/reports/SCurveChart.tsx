@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   Chart as ChartJS,
@@ -12,6 +12,7 @@ import {
   Filler,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { pmGlowPlugin } from '@/lib/charts/glow-plugin';
 import type { SCurveData } from '@/app/actions/analytics';
 import { useState } from 'react';
 import { AlertTriangle, Activity, TrendingUp, Info } from 'lucide-react';
@@ -179,7 +180,7 @@ export function SCurveChart({ data }: SCurveChartProps) {
       legend: { position: 'top' as const },
       title: {
         display: true,
-        text: 'Kurva S — Perbandingan PV, EV, AC, dan Teoretis',
+        text: 'Kurva S â€” Perbandingan PV, EV, AC, dan Teoretis',
       },
       tooltip: {
         callbacks: {
@@ -325,14 +326,14 @@ export function SCurveChart({ data }: SCurveChartProps) {
           </div>
           <div className="flex items-center gap-1 ml-auto">
             <Info className="h-3 w-3" />
-            <span>Inflection x₀ di minggu {x0 + 1}</span>
+            <span>Inflection xâ‚€ di minggu {x0 + 1}</span>
           </div>
         </div>
       )}
 
       {/* Chart */}
       <div className="h-[500px] w-full">
-        <Line data={{ labels: data.labels, datasets: datasets }} options={options} plugins={[phaseBandPlugin, inflectionPlugin]} />
+        <Line data={{ labels: data.labels, datasets: datasets }} options={options} plugins={[pmGlowPlugin, phaseBandPlugin, inflectionPlugin]} />
       </div>
 
       {/* Deviation table (collapsible) */}

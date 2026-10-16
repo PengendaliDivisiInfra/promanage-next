@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   Chart as ChartJS,
@@ -12,6 +12,7 @@ import {
   Legend,
 } from 'chart.js';
 import { Chart } from 'react-chartjs-2';
+import { pmGlowPlugin } from '@/lib/charts/glow-plugin';
 import type { PortfolioLiquidityData } from '@/lib/ipmr/types-portfolio-liquidity';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Title, Tooltip, Legend);

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useMemo } from 'react';
 import {
@@ -13,6 +13,7 @@ import {
   type ChartOptions,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { pmGlowPlugin } from '@/lib/charts/glow-plugin';
 import { type SystemCurvePoint, type OperatingPoint } from '@/lib/pompa/types';
 
 ChartJS.register(
@@ -145,7 +146,7 @@ export function SystemCurveChart({ systemCurve, pumpCurve, operatingPoint, qRate
         )}
       </div>
       <div style={{ height: '320px' }}>
-        <Line data={data} options={options} />
+        <Line data={data} options={options} plugins={[pmGlowPlugin]} />
       </div>
       {!operatingPoint.found && (
         <div className="text-[10px] text-amber-600 mt-2">
