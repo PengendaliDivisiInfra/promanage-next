@@ -95,7 +95,7 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="flex h-screen overflow-hidden bg-transparent">
       <div className="hidden md:flex">
         <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
       </div>
