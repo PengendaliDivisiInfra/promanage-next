@@ -1,6 +1,6 @@
 'use client';
 
-import { Calendar as CalendarIcon, ZoomIn, ZoomOut, Maximize2, Eye, EyeOff, Filter, FileImage, FileText, Loader2 } from 'lucide-react';
+import { Calendar as CalendarIcon, Maximize2, Eye, EyeOff, FileImage, FileText, Loader2, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { ZoomLevel } from '@/lib/gantt/types';
@@ -23,6 +23,8 @@ type Props = {
   onExportPng: () => void;
   onExportPdf: () => void;
   isExporting: boolean;
+  onAutoSchedule: () => void;
+  isAutoScheduling: boolean;
 };
 
 export function GanttToolbar({
@@ -36,6 +38,8 @@ export function GanttToolbar({
   onExportPng,
   onExportPdf,
   isExporting,
+  onAutoSchedule,
+  isAutoScheduling,
 }: Props) {
   const levels: ZoomLevel[] = ['day', 'week', 'month', 'quarter'];
 
@@ -73,6 +77,25 @@ export function GanttToolbar({
         <Button variant="outline" size="sm" onClick={onFitScreen} title="Fit ke layar">
           <Maximize2 className="h-3.5 w-3.5 mr-1" />
           Fit
+        </Button>
+
+        <div className="border-l mx-1 h-6" />
+
+        {/* PM_GANTT_AUTOSCHEDULE_V1: Auto-Schedule button */}
+        <Button
+          variant="default"
+          size="sm"
+          onClick={onAutoSchedule}
+          disabled={isAutoScheduling}
+          title="Auto-schedule: propagate FS + SS dependencies"
+          className="bg-emerald-600 hover:bg-emerald-700 text-white"
+        >
+          {isAutoScheduling ? (
+            <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" />
+          ) : (
+            <Wand2 className="h-3.5 w-3.5 mr-1" />
+          )}
+          Auto-Schedule
         </Button>
 
         <div className="border-l mx-1 h-6" />

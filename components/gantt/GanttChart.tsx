@@ -4,6 +4,7 @@ import { useMemo, useState, useRef, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { updateTask } from '@/app/actions/tasks';
+import { autoScheduleProject } from '@/app/actions/gantt';
 import { GanttToolbar } from './GanttToolbar';
 import { GanttTable } from './GanttTable';
 import { GanttTimeline } from './GanttTimeline';
@@ -50,6 +51,7 @@ export function GanttChart({ tasks, projectId, projectStartDate }: GanttChartPro
   const [showResources, setShowResources] = useState(false);
   const [priorityFilter, setPriorityFilter] = useState<string>('all');
   const [isExporting, setIsExporting] = useState(false);
+  const [isAutoScheduling, setIsAutoScheduling] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const [constraintTaskId, setConstraintTaskId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -345,6 +347,30 @@ export function GanttChart({ tasks, projectId, projectStartDate }: GanttChartPro
     }
   }, [projectStartDate, totalWidth]);
 
+  const handleAutoSchedule = useCallback(async () => {
+    setIsAutoScheduling(true);
+    try {
+      const res = await autoScheduleProject(projectId);
+      if (res.cycleDetected) {
+        toast.error('Cyclic dependency terdeteksi: ' + (res.errors[0] || 'unknown'));
+      } else if (!res.ok) {
+        toast.error('Auto-schedule gagal: ' + (res.errors[0] || 'unknown'));
+      } else if (res.changed.length === 0) {
+        toast.info('Tidak ada task yang perlu di-shift');
+      } else {
+        toast.success('Auto-schedule: ' + res.changed.length + ' task di-shift');
+        router.refresh();
+      }
+      if (res.errors.length > 0 && !res.cycleDetected) {
+        console.warn('[autoSchedule] warnings:', res.errors);
+      }
+    } catch (e: any) {
+      toast.error('Auto-schedule error: ' + (e?.message || e));
+    } finally {
+      setIsAutoScheduling(false);
+    }
+  }, [projectId, router]);
+
   const handleBarDoubleClick = useCallback((task: GanttTask) => {
     setEditingTaskId(task.id);
   }, []);
@@ -411,6 +437,8 @@ export function GanttChart({ tasks, projectId, projectStartDate }: GanttChartPro
         onExportPng={handleExportPng}
         onExportPdf={handleExportPdf}
         isExporting={isExporting}
+        onAutoSchedule={handleAutoSchedule}
+        isAutoScheduling={isAutoScheduling}
       />
 
       <div className="border rounded-lg overflow-hidden bg-white shadow-sm">
