@@ -25,7 +25,7 @@ export function PremiumBackground({
   overlayDark = 0.80,
 }: Props) {
   return (
-    <div className={cn('relative min-h-screen w-full overflow-hidden', className)}>
+    <div className={cn('relative h-full w-full w-full overflow-hidden', className)}>
       {/* Layer 1: background image (light default, dark override) */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat
@@ -58,7 +58,7 @@ export function PremiumBackground({
       />
 
       {/* Content */}
-      <div className="relative z-10 min-h-screen w-full">
+      <div className="relative z-10 h-full w-full w-full">
         {children}
       </div>
     </div>
