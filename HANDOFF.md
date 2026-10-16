@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40W-EXTENDED CLOSED -- Gantt Phase 1+2+3)**
+**Last updated: 2026-10-17 (Session 40X-FINANCIAL CLOSED -- Indirect Cost + Margin Dashboard)**
 
 ---
 
@@ -32,6 +32,80 @@
 
 ---
 
+## SESSION 40X-FINANCIAL SUMMARY - CLOSED (Indirect Cost + Margin Dashboard)
+
+**Durasi: ~3 jam. Focus: Menutup Fase 3 gap (Indirect Cost + Profit Margin).**
+
+### Context
+
+Cross-check workflow PUPR Fase 1-5 -> ProManage 78% compliant. Gap terbesar:
+- Fase 3 -- RAP belum punya modul Indirect Cost (overhead, K3, asuransi)
+- C-Suite butuh laporan untung/rugi proyek, bukan hanya jadwal
+
+### Deliverables
+
+1. **Migration 040** (`supabase/migrations/040_indirect_costs.sql`)
+   - Table `project_indirect_costs`: id, project_id, category, label, amount, notes
+   - Category CHECK: gaji, smkk, mess, asuransi, mobilisasi, bank_jaminan, lainnya
+   - Kolom `projects.contingency_pct numeric(5,2) DEFAULT 5.00`
+   - RLS 4 policies via `project_members` + super_admin bypass
+
+2. **app/actions/indirect-costs.ts** -- 4 server actions (list/create/delete/updateContingency)
+
+3. **components/financials/IndirectCostForm.tsx** (91 lines)
+   - Dropdown 7 kategori + input label + amount + tombol Tambah
+   - List + delete + sonner toast
+
+4. **components/financials/MarginReport.tsx** (99 lines) -- Executive dashboard
+   - Hero: Gross Margin % + health badge (Sehat/Perhatian/Kritis)
+   - 4-card: Revenue (RAB), Direct (RAP), Indirect, Contingency
+   - Horizontal bars: Revenue vs costs vs margin
+   - Colors: emerald >=15%, amber 5-15%, rose <5%
+   - Glassmorphism + shadow glow
+
+5. **app/(dashboard)/reports/financial/page.tsx** -- Wrapper
+
+6. **lib/config/navigation.ts** -- Menu entry 'Financial Report' (icon DollarSign)
+
+### Verification (Production)
+
+- Version: 15431183 (commit a5ce6d6)
+- RAB: Rp 5.369.184.424
+- RAP: Rp 5.369.184.424 (RAB=RAP karena HSD actual_price kosong)
+- Contingency 5%: Rp 268.455.221
+- Margin: -5.00% -> -5.93% (setelah insert Rp 50jt)
+- Status: KRITIS (merah, expected -- RAB=RAP jadi margin negatif)
+
+### Lessons Learned
+
+1. **Supabase CLI `gen types` gagal** dengan `{"message":"Not Found"}` -- bukan
+   blocker. Schema changes via Dashboard SQL Editor tetap works. Kalau file
+   types.ts ter-truncate, restore via `git checkout HEAD -- lib/supabase/types.ts`.
+
+2. **`(sb as any)` cast** untuk table/kolom baru (types belum regenerate).
+   Pattern konsisten dengan codebase existing. Runtime safety tetap (Supabase
+   reject query kalau column tidak ada).
+
+3. **RLS via `project_members`** (bukan org_members) -- multi-tenant per-project.
+
+4. **Migration file ke repo** -- meski schema sudah di-apply, WAJIB simpan di
+   `supabase/migrations/` untuk reproducibility.
+
+### Backlog Session 40X+ (Prioritas)
+
+1. **Migrasi `sb_secret_*` proper** (CRITICAL security, ~3 jam)
+2. **Contract & Adendum Tracker (Fase 1 gap)** -- Nomor Kontrak + CCO (~2 jam)
+3. **Uptime monitoring + status page** (~1 hari)
+4. Contingency % editor + category breakdown di Financial page (~1.5 jam)
+5. Seed `project_hsd_overrides.override_actual_price` untuk demo RAP < RAB (~30 min)
+6. Cleanup `.backup-*` folders (~30 min)
+
+### Commits
+
+- `a5ce6d6` feat(financials): indirect cost module + margin dashboard
+- (pending) chore(db): save migration 040 to repo
+
+---
 ## SESSION 40W-EXTENDED SUMMARY - CLOSED (Gantt Phase 1+2+3)
 
 **Durasi: ~2 jam. Focus: 3 fitur lanjutan Gantt.**
@@ -62,11 +136,11 @@
 
 - Tooltip auto-flip: VERIFIED
 - Resource avatars: VERIFIED (T101, T201, T301, T401, T501)
-- Auto-schedule: VERIFIED — toast "5 task di-shift"
+- Auto-schedule: VERIFIED â€” toast "5 task di-shift"
 
 ### Pelajaran Kritis
 
-Regex multi-line `-replace` di PowerShell dengan `\n` anchor TIDAK reliable karena CRLF mismatch. Untuk edit multi-line di .tsx/.ts, WAJIB pakai line-based manipulation (`Get-Content` → `List.Add()` → `-join "\n"`).
+Regex multi-line `-replace` di PowerShell dengan `\n` anchor TIDAK reliable karena CRLF mismatch. Untuk edit multi-line di .tsx/.ts, WAJIB pakai line-based manipulation (`Get-Content` â†’ `List.Add()` â†’ `-join "\n"`).
 
 ### Commits
 
@@ -118,8 +192,8 @@ Gap yang diperbaiki sesi ini:
 2. **GanttBar.tsx patch** (full rewrite, no regex)
    - `data-critical="true"` attribute untuk CSS hook
    - Gradient background:
-     - Normal: `linear-gradient(90deg, #0EA5E9 0%, #06B6D4 100%)` (Ocean Blue â†’ Cyan)
-     - Critical: `linear-gradient(90deg, #DC2626 0%, #FF3B30 100%)` (Crimson â†’ Rose)
+     - Normal: `linear-gradient(90deg, #0EA5E9 0%, #06B6D4 100%)` (Ocean Blue Ã¢â€ â€™ Cyan)
+     - Critical: `linear-gradient(90deg, #DC2626 0%, #FF3B30 100%)` (Crimson Ã¢â€ â€™ Rose)
    - `rounded-md` (was rounded-sm)
    - Glassmorphic tooltip (onMouseMove + useState):
      - Title + Progress + Durasi + "CRITICAL PATH" status
@@ -169,7 +243,7 @@ Production version akhir: `53c7be6c`
 
 3. **`Set-Content -Encoding UTF8` di PS 5.1 = BOM = TS compiler error.** Wajib pakai `[System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($false))`.
 
-4. **User directive "Set-Content" vs HANDOFF rule.** HANDOFF.md menyebut "Wajib WriteAllText dengan UTF8Encoding(false) â€” jangan Out-File". Saya mengikuti HANDOFF rule (WriteAllText) dan menjelaskan alasan teknis ke user.
+4. **User directive "Set-Content" vs HANDOFF rule.** HANDOFF.md menyebut "Wajib WriteAllText dengan UTF8Encoding(false) Ã¢â‚¬â€ jangan Out-File". Saya mengikuti HANDOFF rule (WriteAllText) dan menjelaskan alasan teknis ke user.
 
 5. **Existing Gantt sudah 90% MS-Project-equivalent.** Jangan reinvent. Yang kurang hanya aesthetic + 2 fitur brief v1.0 (glow, glass tooltip).
 
@@ -177,7 +251,7 @@ Production version akhir: `53c7be6c`
 
 - Version: `53c7be6c`
 - Tooltip glassmorphic: **VERIFIED** (screenshot `/gantt` - dark box frosted, "Kolom K1 40x40" + Progress 0% + Durasi 19d + Status CRITICAL PATH)
-- Critical bar gradient crimsonâ†’rose: **VERIFIED**
+- Critical bar gradient crimsonÃ¢â€ â€™rose: **VERIFIED**
 - Gradient bars cyan: **VERIFIED**
 - Baseline + Actual preserved: **VERIFIED**
 - Drag/resize/milestone preserved: **ASSUMED** (tidak di-test manual setelah patch)
@@ -187,7 +261,7 @@ Production version akhir: `53c7be6c`
 
 1. **Dependency arrows data seed + test** -- butuh SQL seed `dependencies` field untuk project sample, verify arrows visual di UI (~1 jam)
 2. **Tooltip auto-flip positioning** -- saat ini tooltip overflow keluar viewport kalau cursor dekat edge kanan. Tambah logic flip ke kiri (~30 menit)
-3. **Integrate ms-project-engine autoSchedule** -- untuk fitur MS Project-style auto-schedule (drag task â†’ successor ikut geser). Butuh data `dependencies` juga. (~3 jam)
+3. **Integrate ms-project-engine autoSchedule** -- untuk fitur MS Project-style auto-schedule (drag task Ã¢â€ â€™ successor ikut geser). Butuh data `dependencies` juga. (~3 jam)
 4. **Resource avatars di kanan bar** -- butuh data `resource_summary` di task atau join ke resource allocation. (~2 jam)
 5. **Migrasi `sb_secret_*` proper** -- CRITICAL security, masih belum done (~3 jam)
 6. **Uptime monitoring + status page** (~1 hari)
@@ -195,10 +269,10 @@ Production version akhir: `53c7be6c`
 
 ### Known Cleanup Items (low priority)
 
-- `.backup-gantt-20261017-025934/` â€” 9 files tracked in git
-- `.backup-gantt-surgical-20261017-030626/` â€” 2 files tracked
-- `.backup-gantt-full-20261017-031309/` â€” 2 files tracked
-- `components/gantt/*.v2-sidecar` â€” 3 files tracked (V2 rewrite that was reverted)
+- `.backup-gantt-20261017-025934/` Ã¢â‚¬â€ 9 files tracked in git
+- `.backup-gantt-surgical-20261017-030626/` Ã¢â‚¬â€ 2 files tracked
+- `.backup-gantt-full-20261017-031309/` Ã¢â‚¬â€ 2 files tracked
+- `components/gantt/*.v2-sidecar` Ã¢â‚¬â€ 3 files tracked (V2 rewrite that was reverted)
 - Recommend: add `.backup-*/` and `*.v2-sidecar` to `.gitignore` + `git rm -r --cached` (optional cleanup commit)
 
 ---
@@ -375,7 +449,7 @@ Production version akhir: `53c7be6c`
 
 9. Login/Onboarding Readability
    - Adaptive text: text-slate-900 dark:text-white
-   - Fix mojibake di FeatureShowcase (Ã‚Â·, Ã°, Ã…)
+   - Fix mojibake di FeatureShowcase (Ãƒâ€šÃ‚Â·, ÃƒÂ°, Ãƒâ€¦)
    - Modal dark mode contrast improvement
 
 ### Known Issues (tidak blocking)
@@ -402,7 +476,7 @@ Production version akhir: `53c7be6c`
 
 ### UI/UX Final Polish (Post Expert Feedback)
 
-- **pm-panel (PM_PANEL_V1)** â€” solid panel 96% opacity untuk data-heavy container
+- **pm-panel (PM_PANEL_V1)** Ã¢â‚¬â€ solid panel 96% opacity untuk data-heavy container
   - Light: rgba(255,255,255,0.96) + border rgba(15,23,42,0.08)
   - Dark: rgba(16,22,38,0.96) + border rgba(148,163,184,0.12)
   - Multi-layer shadow: 0 1px 2px + 0 4px 12px (light), 0 8px 24px (dark)
@@ -411,9 +485,9 @@ Production version akhir: `53c7be6c`
 - **Watermark opacity final**: 6% light / 7% dark (turun dari 10-15%)
   - Hasil: hanya terlihat di celah antar panel, tidak mengganggu data
 
-- **pm-panel-elevated** â€” 99% opacity untuk modal/dialog
+- **pm-panel-elevated** Ã¢â‚¬â€ 99% opacity untuk modal/dialog
 
-- **pm-surface** â€” dinaikkan ke 95% opacity (dari 92%) untuk komponen semi-transparan
+- **pm-surface** Ã¢â‚¬â€ dinaikkan ke 95% opacity (dari 92%) untuk komponen semi-transparan
 
 ### Verification (Production Final)
 
@@ -850,7 +924,7 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | 47060286 (Session 40W-Extended final) |
+| Cloudflare Active Version | 15431183 (Session 40X-Financial final) |
 
 ---
 
@@ -896,10 +970,10 @@ Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA,
 
 3. **Next.js 16: middleware bernama proxy.ts** (bukan middleware.ts)
    - Letak: root repo (D:\promanage-next\proxy.ts)
-   - Jalan SEBELUM page.tsx Ã¢â‚¬â€ penting saat debugging redirect
+   - Jalan SEBELUM page.tsx ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â penting saat debugging redirect
    - Kalau butuh bypass guard untuk dev/test, patch di 2 layer: proxy.ts + page.tsx
 
-4. **next-themes jangan dipakai** Ã¢â‚¬â€ sudah diganti custom provider
+4. **next-themes jangan dipakai** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â sudah diganti custom provider
    - Penyebab: bug bundler OpenNext Cloudflare (helper __name not defined)
    - Lokasi provider: lib/theme/theme-context.tsx
 
@@ -918,7 +992,7 @@ Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA,
    - Tidak pakai VS Code manual edit
    - Pattern yang dipakai: read file + .Replace() + write back UTF-8 no-BOM
    - Untuk file multi-line: split dengan newline, manipulasi array, join dengan newline
-   - Wajib WriteAllText dengan UTF8Encoding(false) Ã¢â‚¬â€ jangan Out-File
+   - Wajib WriteAllText dengan UTF8Encoding(false) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â jangan Out-File
 
 ---
 
@@ -1006,4 +1080,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-17 (Session 40W-EXTENDED CLOSED -- Gantt Phase 1+2+3)
+Last updated: 2026-10-17 (Session 40X-FINANCIAL CLOSED -- Indirect Cost + Margin Dashboard)
