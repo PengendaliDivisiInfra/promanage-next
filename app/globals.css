@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -293,7 +293,7 @@ table th {
 }
 
 /* ============================================================
-   Session 26 — Card + Badge utilities
+   Session 26 â€” Card + Badge utilities
    ============================================================ */
 
 /* Card bersih: bg putih, border subtle, shadow sangat halus */
@@ -386,7 +386,7 @@ table th {
   color: var(--muted-foreground);
 }
 /* ============================================================
-   SESSION 39 — Premium UI Utilities
+   SESSION 39 â€” Premium UI Utilities
    ============================================================ */
 
 /* Gradient card (hero, CTA) */
@@ -513,10 +513,10 @@ table th {
 }
 
 /* ============================================================
-   SESSION 39 — Logo 3D effect (remove bg, add shadow)
+   SESSION 39 â€” Logo 3D effect (remove bg, add shadow)
    ============================================================ */
 
-/* Default — 3D drop shadow untuk logo di latar terang */
+/* Default â€” 3D drop shadow untuk logo di latar terang */
 .logo-3d {
   filter:
     drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25))
@@ -562,7 +562,7 @@ table th {
 
 
 /* ============================================================
-   PM_THEME_TOKENS_V1 — Session 40S Theme Light/Dark
+   PM_THEME_TOKENS_V1 â€” Session 40S Theme Light/Dark
    ============================================================ */
 
 :root {
@@ -649,7 +649,7 @@ html.theme-transition * {
   --pm-text-primary: #0F172A;
   --pm-text-secondary: #475569;
   --pm-text-muted: #94A3B8;
-  --pm-glass: rgba(255, 255, 255, 0.70);
+  --pm-glass: rgba(255, 255, 255, 0.55);
   --pm-glass-border: rgba(15, 23, 42, 0.06);
   --pm-shadow-card: 0 1px 2px rgba(15,23,42,0.04), 0 4px 12px rgba(15,23,42,0.06);
 }
@@ -663,7 +663,7 @@ html.theme-transition * {
   --pm-text-primary: #F0F0F0;
   --pm-text-secondary: #CBD5E1;
   --pm-text-muted: #64748B;
-  --pm-glass: rgba(10, 20, 30, 0.72);
+  --pm-glass: rgba(10, 20, 30, 0.55);
   --pm-glass-border: rgba(148, 163, 184, 0.10);
   --pm-shadow-card: 0 1px 2px rgba(0,0,0,0.30), 0 8px 24px rgba(0,0,0,0.40);
 }
@@ -729,3 +729,33 @@ html.theme-transition * {
 .pm-glow-amber  { box-shadow: 0 0 0 1px rgba(245,158,11,0.35),  0 0 20px rgba(245,158,11,0.20); }
 
 /* PM_THEME_TOKENS_V1_END */
+
+
+/* ============================================
+   PM_SURFACE_V1 - Semi-transparent content layer
+   Tujuan: watermark tembus samar, data tetap readable.
+   ============================================ */
+.pm-surface {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+.dark .pm-surface {
+  background: rgba(16, 22, 38, 0.92);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Untuk container kecil / inline (taskbar, tab bar) */
+.pm-surface-soft {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px) saturate(120%);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+}
+.dark .pm-surface-soft {
+  background: rgba(16, 22, 38, 0.75);
+  backdrop-filter: blur(6px) saturate(120%);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+}
+
+/* PM_SURFACE_V1_END */

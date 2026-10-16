@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
@@ -157,7 +157,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
     if (fail === 0) {
       toast.success(`Resource recalculated: ${ok} task ok`);
     } else {
-      const hint = allErrors.length ? ` — contoh: ${allErrors[0].slice(0, 100)}` : '';
+      const hint = allErrors.length ? ` â€” contoh: ${allErrors[0].slice(0, 100)}` : '';
       toast.warning(`Recalc: ${ok} ok, ${fail} gagal${hint}`, { duration: 8000 });
     }
     router.refresh();
@@ -255,8 +255,8 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         const isCrit = task.is_critical && !isSum;
         return (
           <div className={cn('flex items-center gap-1.5', isSum && 'font-semibold', isCrit && 'text-red-700')} style={{ paddingLeft: `${indent}px` }} title={task.name}>
-            {isSum && <span>📁</span>}
-            {isMS && <span>💎</span>}
+            {isSum && <span>ðŸ“</span>}
+            {isMS && <span>ðŸ’Ž</span>}
             <div className="flex-1 min-w-0">
               <EditableTextCell
                 taskId={task.id}
@@ -277,7 +277,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       cell: (info) => {
         const code = info.getValue() as string | null;
         const desc = (info.row.original as any).ahsp_description;
-        if (!code) return <span className="text-gray-300 text-[10px]">—</span>;
+        if (!code) return <span className="text-gray-300 text-[10px]">â€”</span>;
         return (
           <span className="font-mono text-[10px] text-primary bg-primary/8 px-1.5 py-0.5 rounded truncate inline-block max-w-full" title={desc}>
             {code}
@@ -482,7 +482,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       },
     },
     {
-      id: 'var_cost', header: 'Δ RAB', size: 90,
+      id: 'var_cost', header: 'Î” RAB', size: 90,
       cell: (info) => {
         const task = info.row.original as any;
         const plan = Number(task.total_cost) || 0;
@@ -665,7 +665,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       if (res.ok) {
         toast.success(`Paste sukses: ${res.applied} task di-update`);
       } else {
-        toast.warning(`Paste partial: ${res.applied} ok, ${res.failed} gagal${invalid.length ? ` · ${invalid.length} invalid` : ''}`, { duration: 8000 });
+        toast.warning(`Paste partial: ${res.applied} ok, ${res.failed} gagal${invalid.length ? ` Â· ${invalid.length} invalid` : ''}`, { duration: 8000 });
       }
       if (invalid.length) console.warn('[paste] invalid:', invalid);
       router.refresh();
@@ -731,9 +731,9 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         </div>
       </div>
 
-      <div className="border rounded-lg overflow-hidden bg-white">
+      <div className="border rounded-lg overflow-hidden pm-surface">
 
-        <div className="border-b bg-white px-2 py-1.5">
+        <div className="border-b pm-surface-soft px-2 py-1.5">
 
           <FormulaBar
 
@@ -845,7 +845,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
 
       {collapsedCount > 0 && (
         <div className="text-xs text-muted-foreground flex items-center gap-2">
-          <span>{collapsedCount} section collapsed · {hiddenCount} task tersembunyi</span>
+          <span>{collapsedCount} section collapsed Â· {hiddenCount} task tersembunyi</span>
           <button type="button" onClick={expandAll} className="text-primary hover:underline">Tampilkan semua</button>
         </div>
       )}
