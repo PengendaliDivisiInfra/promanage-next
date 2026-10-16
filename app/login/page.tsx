@@ -28,7 +28,7 @@ export default async function LoginPage() {
 
   return (
     <PremiumBackground>
-{/* Theme toggle â€” kanan atas */}
+{/* Theme toggle — kanan atas */}
       <div className="absolute right-4 top-4 z-20 md:right-6 md:top-6">
         <ThemeToggle variant="icon" />
       </div>
@@ -40,7 +40,7 @@ export default async function LoginPage() {
         <div className="flex flex-col items-center text-center mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
 
           {/* Logo in white container */}
-          <div className="mb-6 h-24 w-24 rounded-2xl ring-slate-300/40 dark:ring-white/20 flex items-center justify-center">
+          <div className="mb-6 h-24 w-24 rounded-2xl ring-slate-300/40 dark:ring-white/20 transition-all duration-300 hover:ring-emerald-400/40 dark:hover:ring-emerald-400/40 flex items-center justify-center">
             <Image
               src="/logo-divisi-infrastruktur-45103c.png"
               alt="Divisi Infrastruktur"

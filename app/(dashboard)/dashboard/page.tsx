@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 import Link from 'next/link';
@@ -160,7 +160,7 @@ export default async function DashboardPage() {
 
       {/* ============ METRIC CARDS ============ */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="pm-kpi-card">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               {role === 'member' ? 'Proyek Saya' : 'Total Proyek'}
@@ -176,7 +176,7 @@ export default async function DashboardPage() {
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="pm-kpi-card">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Task</CardTitle>
             <CheckSquare className="h-4 w-4 text-muted-foreground" />
@@ -190,7 +190,7 @@ export default async function DashboardPage() {
             <p className="text-xs text-muted-foreground">Task terdaftar</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="pm-kpi-card">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Task Kritis</CardTitle>
             <AlertTriangle className="h-4 w-4 text-red-500" />
@@ -200,7 +200,7 @@ export default async function DashboardPage() {
             <p className="text-xs text-muted-foreground">Memerlukan perhatian</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="pm-kpi-card">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Biaya</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
