@@ -204,6 +204,7 @@ export function GanttTimeline({
                   baselineWidthPx={showBaseline ? baselineWidthPx : null}
                   label={task.name}
                   showLabel={zoom === 'day' || zoom === 'week'}
+                  resourceSummary={task.resource_summary || null}
                   onMouseDown={(e) => onBarMouseDown(e, task)}
                   onResizeStart={onResizeStart ? (e, side) => onResizeStart(e, task, side) : undefined}
                   onContextMenu={onContextMenu ? (e) => onContextMenu(e, task) : undefined}

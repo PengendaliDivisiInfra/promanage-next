@@ -83,3 +83,50 @@
 }
 
 /* PM_GANTT_PREMIUM_V1_END */
+
+/* ============================================================
+   PM_GANTT_AVATARS_V1 - Resource avatar stack
+   ============================================================ */
+.pm-gantt-avatars {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+.pm-gantt-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #101626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-left: -6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms ease, z-index 0s;
+  cursor: default;
+}
+.pm-gantt-avatar:hover {
+  transform: scale(1.15);
+  z-index: 10;
+}
+/* Type-based color coding */
+.pm-gantt-avatar--labor    { background-color: #0EA5E9; } /* Ocean Blue */
+.pm-gantt-avatar--material { background-color: #F59E0B; } /* Amber */
+.pm-gantt-avatar--equip    { background-color: #8B5CF6; } /* Violet */
+.pm-gantt-avatar--neutral  { background-color: #64748B; } /* Slate */
+
+.dark .pm-gantt-avatar {
+  border-color: #0A141E;
+}
+:root:not(.dark) .pm-gantt-avatar {
+  border-color: #FFFFFF;
+}
+
+/* PM_GANTT_AVATARS_V1_END */

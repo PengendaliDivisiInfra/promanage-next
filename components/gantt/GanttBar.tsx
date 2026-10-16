@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { BAR_COLORS } from '@/lib/gantt/types';
+import { ResourceAvatars } from './ResourceAvatars';
 
 type Props = {
   leftPx: number;
@@ -25,54 +26,59 @@ type Props = {
   onClick?: () => void;
   onContextMenu?: (e: React.MouseEvent) => void;
   onDoubleClick?: () => void;
+  resourceSummary?: string | null;
 };
 
 // PM_GANTT_TOOLTIP_V2: Auto-flip positioning constants
-const TOOLTIP_WIDTH_EST = 260;   // approx; tooltip uses min-width 240 + padding
-const TOOLTIP_HEIGHT_EST = 140;  // approx; varies with content
+const TOOLTIP_WIDTH_EST = 260;
+const TOOLTIP_HEIGHT_EST = 140;
 const TOOLTIP_OFFSET = 14;
 const VIEWPORT_PADDING = 8;
 
 export function GanttBar({
-  leftPx, widthPx, progress, isSummary, isCritical, isMilestone, isSelected,
-  isDragging, isSaving, baselineLeftPx, baselineWidthPx, label, showLabel,
-  actualLeftPx, actualWidthPx,
-  onMouseDown, onResizeStart, onClick, onContextMenu, onDoubleClick,
+  leftPx,
+  widthPx,
+  progress,
+  isSummary,
+  isCritical,
+  isMilestone,
+  isSelected,
+  isDragging,
+  isSaving,
+  baselineLeftPx,
+  baselineWidthPx,
+  label,
+  showLabel,
+  actualLeftPx,
+  actualWidthPx,
+  onMouseDown,
+  onResizeStart,
+  onClick,
+  onContextMenu,
+  onDoubleClick,
+  resourceSummary,
 }: Props) {
-  // PM_GANTT_TOOLTIP_V2: state
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
 
-  // PM_GANTT_TOOLTIP_V2: auto-flip positioning
-  // Window access is safe — this runs only inside event handler (client-side)
   const computeTooltipPosition = (cursorX: number, cursorY: number) => {
-    if (typeof window === 'undefined') return { x: cursorX + TOOLTIP_OFFSET, y: cursorY + TOOLTIP_OFFSET };
-
+    if (typeof window === 'undefined') {
+      return { x: cursorX + TOOLTIP_OFFSET, y: cursorY + TOOLTIP_OFFSET };
+    }
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-
-    // Try to measure real tooltip size if it's rendered; else use estimates
     const w = tooltipRef.current?.offsetWidth || TOOLTIP_WIDTH_EST;
     const h = tooltipRef.current?.offsetHeight || TOOLTIP_HEIGHT_EST;
 
-    // Default: bottom-right of cursor
     let x = cursorX + TOOLTIP_OFFSET;
     let y = cursorY + TOOLTIP_OFFSET;
 
-    // Flip X if overflow right
-    if (x + w + VIEWPORT_PADDING > vw) {
-      x = cursorX - w - TOOLTIP_OFFSET;
-    }
-    // Flip Y if overflow bottom
-    if (y + h + VIEWPORT_PADDING > vh) {
-      y = cursorY - h - TOOLTIP_OFFSET;
-    }
+    if (x + w + VIEWPORT_PADDING > vw) x = cursorX - w - TOOLTIP_OFFSET;
+    if (y + h + VIEWPORT_PADDING > vh) y = cursorY - h - TOOLTIP_OFFSET;
 
-    // Clamp to viewport (in case flipped position also overflows)
     x = Math.max(VIEWPORT_PADDING, Math.min(x, vw - w - VIEWPORT_PADDING));
     y = Math.max(VIEWPORT_PADDING, Math.min(y, vh - h - VIEWPORT_PADDING));
-
     return { x, y };
   };
 
@@ -93,7 +99,7 @@ export function GanttBar({
           'absolute transition-transform hover:scale-125 z-20',
           isSelected && 'ring-2 ring-blue-400',
           isDragging && 'shadow-2xl',
-          isSaving && 'opacity-50',
+          isSaving && 'opacity-50'
         )}
         style={{
           left: leftPx - size / 2,
@@ -121,7 +127,7 @@ export function GanttBar({
         className={cn(
           'absolute z-20',
           isSelected && 'ring-2 ring-blue-400 ring-offset-1',
-          isSaving && 'opacity-50',
+          isSaving && 'opacity-50'
         )}
         style={{
           left: leftPx,
@@ -165,23 +171,23 @@ export function GanttBar({
     );
   }
 
-  // Actual bar (Session 31) -- merah solid di bawah bar rencana
-  const actualBar = (actualLeftPx != null && actualWidthPx != null && actualWidthPx > 0) ? (
-    <div
-      className="absolute z-10 pointer-events-none"
-      style={{
-        left: actualLeftPx,
-        top: 'calc(50% + 8px)',
-        width: Math.max(actualWidthPx, 4),
-        height: 4,
-        backgroundColor: 'rgba(225, 29, 72, 0.85)',
-        border: '1px solid rgba(190, 18, 60, 0.9)',
-        borderRadius: 2,
-      }}
-    />
-  ) : null;
+  // Actual bar (Session 31)
+  const actualBar =
+    actualLeftPx != null && actualWidthPx != null && actualWidthPx > 0 ? (
+      <div
+        className="absolute z-10 pointer-events-none"
+        style={{
+          left: actualLeftPx,
+          top: 'calc(50% + 8px)',
+          width: Math.max(actualWidthPx, 4),
+          height: 4,
+          backgroundColor: 'rgba(225, 29, 72, 0.85)',
+          border: '1px solid rgba(190, 18, 60, 0.9)',
+          borderRadius: 2,
+        }}
+      />
+    ) : null;
 
-  // PM_GANTT_BAR_V2: gradient background
   const barBackground = isCritical
     ? 'linear-gradient(90deg, #DC2626 0%, #FF3B30 100%)'
     : 'linear-gradient(90deg, #0EA5E9 0%, #06B6D4 100%)';
@@ -214,14 +220,17 @@ export function GanttBar({
         onClick={onClick}
         onDoubleClick={onDoubleClick}
         onMouseEnter={() => setShowTooltip(true)}
-        onMouseLeave={() => { setShowTooltip(false); setTooltipPos(null); }}
+        onMouseLeave={() => {
+          setShowTooltip(false);
+          setTooltipPos(null);
+        }}
         onMouseMove={onMouseMove}
         data-critical={isCritical ? 'true' : undefined}
         className={cn(
           'pm-gantt-bar absolute z-20 rounded-md transition-all hover:brightness-110',
           isSelected && 'ring-2 ring-blue-400',
           isDragging && 'shadow-2xl opacity-90',
-          isSaving && 'opacity-50',
+          isSaving && 'opacity-50'
         )}
         style={{
           left: leftPx,
@@ -247,17 +256,33 @@ export function GanttBar({
         )}
         <div
           className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 z-30"
-          onMouseDown={(e) => { e.stopPropagation(); onResizeStart?.(e, 'left'); }}
+          onMouseDown={(e) => {
+            e.stopPropagation();
+            onResizeStart?.(e, 'left');
+          }}
           title="Drag untuk ubah tanggal mulai"
         />
         <div
           className="absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 z-30"
-          onMouseDown={(e) => { e.stopPropagation(); onResizeStart?.(e, 'right'); }}
+          onMouseDown={(e) => {
+            e.stopPropagation();
+            onResizeStart?.(e, 'right');
+          }}
           title="Drag untuk ubah tanggal selesai"
         />
       </div>
 
-      {/* PM_GANTT_TOOLTIP_V2: glassmorphic tooltip with auto-flip */}
+      {/* PM_GANTT_AVATARS_V1: resource stack di kanan bar (hanya jika lebar cukup) */}
+      {widthPx >= 80 && (
+        <div
+          className="absolute top-1/2 -translate-y-1/2 z-20"
+          style={{ left: leftPx + widthPx - 4 }}
+        >
+          <ResourceAvatars summary={resourceSummary} maxVisible={3} />
+        </div>
+      )}
+
+      {/* PM_GANTT_TOOLTIP_V2 */}
       {showTooltip && tooltipPos && (
         <div
           ref={tooltipRef}
@@ -265,7 +290,7 @@ export function GanttBar({
           style={{
             left: tooltipPos.x,
             top: tooltipPos.y,
-            position: 'fixed', // fixed to viewport for accurate flip calculation
+            position: 'fixed',
           }}
           role="tooltip"
         >
