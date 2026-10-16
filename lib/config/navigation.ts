@@ -1,4 +1,4 @@
-﻿import {
+import {
   LayoutDashboard,
   GanttChart,
   ListTodo,
@@ -83,6 +83,7 @@ export const navigation: NavGroup[] = [
     items: [
       { title: 'S-Curve & Schedule', href: '/scurve', icon: TrendingUp },
       { title: 'RAB', href: '/reports/rab', icon: FileText },
+      { title: 'Financial Report', href: '/reports/financial', icon: DollarSign },
       { title: 'Lookahead', href: '/lookahead', icon: CalendarRange },
       { title: 'EVM Dashboard', href: '/evm', icon: BarChart3 },
       { title: 'Simulator Pompa', href: '/reports/pompa', icon: Droplet },
