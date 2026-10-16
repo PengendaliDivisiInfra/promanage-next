@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import "./globals.css";
 import { Toaster } from "sonner";
@@ -6,7 +6,7 @@ import { SentryInit } from "@/components/sentry-init";
 import Script from "next/script";
 import { ThemeProvider } from '@/lib/theme/theme-context';
 import { ThemeScript } from '@/components/theme-script';
-import { AppBackground } from '@/components/layout/app-background';
+import { PremiumBackground } from '@/components/auth/premium-background';
 
 const inter = Inter({
   variable: "--font-inter",
@@ -33,7 +33,7 @@ export default function RootLayout({
   return (
     <html suppressHydrationWarning lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-full flex flex-col antialiased">
-        <AppBackground />
+        <PremiumBackground />
         <ThemeScript />
         <SentryInit />
         <ThemeProvider>{children}</ThemeProvider>

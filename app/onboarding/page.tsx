@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
@@ -30,7 +30,7 @@ export default async function OnboardingPage() {
 
   return (
     <PremiumBackground>
-{/* Theme toggle — kanan atas */}
+{/* Theme toggle â€” kanan atas */}
       <div className="absolute right-4 top-4 z-20 md:right-6 md:top-6">
         <ThemeToggle variant="icon" />
       </div>
@@ -117,7 +117,7 @@ export default async function OnboardingPage() {
         {/* === STEP INDICATOR === */}
         <div className="mt-8 w-full max-w-md animate-in fade-in duration-700 delay-300">
           <div className="flex items-center justify-center gap-2">
-            {/* Step 1 — Completed */}
+            {/* Step 1 â€” Completed */}
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-full bg-emerald-400/30 border border-emerald-300/50 flex items-center justify-center">
                 <Check className="h-3.5 w-3.5 text-white" />
@@ -128,7 +128,7 @@ export default async function OnboardingPage() {
             {/* Connector */}
             <div className="h-px w-8 bg-emerald-700/40 dark:bg-emerald-300/40" />
 
-            {/* Step 2 — Active */}
+            {/* Step 2 â€” Active */}
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold text-emerald-700">
                 2
@@ -139,7 +139,7 @@ export default async function OnboardingPage() {
             {/* Connector */}
             <div className="h-px w-8 bg-slate-300/50 dark:bg-white/20" />
 
-            {/* Step 3 — Pending */}
+            {/* Step 3 â€” Pending */}
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-full bg-slate-200/50 dark:bg-white/10 border border-slate-300/40 dark:border-white/20 flex items-center justify-center text-xs font-medium text-slate-500 dark:text-emerald-100/60">
                 3
@@ -152,7 +152,7 @@ export default async function OnboardingPage() {
         {/* === COPYRIGHT === */}
         <div className="mt-10 text-center animate-in fade-in duration-700 delay-500">
           <div className="text-xs text-slate-500 dark:text-emerald-100/60 flex items-center gap-2 justify-center">
-            <span>© 2026 Divisi Infrastruktur</span>
+            <span>Â© 2026 Divisi Infrastruktur</span>
             <span className="h-1 w-1 rounded-full bg-emerald-700/50 dark:bg-emerald-300/50" />
             <span>ProManage Platform</span>
           </div>

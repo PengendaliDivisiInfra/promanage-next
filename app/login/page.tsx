@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
@@ -28,7 +28,7 @@ export default async function LoginPage() {
 
   return (
     <PremiumBackground>
-{/* Theme toggle — kanan atas */}
+{/* Theme toggle â€” kanan atas */}
       <div className="absolute right-4 top-4 z-20 md:right-6 md:top-6">
         <ThemeToggle variant="icon" />
       </div>
@@ -60,13 +60,13 @@ export default async function LoginPage() {
               </div>
               <div className="h-px w-8 bg-emerald-700/40 dark:bg-emerald-200/60" />
             </div>
-            <div className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-[0.15em] leading-none">
+            <div className="text-2xl font-extrabold text-slate-900 dark:text-white dark:text-white tracking-[0.15em] leading-none">
               INFRASTRUKTUR
             </div>
           </div>
 
           {/* Hero headline */}
-          <h1 className="max-w-2xl text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-4">
+          <h1 className="max-w-2xl text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white dark:text-white tracking-tight leading-[1.15] mb-4">
             Kelola Proyek Konstruksi SDA
             <br />
             <span className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-200 dark:to-teal-100 bg-clip-text text-transparent">
@@ -74,7 +74,7 @@ export default async function LoginPage() {
             </span>
           </h1>
 
-          <p className="max-w-xl text-base text-slate-600 dark:text-emerald-50/80 leading-relaxed">
+          <p className="max-w-xl text-base text-slate-600 dark:text-slate-400 dark:text-emerald-50/80 leading-relaxed">
             Platform terintegrasi sesuai SE DJBK No. 47/SE/Dk/2026
           </p>
         </div>
@@ -86,7 +86,7 @@ export default async function LoginPage() {
 
             {/* Card header */}
             <div className="text-center mb-7">
-              <h2 className="text-xl font-bold text-slate-900 tracking-tight">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
                 Selamat Datang Kembali
               </h2>
               <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
@@ -103,9 +103,9 @@ export default async function LoginPage() {
             <div className="mt-6 pt-5 border-t border-slate-100 text-center">
               <p className="text-[11px] text-slate-400 leading-relaxed">
                 Dengan sign in, Anda menyetujui{' '}
-                <span className="text-slate-600 underline decoration-dotted underline-offset-2">Syarat Layanan</span>
+                <span className="text-slate-600 dark:text-slate-400 underline decoration-dotted underline-offset-2">Syarat Layanan</span>
                 {' '}dan{' '}
-                <span className="text-slate-600 underline decoration-dotted underline-offset-2">Kebijakan Privasi</span>
+                <span className="text-slate-600 dark:text-slate-400 underline decoration-dotted underline-offset-2">Kebijakan Privasi</span>
               </p>
             </div>
           </div>
@@ -122,7 +122,7 @@ export default async function LoginPage() {
         {/* === COPYRIGHT === */}
         <div className="mt-10 text-center animate-in fade-in duration-700 delay-500">
           <div className="text-xs text-slate-500 dark:text-emerald-100/60 flex items-center gap-2 justify-center">
-            <span>© 2026 Divisi Infrastruktur</span>
+            <span>Â© 2026 Divisi Infrastruktur</span>
             <span className="h-1 w-1 rounded-full bg-emerald-700/50 dark:bg-emerald-300/50" />
             <span>ProManage Platform</span>
           </div>
