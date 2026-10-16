@@ -1,6 +1,6 @@
 ﻿# HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40T CLOSED -- Tier-1 Enterprise Design System + Glow Charts)**
+**Last updated: 2026-10-17 (Session 40T CLOSED -- Tier-1 Enterprise UI/UX FINAL)**
 
 ---
 
@@ -115,6 +115,21 @@
 - **Path dengan [bracket]** (mis. [projectId]) wajib pakai -LiteralPath
 - PowerShell heredoc (@'...'@) selalu pakai [System.IO.File]::WriteAllText UTF-8 no-BOM
 - Cloudflare 504 di deploy step = transient, retry via dashboard atau empty commit
+
+### UI/UX Final Polish (Post Expert Feedback)
+
+- **pm-panel (PM_PANEL_V1)** — solid panel 96% opacity untuk data-heavy container
+  - Light: rgba(255,255,255,0.96) + border rgba(15,23,42,0.08)
+  - Dark: rgba(16,22,38,0.96) + border rgba(148,163,184,0.12)
+  - Multi-layer shadow: 0 1px 2px + 0 4px 12px (light), 0 8px 24px (dark)
+  - Applied ke: TaskSheet wrapper, Card (shadcn)
+
+- **Watermark opacity final**: 6% light / 7% dark (turun dari 10-15%)
+  - Hasil: hanya terlihat di celah antar panel, tidak mengganggu data
+
+- **pm-panel-elevated** — 99% opacity untuk modal/dialog
+
+- **pm-surface** — dinaikkan ke 95% opacity (dari 92%) untuk komponen semi-transparan
 
 ### Verification (Production Final)
 
@@ -551,7 +566,7 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | e39f5599 (Session 40T final) |
+| Cloudflare Active Version | c2e71de9 (Session 40T final) |
 
 ---
 
@@ -707,4 +722,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-17 (Session 40T CLOSED -- Tier-1 Design System + Watermark FULL)
+Last updated: 2026-10-17 (Session 40T CLOSED -- Tier-1 Enterprise UI/UX FINAL)
