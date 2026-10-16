@@ -878,3 +878,28 @@ html.theme-transition * {
   }
 }
 /* PM_KPI_CARD_V1_END */
+
+
+/* ============================================
+   PM_WCAG_V1 - Contrast accessibility booster
+   Target: WCAG AA (4.5:1 body text, 3:1 large/UI)
+   ============================================ */
+@layer base {
+  /* Light mode: text-muted sedikit dipertegas (okeLch 0.554 -> 0.48) */
+  :root {
+    --muted-foreground: oklch(0.48 0.046 257.42);
+  }
+  /* Dark mode: text-muted dipertegas (0.704 -> 0.76) */
+  .dark {
+    --muted-foreground: oklch(0.76 0.04 256.79);
+  }
+}
+
+/* Dark mode readability boost untuk text-slate-400 / text-gray-400 */
+@layer utilities {
+  .dark .text-slate-400 { color: rgb(148 163 184); }       /* slate-400 */
+  .dark .text-slate-500 { color: rgb(148 163 184); }       /* 500 -> 400 tone */
+  .dark .text-gray-400  { color: rgb(156 163 175); }       /* gray-400 */
+  .dark .text-muted-foreground { color: var(--muted-foreground); }
+}
+/* PM_WCAG_V1_END */
