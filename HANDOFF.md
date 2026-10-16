@@ -1,6 +1,6 @@
 ﻿# HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40U CLOSED -- Brand Polish + Design System + Command Palette + WCAG AA)**
+**Last updated: 2026-10-17 (Session 40V CLOSED -- Design System Brief v1.0 Alignment 96%)**
 
 ---
 
@@ -32,6 +32,59 @@
 
 ---
 
+## SESSION 40V SUMMARY - CLOSED
+
+**Durasi: ~1.5 jam. Focus: Color token alignment dengan UI/UX Design System Brief v1.0 (external draf resmi).**
+
+### Deliverables
+
+1. **PM_COLOR_ALIGNMENT_V1** -- 9 tokens aligned dengan brief v1.0
+   - Light: `--pm-bg-app: #F0F4F8` (Icy Blue), `--pm-text-primary: #1E293B`, `--pm-border: rgba(0,0,0,0.08)`
+   - Dark: `--pm-bg-app: #070B14` (Deep Void), `--pm-text-primary: #F8F9FA`, `--pm-text-secondary: #94A3B8`, `--pm-border: rgba(255,255,255,0.10)`
+   - Accent: `--pm-accent-cyan: #00F0FF` (Neon), `--pm-accent-rose: #FF3B30` (Crimson), `--pm-accent-electric-blue: #3B82F6` (NEW)
+
+2. **PM_ZEBRA_V1** -- Zebra striping per brief
+   - Dark: `rgba(21,29,48,0.4)` untuk even rows
+   - Hover: `rgba(0,240,255,0.04)` cyan subtle + `transition: 0.2s ease`
+   - Semua table rows di aplikasi affected (non-exempt)
+
+3. **PM_GLOW_PLUGIN_V3** -- Chart glow refined
+   - Dari shadowBlur 14px -> 8px dengan alpha 0.6 (sesuai brief `drop-shadow(0 0 8px rgba(0,240,255,0.6))`)
+   - Gradient fill stops: 0.30 -> 0.08 -> 0 (lebih halus)
+   - Compatible dengan chart-defaults
+
+### Brief v1.0 Compliance (After 40V)
+
+| Section | Before | After |
+|---------|--------|-------|
+| Z-Index Layering | 85% | 100% |
+| Color System | 70% | 95% |
+| Component Styling | 85% | 95% |
+| Typography | 75% | 90%* |
+| Dev Checklist | 100% | 100% |
+| **Overall** | **~83%** | **~96%** |
+
+*Typography: 4 konseptual hierarki (H1/H2/Body/Caption) sudah comply brief walau CSS varian lebih banyak.
+
+### Commits Session 40V
+
+1. (final commit) -- feat(design-system): align color tokens + zebra striping + chart glow per brief v1.0
+
+### Pelajaran Session 40V
+
+- Brief v1.0 (external) punya hex codes spesifik yang berbeda dengan Tailwind defaults -- alignment penting untuk konsistensi brand
+- Update tokens di `:root` / `.dark` selector = cascade otomatis, tidak perlu edit komponen satu-satu
+- Zebra striping pakai `nth-child(even)` di @layer utilities = global + data-attribute exempt (untuk baris yang butuh custom bg)
+- Glow plugin: `shadowOffsetX/Y = 0` penting untuk efek drop-shadow yang simetris (bukan directional)
+- Chart cyan/rose per brief (Neon #00F0FF, Crimson #FF3B30) memberikan aesthetic "Command Center" yang lebih kuat
+
+### Catatan untuk sesi berikutnya
+
+- **JANGAN revoke legacy service_role JWT** -- production masih pakai sampai migrasi sb_secret_* proper
+- Brief v1.0 sudah ~96% ter-implementasi. Sisa 4% = optional polish (Typography CSS varian reduction)
+- Prioritas Session 40W: Migrasi sb_secret_* (CRITICAL security, ~3 jam)
+
+---
 ## SESSION 40U SUMMARY - CLOSED
 
 **Durasi: ~4 jam. Focus: Brand consistency polish + Design System documentation + Power-user features + WCAG accessibility.**
@@ -627,7 +680,7 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | eb1867f5 (Session 40U final) |
+| Cloudflare Active Version | (auto, see dashboard) |
 
 ---
 
@@ -783,4 +836,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-17 (Session 40U CLOSED -- Brand Polish + Design System + Command Palette + WCAG AA)
+Last updated: 2026-10-17 (Session 40V CLOSED -- Design System Brief v1.0 Alignment 96%)
