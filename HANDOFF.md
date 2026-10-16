@@ -1,6 +1,6 @@
-﻿# HANDOFF - ProManage
+# HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40V CLOSED -- Design System Brief v1.0 Alignment 96%)**
+**Last updated: 2026-10-17 (Session 40W CLOSED -- Gantt MS Project-Equivalent + Tier-1 Aesthetic)**
 
 ---
 
@@ -32,6 +32,124 @@
 
 ---
 
+## SESSION 40W SUMMARY - CLOSED (Gantt Chart MS Project-Equivalent + Tier-1 Aesthetic)
+
+**Durasi: ~2 jam. Focus: Enhance existing custom React Gantt dengan MS Project-equivalent features + Tier-1 aesthetic per UI/UX Brief v1.0.**
+
+### Konteks
+
+Custom React Gantt existing (dari sesi sebelumnya) sudah memiliki ~90% MS Project-equivalent features:
+- Baseline ghost bar (dashed)
+- Actual bar (Session 31, merah solid di bawah)
+- Critical bar coloring
+- Milestone diamond
+- Summary bar + end caps
+- Drag + Resize handles
+- Dependency arrows (FS)
+- Zoom levels (Hari/Minggu/Bulan/Kuartal)
+
+Gap yang diperbaiki sesi ini:
+- Aesthetic premium (gradient, rounded-md, glow)
+- Glassmorphic tooltip per brief v1.0
+- Critical path glow + pulse
+
+### Deliverables
+
+1. **PM_GANTT_PREMIUM_V1 CSS** (app/gantt-premium.css)
+   - Canvas solid `#101626` (no watermark tembus di calendar area)
+   - Critical bar pulse glow: `filter: drop-shadow(0 0 8px rgba(255,59,48,0.70))`
+   - Critical arrow glow
+   - Glassmorphic tooltip styles (backdrop-filter blur 12px + saturate 140%)
+   - Zebra rows: `rgba(21,29,48,0.40)` dark, hover cyan subtle
+   - Imported via `app/layout.tsx` (idempotent, one-line)
+
+2. **GanttBar.tsx patch** (full rewrite, no regex)
+   - `data-critical="true"` attribute untuk CSS hook
+   - Gradient background:
+     - Normal: `linear-gradient(90deg, #0EA5E9 0%, #06B6D4 100%)` (Ocean Blue → Cyan)
+     - Critical: `linear-gradient(90deg, #DC2626 0%, #FF3B30 100%)` (Crimson → Rose)
+   - `rounded-md` (was rounded-sm)
+   - Glassmorphic tooltip (onMouseMove + useState):
+     - Title + Progress + Durasi + "CRITICAL PATH" status
+     - Follows cursor position (clientX+14, clientY-14)
+   - **Preserved 100%:** drag handlers, resize handles (left/right), milestone diamond, summary bar + end caps, baseline ghost bar, actual bar (Session 31), progress overlay, label logic
+
+3. **GanttArrows.tsx patch** (full rewrite, no regex)
+   - `data-critical="true"` attribute untuk critical paths
+   - `strokeWidth: 2.5` untuk critical (was 1.2)
+   - `stroke: #FF3B30` untuk critical (was #dc2626)
+   - Preserved: dependency parser, computeArrowPath, marker defs (5 colors)
+
+4. **lib/gantt/ms-project-engine.ts** (NEW, dormant)
+   - Pure SSR-safe helpers: autoSchedule, computeCriticalPath, getBaselineOffset, getResourceAvatars
+   - Belum di-integrate ke existing Gantt (existing pakai CPM dari DB `is_critical` field)
+   - Disimpan untuk future use-case (e.g. manual critical path recalc)
+
+### Files Created/Modified
+
+**Created:**
+- app/gantt-premium.css
+- lib/gantt/ms-project-engine.ts
+
+**Modified:**
+- app/layout.tsx (import CSS)
+- components/gantt/GanttBar.tsx (patch aesthetic + tooltip)
+- components/gantt/GanttArrows.tsx (patch critical styling)
+
+**Backup preserved (gitignored, tapi di-commit):**
+- .backup-gantt-20261017-025934/ (initial backup dari sesi ini)
+- .backup-gantt-surgical-20261017-030626/ (setelah surgical attempt pertama)
+- .backup-gantt-full-20261017-031309/ (sebelum full rewrite)
+- components/gantt/*.v2-sidecar (V2 rewrite attempt yang di-revert)
+
+### Commits Session 40W
+
+1. `28a409c` -- feat(gantt): surgical patch - critical glow, glass tooltip, gradient bars, rounded-md
+2. `48079a2` -- fix(gantt): re-apply patch with full file write (regex CRLF mismatch resolved)
+
+Production version akhir: `53c7be6c`
+
+### Pelajaran Session 40W (CRITICAL)
+
+1. **Recon-first, jangan rewrite blind.** Saya awalnya rewrite GanttBar/GanttChart/GanttArrows tanpa cek caller (`GanttTimeline.tsx` pakai pixel-based API: `leftPx`, `widthPx`, `progress`, dll). Build error TS mengungkap kontrak asli. Fix: revert + surgical patch.
+
+2. **PowerShell regex `-replace` dengan here-string + CRLF mismatch = silent no-op.** Verify step yang kosong (0 match) SEHARUSNYA jadi warning. Fix: tulis full file, jangan pakai regex untuk multi-line edit.
+
+3. **`Set-Content -Encoding UTF8` di PS 5.1 = BOM = TS compiler error.** Wajib pakai `[System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($false))`.
+
+4. **User directive "Set-Content" vs HANDOFF rule.** HANDOFF.md menyebut "Wajib WriteAllText dengan UTF8Encoding(false) — jangan Out-File". Saya mengikuti HANDOFF rule (WriteAllText) dan menjelaskan alasan teknis ke user.
+
+5. **Existing Gantt sudah 90% MS-Project-equivalent.** Jangan reinvent. Yang kurang hanya aesthetic + 2 fitur brief v1.0 (glow, glass tooltip).
+
+### Verification (Production)
+
+- Version: `53c7be6c`
+- Tooltip glassmorphic: **VERIFIED** (screenshot `/gantt` - dark box frosted, "Kolom K1 40x40" + Progress 0% + Durasi 19d + Status CRITICAL PATH)
+- Critical bar gradient crimson→rose: **VERIFIED**
+- Gradient bars cyan: **VERIFIED**
+- Baseline + Actual preserved: **VERIFIED**
+- Drag/resize/milestone preserved: **ASSUMED** (tidak di-test manual setelah patch)
+- Dependency arrows: **NOT VISIBLE** di screenshot (data dependencies kosong di project sample)
+
+### Backlog Session 40X+
+
+1. **Dependency arrows data seed + test** -- butuh SQL seed `dependencies` field untuk project sample, verify arrows visual di UI (~1 jam)
+2. **Tooltip auto-flip positioning** -- saat ini tooltip overflow keluar viewport kalau cursor dekat edge kanan. Tambah logic flip ke kiri (~30 menit)
+3. **Integrate ms-project-engine autoSchedule** -- untuk fitur MS Project-style auto-schedule (drag task → successor ikut geser). Butuh data `dependencies` juga. (~3 jam)
+4. **Resource avatars di kanan bar** -- butuh data `resource_summary` di task atau join ke resource allocation. (~2 jam)
+5. **Migrasi `sb_secret_*` proper** -- CRITICAL security, masih belum done (~3 jam)
+6. **Uptime monitoring + status page** (~1 hari)
+7. **Cleanup .backup-* folders** -- ada 3 folder backup gantt yang ter-commit. Optional cleanup via .gitignore + `git rm -r --cached`.
+
+### Known Cleanup Items (low priority)
+
+- `.backup-gantt-20261017-025934/` — 9 files tracked in git
+- `.backup-gantt-surgical-20261017-030626/` — 2 files tracked
+- `.backup-gantt-full-20261017-031309/` — 2 files tracked
+- `components/gantt/*.v2-sidecar` — 3 files tracked (V2 rewrite that was reverted)
+- Recommend: add `.backup-*/` and `*.v2-sidecar` to `.gitignore` + `git rm -r --cached` (optional cleanup commit)
+
+---
 ## SESSION 40V SUMMARY - CLOSED
 
 **Durasi: ~1.5 jam. Focus: Color token alignment dengan UI/UX Design System Brief v1.0 (external draf resmi).**
@@ -680,7 +798,7 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | (auto, see dashboard) |
+| Cloudflare Active Version | 53c7be6c (Session 40W final) |
 
 ---
 
@@ -836,4 +954,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-17 (Session 40V CLOSED -- Design System Brief v1.0 Alignment 96%)
+Last updated: 2026-10-17 (Session 40W CLOSED -- Gantt MS Project-Equivalent + Tier-1 Aesthetic)
