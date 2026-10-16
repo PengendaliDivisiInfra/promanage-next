@@ -71,8 +71,8 @@ Cross-check workflow PUPR Fase 1-5 → gap tersisa terbesar: Nomor Kontrak (SPK)
 
 ### Verification (Production)
 
-- Version: <isi UUID dari Cloudflare Deployments>
-- Commit: <isi SHA>
+- Version: 4d04e3ab (Cloudflare Active Deployment post-40Y)
+- Commit: a1fa361 (feat) + 82cc954 (docs)
 - Build: Compiled successfully, TypeScript OK, 11 halaman static prerender
 - Tambah kontrak + adendum + delete: **VERIFIED**
 - Financial Report: Revenue source = "Kontrak" saat contract total > 0: **VERIFIED**
@@ -96,7 +96,7 @@ Cross-check workflow PUPR Fase 1-5 → gap tersisa terbesar: Nomor Kontrak (SPK)
 
 ### Commits
 
-- <isi SHA commit 40Y> feat(contracts): contract & adendum tracker + financial revenue integration (migration 041)
+- a1fa361 feat(contracts): contract & adendum tracker + financial revenue integration (migration 041)
 
 ---
 
