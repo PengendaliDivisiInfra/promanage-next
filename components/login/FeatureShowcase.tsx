@@ -17,7 +17,7 @@ export function FeatureShowcase() {
         <div className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-200/70 uppercase tracking-[0.3em] mb-2">
           Fitur Unggulan
         </div>
-        <div className="text-base font-bold text-slate-900 dark:text-white">
+        <div className="text-base font-bold text-slate-900 dark:text-white dark:text-white">
           Satu platform, semua yang Anda butuhkan
         </div>
       </div>
@@ -44,17 +44,17 @@ export function FeatureShowcase() {
               </div>
 
               {/* Headline */}
-              <div className="text-lg font-bold text-slate-900 dark:text-white mb-1.5 tracking-tight">
+              <div className="text-lg font-bold text-slate-900 dark:text-white dark:text-white mb-1.5 tracking-tight">
                 {f.headline}
               </div>
-              <div className="text-sm text-slate-600 dark:text-slate-300 dark:text-emerald-50/80 leading-relaxed mb-4">
+              <div className="text-sm text-slate-600 dark:text-slate-300 dark:text-slate-300 dark:text-emerald-50/80 leading-relaxed mb-4">
                 {f.sub}
               </div>
 
               {/* Bullet points */}
               <div className="space-y-1.5 mb-5">
                 {f.bullets.map((b) => (
-                  <div key={b} className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 dark:text-emerald-50/90">
+                  <div key={b} className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 dark:text-slate-300 dark:text-emerald-50/90">
                     <div className="h-1 w-1 rounded-full bg-emerald-600 dark:bg-emerald-300 shrink-0" />
                     <span>{b}</span>
                   </div>
@@ -122,7 +122,7 @@ function PreviewModal({
   const Icon = feature.icon;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200" text-slate-900 dark:text-white dark:text-slate-100
       onClick={onClose}
     >
       <div
@@ -165,7 +165,7 @@ function PreviewModal({
             onClick={onClose}
             className="font-semibold text-emerald-300 hover:text-emerald-200 transition-colors"
           >
-            Tutup â†’
+            Tutup †’
           </button>
         </div>
       </div>
@@ -174,13 +174,13 @@ function PreviewModal({
 }
 
 // ============================================================
-// PREVIEW 1 â€” HEMAT WAKTU
+// PREVIEW 1 €” HEMAT WAKTU
 // ============================================================
 function PreviewHemat() {
   return (
     <div className="space-y-4">
       <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-        Alur Kerja Â· 3 Langkah
+        Alur Kerja &middot; 3 Langkah
       </div>
 
       {/* Step 1 */}
@@ -191,8 +191,8 @@ function PreviewHemat() {
         <div className="flex-1 min-w-0">
           <div className="text-sm font-semibold text-white mb-1">Pilih Task dari RAB</div>
           <div className="rounded-lg bg-slate-800/60 border border-white/10 p-3 font-mono text-xs text-slate-300">
-            <div className="text-slate-500 dark:text-slate-400 text-[10px] mb-1">T.32 â€” dari 62 task</div>
-            <div className="text-white">Galian tanah keras 323 mÂ³</div>
+            <div className="text-slate-500 dark:text-slate-400 dark:text-slate-400 text-[10px] mb-1">T.32 €” dari 62 task</div>
+            <div className="text-white">Galian tanah keras 323 m³</div>
           </div>
         </div>
       </div>
@@ -204,28 +204,28 @@ function PreviewHemat() {
         </div>
         <div className="flex-1 min-w-0">
           <div className="text-sm font-semibold text-white mb-1">
-            Pilih AHSP <span className="text-emerald-300">â€” auto-match 508 item</span>
+            Pilih AHSP <span className="text-emerald-300">€” auto-match 508 item</span>
           </div>
           <div className="rounded-lg bg-slate-800/60 border border-white/10 p-3 font-mono text-xs text-slate-300">
             <div className="flex items-center gap-2 mb-1">
               <span className="bg-emerald-500/30 text-emerald-200 px-1.5 py-0.5 rounded text-[10px] font-bold">
                 A.1.01.b1.3
               </span>
-              <span className="text-slate-500 dark:text-slate-400 text-[10px]">mÂ³</span>
+              <span className="text-slate-500 dark:text-slate-400 dark:text-slate-400 text-[10px]">m³</span>
             </div>
-            <div className="text-white">Penggalian 1mÂ³ batu sedalam &gt; 2m s.d. 3m</div>
+            <div className="text-white">Penggalian 1m³ batu sedalam &gt; 2m s.d. 3m</div>
           </div>
         </div>
       </div>
 
-      {/* Step 3 â€” Result */}
+      {/* Step 3 €” Result */}
       <div className="flex gap-3">
         <div className="h-7 w-7 rounded-lg bg-emerald-500 border border-emerald-400 flex items-center justify-center text-xs font-bold text-white shrink-0">
-          âœ“
+          œ“
         </div>
         <div className="flex-1 min-w-0">
           <div className="text-sm font-semibold text-white mb-1">
-            Klik &quot;Resource Explosion&quot; <span className="text-emerald-300">â€” 1 detik</span>
+            Klik &quot;Resource Explosion&quot; <span className="text-emerald-300">€” 1 detik</span>
           </div>
           <div className="rounded-lg bg-emerald-950/40 border border-emerald-500/30 p-3 font-mono text-xs space-y-1.5">
             <div className="text-[10px] text-emerald-300/70 uppercase tracking-wider mb-2">
@@ -254,14 +254,14 @@ function PreviewHemat() {
             Total Waktu
           </div>
           <div className="text-2xl font-bold text-white leading-none">
-            âš¡ 8 detik
+            š¡ 8 detik
           </div>
         </div>
         <div className="text-right">
           <div className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">
             vs Manual
           </div>
-          <div className="text-lg font-semibold text-slate-500 dark:text-slate-400 line-through leading-none">
+          <div className="text-lg font-semibold text-slate-500 dark:text-slate-400 dark:text-slate-400 line-through leading-none">
             ~2 jam
           </div>
         </div>
@@ -271,13 +271,13 @@ function PreviewHemat() {
 }
 
 // ============================================================
-// PREVIEW 2 â€” STANDAR PUPR
+// PREVIEW 2 €” STANDAR PUPR
 // ============================================================
 function PreviewStandar() {
   return (
     <div className="space-y-4">
       <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-        Detail AHSP Â· Format SE DJBK
+        Detail AHSP &middot; Format SE DJBK
       </div>
 
       {/* Header AHSP */}
@@ -286,10 +286,10 @@ function PreviewStandar() {
           <span className="bg-emerald-500/30 text-emerald-200 px-1.5 py-0.5 rounded text-[10px] font-bold">
             A.1.01.a.1
           </span>
-          <span className="text-slate-500 dark:text-slate-400 text-[10px]">mÂ² Â· SDA-01 Â· Normatif</span>
+          <span className="text-slate-500 dark:text-slate-400 dark:text-slate-400 text-[10px]">m² &middot; SDA-01 &middot; Normatif</span>
         </div>
         <div className="text-white text-[11px]">
-          1mÂ² Pembersihan dan pengupasan permukaan tanah (striping) s.d. tanaman âˆ… 2 cm
+          1m² Pembersihan dan pengupasan permukaan tanah (striping) s.d. tanaman ˆ… 2 cm
         </div>
       </div>
 
@@ -356,23 +356,23 @@ function PreviewStandar() {
 
       {/* Compliance badges */}
       <div className="flex flex-wrap gap-2 pt-2">
-        <Badge color="emerald">âœ“ SE 47/2026 Verified</Badge>
-        <Badge color="emerald">âœ“ Auto-cap overhead 15%</Badge>
-        <Badge color="emerald">âœ“ Format Aâ€“F lengkap</Badge>
+        <Badge color="emerald">œ“ SE 47/2026 Verified</Badge>
+        <Badge color="emerald">œ“ Auto-cap overhead 15%</Badge>
+        <Badge color="emerald">œ“ Format A€“F lengkap</Badge>
       </div>
     </div>
   );
 }
 
 // ============================================================
-// PREVIEW 3 â€” OUTPUT PROFESIONAL
+// PREVIEW 3 €” OUTPUT PROFESIONAL
 // ============================================================
 function PreviewOutput() {
   return (
     <div className="space-y-4">
       <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold flex items-center justify-between">
-        <span>Preview PDF Â· RAB Document</span>
-        <span className="text-emerald-300 normal-case font-mono text-[10px]">A4 Landscape Â· Siap Cetak</span>
+        <span>Preview PDF &middot; RAB Document</span>
+        <span className="text-emerald-300 normal-case font-mono text-[10px]">A4 Landscape &middot; Siap Cetak</span>
       </div>
 
       {/* PDF Page Mockup */}
@@ -391,15 +391,15 @@ function PreviewOutput() {
               <div className="text-[10px] font-semibold text-emerald-700 uppercase tracking-[0.2em]">
                 Divisi
               </div>
-              <div className="text-base font-extrabold text-slate-900 leading-tight tracking-tight">
+              <div className="text-base font-extrabold text-slate-900 dark:text-white leading-tight tracking-tight">
                 INFRASTRUKTUR
               </div>
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest">Laporan Resmi</div>
-            <div className="text-sm font-bold text-slate-900">Rencana Anggaran Biaya</div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">SE DJBK No. 47/SE/Dk/2026</div>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-widest">Laporan Resmi</div>
+            <div className="text-sm font-bold text-slate-900 dark:text-white">Rencana Anggaran Biaya</div>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-400 font-mono mt-0.5">SE DJBK No. 47/SE/Dk/2026</div>
           </div>
         </div>
 
@@ -407,20 +407,20 @@ function PreviewOutput() {
         <div className="px-6 py-3 bg-slate-50 border-b border-slate-200">
           <div className="grid grid-cols-2 gap-x-8 gap-y-1 text-[11px]">
             <div className="flex gap-2">
-              <span className="text-slate-500 dark:text-slate-400 w-20 shrink-0">Proyek</span>
-              <span className="font-semibold text-slate-900">: Bendung Gerak Way Sekampung</span>
+              <span className="text-slate-500 dark:text-slate-400 dark:text-slate-400 w-20 shrink-0">Proyek</span>
+              <span className="font-semibold text-slate-900 dark:text-white">: Bendung Gerak Way Sekampung</span>
             </div>
             <div className="flex gap-2">
-              <span className="text-slate-500 dark:text-slate-400 w-20 shrink-0">Kode</span>
-              <span className="font-mono text-slate-900">: HK-BND-2026</span>
+              <span className="text-slate-500 dark:text-slate-400 dark:text-slate-400 w-20 shrink-0">Kode</span>
+              <span className="font-mono text-slate-900 dark:text-white">: HK-BND-2026</span>
             </div>
             <div className="flex gap-2">
-              <span className="text-slate-500 dark:text-slate-400 w-20 shrink-0">Lokasi</span>
-              <span className="text-slate-900">: Kab. Pringsewu, Lampung</span>
+              <span className="text-slate-500 dark:text-slate-400 dark:text-slate-400 w-20 shrink-0">Lokasi</span>
+              <span className="text-slate-900 dark:text-white">: Kab. Pringsewu, Lampung</span>
             </div>
             <div className="flex gap-2">
-              <span className="text-slate-500 dark:text-slate-400 w-20 shrink-0">Kontrak</span>
-              <span className="font-mono text-slate-900">: HK.02.03/PJPA/LAMPUNG/2026-045</span>
+              <span className="text-slate-500 dark:text-slate-400 dark:text-slate-400 w-20 shrink-0">Kontrak</span>
+              <span className="font-mono text-slate-900 dark:text-white">: HK.02.03/PJPA/LAMPUNG/2026-045</span>
             </div>
           </div>
         </div>
@@ -448,11 +448,11 @@ function PreviewOutput() {
                     ' border-b border-slate-200'
                   }
                 >
-                  <td className="px-2 py-1.5 font-mono text-slate-600 dark:text-slate-300 border-r border-slate-200">{row.kode}</td>
-                  <td className={'px-2 py-1.5 border-r border-slate-200 ' + (row.isSummary ? 'font-bold text-slate-900' : 'text-slate-800')}>
+                  <td className="px-2 py-1.5 font-mono text-slate-600 dark:text-slate-300 dark:text-slate-300 border-r border-slate-200">{row.kode}</td>
+                  <td className={'px-2 py-1.5 border-r border-slate-200 ' + (row.isSummary ? 'font-bold text-slate-900 dark:text-white' : 'text-slate-800 dark:text-slate-100')}>
                     {row.uraian}
                   </td>
-                  <td className="px-2 py-1.5 text-right text-slate-500 dark:text-slate-400 border-r border-slate-200 font-mono">{row.vol || 'â€”'}</td>
+                  <td className="px-2 py-1.5 text-right text-slate-500 dark:text-slate-400 dark:text-slate-400 border-r border-slate-200 font-mono">{row.vol || '€”'}</td>
                   <td className="px-2 py-1.5 text-right font-mono text-blue-700 font-semibold border-r border-slate-200">{row.rab}</td>
                   <td className="px-2 py-1.5 text-right font-mono text-amber-700 font-semibold border-r border-slate-200">{row.rap}</td>
                   <td className="px-2 py-1.5 text-right font-mono text-emerald-700 font-semibold border-r border-slate-200">{row.aktual}</td>
@@ -485,7 +485,7 @@ function PreviewOutput() {
         </div>
 
         {/* Legend */}
-        <div className="px-6 py-2 bg-slate-50 border-y border-slate-200 flex items-center gap-4 text-[9px] text-slate-600 dark:text-slate-300">
+        <div className="px-6 py-2 bg-slate-50 border-y border-slate-200 flex items-center gap-4 text-[9px] text-slate-600 dark:text-slate-300 dark:text-slate-300">
           <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm bg-blue-500" />
             RAB (Rencana PUPR)
@@ -499,51 +499,51 @@ function PreviewOutput() {
             Aktual (Realisasi)
           </span>
           <span className="flex items-center gap-1.5 ml-auto">
-            <span className="text-red-600 font-bold">â–¼ Negatif = hemat</span>
+            <span className="text-red-600 font-bold">–¼ Negatif = hemat</span>
           </span>
         </div>
 
         {/* Signature Block */}
         <div className="px-6 py-5 grid grid-cols-3 gap-4 text-[10px]">
           <div className="text-center">
-            <div className="text-slate-600 dark:text-slate-300 mb-1">Disetujui oleh,</div>
-            <div className="text-[9px] text-slate-500 dark:text-slate-400 mb-12">Owner / PPK</div>
-            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800">
+            <div className="text-slate-600 dark:text-slate-300 dark:text-slate-300 mb-1">Disetujui oleh,</div>
+            <div className="text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-400 mb-12">Owner / PPK</div>
+            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800 dark:text-slate-100">
               (............................)
             </div>
-            <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">NIP. ....................................</div>
+            <div className="text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-400 mt-0.5">NIP. ....................................</div>
           </div>
           <div className="text-center">
-            <div className="text-slate-600 dark:text-slate-300 mb-1">Diperiksa oleh,</div>
-            <div className="text-[9px] text-slate-500 dark:text-slate-400 mb-12">Konsultan Supervisi</div>
-            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800">
+            <div className="text-slate-600 dark:text-slate-300 dark:text-slate-300 mb-1">Diperiksa oleh,</div>
+            <div className="text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-400 mb-12">Konsultan Supervisi</div>
+            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800 dark:text-slate-100">
               (............................)
             </div>
-            <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">NIP. ....................................</div>
+            <div className="text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-400 mt-0.5">NIP. ....................................</div>
           </div>
           <div className="text-center">
-            <div className="text-slate-600 dark:text-slate-300 mb-1">Dibuat oleh,</div>
-            <div className="text-[9px] text-slate-500 dark:text-slate-400 mb-12">Kontraktor Pelaksana</div>
-            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800">
+            <div className="text-slate-600 dark:text-slate-300 dark:text-slate-300 mb-1">Dibuat oleh,</div>
+            <div className="text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-400 mb-12">Kontraktor Pelaksana</div>
+            <div className="border-t border-slate-400 pt-1 font-semibold text-slate-800 dark:text-slate-100">
               (............................)
             </div>
-            <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">NIP. ....................................</div>
+            <div className="text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-400 mt-0.5">NIP. ....................................</div>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="bg-slate-100 border-t border-slate-300 px-6 py-2 flex items-center justify-between text-[9px] text-slate-500 dark:text-slate-400">
-          <span>Generated by ProManage Â· {new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}</span>
+        <div className="bg-slate-100 border-t border-slate-300 px-6 py-2 flex items-center justify-between text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-400">
+          <span>Generated by ProManage &middot; {new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}</span>
           <span>Halaman 1 dari 5</span>
         </div>
       </div>
 
       {/* Feature badges */}
       <div className="flex flex-wrap gap-2">
-        <Badge color="emerald">âœ“ Logo perusahaan custom</Badge>
-        <Badge color="emerald">âœ“ RAB / RAP / Aktual + VAR%</Badge>
-        <Badge color="emerald">âœ“ Lembar pengesahan 3 pihak</Badge>
-        <Badge color="emerald">âœ“ Export Excel + PDF</Badge>
+        <Badge color="emerald">œ“ Logo perusahaan custom</Badge>
+        <Badge color="emerald">œ“ RAB / RAP / Aktual + VAR%</Badge>
+        <Badge color="emerald">œ“ Lembar pengesahan 3 pihak</Badge>
+        <Badge color="emerald">œ“ Export Excel + PDF</Badge>
       </div>
     </div>
   );
@@ -557,10 +557,10 @@ const PDF_ROWS = [
   { kode: '1.1',   uraian: '  Pembersihan lahan',         vol: '2 ha',   rab: '45,200,000',    rap: '45,200,000',    aktual: '8,500,000',    varValue: -81.19, isSummary: false },
   { kode: '1.2',   uraian: '  Pengukuran & bouwplank',    vol: '1 ls',   rab: '297,314,000',   rap: '297,314,000',   aktual: '0',            varValue: -100,   isSummary: false },
   { kode: '2',     uraian: 'PEKERJAAN TANAH',             vol: '',       rab: '1,842,750,000', rap: '1,842,750,000', aktual: '22,800,000',   varValue: -98.76, isSummary: true },
-  { kode: '2.1',   uraian: '  Galian tanah keras',        vol: '323 mÂ³', rab: '1,108,000,000', rap: '1,108,000,000', aktual: '17,650,000',   varValue: -98.41, isSummary: false },
-  { kode: '2.2',   uraian: '  Urugan & pemadatan',        vol: '185 mÂ³', rab: '734,750,000',   rap: '734,750,000',   aktual: '5,150,000',    varValue: -99.30, isSummary: false },
+  { kode: '2.1',   uraian: '  Galian tanah keras',        vol: '323 m³', rab: '1,108,000,000', rap: '1,108,000,000', aktual: '17,650,000',   varValue: -98.41, isSummary: false },
+  { kode: '2.2',   uraian: '  Urugan & pemadatan',        vol: '185 m³', rab: '734,750,000',   rap: '734,750,000',   aktual: '5,150,000',    varValue: -99.30, isSummary: false },
   { kode: '3',     uraian: 'PEKERJAAN STRUKTUR',          vol: '',       rab: '3,383,144,783', rap: '3,383,144,783', aktual: '17,795,000',   varValue: -99.47, isSummary: true },
-  { kode: '3.1',   uraian: '  Beton struktur fc\' 25 MPa', vol: '485 mÂ³', rab: '2,530,000,000', rap: '2,530,000,000', aktual: '12,300,000',   varValue: -99.51, isSummary: false },
+  { kode: '3.1',   uraian: '  Beton struktur fc\' 25 MPa', vol: '485 m³', rab: '2,530,000,000', rap: '2,530,000,000', aktual: '12,300,000',   varValue: -99.51, isSummary: false },
   { kode: '3.2',   uraian: '  Pembesian & bekisting',     vol: '48 ton', rab: '853,144,783',   rap: '853,144,783',   aktual: '5,495,000',    varValue: -99.36, isSummary: false },
 ];
 
@@ -570,7 +570,7 @@ const PDF_ROWS = [
 function Row({ code, name, qty, price, total }: { code: string; name: string; qty: string; price: string; total: string }) {
   return (
     <div className="grid grid-cols-[80px_1fr_90px_80px_100px] gap-2 text-[11px]">
-      <span className="text-slate-500 dark:text-slate-400">{code}</span>
+      <span className="text-slate-500 dark:text-slate-400 dark:text-slate-400">{code}</span>
       <span className="text-slate-200 truncate">{name}</span>
       <span className="text-slate-400 text-right">{qty}</span>
       <span className="text-slate-400 text-right">@{price}</span>
