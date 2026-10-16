@@ -1,66 +1,31 @@
-﻿'use client';
+﻿import type { ReactNode } from 'react';
 
-import { cn } from '@/lib/utils';
+type PremiumBackgroundProps = {
+  children?: ReactNode;
+};
 
-interface Props {
-  children?: React.ReactNode;
-  className?: string;
-  /**
-   * Override overlay intensity.
-   *   light: opacity putih (default 0.85 = 85%)
-   *   dark:  opacity navy (default 0.80 = 80%)
-   */
-  overlayLight?: number;
-  overlayDark?: number;
-}
-
-// Background premium untuk /login, /onboarding, /register.
-// - Image 100% opacity (logo + road curve tampil jelas)
-// - Overlay semi-transparan untuk readability (metode modern, warna tidak kusam)
-// - Auto switch light/dark via Tailwind `dark:` variant
-export function PremiumBackground({
-  children,
-  className,
-  overlayLight = 0.85,
-  overlayDark = 0.80,
-}: Props) {
+export function PremiumBackground({ children }: PremiumBackgroundProps = {}) {
   return (
-    <div className={cn('relative h-full w-full w-full overflow-hidden', className)}>
-      {/* Layer 1: background image (light default, dark override) */}
-      <div
-        className="absolute inset-0 bg-cover bg-right bg-no-repeat
-                   bg-[url('/branding/login-bg-light.jpg')]
-                   dark:bg-[url('/branding/login-bg-dark.jpg')]"
-        aria-hidden
-      />
+    <>
+      <div className="fixed inset-0 z-[-1] pointer-events-none">
+        {/* Base solid background untuk menjamin keterbacaan teks */}
+        <div className="absolute inset-0 bg-slate-50 dark:bg-slate-950" />
 
-      {/* Layer 2: overlay semi-transparan untuk readability */}
-      <div
-        className="absolute inset-0 dark:bg-[#0a141e] bg-white"
-        style={{
-          opacity: overlayLight, // default; akan di-override dark via CSS
-        }}
-        aria-hidden
-      />
-      {/* Dark overlay (di atas light, hanya tampil di .dark) */}
-      <div
-        className="absolute inset-0 hidden dark:block bg-[#0a141e]"
-        style={{ opacity: overlayDark }}
-        aria-hidden
-      />
-
-      {/* Layer 3: gradient tambahan untuk fokus ke kiri (tempat form) */}
-      <div
-        className="absolute inset-0
-                   bg-gradient-to-r from-white/40 via-transparent to-transparent
-                   dark:from-[#0a141e]/50 dark:via-transparent dark:to-transparent"
-        aria-hidden
-      />
-
-      {/* Content */}
-      <div className="relative z-10 h-full w-full w-full">
-        {children}
+        {/* Watermark image di atas base color */}
+        <div className="absolute inset-0 h-full w-full">
+          <img
+            src="/branding/login-bg-light.jpg"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-[0.10] dark:opacity-0"
+          />
+          <img
+            src="/branding/login-bg-dark.jpg"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-0 dark:opacity-[0.15]"
+          />
+        </div>
       </div>
-    </div>
+      {children}
+    </>
   );
 }

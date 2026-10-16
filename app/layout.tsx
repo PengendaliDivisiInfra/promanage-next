@@ -33,7 +33,7 @@ export default function RootLayout({
   return (
     <html suppressHydrationWarning lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-full flex flex-col antialiased">
-        <div className="fixed inset-0 -z-50 pointer-events-none"><PremiumBackground /></div>
+        <PremiumBackground />
         <ThemeScript />
         <SentryInit />
         <ThemeProvider>{children}</ThemeProvider>

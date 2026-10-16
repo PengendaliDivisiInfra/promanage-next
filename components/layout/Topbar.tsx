@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -23,14 +23,14 @@ export function Topbar({ user, onMobileMenuToggle }: TopbarProps) {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Priority: full_name from metadata → email prefix → 'User'
+  // Priority: full_name from metadata â†’ email prefix â†’ 'User'
   const displayName =
     (user?.user_metadata?.full_name as string) ||
     (user?.user_metadata?.name as string) ||
     user?.email?.split('@')[0] ||
     'User';
 
-  // Initials: derive from displayName (2 words → 2 initials, 1 word → 2 chars)
+  // Initials: derive from displayName (2 words â†’ 2 initials, 1 word â†’ 2 chars)
   const initials = (() => {
     const parts = displayName.trim().split(/\s+/);
     if (parts.length >= 2) {
@@ -392,7 +392,7 @@ function SearchModal({ onClose }: { onClose: () => void }) {
                           <ArrowRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100" />
                           {isSelected && (
                             <kbd className="rounded border bg-background px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground">
-                              ↵
+                              â†µ
                             </kbd>
                           )}
                         </button>
@@ -409,11 +409,11 @@ function SearchModal({ onClose }: { onClose: () => void }) {
         <div className="border-t bg-muted/30 px-4 py-2.5 flex items-center justify-between text-[10px] text-muted-foreground">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="rounded border bg-background px-1 py-0.5 font-mono">↑↓</kbd>
+              <kbd className="rounded border bg-background px-1 py-0.5 font-mono">â†‘â†“</kbd>
               Navigasi
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="rounded border bg-background px-1 py-0.5 font-mono">↵</kbd>
+              <kbd className="rounded border bg-background px-1 py-0.5 font-mono">â†µ</kbd>
               Buka
             </span>
             <span className="flex items-center gap-1">

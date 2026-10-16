@@ -1,4 +1,4 @@
-export default function SettingsLayout({
+﻿export default function SettingsLayout({
   children,
 }: {
   children: React.ReactNode;
