@@ -22,7 +22,7 @@ export function GanttArrows({ tasks, minDate, dayWidth, totalWidth, totalHeight 
   }, [tasks]);
 
   const arrows = useMemo(() => {
-    const list: Array<{ key: string; path: string; color: string }> = [];
+    const list: Array<{ key: string; path: string; color: string; isCritical: boolean }> = [];
 
     for (let i = 0; i < tasks.length; i++) {
       const t = tasks[i];
@@ -55,6 +55,7 @@ export function GanttArrows({ tasks, minDate, dayWidth, totalWidth, totalHeight 
           key: `${parsed.taskCode}-${t.id}-${parsed.type}`,
           path,
           color,
+          isCritical: !!t.is_critical && !!ref.task.is_critical,
         });
       }
     }
@@ -88,11 +89,12 @@ export function GanttArrows({ tasks, minDate, dayWidth, totalWidth, totalHeight 
         <path
           key={a.key}
           d={a.path}
-          stroke={a.color}
-          strokeWidth={1.2}
+          stroke={a.isCritical ? '#FF3B30' : a.color}
+          strokeWidth={a.isCritical ? 2.5 : 1.2}
           strokeDasharray={a.color === '#dc2626' ? undefined : '3 2'}
           fill="none"
           markerEnd={`url(#arrow-${a.color.replace('#', '')})`}
+          data-critical={a.isCritical ? 'true' : undefined}
         />
       ))}
     </svg>
