@@ -222,10 +222,10 @@ export function Sidebar({
                           title={isCollapsed ? item.title : undefined}
                           className={cn(
                             'group relative flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-[13px] font-medium transition-all duration-150',
-                            'hover:bg-accent hover:text-accent-foreground',
+                            'hover:bg-accent hover:text-accent-foreground transition-all duration-200',
                             isCollapsed && 'justify-center px-2',
                             isActive
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold'
+                              ? 'pm-nav-active'
                               : isActiveSection
                                 ? 'text-foreground'
                                 : 'text-muted-foreground/90',
