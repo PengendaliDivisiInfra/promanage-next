@@ -1,0 +1,181 @@
+'use client';
+
+/**
+ * PM_GANTT_BAR_V2 -- Task Bar with Baseline (Tracking Gantt),
+ * Critical Path glow, Glassmorphic Tooltip.
+ * SSR-safe: hanya useRef + useState (no DOM access at module level).
+ */
+
+import { useRef, useState } from 'react';
+import { cn } from '@/lib/utils';
+import type { GanttTask } from '@/lib/gantt/ms-project-engine';
+
+type Resource = { type: 'labor' | 'material' | 'equip'; label: string };
+
+type Props = {
+  task: GanttTask & { resources?: Resource[] };
+  dayWidth: number;
+  projectStartIso: string;
+  baselineStart?: string | null;
+  baselineEnd?: string | null;
+  isCritical?: boolean;
+  color?: 'blue' | 'emerald' | 'amber' | 'violet';
+};
+
+const COLOR_CLASSES: Record<string, string> = {
+  blue: 'from-sky-500 to-cyan-400',
+  emerald: 'from-emerald-500 to-teal-400',
+  amber: 'from-amber-500 to-orange-400',
+  violet: 'from-violet-500 to-purple-400',
+};
+
+export function GanttBar({
+  task,
+  dayWidth,
+  projectStartIso,
+  baselineStart,
+  baselineEnd,
+  isCritical = false,
+  color = 'blue',
+}: Props) {
+  const barRef = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState(false);
+  const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
+
+  const projectStart = new Date(projectStartIso).getTime();
+  const toX = (iso: string) =>
+    ((new Date(iso).getTime() - projectStart) / 86400000) * dayWidth;
+
+  const x = toX(task.start_date);
+  const finishX = toX(task.finish_date);
+  const width = Math.max(dayWidth, finishX - x + dayWidth);
+
+  let baselineX: number | null = null;
+  let baselineWidth = 0;
+  if (baselineStart && baselineEnd) {
+    baselineX = toX(baselineStart);
+    const bEndX = toX(baselineEnd);
+    baselineWidth = Math.max(dayWidth, bEndX - baselineX + dayWidth);
+  }
+
+  let baselineStatus: 'under' | 'on' | 'over' = 'on';
+  if (baselineEnd) {
+    const bEnd = new Date(baselineEnd).getTime();
+    const actual = new Date(task.finish_date).getTime();
+    if (actual > bEnd) baselineStatus = 'over';
+    else if (actual < bEnd) baselineStatus = 'under';
+  }
+
+  const progress = Math.min(100, Math.max(0, task.progress_pct || 0));
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    const rect = barRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setTooltipPos({ x: e.clientX - rect.left + 12, y: e.clientY - rect.top - 12 });
+  };
+
+  return (
+    <div
+      ref={barRef}
+      className="pm-gantt-bar-wrapper absolute top-1/2 -translate-y-1/2"
+      style={{ left: `${x}px`, width: `${width}px` }}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => { setHover(false); setTooltipPos(null); }}
+      onMouseMove={onMouseMove}
+    >
+      {/* BASELINE ghost bar (behind actual) */}
+      {baselineX !== null && (
+        <div
+          className={cn(
+            'absolute h-1.5 rounded-sm border border-dashed',
+            baselineStatus === 'under' && 'border-emerald-500/60 bg-emerald-500/20',
+            baselineStatus === 'over' && 'border-rose-500/60 bg-rose-500/20',
+            baselineStatus === 'on' && 'border-slate-500/50 bg-slate-500/20'
+          )}
+          style={{
+            left: `${baselineX - x}px`,
+            width: `${baselineWidth}px`,
+            bottom: '-8px',
+          }}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* ACTUAL bar (main, gradient + rounded) */}
+      <div
+        className={cn(
+          'relative h-6 rounded-md overflow-hidden bg-gradient-to-r',
+          !isCritical && !task.is_summary && COLOR_CLASSES[color],
+          task.is_summary && 'h-3 rounded-sm bg-gradient-to-r from-slate-700 to-slate-600',
+          isCritical && 'bg-gradient-to-r from-red-600 to-rose-500'
+        )}
+        style={
+          isCritical
+            ? { filter: 'drop-shadow(0 0 8px rgba(255,59,48,0.70))' }
+            : undefined
+        }
+        title={task.name}
+      >
+        {!task.is_summary && progress > 0 && (
+          <div className="absolute inset-y-0 left-0 bg-white/25" style={{ width: `${progress}%` }} />
+        )}
+        <span className="absolute inset-0 flex items-center px-2 text-[10px] font-medium text-white truncate pointer-events-none">
+          {task.task_code ? `${task.task_code} · ${task.name}` : task.name}
+        </span>
+      </div>
+
+      {/* GLASSMORPHIC TOOLTIP */}
+      {hover && tooltipPos && (
+        <div
+          className={cn(
+            'absolute z-50 min-w-[220px] rounded-lg p-3',
+            'bg-slate-900/70 backdrop-blur-md',
+            'border border-white/10 text-[11px] text-white shadow-2xl',
+            'pointer-events-none'
+          )}
+          style={{ left: tooltipPos.x, top: tooltipPos.y }}
+          role="tooltip"
+        >
+          <div className="font-semibold text-[12px] border-b border-white/10 pb-1 mb-1.5">
+            {task.name}
+          </div>
+          <div className="space-y-0.5">
+            <TooltipRow label="Start" value={task.start_date} />
+            <TooltipRow label="Finish" value={task.finish_date} />
+            <TooltipRow label="Durasi" value={`${task.duration_days} hari`} />
+            {task.progress_pct !== undefined && (
+              <TooltipRow label="Progress" value={`${progress}%`} />
+            )}
+            {baselineEnd && (
+              <TooltipRow
+                label="Baseline"
+                value={
+                  baselineStatus === 'over' ? 'OVERRUN'
+                  : baselineStatus === 'under' ? 'Under budget'
+                  : 'On track'
+                }
+                valueClass={
+                  baselineStatus === 'over' ? 'text-rose-400 font-semibold'
+                  : baselineStatus === 'under' ? 'text-emerald-400'
+                  : 'text-slate-300'
+                }
+              />
+            )}
+            {isCritical && (
+              <TooltipRow label="Status" value="CRITICAL PATH" valueClass="text-rose-400 font-semibold" />
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function TooltipRow({ label, value, valueClass }: { label: string; value: string; valueClass?: string }) {
+  return (
+    <div className="flex justify-between gap-3">
+      <span className="text-slate-400">{label}</span>
+      <span className={cn('text-white', valueClass)}>{value}</span>
+    </div>
+  );
+}

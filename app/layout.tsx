@@ -1,6 +1,7 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import "./globals.css";
+import './gantt-premium.css';
 import { Toaster } from "sonner";
 import { SentryInit } from "@/components/sentry-init";
 import Script from "next/script";

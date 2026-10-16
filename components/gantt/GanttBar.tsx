@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { BAR_COLORS } from '@/lib/gantt/types';
 
@@ -131,7 +132,7 @@ export function GanttBar({
     );
   }
 
-  // Actual bar (Session 31) — merah solid di bawah bar rencana
+  // Actual bar (Session 31) â€” merah solid di bawah bar rencana
   const actualBar = (actualLeftPx != null && actualWidthPx != null && actualWidthPx > 0) ? (
     <div
       className="absolute z-10 pointer-events-none"
