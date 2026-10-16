@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40W CLOSED -- Gantt MS Project-Equivalent + Tier-1 Aesthetic)**
+**Last updated: 2026-10-17 (Session 40W-EXTENDED CLOSED -- Gantt Phase 1+2+3)**
 
 ---
 
@@ -32,6 +32,58 @@
 
 ---
 
+## SESSION 40W-EXTENDED SUMMARY - CLOSED (Gantt Phase 1+2+3)
+
+**Durasi: ~2 jam. Focus: 3 fitur lanjutan Gantt.**
+
+### Deliverables
+
+1. **Phase 1: Tooltip Auto-Flip** (`0a226228`)
+   - GanttBar.tsx full rewrite
+   - Auto-flip kalau overflow viewport kanan/bawah
+   - Clamp ke viewport edge (VIEWPORT_PADDING = 8px)
+   - Backward-compatible
+
+2. **Phase 2: Resource Avatars** (`86831a7f`)
+   - NEW components/gantt/ResourceAvatars.tsx
+   - Parse `resource_summary` string (comma-separated)
+   - Auto-classify: labor (biru) / material (amber) / equip (violet)
+   - Initials + overflow +N indicator
+   - DB: add column `resource_summary TEXT` + seed 5 task
+
+3. **Phase 3: Auto-Schedule** (`47060286`)
+   - NEW app/actions/gantt.ts (`autoScheduleProject`)
+   - FS propagation: successor.start = predecessor.finish + 1
+   - SS propagation: successor.start = predecessor.start
+   - Topological sort + cycle detection + batch UPDATE
+   - NEW button "Auto-Schedule" di GanttToolbar.tsx
+
+### Verification (Production v47060286)
+
+- Tooltip auto-flip: VERIFIED
+- Resource avatars: VERIFIED (T101, T201, T301, T401, T501)
+- Auto-schedule: VERIFIED — toast "5 task di-shift"
+
+### Pelajaran Kritis
+
+Regex multi-line `-replace` di PowerShell dengan `\n` anchor TIDAK reliable karena CRLF mismatch. Untuk edit multi-line di .tsx/.ts, WAJIB pakai line-based manipulation (`Get-Content` → `List.Add()` → `-join "\n"`).
+
+### Commits
+
+- `0a226228` tooltip auto-flip
+- `86831a7f` resource avatars
+- `ddb7435` wire autoSchedule props
+- `47060286` auto-schedule FS+SS
+
+### Backlog Session 40X+
+
+1. Migrasi `sb_secret_*` proper (CRITICAL, ~3 jam)
+2. Uptime monitoring + status page (~1 hari)
+3. Cleanup `.backup-*` folders
+4. Auto-Schedule undo/redo
+5. Dependency arrows data seed
+
+---
 ## SESSION 40W SUMMARY - CLOSED (Gantt Chart MS Project-Equivalent + Tier-1 Aesthetic)
 
 **Durasi: ~2 jam. Focus: Enhance existing custom React Gantt dengan MS Project-equivalent features + Tier-1 aesthetic per UI/UX Brief v1.0.**
@@ -66,8 +118,8 @@ Gap yang diperbaiki sesi ini:
 2. **GanttBar.tsx patch** (full rewrite, no regex)
    - `data-critical="true"` attribute untuk CSS hook
    - Gradient background:
-     - Normal: `linear-gradient(90deg, #0EA5E9 0%, #06B6D4 100%)` (Ocean Blue → Cyan)
-     - Critical: `linear-gradient(90deg, #DC2626 0%, #FF3B30 100%)` (Crimson → Rose)
+     - Normal: `linear-gradient(90deg, #0EA5E9 0%, #06B6D4 100%)` (Ocean Blue â†’ Cyan)
+     - Critical: `linear-gradient(90deg, #DC2626 0%, #FF3B30 100%)` (Crimson â†’ Rose)
    - `rounded-md` (was rounded-sm)
    - Glassmorphic tooltip (onMouseMove + useState):
      - Title + Progress + Durasi + "CRITICAL PATH" status
@@ -117,7 +169,7 @@ Production version akhir: `53c7be6c`
 
 3. **`Set-Content -Encoding UTF8` di PS 5.1 = BOM = TS compiler error.** Wajib pakai `[System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($false))`.
 
-4. **User directive "Set-Content" vs HANDOFF rule.** HANDOFF.md menyebut "Wajib WriteAllText dengan UTF8Encoding(false) — jangan Out-File". Saya mengikuti HANDOFF rule (WriteAllText) dan menjelaskan alasan teknis ke user.
+4. **User directive "Set-Content" vs HANDOFF rule.** HANDOFF.md menyebut "Wajib WriteAllText dengan UTF8Encoding(false) â€” jangan Out-File". Saya mengikuti HANDOFF rule (WriteAllText) dan menjelaskan alasan teknis ke user.
 
 5. **Existing Gantt sudah 90% MS-Project-equivalent.** Jangan reinvent. Yang kurang hanya aesthetic + 2 fitur brief v1.0 (glow, glass tooltip).
 
@@ -125,7 +177,7 @@ Production version akhir: `53c7be6c`
 
 - Version: `53c7be6c`
 - Tooltip glassmorphic: **VERIFIED** (screenshot `/gantt` - dark box frosted, "Kolom K1 40x40" + Progress 0% + Durasi 19d + Status CRITICAL PATH)
-- Critical bar gradient crimson→rose: **VERIFIED**
+- Critical bar gradient crimsonâ†’rose: **VERIFIED**
 - Gradient bars cyan: **VERIFIED**
 - Baseline + Actual preserved: **VERIFIED**
 - Drag/resize/milestone preserved: **ASSUMED** (tidak di-test manual setelah patch)
@@ -135,7 +187,7 @@ Production version akhir: `53c7be6c`
 
 1. **Dependency arrows data seed + test** -- butuh SQL seed `dependencies` field untuk project sample, verify arrows visual di UI (~1 jam)
 2. **Tooltip auto-flip positioning** -- saat ini tooltip overflow keluar viewport kalau cursor dekat edge kanan. Tambah logic flip ke kiri (~30 menit)
-3. **Integrate ms-project-engine autoSchedule** -- untuk fitur MS Project-style auto-schedule (drag task → successor ikut geser). Butuh data `dependencies` juga. (~3 jam)
+3. **Integrate ms-project-engine autoSchedule** -- untuk fitur MS Project-style auto-schedule (drag task â†’ successor ikut geser). Butuh data `dependencies` juga. (~3 jam)
 4. **Resource avatars di kanan bar** -- butuh data `resource_summary` di task atau join ke resource allocation. (~2 jam)
 5. **Migrasi `sb_secret_*` proper** -- CRITICAL security, masih belum done (~3 jam)
 6. **Uptime monitoring + status page** (~1 hari)
@@ -143,10 +195,10 @@ Production version akhir: `53c7be6c`
 
 ### Known Cleanup Items (low priority)
 
-- `.backup-gantt-20261017-025934/` — 9 files tracked in git
-- `.backup-gantt-surgical-20261017-030626/` — 2 files tracked
-- `.backup-gantt-full-20261017-031309/` — 2 files tracked
-- `components/gantt/*.v2-sidecar` — 3 files tracked (V2 rewrite that was reverted)
+- `.backup-gantt-20261017-025934/` â€” 9 files tracked in git
+- `.backup-gantt-surgical-20261017-030626/` â€” 2 files tracked
+- `.backup-gantt-full-20261017-031309/` â€” 2 files tracked
+- `components/gantt/*.v2-sidecar` â€” 3 files tracked (V2 rewrite that was reverted)
 - Recommend: add `.backup-*/` and `*.v2-sidecar` to `.gitignore` + `git rm -r --cached` (optional cleanup commit)
 
 ---
@@ -323,7 +375,7 @@ Production version akhir: `53c7be6c`
 
 9. Login/Onboarding Readability
    - Adaptive text: text-slate-900 dark:text-white
-   - Fix mojibake di FeatureShowcase (Â·, ð, Å)
+   - Fix mojibake di FeatureShowcase (Ã‚Â·, Ã°, Ã…)
    - Modal dark mode contrast improvement
 
 ### Known Issues (tidak blocking)
@@ -350,7 +402,7 @@ Production version akhir: `53c7be6c`
 
 ### UI/UX Final Polish (Post Expert Feedback)
 
-- **pm-panel (PM_PANEL_V1)** — solid panel 96% opacity untuk data-heavy container
+- **pm-panel (PM_PANEL_V1)** â€” solid panel 96% opacity untuk data-heavy container
   - Light: rgba(255,255,255,0.96) + border rgba(15,23,42,0.08)
   - Dark: rgba(16,22,38,0.96) + border rgba(148,163,184,0.12)
   - Multi-layer shadow: 0 1px 2px + 0 4px 12px (light), 0 8px 24px (dark)
@@ -359,9 +411,9 @@ Production version akhir: `53c7be6c`
 - **Watermark opacity final**: 6% light / 7% dark (turun dari 10-15%)
   - Hasil: hanya terlihat di celah antar panel, tidak mengganggu data
 
-- **pm-panel-elevated** — 99% opacity untuk modal/dialog
+- **pm-panel-elevated** â€” 99% opacity untuk modal/dialog
 
-- **pm-surface** — dinaikkan ke 95% opacity (dari 92%) untuk komponen semi-transparan
+- **pm-surface** â€” dinaikkan ke 95% opacity (dari 92%) untuk komponen semi-transparan
 
 ### Verification (Production Final)
 
@@ -798,7 +850,7 @@ Fitur:
 | User ID super admin | f9e14c00-d618-4727-af7e-5d20003d1261 |
 | Sentry Project | pengendali-infra / promanage-next |
 | Sentry DSN | https://d5d07398be0466b446fd64cfb4c66e77@o4512182352740352.ingest.us.sentry.io/4512185270337616 |
-| Cloudflare Active Version | 53c7be6c (Session 40W final) |
+| Cloudflare Active Version | 47060286 (Session 40W-Extended final) |
 
 ---
 
@@ -844,10 +896,10 @@ Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA,
 
 3. **Next.js 16: middleware bernama proxy.ts** (bukan middleware.ts)
    - Letak: root repo (D:\promanage-next\proxy.ts)
-   - Jalan SEBELUM page.tsx â€” penting saat debugging redirect
+   - Jalan SEBELUM page.tsx Ã¢â‚¬â€ penting saat debugging redirect
    - Kalau butuh bypass guard untuk dev/test, patch di 2 layer: proxy.ts + page.tsx
 
-4. **next-themes jangan dipakai** â€” sudah diganti custom provider
+4. **next-themes jangan dipakai** Ã¢â‚¬â€ sudah diganti custom provider
    - Penyebab: bug bundler OpenNext Cloudflare (helper __name not defined)
    - Lokasi provider: lib/theme/theme-context.tsx
 
@@ -866,7 +918,7 @@ Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA,
    - Tidak pakai VS Code manual edit
    - Pattern yang dipakai: read file + .Replace() + write back UTF-8 no-BOM
    - Untuk file multi-line: split dengan newline, manipulasi array, join dengan newline
-   - Wajib WriteAllText dengan UTF8Encoding(false) â€” jangan Out-File
+   - Wajib WriteAllText dengan UTF8Encoding(false) Ã¢â‚¬â€ jangan Out-File
 
 ---
 
@@ -954,4 +1006,4 @@ TASK: (sebutkan)
 
 ---
 
-Last updated: 2026-10-17 (Session 40W CLOSED -- Gantt MS Project-Equivalent + Tier-1 Aesthetic)
+Last updated: 2026-10-17 (Session 40W-EXTENDED CLOSED -- Gantt Phase 1+2+3)
