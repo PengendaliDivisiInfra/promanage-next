@@ -1,7 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40X-FINANCIAL CLOSED -- Indirect Cost + Margin Dashboard)**
-
+**Last updated: 2026-10-17 (Session 40Y CLOSED -- Contract & Adendum Tracker + Financial Revenue Integration)**
 ---
 
 ## PRODUCTION STATUS
@@ -29,6 +28,75 @@
 | Service_role leak | FIXED -- anon key di bundle, legacy JWT di Workers |
 | Build | Sukses ~2 menit per deploy |
 | Biaya | Rp 0 per bulan (Free Tier) |
+
+---
+
+## SESSION 40Y SUMMARY - CLOSED (Contract & Adendum Tracker)
+
+**Durasi: ~2.5 jam. Focus: Menutup Fase 1 gap — Nomor Kontrak + CCO tracking + Financial Revenue integration.**
+
+### Context
+Cross-check workflow PUPR Fase 1-5 → gap tersisa terbesar: Nomor Kontrak (SPK) + CCO (Contract Change Order / Adendum) belum ter-track. C-Suite butuh lihat nilai kontrak final (awal + Σ adendum), bukan hanya RAB.
+
+### Deliverables
+
+1. **Migration 041** (`supabase/migrations/041_contracts.sql`)
+   - Table `contracts`: id, project_id, nomor_kontrak, jenis CHECK (lump_sum|unit_price|turnkey|design_build|lainnya), nilai_awal numeric(18,2), tanggal_spk, url_dokumen, notes, timestamps
+   - Table `contract_adendums`: id, contract_id, nomor_adendum, nilai_delta numeric(18,2), tanggal, alasan, url_dokumen, created_at
+   - RLS 8 policies via `project_members` + super_admin bypass (pattern sama migration 040)
+   - Trigger `set_contracts_updated_at`
+
+2. **app/actions/contracts.ts** — 7 server actions
+   - listContracts (enriched: adendums_count, adendums_total, total_nilai, adendums[])
+   - createContract / updateContract / deleteContract
+   - createAdendum / deleteAdendum
+   - getProjectContractTotal (aggregate untuk Financial Report)
+
+3. **components/contracts/ContractTab.tsx** — UI
+   - Header total nilai kontrak (grand total)
+   - Form Tambah Kontrak (nomor + jenis dropdown + nilai + tanggal + URL)
+   - Expandable list per kontrak: nilai awal / Σ adendum / total
+   - Nested form Tambah Adendum (nomor + delta bisa negatif + tanggal + alasan)
+   - Delete kontrak cascade (ON DELETE CASCADE hapus adendums)
+
+4. **Mount di `/settings/projects/[id]`** via Tabs shadcn
+   - Tab "Umum" (existing content: ProjectForm + CompanyLogoUpload + DangerZone)
+   - Tab "Kontrak & Adendum" (ContractTab)
+
+5. **Integrasi Revenue di `/reports/financial`**
+   - `page.tsx`: fetch `getProjectContractTotal` paralel, pass `revenueSource`, `rabTotal`, `contractTotal` ke MarginReport
+   - `MarginReport.tsx`: revenue = contractTotal kalau > 0, fallback ke RAB
+   - Hero: label "Revenue source: Kontrak / RAB" + RAB reference kalau beda
+   - Revenue card label dinamis: `Revenue (Kontrak)` / `Revenue (RAB)`
+
+### Verification (Production)
+
+- Version: <isi UUID dari Cloudflare Deployments>
+- Commit: <isi SHA>
+- Build: Compiled successfully, TypeScript OK, 11 halaman static prerender
+- Tambah kontrak + adendum + delete: **VERIFIED**
+- Financial Report: Revenue source = "Kontrak" saat contract total > 0: **VERIFIED**
+
+### Lessons Learned
+
+1. **Recon live schema SEBELUM rewrite file** — migration awal yang saya siapkan asumsikan `jenis = 'utama'|'addendum'|'lainnya'`, tapi saat apply user ganti ke `lump_sum|unit_price|turnkey|design_build|lainnya`. Fix: sesuaikan TS type + dropdown UI.
+2. **`@/lib/supabase/server` export = `createClient`**, bukan `createServerClient`. Cek dari file existing (`indirect-costs.ts`) sebagai sumber kebenaran sebelum import.
+3. **`pm-input` class tidak ada di globals.css** — pakai Tailwind inline class (`w-full px-3 py-2 rounded-md border border-border...`).
+4. **`$ROOT` PowerShell variable TIDAK persist** antar window baru — selalu set ulang.
+5. **onDelete CASCADE di migration = safety net** — hapus kontrak otomatis hapus adendums, tidak perlu manual cleanup di server action (tapi tetap revalidatePath).
+
+### Backlog Session 40Z (Prioritas)
+
+1. **Migrasi `sb_secret_*` proper** (CRITICAL security, ~3 jam)
+2. Uptime monitoring + status page (~1 hari)
+3. Contract tracker: edit inline kontrak + import Excel adendum (~1.5 jam)
+4. Notifikasi reminder adendum jatuh tempo (~1 jam)
+5. Seed `project_hsd_overrides.override_actual_price` untuk demo RAP < RAB (~30 min)
+6. Cleanup `.backup-*` folders di git (optional)
+
+### Commits
+
+- <isi SHA commit 40Y> feat(contracts): contract & adendum tracker + financial revenue integration (migration 041)
 
 ---
 
@@ -928,14 +996,14 @@ Fitur:
 
 ---
 
-## BACKLOG PRIORITAS (Session 40U+)
+## BACKLOG PRIORITAS (Session 40Z+) - CURRENT
 
-1. Investigate console error `Unexpected token '.'` VM1100:1:1 -- kemungkinan inline script, minor (~30 menit)
-2. Migrasi sb_secret_* proper -- upgrade @supabase/supabase-js dulu, test staging, baru rollout + revoke legacy (~3 jam, CRITICAL)
-3. (opsional) Sidebar Active Glow -- polish menu aktif dengan pill indicator + cyan glow
-4. Cloudflare beacon preload warning #2 -- known cosmetic, skip
-5. Custom domain -- butuh beli domain dulu
-6. Backup strategy -- Supabase auto-backup + export mingguan
+1. **Migrasi sb_secret_* proper** (CRITICAL security, ~3 jam)
+2. Uptime monitoring + status page (~1 hari)
+3. Contract tracker: edit inline + import Excel (~1.5 jam)
+4. Notifikasi reminder adendum (~1 jam)
+5. Seed HSD override untuk demo RAP < RAB (~30 min)
+6. Custom domain / backup strategy / user onboarding docs
 
 Fitur opsional: Multi-pompa comparison, WhatsApp/email notification, Mobile PWA, Advanced analytics.
 
