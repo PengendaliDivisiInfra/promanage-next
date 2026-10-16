@@ -796,3 +796,43 @@ html.theme-transition * {
   }
 }
 /* PM_NAV_ACTIVE_V1_END */
+
+
+/* ============================================
+   PM_PANEL_V1 - Solid panel untuk data-heavy container
+   Prioritas: READABILITY. Watermark tidak boleh tembus.
+   ============================================ */
+@layer components {
+  /* Solid panel untuk Tabel, Data Grid, Card metrik — 96% opaque + border subtle */
+  .pm-panel {
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 4px 12px rgba(15,23,42,0.05);
+  }
+  .dark .pm-panel {
+    background-color: rgba(16, 22, 38, 0.96);
+    border-color: rgba(148, 163, 184, 0.12);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.30), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  /* Naikkan pm-surface opacity agar lebih solid (92% -> 95%) */
+  .pm-surface {
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+  .dark .pm-surface {
+    background-color: rgba(16, 22, 38, 0.95);
+  }
+
+  /* Elevated panel untuk modal / dialog (paling solid) */
+  .pm-panel-elevated {
+    background-color: rgba(255, 255, 255, 0.99);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: 0 4px 6px rgba(15,23,42,0.05), 0 12px 32px rgba(15,23,42,0.10);
+  }
+  .dark .pm-panel-elevated {
+    background-color: rgba(22, 30, 46, 0.99);
+    border-color: rgba(148, 163, 184, 0.15);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.40), 0 12px 32px rgba(0,0,0,0.50);
+  }
+}
+/* PM_PANEL_V1_END */

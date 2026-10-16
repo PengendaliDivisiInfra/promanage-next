@@ -16,12 +16,12 @@ export function PremiumBackground({ children }: PremiumBackgroundProps = {}) {
           <img
             src="/branding/login-bg-light.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-[0.10] dark:opacity-0"
+            className="absolute inset-0 h-full w-full object-cover opacity-[0.06] dark:opacity-0"
           />
           <img
             src="/branding/login-bg-dark.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-0 dark:opacity-[0.15]"
+            className="absolute inset-0 h-full w-full object-cover opacity-0 dark:opacity-[0.07]"
           />
         </div>
       </div>

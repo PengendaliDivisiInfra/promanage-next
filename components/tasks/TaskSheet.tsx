@@ -731,7 +731,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
         </div>
       </div>
 
-      <div className="border rounded-lg overflow-hidden pm-surface">
+      <div className="rounded-lg overflow-hidden pm-panel">
 
         <div className="border-b pm-surface-soft px-2 py-1.5">
 
