@@ -128,3 +128,14 @@ docs-backup-*/
 backups/
 *.sql
 *.sql.gz
+
+# Local env backups (Neon/Auth.js migration)
+.env*.backup-*
+
+# Session 40AA artifacts + build cache (DO NOT COMMIT)
+_export_for_review/
+emergency-40AA/
+.wrangler/
+
+# pnpm-only project (guard against accidental npm install)
+package-lock.json
