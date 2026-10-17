@@ -1,6 +1,6 @@
 # HANDOFF - ProManage
 
-**Last updated: 2026-10-17 (Session 40Z CLOSED -- Uptime Monitoring + Status Page)**
+**Last updated: 2026-10-17 (Session 40AC CLOSED -- PUPR Mark-up Fix)
 ---
 
 ## PRODUCTION STATUS
@@ -28,6 +28,46 @@
 | Service_role leak | FIXED -- anon key di bundle, legacy JWT di Workers |
 | Build | Sukses ~2 menit per deploy |
 | Biaya | Rp 0 per bulan (Free Tier) |
+
+---
+
+## SESSION 40AC SUMMARY - CLOSED (PUPR Mark-up Fix — CRITICAL)
+
+**Durasi: ~2 jam. Focus: Fix formula mark-up 20% yang missing dari perhitungan task cost.**
+
+### Context
+Deep audit (Session 40AC-Audit) menemukan `recompute_task_cost` SQL function TIDAK apply mark-up PUPR (biaya_umum 3% + profit 7% + smkk 0% + overhead 10% = 20%). Semua task cost under-estimated 20%.
+
+### Deliverables
+1. **Fix `recompute_task_cost` SQL function** — tambah lookup `master_ahsp.biaya_umum_pct + profit_pct + smkk_pct + overhead_pct`, lalu `v_total := v_total * (1 + markup/100)`
+2. **Full recompute executed** — semua 156 tasks di-update
+3. **Migration file saved** — `supabase/migrations/042_fix_recompute_cost_markup.sql`
+4. **Verified**: T201 1,370,089,136.25 → 1,644,106,963.50 (+20% exact)
+
+### Verification (Production)
+- Dashboard Total Biaya: Rp 5,654,865,033 → **Rp 6,633,178,040** (+17.3% avg)
+- RAB per project: Rp 5,369,184,424 → **Rp 6,030,984,744**
+- Financial Report Direct Cost: Rp 5,369,184,424 → **Rp 6,442,725,389**
+- Financial Report Margin: +3.09% → **-16.11%** (KRITIS, expected — data sekarang correct)
+- Error 1102 transient di `/reports/rab` selama window 07:15-07:47 WIB (~32 min), auto-resolved
+- Cloudflare 425 errors dalam window, sekarang **0%**
+- Better Stack: 0 incidents, recovery cepat
+
+### Lessons Learned
+1. **Mark-up formula PUPR** = `harsat_raw × (1 + biaya_umum% + profit% + smkk% + overhead%)`
+2. **Bulk recompute** → transient Error 1102 di Cloudflare Workers Free tier (heavy aggregation + cold start)
+3. **Financial Report KRITIS** setelah mark-up fix = **CORRECT data** (contract value vs real cost)
+4. **DDL/DML production** harus dengan backup + staging test (lesson untuk sesi depan)
+
+### Backlog untuk 40AD (Audit Cleanup)
+1. Investigate RAB page performance (heavy aggregation → Worker limit)
+2. Fix `profiles` policy super admin bypass
+3. Fix 3 tabel broad filter (`baseline_slots`, `task_dependencies`, `lookahead_readiness`)
+4. Drop 13 backup tables
+5. Fix alat override in `resource-explosion.ts`
+
+### Commits
+- [SHA] feat(40ac): save mark-up fix migration 042 (applied to prod via SQL Editor)
 
 ---
 
