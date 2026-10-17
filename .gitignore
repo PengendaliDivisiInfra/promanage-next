@@ -127,4 +127,11 @@ docs-backup-*/
 .env.backup
 backups/
 *.sql
+# Session 40AC: allow migration files
+!supabase/migrations/*.sql
+!supabase/migrations/**/*.sql
 *.sql.gz
+# === Session 40AB cleanup (backup folders + v2-sidecar) ===
+.backup-*/
+.backup-*/*
+*.v2-sidecar
