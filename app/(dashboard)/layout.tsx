@@ -1,4 +1,5 @@
 ﻿'use client';
+import { Suspense } from 'react';
 
 export const dynamic = 'force-dynamic';
 
@@ -120,7 +121,7 @@ export default function DashboardLayout({
 
       <div className="flex flex-1 flex-col overflow-hidden">
         <Topbar user={user} onMobileMenuToggle={() => setMobileOpen(true)} />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6">{children}</main>
+        <main className="flex-1 overflow-y-auto p-4 md:p-6"><Suspense fallback={<div className='p-4 text-white'>Loading...</div>}>{children}</Suspense></main>
       </div>
 
       <CommandPalette role={role} isSuperAdmin={isSuperAdmin} />
@@ -129,3 +130,4 @@ export default function DashboardLayout({
     </div>
   );
 }
+
