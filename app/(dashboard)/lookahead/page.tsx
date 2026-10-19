@@ -1,9 +1,9 @@
-﻿export const revalidate = 60;
+﻿
 import { getLookaheadTasks } from '@/app/actions/lookahead';
 import LookaheadClient from '@/components/lookahead/LookaheadClient';
 import { PageHeader } from '@/components/shared/page-header';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function LookaheadPage() {
   const daysAhead = 7;

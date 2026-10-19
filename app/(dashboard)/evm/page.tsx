@@ -1,4 +1,4 @@
-﻿export const revalidate = 60;
+﻿
 import { getCurrentProject } from '@/lib/supabase/project';
 import EVMClient from './EVMClient';
 
