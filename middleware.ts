@@ -6,7 +6,6 @@ export async function middleware(request: NextRequest) {
     request: { headers: request.headers },
   });
 
-  // 1. Definisikan user sebagai null terlebih dahulu
   let user = null;
 
   try {
@@ -25,27 +24,28 @@ export async function middleware(request: NextRequest) {
       }
     );
 
-    // 2. Bungkus pemanggilan getUser() dengan try/catch
     const { data } = await supabase.auth.getUser();
     user = data.user;
     
   } catch (error) {
-    console.error("Supabase auth error / DNS timeout di Middleware:", error);
-    // Jika Supabase mati, kita anggap user belum login (null)
-    // Ini mencegah Worker crash (Error 1102)
+    console.error("Supabase auth error di Middleware:", error);
   }
 
   const isAuthRoute = request.nextUrl.pathname.startsWith('/login') || request.nextUrl.pathname.startsWith('/auth');
   const isPublicRoute = request.nextUrl.pathname === '/' || request.nextUrl.pathname === '/api/health';
 
-  // 3. Logika redirect tetap sama
+  // 1. Jika belum login dan mencoba akses halaman privat -> ke login
   if (!user && !isAuthRoute && !isPublicRoute) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
+  // 2. KITA MATIKAN SEMENTARA REDIRECT DARI /login KE /dashboard
+  // Agar tidak terjadi infinite loop saat sistem sedang sinkronisasi cookie
+  /*
   if (user && request.nextUrl.pathname === '/login') {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
+  */
 
   return response;
 }
