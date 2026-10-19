@@ -6,7 +6,17 @@ const nextConfig: NextConfig = {
     unoptimized: true, }, 
 
   typescript: { ignoreBuildErrors: true },
-  transpilePackages: ['lucide-react', '@base-ui/react', '@base-ui-components/react'],  
+  
+  transpilePackages: [
+      'lucide-react', 
+      '@base-ui/react', 
+      '@base-ui-components/react',
+      '@tanstack/react-table', // Untuk TaskSheet & ResourceSheet
+      'chart.js',              // Untuk grafik di halaman Tasks/Resources
+      'react-chartjs-2',
+      'date-fns'
+    ],
+
 
   // Disable Next.js Router Cache (RSC client cache) -- penting untuk app realtime
   experimental: {

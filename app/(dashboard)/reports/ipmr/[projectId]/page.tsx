@@ -1,4 +1,5 @@
-﻿export const revalidate = 60;
+﻿export const dynamic = 'force-static';
+export const revalidate = 300;
 // dynamic force-dynamic removed for ISR
 
 import { notFound, redirect } from 'next/navigation';
