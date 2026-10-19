@@ -49,9 +49,7 @@ export default function DashboardLayout({
       });
     };
     document.addEventListener('keydown', onKey);
-    return (
-    <Suspense fallback={<div className='flex h-screen w-full items-center justify-center bg-slate-950 text-white'>Memuat Dashboard...</div>}>
-) => {
+    return () => {
         document.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -92,16 +90,14 @@ export default function DashboardLayout({
 
   if (loading) {
     return (
-    <Suspense fallback={<div className='flex h-screen w-full items-center justify-center bg-slate-950 text-white'>Memuat Dashboard...</div>}>
-<div className="flex h-screen items-center justify-center">
+      <div className="flex h-screen items-center justify-center">
         <div className="text-muted-foreground">Loading...</div>
       </div>
     );
   }
 
   return (
-    <Suspense fallback={<div className='flex h-screen w-full items-center justify-center bg-slate-950 text-white'>Memuat Dashboard...</div>}>
-<div className="flex h-screen overflow-hidden bg-transparent">
+    <div className="flex h-screen overflow-hidden bg-transparent">
       <div className="hidden md:flex">
         <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
       </div>
@@ -125,13 +121,17 @@ export default function DashboardLayout({
 
       <div className="flex flex-1 flex-col overflow-hidden">
         <Topbar user={user} onMobileMenuToggle={() => setMobileOpen(true)} />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6"><Suspense fallback={<div className='p-4 text-white'>Loading...</div>}>{children}</Suspense></main>
+        <main className="flex-1 ...">
+          <Suspense fallback={<div className="p-4 text-white">Memuat halaman...</div>}>
+            {children}
+          </Suspense>
+        </main>
       </div>
 
       <CommandPalette role={role} isSuperAdmin={isSuperAdmin} />
 
       <Toaster position="top-right" richColors />
     </div>
-    </Suspense>
-  );
+  )
 }
+
