@@ -5,6 +5,3 @@ Sentry.init({
   tracesSampleRate: 1.0,
   debug: false,
 });
-
-// Tambahkan ini agar Sentry bisa melacak perpindahan halaman (wajib di Next.js 15+)
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

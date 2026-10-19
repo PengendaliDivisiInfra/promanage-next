@@ -49,7 +49,9 @@ export default function DashboardLayout({
       });
     };
     document.addEventListener('keydown', onKey);
-    return () => {
+    return (
+    <Suspense fallback={<div className='flex h-screen w-full items-center justify-center bg-slate-950 text-white'>Memuat Dashboard...</div>}>
+) => {
         document.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -90,14 +92,16 @@ export default function DashboardLayout({
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center">
+    <Suspense fallback={<div className='flex h-screen w-full items-center justify-center bg-slate-950 text-white'>Memuat Dashboard...</div>}>
+<div className="flex h-screen items-center justify-center">
         <div className="text-muted-foreground">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-transparent">
+    <Suspense fallback={<div className='flex h-screen w-full items-center justify-center bg-slate-950 text-white'>Memuat Dashboard...</div>}>
+<div className="flex h-screen overflow-hidden bg-transparent">
       <div className="hidden md:flex">
         <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
       </div>
@@ -128,6 +132,6 @@ export default function DashboardLayout({
 
       <Toaster position="top-right" richColors />
     </div>
+    </Suspense>
   );
 }
-
