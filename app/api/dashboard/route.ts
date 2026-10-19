@@ -10,24 +10,25 @@ export async function GET() {
 
     const admin = createAdminClient();
 
-    // 1. Ambil daftar proyek milik user (RLS-aware)
-    let { data: projList } = await supabase
-      .from('projects')
-      .select('id, name, code, status, start_date, end_date, progress');
+    // 1. Ambil daftar proyek (tanpa end_date)
+    let projList: any[] = [];
+    const { data: userProjects } = await (supabase.from('projects') as any)
+      .select('id, name, code, status, start_date, progress');
 
-    if (!projList || projList.length === 0) {
+    if (userProjects && userProjects.length > 0) {
+      projList = userProjects;
+    } else {
       const { data: adminProjects } = await (admin.from('projects') as any)
-        .select('id, name, code, status, start_date, end_date, progress');
+        .select('id, name, code, status, start_date, progress');
       projList = adminProjects || [];
     }
 
     const projectIds = projList.map((p: any) => p.id);
 
-    // 2. Query tasks dengan filter .in('project_id', projectIds) agar RLS Supabase lolos
+    // 2. Query tasks
     let tasks: any[] = [];
     if (projectIds.length > 0) {
-      const { data: tasksData } = await supabase
-        .from('tasks')
+      const { data: tasksData } = await (supabase.from('tasks') as any)
         .select('id, project_id, name, progress, cost_rab, cost_rap, cost_actual, priority, start_date, finish_date, updated_at, created_at')
         .in('project_id', projectIds);
 
@@ -41,7 +42,7 @@ export async function GET() {
       }
     }
 
-    // 3. Kalkulasi Agregasi Dashboard
+    // 3. Kalkulasi Agregasi
     const totalProjects = projList.length;
     const totalTasks = tasks.length;
     const criticalTasks = tasks.filter((t: any) => 
