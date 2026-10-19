@@ -2,7 +2,6 @@
 export const revalidate = 300;
 // dynamic force-dynamic removed for ISR
 
-import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
@@ -17,11 +16,6 @@ export default async function IpmrProjectPage({
   params: Promise<{ projectId: string }>;
 }) {
   const { projectId } = await params;
-
-  const currentProject = await getCurrentProject();
-  if (currentProject && currentProject.id !== projectId) {
-    redirect('/reports/ipmr/' + currentProject.id);
-  }
 
   const data = await buildWbsPerformanceData(projectId);
   if (!data) notFound();
