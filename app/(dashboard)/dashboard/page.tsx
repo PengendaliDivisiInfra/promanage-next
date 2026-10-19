@@ -1,5 +1,4 @@
 ﻿'use client';
-
 import dynamic from 'next/dynamic';
 import { Loader2 } from 'lucide-react';
 
@@ -8,9 +7,8 @@ const DashboardClient = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-96 w-full items-center justify-center gap-2 text-muted-foreground">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
-        <span>Memuat dashboard...</span>
+      <div className="flex h-96 w-full items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     ),
   }
