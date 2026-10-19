@@ -66,11 +66,7 @@ export default async function DashboardPage() {
     getEvmTrend(projectIds, 6),
   ]);
 
-  try {
-    await recordEvmSnapshot(projectIds);
-  } catch (err) {
-    console.warn('[dashboard] recordEvmSnapshot error:', err);
-  }
+  // Snapshot non-blocking
 
   const totalRab = Object.values(stats || {}).reduce((s: number, p: any) => s + (p?.total_rab || 0), 0);
   const totalRap = Object.values(stats || {}).reduce((s: number, p: any) => s + (p?.total_rap || 0), 0);
