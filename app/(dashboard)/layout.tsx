@@ -99,14 +99,18 @@ export default function DashboardLayout({
   return (
     <div className="flex h-screen overflow-hidden bg-transparent">
       <div className="hidden md:flex">
-        <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
+        <Suspense fallback={<div className="w-64 bg-slate-900 border-r border-slate-800"></div>}>
+          <Sidebar isCollapsed={isCollapsed} onToggle={toggleCollapsed} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
+        </Suspense>
       </div>
 
       {mobileOpen && (
         <>
           <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setMobileOpen(false)} />
           <div className="fixed inset-y-0 left-0 z-50 flex md:hidden">
-            <Sidebar onNavigate={() => setMobileOpen(false)} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
+            <Suspense fallback={<div className="w-64 bg-slate-900"></div>}>
+              <Sidebar onNavigate={() => setMobileOpen(false)} role={role} isSuperAdmin={isSuperAdmin} userName={user?.user_metadata?.full_name || user?.email || null} userEmail={user?.email || null} />
+            </Suspense>
             <button
               type="button"
               className="absolute -right-10 top-4 rounded-md bg-white p-2 shadow-lg"
@@ -120,18 +124,21 @@ export default function DashboardLayout({
       )}
 
       <div className="flex flex-1 flex-col overflow-hidden">
-        <Topbar user={user} onMobileMenuToggle={() => setMobileOpen(true)} />
-        <main className="flex-1 ...">
+        <Suspense fallback={<div className="h-16 bg-slate-900 border-b border-slate-800"></div>}>
+          <Topbar user={user} onMobileMenuToggle={() => setMobileOpen(true)} />
+        </Suspense>
+        <main className="flex-1 overflow-y-auto">
           <Suspense fallback={<div className="p-4 text-white">Memuat halaman...</div>}>
             {children}
           </Suspense>
         </main>
       </div>
 
-      <CommandPalette role={role} isSuperAdmin={isSuperAdmin} />
+      <Suspense fallback={null}>
+        <CommandPalette role={role} isSuperAdmin={isSuperAdmin} />
+      </Suspense>
 
       <Toaster position="top-right" richColors />
     </div>
   )
 }
-
