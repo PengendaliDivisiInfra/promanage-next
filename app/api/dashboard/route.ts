@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 // [Strategi 4] Gunakan runtime Edge yang sangat ringan dan native Web API
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 export const revalidate = 60; 
 
 export async function GET(request: Request) {

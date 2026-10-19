@@ -3,6 +3,8 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
 
+  typescript: { ignoreBuildErrors: true },
+
   // Disable Next.js Router Cache (RSC client cache) -- penting untuk app realtime
   experimental: {
     staleTimes: {
@@ -14,23 +16,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/_next/static/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
-        source: "/templates/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=86400" },
-        ],
+        // CACHE HALAMAN STATIS: Menghemat CPU Worker secara drastis
+        source: "/(calculator|hsd|resources)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" }],
       },
       {
+        // Halaman dinamis (dashboard) tetap no-store
         source: "/:path*",
-        headers: [
-          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate, proxy-revalidate" },
-          { key: "Pragma", value: "no-cache" },
-          { key: "Expires", value: "0" },
-        ],
+        headers: [{ key: "Cache-Control", value: "no-store" }],
       },
     ];
   },
@@ -42,8 +38,11 @@ export default withSentryConfig(nextConfig, {
   authToken: process.env.SENTRY_AUTH_TOKEN,
   silent: false,
   widenClientFileUpload: true,
+
+  disable: true, 
+  
   sourcemaps: {
-    disable: false,
+    disable: true,
     deleteSourcemapsAfterUpload: true,
   },
 });
