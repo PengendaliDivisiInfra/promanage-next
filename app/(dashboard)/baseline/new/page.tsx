@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { GitBranch } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { PageHeader } from '@/components/shared/page-header';

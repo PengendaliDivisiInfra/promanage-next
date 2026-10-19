@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { BarChart3, AlertTriangle, Flag } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { getTasksByProject } from '@/lib/supabase/tasks';

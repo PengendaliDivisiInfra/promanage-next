@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { listBaselineSlots } from '@/app/actions/baseline-compare';
 import BaselineCompareClient from '@/components/baseline/BaselineCompareClient';
 import { PageHeader } from '@/components/shared/page-header';

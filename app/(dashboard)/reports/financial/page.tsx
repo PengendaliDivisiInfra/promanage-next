@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { redirect } from 'next/navigation';
 import { TrendingUp } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';

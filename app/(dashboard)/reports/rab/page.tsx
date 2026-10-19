@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { redirect } from 'next/navigation';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { PageHeader } from '@/components/shared/page-header';
@@ -13,7 +14,7 @@ export default async function RabIndexPage() {
     return (
       <div className="p-6 space-y-6">
         <PageHeader
-          title="RAB — Rencana Anggaran Biaya"
+          title="RAB â€” Rencana Anggaran Biaya"
           description="Belum ada project aktif"
         />
         <div className="text-center py-12 border border-dashed rounded-md">

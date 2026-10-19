@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -56,7 +57,7 @@ export default function LandingPage() {
                 </Button>
               </Link>
 
-              {/* === CTA NAVBAR — PUTIH SOLID + TEKS EMERALD === */}
+              {/* === CTA NAVBAR â€” PUTIH SOLID + TEKS EMERALD === */}
               <Link href="/login">
                 <Button
                   size="sm"
@@ -140,7 +141,7 @@ export default function LandingPage() {
             <div className="flex flex-col sm:flex-row justify-center gap-3 mb-14">
               <Link href="/login">
                 <Button size="lg" className="h-13 px-8 text-base bg-white text-emerald-700 hover:bg-emerald-50 shadow-lg hover:shadow-xl transition-all w-full sm:w-auto font-semibold rounded-lg">
-                  Mulai Sekarang — Gratis
+                  Mulai Sekarang â€” Gratis
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </Link>
@@ -188,7 +189,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* === ICON SET SERAGAM — Lucide line style, strokeWidth konsisten === */}
+          {/* === ICON SET SERAGAM â€” Lucide line style, strokeWidth konsisten === */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { icon: GitCommit, color: 'blue', title: 'CPM Scheduler', desc: 'Hitung jalur kritis, ES/EF, LS/LF, dan slack secara otomatis dengan akurasi tinggi.' },
@@ -251,7 +252,7 @@ export default function LandingPage() {
                 </h2>
 
                 <p className="text-base text-emerald-50/90 leading-relaxed mb-8 max-w-xl">
-                  Panduan lengkap dari cara pendaftaran sampai fitur lanjutan — disertai
+                  Panduan lengkap dari cara pendaftaran sampai fitur lanjutan â€” disertai
                   screenshot step-by-step. Cocok untuk user baru maupun tim yang baru join.
                 </p>
 
@@ -275,17 +276,17 @@ export default function LandingPage() {
                 </div>
 
                 <p className="text-xs text-emerald-100/70 mt-4">
-                  💡 Tips: Setelah terbuka, tekan <kbd className="bg-white/15 px-1.5 py-0.5 rounded text-[10px] font-mono">Ctrl</kbd> + <kbd className="bg-white/15 px-1.5 py-0.5 rounded text-[10px] font-mono">P</kbd> untuk download sebagai PDF.
+                  ðŸ’¡ Tips: Setelah terbuka, tekan <kbd className="bg-white/15 px-1.5 py-0.5 rounded text-[10px] font-mono">Ctrl</kbd> + <kbd className="bg-white/15 px-1.5 py-0.5 rounded text-[10px] font-mono">P</kbd> untuk download sebagai PDF.
                 </p>
               </div>
 
-              {/* === 3D MOCKUP — shadow dramatis + rotation + glow === */}
+              {/* === 3D MOCKUP â€” shadow dramatis + rotation + glow === */}
               <div className="hidden lg:flex justify-center items-center py-8">
                 <div className="relative" style={{ perspective: '1200px' }}>
                   {/* Glow di bawah */}
                   <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-72 h-12 rounded-full bg-emerald-400/40 blur-3xl" />
 
-                  {/* Mockup book — 3D rotation */}
+                  {/* Mockup book â€” 3D rotation */}
                   <div
                     className="relative w-64 h-80 rounded-2xl bg-white p-6 flex flex-col items-center justify-between transition-transform duration-500 hover:rotate-0 hover:scale-105"
                     style={{
@@ -321,7 +322,7 @@ export default function LandingPage() {
                       <div className="h-0.5 w-12 bg-emerald-500 mx-auto mt-3 rounded-full" />
                     </div>
 
-                    <div className="text-[9px] text-slate-400 font-mono tracking-wider">v1.0 · Session 38</div>
+                    <div className="text-[9px] text-slate-400 font-mono tracking-wider">v1.0 Â· Session 38</div>
 
                     {/* Highlight effect */}
                     <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none" />
@@ -351,7 +352,7 @@ export default function LandingPage() {
               </p>
               <ul className="space-y-4">
                 {[
-                  'Login cepat dengan Google OAuth — tanpa buat password',
+                  'Login cepat dengan Google OAuth â€” tanpa buat password',
                   'Setiap organisasi punya workspace privat sendiri',
                   'Kolaborasi real-time antar anggota tim',
                   'Role-based access: Owner / Admin / Member',
@@ -380,7 +381,7 @@ export default function LandingPage() {
                   <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center mb-3">
                     <Zap className="h-5 w-5 text-blue-600" strokeWidth={1.75} />
                   </div>
-                  <div className="text-2xl font-extrabold text-slate-900">∞</div>
+                  <div className="text-2xl font-extrabold text-slate-900">âˆž</div>
                   <div className="text-xs text-slate-500 mt-1">User &amp; Proyek</div>
                 </div>
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
@@ -403,7 +404,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* === CTA SECTION — padding vertikal lebih luas === */}
+      {/* === CTA SECTION â€” padding vertikal lebih luas === */}
       <section className="py-32 md:py-40 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden">
         <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl" />
@@ -425,7 +426,7 @@ export default function LandingPage() {
           </h2>
           <p className="text-base text-slate-300 mb-12 leading-relaxed max-w-xl mx-auto">
             Daftar sekarang dan rasakan kemudahan mengelola proyek konstruksi SDA dengan
-            standar PUPR — tanpa biaya, tanpa batasan.
+            standar PUPR â€” tanpa biaya, tanpa batasan.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link href="/login">
@@ -464,7 +465,7 @@ export default function LandingPage() {
               </div>
               <p className="text-sm text-slate-400 leading-relaxed max-w-md">
                 Platform manajemen proyek konstruksi Sumber Daya Air sesuai standar
-                SE DJBK No. 47/SE/Dk/2026 — perencanaan, penjadwalan, tracking, dan
+                SE DJBK No. 47/SE/Dk/2026 â€” perencanaan, penjadwalan, tracking, dan
                 pelaporan dalam satu tempat.
               </p>
             </div>
@@ -483,7 +484,7 @@ export default function LandingPage() {
 
           <div className="pt-6 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-3">
             <p className="text-xs text-slate-500">
-              © 2026 Divisi Infrastruktur · ProManage Platform
+              Â© 2026 Divisi Infrastruktur Â· ProManage Platform
             </p>
             <p className="text-xs text-slate-500 flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />

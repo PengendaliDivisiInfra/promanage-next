@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
@@ -83,7 +84,7 @@ export default async function PortfolioResourcesPage({
                 Mode Per Proyek: {validProject.name} [{validProject.code || '-'}]
               </p>
               <p className="mt-0.5 text-blue-800">
-                Tampilan <strong>resource utilization &amp; capacity lokal</strong> — hanya proyek ini.
+                Tampilan <strong>resource utilization &amp; capacity lokal</strong> â€” hanya proyek ini.
                 Berguna untuk PM menjadwalkan kapan alat berat/tim disewa atau dipulangkan.
                 Untuk deteksi benturan lintas-portofolio, pilih <strong>&quot;Semua Proyek (Cross-Project Aggregate)&quot;</strong>.
               </p>

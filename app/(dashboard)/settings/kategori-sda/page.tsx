@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { redirect } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { KategoriSdaManager } from '@/components/settings/KategoriSdaManager';

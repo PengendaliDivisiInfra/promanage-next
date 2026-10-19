@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { redirect } from 'next/navigation';
@@ -34,7 +35,7 @@ export default async function MasterAHSPPage() {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <PageHeader
           title="Master AHSP"
-          description="Analisa Harga Satuan Pekerjaan — SE DJBK No. 47/SE/Dk/2026 (read-only reference)"
+          description="Analisa Harga Satuan Pekerjaan â€” SE DJBK No. 47/SE/Dk/2026 (read-only reference)"
           icon={Layers}
         />
         <div className="flex items-center gap-2 self-start">
@@ -71,7 +72,7 @@ export default async function MasterAHSPPage() {
       <div className="card-accent card-accent-blue p-3 text-xs">
         <div className="font-medium">Master tidak bisa di-edit langsung</div>
         <div className="text-muted-foreground mt-0.5">
-          Untuk custom/modifikasi, gunakan tombol <b>Duplikat</b> di halaman AHSP Proyek → akan membuat Working Copy per-proyek.
+          Untuk custom/modifikasi, gunakan tombol <b>Duplikat</b> di halaman AHSP Proyek â†’ akan membuat Working Copy per-proyek.
         </div>
       </div>
 

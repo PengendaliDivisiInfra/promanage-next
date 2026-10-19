@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import { notFound, redirect } from 'next/navigation';
 import { getCurrentProject } from '@/lib/supabase/project';
 import Link from 'next/link';

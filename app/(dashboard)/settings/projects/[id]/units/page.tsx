@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import { getProjectById } from '@/app/actions/projects';
 import { getConversions } from '@/app/actions/project-hsd';
 import { ProjectDensityConfig } from '@/components/settings/ProjectDensityConfig';

@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { redirect } from 'next/navigation';
 import { getCurrentOrganization, getCurrentProfile } from '@/lib/supabase/queries';
 import { OrganizationForm } from '@/components/settings/organization-form';

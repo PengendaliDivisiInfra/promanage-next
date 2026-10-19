@@ -1,4 +1,5 @@
-﻿import { notFound } from 'next/navigation';
+export const revalidate = 60;
+import { notFound } from 'next/navigation';
 import { getProjectMembers, getProjectInvites } from '@/lib/invites/queries';
 import { createClient } from '@/lib/supabase/server';
 import { InviteDialog } from '@/components/invites/invite-dialog';

@@ -1,4 +1,5 @@
-﻿import { redirect } from 'next/navigation';
+export const revalidate = 60;
+import { redirect } from 'next/navigation';
 import { getInviteByToken } from '@/lib/invites/queries';
 import { isInviteExpired } from '@/lib/invites/token';
 import { createClient } from '@/lib/supabase/server';

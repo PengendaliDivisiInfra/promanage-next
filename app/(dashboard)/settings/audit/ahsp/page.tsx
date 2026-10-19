@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -30,7 +31,7 @@ export default async function AuditAhspPage() {
     <div className="space-y-6">
       <PageHeader
         title="Audit Log AHSP"
-        description="Riwayat perubahan master AHSP — create, update, delete"
+        description="Riwayat perubahan master AHSP â€” create, update, delete"
       />
       <Suspense fallback={<div className="text-sm text-muted-foreground">Memuat...</div>}>
         <AuditLogClient />

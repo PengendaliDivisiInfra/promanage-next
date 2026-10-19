@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import { redirect } from 'next/navigation';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { createAdminClient } from '@/lib/supabase/admin';

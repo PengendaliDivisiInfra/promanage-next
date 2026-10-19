@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { listAlat } from '@/app/actions/alat';
 import { AlatProduktivitasClient } from '@/components/calculator/AlatProduktivitasClient';
 import { PageHeader } from '@/components/shared/page-header';

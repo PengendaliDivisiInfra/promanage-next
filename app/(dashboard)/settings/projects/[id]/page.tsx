@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import { getProjectById } from '@/app/actions/projects';
 import { countTasksByProject } from '@/app/actions/project-delete';
 import { listContracts } from '@/app/actions/contracts';

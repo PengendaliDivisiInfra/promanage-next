@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { GitBranch, GitCompare, Plus, Trash2 } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -108,3 +109,4 @@ export default async function BaselinePage() {
     </div>
   );
 }
+

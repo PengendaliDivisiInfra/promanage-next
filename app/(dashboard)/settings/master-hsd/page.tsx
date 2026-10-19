@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { redirect } from 'next/navigation';
@@ -13,7 +14,7 @@ import { cn } from '@/lib/utils';
 export const dynamic = 'force-dynamic';
 
 function fmtRp(v: number | null | undefined): string {
-  if (!v && v !== 0) return '—';
+  if (!v && v !== 0) return 'â€”';
   return 'Rp ' + Number(v).toLocaleString('id-ID', { maximumFractionDigits: 0 });
 }
 
@@ -64,7 +65,7 @@ export default async function MasterHSDPage({
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <PageHeader
           title="Master HSD"
-          description="Harga Satuan Dasar — referensi + override per proyek"
+          description="Harga Satuan Dasar â€” referensi + override per proyek"
           icon={Database}
         />
         <Badge variant="secondary" className="gap-1.5 self-start">

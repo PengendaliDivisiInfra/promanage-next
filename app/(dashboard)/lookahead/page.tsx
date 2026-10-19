@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { getLookaheadTasks } from '@/app/actions/lookahead';
 import LookaheadClient from '@/components/lookahead/LookaheadClient';
 import { PageHeader } from '@/components/shared/page-header';

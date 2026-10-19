@@ -1,4 +1,5 @@
-﻿export const dynamic = 'force-dynamic';
+﻿export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';

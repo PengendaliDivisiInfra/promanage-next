@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/shared/page-header';

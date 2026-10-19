@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { getCurrentProfile } from '@/lib/supabase/queries';
 import { ProfileForm } from '@/components/settings/profile-form';
 import { PageHeader } from '@/components/shared/page-header';

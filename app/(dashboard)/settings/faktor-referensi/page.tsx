@@ -1,3 +1,4 @@
+﻿export const revalidate = 60;
 import { redirect } from 'next/navigation';
 import { BookOpen } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
@@ -28,7 +29,7 @@ export default async function FaktorReferensiPage() {
     <div className="space-y-6">
       <PageHeader
         title="Master Faktor Referensi"
-        description={`${faktorList.length} tabel faktor · SE DJBK No. 47/SE/Dk/2026`}
+        description={`${faktorList.length} tabel faktor Â· SE DJBK No. 47/SE/Dk/2026`}
         icon={BookOpen}
       />
 
