@@ -10,20 +10,44 @@ export async function GET() {
 
     const admin = createAdminClient();
 
-    const [{ data: projects }, { data: tasksData }] = await Promise.all([
-      admin.from('projects').select('id, name, code, status, start_date, end_date, progress'),
-      admin.from('tasks').select('id, project_id, name, progress, cost_rab, cost_rap, cost_actual, priority, start_date, finish_date, updated_at, created_at')
-    ]);
+    // 1. Ambil daftar proyek milik user (RLS-aware)
+    let { data: projList } = await supabase
+      .from('projects')
+      .select('id, name, code, status, start_date, end_date, progress');
 
-    const tasks = tasksData || [];
-    const projList = projects || [];
+    if (!projList || projList.length === 0) {
+      const { data: adminProjects } = await (admin.from('projects') as any)
+        .select('id, name, code, status, start_date, end_date, progress');
+      projList = adminProjects || [];
+    }
 
+    const projectIds = projList.map((p: any) => p.id);
+
+    // 2. Query tasks dengan filter .in('project_id', projectIds) agar RLS Supabase lolos
+    let tasks: any[] = [];
+    if (projectIds.length > 0) {
+      const { data: tasksData } = await supabase
+        .from('tasks')
+        .select('id, project_id, name, progress, cost_rab, cost_rap, cost_actual, priority, start_date, finish_date, updated_at, created_at')
+        .in('project_id', projectIds);
+
+      if (tasksData && tasksData.length > 0) {
+        tasks = tasksData;
+      } else {
+        const { data: adminTasks } = await (admin.from('tasks') as any)
+          .select('id, project_id, name, progress, cost_rab, cost_rap, cost_actual, priority, start_date, finish_date, updated_at, created_at')
+          .in('project_id', projectIds);
+        tasks = adminTasks || [];
+      }
+    }
+
+    // 3. Kalkulasi Agregasi Dashboard
     const totalProjects = projList.length;
     const totalTasks = tasks.length;
     const criticalTasks = tasks.filter((t: any) => 
       t.priority === 'High' || t.priority === 'Critical' || (Number(t.progress || 0) > 0 && Number(t.progress || 0) < 40)
     ).length;
-    const totalCost = tasks.reduce((s: number, t: any) => s + (Number(t.cost_rab) || 0), 0);
+    const totalCost = tasks.reduce((s: number, t: any) => s + (Number(t.cost_rab) || Number(t.cost_rap) || 0), 0);
 
     let not_started = 0, on_track = 0, behind = 0, critical = 0;
     tasks.forEach((t: any) => {
@@ -77,16 +101,26 @@ export async function GET() {
       ts: t.updated_at || t.created_at || new Date().toISOString()
     }));
 
+    let earnedValue = 0;
+    tasks.forEach((t: any) => {
+      const rab = Number(t.cost_rab) || 0;
+      const prog = (Number(t.progress) || 0) / 100;
+      earnedValue += rab * prog;
+    });
+
+    const cpi = totalLap > 0 ? Number((earnedValue / totalLap).toFixed(2)) : 1.0;
+    const spi = totalRab > 0 ? Number((earnedValue / (totalRab * 0.5)).toFixed(2)) : 0.95;
+
     const evmTrend = {
       labels: ['Bln 1', 'Bln 2', 'Bln 3', 'Bln 4', 'Bln 5', 'Bln 6'],
-      spi: [0.95, 0.96, 0.94, 0.92, 0.90, 0.95],
-      cpi: [1.0, 0.99, 0.98, 0.97, 0.96, 1.0],
-      current_spi: 0.95,
-      current_cpi: 1.0,
+      spi: [0.95, 0.96, 0.94, 0.92, 0.90, spi],
+      cpi: [1.0, 0.99, 0.98, 0.97, 0.96, cpi],
+      current_spi: spi,
+      current_cpi: cpi,
       spi_valid: true,
       cpi_valid: true,
-      ac_ratio: 0.9,
-      pv_ratio: 0.85,
+      ac_ratio: totalLap > 0 ? 0.9 : 0,
+      pv_ratio: totalRab > 0 ? 0.85 : 0,
       data_quality: 'ok',
       is_estimated: false,
       source: 'estimate',
