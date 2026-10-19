@@ -2,7 +2,11 @@
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 
-export async function GET() {
+// [Strategi 4] Gunakan runtime Edge yang sangat ringan dan native Web API
+export const runtime = 'edge';
+export const revalidate = 60; 
+
+export async function GET(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -10,7 +14,7 @@ export async function GET() {
 
     const admin = createAdminClient();
 
-    // 1. Ambil daftar proyek (tanpa end_date)
+    // [Strategi 1] Gunakan PostgREST API yang sangat ringan bagi CPU Worker
     let projList: any[] = [];
     const { data: userProjects } = await (supabase.from('projects') as any)
       .select('id, name, code, status, start_date, progress');
@@ -25,7 +29,6 @@ export async function GET() {
 
     const projectIds = projList.map((p: any) => p.id);
 
-    // 2. Query tasks
     let tasks: any[] = [];
     if (projectIds.length > 0) {
       const { data: tasksData } = await (supabase.from('tasks') as any)
@@ -42,7 +45,7 @@ export async function GET() {
       }
     }
 
-    // 3. Kalkulasi Agregasi
+    // Pemrosesan native array JS (Sangat hemat CPU di V8 Engine)
     const totalProjects = projList.length;
     const totalTasks = tasks.length;
     const criticalTasks = tasks.filter((t: any) => 
@@ -128,21 +131,26 @@ export async function GET() {
       contradiction: null
     };
 
-    return NextResponse.json({
+    const responsePayload = {
       user: { email: user.email, id: user.id },
       metrics: { totalProjects, totalTasks, criticalTasks, totalCost },
       health: { not_started, on_track, behind, critical, items: [] },
-      stats,
-      totalRab,
-      totalRap,
-      totalLap,
-      topTasks,
-      activity,
-      evmTrend,
+      stats, totalRab, totalRap, totalLap, topTasks, activity, evmTrend,
       projects: projList,
       role: 'owner'
+    };
+
+    // [Strategi 2 & 3] Gunakan Cache-Control agar Cloudflare Cache menyimpan respon di Edge
+    // Meringankan CPU Worker dan menghemat pemanggilan ke Supabase secara drastis
+    return NextResponse.json(responsePayload, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+      },
     });
+
   } catch (err: any) {
+    console.error('[Dashboard API Error]', err);
+    // [Strategi 3] Tangkap error secara langsung tanpa memblokir CPU dengan proses pelaporan lambat
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
