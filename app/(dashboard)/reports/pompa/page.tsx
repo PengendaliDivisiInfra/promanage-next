@@ -2,7 +2,7 @@
 import { redirect } from 'next/navigation';
 import { getCurrentProject } from '@/lib/supabase/project';
 
-export const dynamic = 'force-dynamic';
+// dynamic force-dynamic removed for ISR
 
 export default async function PompaIndexPage() {
   const project = await getCurrentProject();

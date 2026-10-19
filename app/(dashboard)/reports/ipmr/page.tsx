@@ -1,5 +1,5 @@
 ﻿export const revalidate = 60;
-export const dynamic = 'force-dynamic';
+// dynamic force-dynamic removed for ISR
 
 import Link from 'next/link';
 import { cookies } from 'next/headers';

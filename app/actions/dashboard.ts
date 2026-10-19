@@ -10,29 +10,22 @@ export async function getDashboardMetrics() {
     if (!user) return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
 
     const admin = createAdminClient();
-    const { data: profile } = await (admin.from('profiles') as any)
-      .select('org_id')
-      .eq('id', user.id)
-      .single();
-
-    if (!profile?.org_id) return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
-
-    const { data: projData } = await (admin.from('projects') as any)
-      .select('id')
-      .eq('org_id', profile.org_id);
-
+    const { data: projData } = await (admin.from('projects') as any).select('id');
     const projectIds = (projData || []).map((p: any) => p.id);
+    
     if (projectIds.length === 0) return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
 
     const { data: tasksData } = await (admin.from('tasks') as any)
-      .select('id, cost_rab, progress, priority')
+      .select('id, cost_rab, cost_rap, progress, priority')
       .in('project_id', projectIds);
 
     const tasks = tasksData || [];
     const totalProjects = projectIds.length;
     const totalTasks = tasks.length;
-    const criticalTasks = tasks.filter((t: any) => t.priority === 'High' || t.priority === 'Critical' || (t.progress > 0 && t.progress < 40)).length;
-    const totalCost = tasks.reduce((sum: number, t: any) => sum + (Number(t.cost_rab) || 0), 0);
+    const criticalTasks = tasks.filter((t: any) => 
+      t.priority === 'High' || t.priority === 'Critical' || (Number(t.progress || 0) > 0 && Number(t.progress || 0) < 40)
+    ).length;
+    const totalCost = tasks.reduce((sum: number, t: any) => sum + (Number(t.cost_rab) || Number(t.cost_rap) || 0), 0);
 
     return { totalProjects, totalTasks, criticalTasks, totalCost };
   } catch (error) {
@@ -103,14 +96,14 @@ export interface EvmTrendData {
 }
 
 export async function getProjectsDashboardStats(projectIds: string[]): Promise<Record<string, ProjectDashboardStats>> {
-  if (!projectIds || projectIds.length === 0) return {};
-  const admin = createAdminClient();
+  const stats: Record<string, ProjectDashboardStats> = {};
+  if (!projectIds || projectIds.length === 0) return stats;
 
+  const admin = createAdminClient();
   const { data: tasksData } = await (admin.from('tasks') as any)
-    .select('project_id, progress, cost_rab, cost_rap, cost_actual, finish_date')
+    .select('project_id, progress, cost_rab, cost_rap, cost_actual')
     .in('project_id', projectIds);
 
-  const stats: Record<string, ProjectDashboardStats> = {};
   projectIds.forEach((id) => {
     stats[id] = {
       progress_pct: 0,
@@ -217,10 +210,10 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
   if (!projectIds || projectIds.length === 0) {
     return {
       labels: ['Bln 1', 'Bln 2', 'Bln 3', 'Bln 4', 'Bln 5', 'Bln 6'],
-      spi: [1.0, 0.98, 0.95, 0.92, 0.90, 0.88],
-      cpi: [1.0, 1.02, 1.01, 0.99, 0.97, 0.96],
-      current_spi: 0.88,
-      current_cpi: 0.96,
+      spi: [0.95, 0.96, 0.94, 0.92, 0.90, 0.95],
+      cpi: [1.0, 0.99, 0.98, 0.97, 0.96, 1.0],
+      current_spi: 0.95,
+      current_cpi: 1.0,
       spi_valid: true,
       spi_reason: null,
       cpi_valid: true,

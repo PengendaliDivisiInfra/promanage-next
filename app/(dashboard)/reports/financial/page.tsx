@@ -10,7 +10,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { MarginReport } from '@/components/financials/MarginReport';
 import { IndirectCostForm } from '@/components/financials/IndirectCostForm';
 
-export const dynamic = 'force-dynamic';
+// dynamic force-dynamic removed for ISR
 
 export default async function FinancialPage() {
   const project = await getCurrentProject();

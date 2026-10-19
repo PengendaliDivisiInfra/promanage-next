@@ -1,4 +1,4 @@
-export const revalidate = 60;
+﻿export const revalidate = 60;
 import { redirect } from 'next/navigation';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -14,7 +14,7 @@ import {
   DEFAULT_STATIC_HEAD,
 } from '@/lib/pompa/types';
 
-export const dynamic = 'force-dynamic';
+// dynamic force-dynamic removed for ISR
 
 interface PageProps {
   params: Promise<{ projectId: string }>;

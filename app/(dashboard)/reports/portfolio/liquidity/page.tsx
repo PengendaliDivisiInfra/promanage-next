@@ -1,5 +1,5 @@
 ﻿export const revalidate = 60;
-export const dynamic = 'force-dynamic';
+// dynamic force-dynamic removed for ISR
 
 import Link from 'next/link';
 import { Droplet, ShieldAlert, Info, ArrowLeft, AlertTriangle, TrendingUp, TrendingDown, Lightbulb , Building2 } from 'lucide-react';

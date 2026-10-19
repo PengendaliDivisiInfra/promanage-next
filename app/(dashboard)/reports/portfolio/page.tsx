@@ -1,6 +1,6 @@
 ﻿export const revalidate = 60;
 import { redirect } from 'next/navigation';
-export const dynamic = 'force-dynamic';
+// dynamic force-dynamic removed for ISR
 
 import Link from 'next/link';
 import { Building2, AlertTriangle, ShieldAlert, Info, Users, ArrowRight, Droplet } from 'lucide-react';

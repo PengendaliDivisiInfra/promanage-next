@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import Link from 'next/link';
 import { FolderKanban } from 'lucide-react';
 
-export const dynamic = 'force-dynamic';
+// dynamic force-dynamic removed for ISR
 
 export default async function RabIndexPage() {
   const project = await getCurrentProject();

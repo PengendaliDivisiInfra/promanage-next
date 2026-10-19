@@ -1,4 +1,4 @@
-export const revalidate = 60;
+﻿export const revalidate = 60;
 import { notFound, redirect } from 'next/navigation';
 import { getCurrentProject } from '@/lib/supabase/project';
 import Link from 'next/link';
@@ -7,7 +7,7 @@ import { buildRabData } from '@/lib/rab/generate-rab';
 import { RabPreviewClient, RabPreviewActions } from '@/components/reports/RabPreviewClient';
 import { PageHeader } from '@/components/shared/page-header';
 
-export const dynamic = 'force-dynamic';
+// dynamic force-dynamic removed for ISR
 
 export default async function RabReportPage({ params }: { params: Promise<{ projectId: string }> }) {
   const { projectId } = await params;
