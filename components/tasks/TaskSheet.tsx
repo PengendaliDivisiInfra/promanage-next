@@ -157,7 +157,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
     if (fail === 0) {
       toast.success(`Resource recalculated: ${ok} task ok`);
     } else {
-      const hint = allErrors.length ? ` â€” contoh: ${allErrors[0].slice(0, 100)}` : '';
+      const hint = allErrors.length ? ` — contoh: ${allErrors[0].slice(0, 100)}` : '';
       toast.warning(`Recalc: ${ok} ok, ${fail} gagal${hint}`, { duration: 8000 });
     }
     router.refresh();
@@ -277,7 +277,7 @@ export function TaskSheet({ tasks, projectId, masterAHSP = [] }: TaskSheetProps)
       cell: (info) => {
         const code = info.getValue() as string | null;
         const desc = (info.row.original as any).ahsp_description;
-        if (!code) return <span className="text-gray-300 text-[10px]">â€”</span>;
+        if (!code) return <span className="text-gray-300 text-[10px]">—</span>;
         return (
           <span className="font-mono text-[10px] text-primary bg-primary/8 px-1.5 py-0.5 rounded truncate inline-block max-w-full" title={desc}>
             {code}
