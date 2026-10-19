@@ -7,11 +7,11 @@ export async function getSCurveData(projectId: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { labels: [], pv: [], ev: [], ac: [] };
 
-  // Panggil RPC
-  const { data, error } = await supabase.rpc('get_scurve_data_rpc', { p_project_id: projectId });
+  // Gunakan 'as any' untuk bypass error TypeScript
+  const { data, error } = await (supabase.rpc as any)('get_scurve_data_rpc', { p_project_id: projectId });
   
   if (error || !data) {
     return { labels: [], pv: [], ev: [], ac: [] };
   }
-  return data;
+  return data as any;
 }
