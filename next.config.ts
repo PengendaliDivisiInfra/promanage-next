@@ -1,7 +1,8 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
+
   // Disable Next.js Router Cache (RSC client cache) -- penting untuk app realtime
   experimental: {
     staleTimes: {
@@ -46,3 +47,7 @@ export default withSentryConfig(nextConfig, {
     deleteSourcemapsAfterUpload: true,
   },
 });
+
+
+
+
