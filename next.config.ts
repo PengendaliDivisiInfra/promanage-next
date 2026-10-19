@@ -2,8 +2,11 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
+  images: {
+    unoptimized: true, }, 
 
   typescript: { ignoreBuildErrors: true },
+  transpilePackages: ['lucide-react', '@base-ui/react', '@base-ui-components/react'],  
 
   // Disable Next.js Router Cache (RSC client cache) -- penting untuk app realtime
   experimental: {
