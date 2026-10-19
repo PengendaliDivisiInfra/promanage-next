@@ -1,6 +1,4 @@
-﻿export const revalidate = 60;
 'use client';
-
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Palette, Type, MousePointerClick, Layout, Badge as BadgeIcon, FormInput, BarChart3, Layers, Sparkles } from 'lucide-react';
