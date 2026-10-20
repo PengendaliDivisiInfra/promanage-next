@@ -1,4 +1,6 @@
-﻿'use client';
+﻿export const revalidate = 60;
+
+'use client';
 import dynamic from 'next/dynamic';
 import { Loader2 } from 'lucide-react';
 

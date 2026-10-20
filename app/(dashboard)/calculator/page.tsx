@@ -68,7 +68,7 @@ export default async function CalculatorPage() {
         </div>
       </div>
 
-      <AHSPTabsSwitcher
+      <AHSPTabsSwitcher key={defaultProjectId || 'default'}
         masterList={masterList}
         workingList={workingList}
         hsdList={hsdList}
@@ -78,3 +78,4 @@ export default async function CalculatorPage() {
     </div>
   );
 }
+
