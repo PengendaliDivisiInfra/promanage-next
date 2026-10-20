@@ -15,14 +15,14 @@ export async function getDashboardMetrics() {
     if (projectIds.length === 0) return { totalProjects: 0, totalTasks: 0, criticalTasks: 0, totalCost: 0 };
 
     const { data: tasksData } = await (admin.from('tasks') as any)
-      .select('cost_rab, cost_rap, progress, priority')
+      .select('cost, actual_cost, progress_pct, priority')
       .in('project_id', projectIds);
 
     const tasks = tasksData || [];
     const totalProjects = projectIds.length;
     const totalTasks = tasks.length;
-    const criticalTasks = tasks.filter((t: any) => t.priority === 'High' || t.priority === 'Critical' || (Number(t.progress || 0) > 0 && Number(t.progress || 0) < 40)).length;
-    const totalCost = tasks.reduce((sum: number, t: any) => sum + (Number(t.cost_rab) || Number(t.cost_rap) || 0), 0);
+    const criticalTasks = tasks.filter((t: any) => t.priority === 'High' || t.priority === 'Critical' || (Number(t.progress_pct || 0) > 0 && Number(t.progress_pct || 0) < 40)).length;
+    const totalCost = tasks.reduce((sum: number, t: any) => sum + (Number(t.cost) || 0), 0);
 
     return { totalProjects, totalTasks, criticalTasks, totalCost };
   } catch (error) {
@@ -98,7 +98,7 @@ export async function getProjectsDashboardStats(projectIds: string[]): Promise<R
 
   const admin = createAdminClient();
   const { data: tasksData } = await (admin.from('tasks') as any)
-    .select('project_id, progress, cost_rab, cost_rap, cost_actual')
+    .select('project_id, progress_pct, cost, actual_cost')
     .in('project_id', projectIds);
 
   projectIds.forEach((id) => {
@@ -111,16 +111,16 @@ export async function getProjectsDashboardStats(projectIds: string[]): Promise<R
     const pId = t.project_id;
     if (stats[pId]) {
       stats[pId].task_count += 1;
-      stats[pId].total_rab += Number(t.cost_rab) || 0;
-      stats[pId].total_rap += Number(t.cost_rap) || 0;
-      stats[pId].total_lap += Number(t.cost_actual) || 0;
+      stats[pId].total_rab += Number(t.cost) || 0;
+      stats[pId].total_rap += Number(t.cost) || 0;
+      stats[pId].total_lap += Number(t.actual_cost) || 0;
     }
   });
 
   projectIds.forEach((id) => {
     const pTasks = tasksData.filter((t: any) => t.project_id === id);
     if (pTasks.length > 0) {
-      const totalProg = pTasks.reduce((sum: number, t: any) => sum + (Number(t.progress) || 0), 0);
+      const totalProg = pTasks.reduce((sum: number, t: any) => sum + (Number(t.progress_pct) || 0), 0);
       stats[id].progress_pct = Math.round(totalProg / pTasks.length);
     }
   });
@@ -133,14 +133,14 @@ export async function getProjectHealth(projectIds: string[]): Promise<ProjectHea
   const admin = createAdminClient();
 
   const { data: tasksData } = await (admin.from('tasks') as any)
-    .select('id, project_id, progress')
+    .select('id, project_id, progress_pct')
     .in('project_id', projectIds);
 
   const tasks = tasksData || [];
   let not_started = 0, on_track = 0, behind = 0, critical = 0;
 
   tasks.forEach((t: any) => {
-    const prog = Number(t.progress) || 0;
+    const prog = Number(t.progress_pct) || 0;
     if (prog === 0) not_started++;
     else if (prog >= 80) on_track++;
     else if (prog >= 40) behind++;
@@ -155,7 +155,7 @@ export async function getTopTasks(projectIds: string[], limit = 8): Promise<TopT
   const admin = createAdminClient();
 
   const { data: tasksData } = await (admin.from('tasks') as any)
-    .select('id, name, start_date, finish_date, progress, projects(name)')
+    .select('id, name, start_date, finish_date, progress_pct, projects(name)')
     .in('project_id', projectIds)
     .order('created_at', { ascending: false })
     .limit(limit);
@@ -168,7 +168,7 @@ export async function getTopTasks(projectIds: string[], limit = 8): Promise<TopT
     project_name: t.projects?.name || 'Proyek',
     start_date: t.start_date || null,
     finish_date: t.finish_date || null,
-    progress_pct: Number(t.progress) || 0,
+    progress_pct: Number(t.progress_pct) || 0,
   }));
 }
 
@@ -216,3 +216,4 @@ export async function getEvmTrend(projectIds: string[], months = 6): Promise<Evm
 export async function recordEvmSnapshot(projectIds: string[]) {
   return { ok: true, count: 0 };
 }
+
