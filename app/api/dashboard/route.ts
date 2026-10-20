@@ -28,6 +28,7 @@ export async function GET(request: Request) {
 
     const zero_dist = { not_started: 0, on_track: 0, behind: 0, critical: 0 };
 
+    // Berikan semua array kosong untuk mencegah error .forEach / .map pada undefined
     return NextResponse.json({
       user: { email: 'Admin', id: '1' },
       role: 'super_admin',
@@ -38,14 +39,17 @@ export async function GET(request: Request) {
         totalCost,
       },
       health: zero_dist,
-      stats: { projects: [] }, // Safe object
+      stats: { 
+        projects: [], tasks: [], health: [], status: [], priority: [], 
+        task_status: [], project_health: [], health_distribution: [] 
+      },
       totalRab: totalCost,
       totalRap: totalCost,
       totalLap: totalActual,
-      topTasks: [], // Safe array
-      activity: [], // Safe array
-      evmTrend: { labels: [], datasets: [] }, // Safe object for Chart.js
-      projects: projList || [], // Safe array
+      topTasks: [],
+      activity: [],
+      evmTrend: { labels: [], datasets: [] },
+      projects: projList || [],
       health_distribution: zero_dist,
       status_distribution: zero_dist,
     });

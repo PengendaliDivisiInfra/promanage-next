@@ -11,15 +11,7 @@ import { AchievementBar } from '@/components/dashboard/AchievementBar';
 import { CompactGantt } from '@/components/dashboard/CompactGantt';
 import { ActivityFeed } from '@/components/dashboard/ActivityFeed';
 import { EvmTrendChart } from '@/components/dashboard/EvmTrendChart';
-import {
-  FolderKanban,
-  CheckSquare,
-  AlertTriangle,
-  DollarSign,
-  Plus,
-  Info,
-  Loader2
-} from 'lucide-react';
+import { FolderKanban, CheckSquare, AlertTriangle, DollarSign, Plus, Info, Loader2 } from 'lucide-react';
 
 export function DashboardClient() {
   const [data, setData] = useState<any>(null);
@@ -56,41 +48,27 @@ export function DashboardClient() {
   }
 
   const {
-    user,
-    metrics,
-    health,
-    stats,
-    totalRab,
-    totalRap,
-    totalLap,
-    topTasks,
-    activity,
-    evmTrend,
-    projects,
-    role
+    user, metrics, health, stats, totalRab, totalRap, totalLap,
+    topTasks, activity, evmTrend, projects, role
   } = data;
 
-  const varRapRab = totalRab > 0 ? ((totalRap - totalRab) / totalRab) * 100 : 0;
-  const varLapRap = totalRap > 0 ? ((totalLap - totalRap) / totalRap) * 100 : 0;
+  const varRapRab = (totalRab || 0) > 0 ? (((totalRap || 0) - (totalRab || 0)) / (totalRab || 0)) * 100 : 0;
+  const varLapRap = (totalRap || 0) > 0 ? (((totalLap || 0) - (totalRap || 0)) / (totalRap || 0)) * 100 : 0;
 
   const formatCurrency = (val: number) =>
-    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
+    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val || 0);
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="mt-1 text-gray-500">
-            Selamat datang kembali, {user?.email}
-          </p>
+          <p className="mt-1 text-gray-500">Selamat datang kembali, {user?.email || 'Admin'}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <RoleBanner role={role} />
+          <RoleBanner role={role || 'member'} />
           <Link href="/settings/projects/new">
-            <Button className="gap-1">
-              <Plus className="h-4 w-4" /> Proyek Baru
-            </Button>
+            <Button className="gap-1"><Plus className="h-4 w-4" /> Proyek Baru</Button>
           </Link>
         </div>
       </div>
@@ -101,7 +79,7 @@ export function DashboardClient() {
           <div>
             <p className="font-medium text-blue-900">Portfolio View - konsolidasi multi-proyek</p>
             <p className="mt-0.5 text-blue-800">
-              Anda sedang melihat agregat <strong>{projects.length} proyek</strong>.
+              Anda sedang melihat agregat <strong>{projects?.length || 0} proyek</strong>.
             </p>
           </div>
         </div>
@@ -144,7 +122,7 @@ export function DashboardClient() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{formatCurrency(metrics.totalCost)}</div>
+            <div className="text-2xl font-bold">{formatCurrency(metrics?.totalCost)}</div>
             <p className="text-xs text-muted-foreground">Rencana anggaran</p>
           </CardContent>
         </Card>
@@ -152,9 +130,7 @@ export function DashboardClient() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Kesehatan Proyek</CardTitle>
-          </CardHeader>
+          <CardHeader className="pb-3"><CardTitle className="text-base">Kesehatan Proyek</CardTitle></CardHeader>
           <CardContent>
             <HealthDonut
               notStarted={health?.not_started || 0}
@@ -164,20 +140,14 @@ export function DashboardClient() {
             />
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Pencapaian Anggaran</CardTitle>
-          </CardHeader>
+          <CardHeader className="pb-3"><CardTitle className="text-base">Pencapaian Anggaran</CardTitle></CardHeader>
           <CardContent>
             <AchievementBar rab={totalRab || 0} rap={totalRap || 0} lap={totalLap || 0} />
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Tren EVM (SPI / CPI)</CardTitle>
-          </CardHeader>
+          <CardHeader className="pb-3"><CardTitle className="text-base">Tren EVM (SPI / CPI)</CardTitle></CardHeader>
           <CardContent>
             <EvmTrendChart data={evmTrend || { labels: [], datasets: [] }} />
           </CardContent>
@@ -186,18 +156,13 @@ export function DashboardClient() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Timeline Proyek (8 Task Teratas)</CardTitle>
-          </CardHeader>
+          <CardHeader className="pb-3"><CardTitle className="text-base">Timeline Proyek (8 Task Teratas)</CardTitle></CardHeader>
           <CardContent>
             <CompactGantt tasks={topTasks || []} />
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Aktivitas Terbaru</CardTitle>
-          </CardHeader>
+          <CardHeader className="pb-3"><CardTitle className="text-base">Aktivitas Terbaru</CardTitle></CardHeader>
           <CardContent>
             <ActivityFeed items={activity || []} />
           </CardContent>
@@ -207,25 +172,19 @@ export function DashboardClient() {
       <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
         <div className="card-accent card-accent-blue p-4">
           <div className="metric-label">Total RAB (Rencana PUPR)</div>
-          <div className="mt-1 text-2xl font-bold text-blue-700">
-            {formatCurrency(totalRab)}
-          </div>
+          <div className="mt-1 text-2xl font-bold text-blue-700">{formatCurrency(totalRab)}</div>
           <div className="mt-1 text-xs text-muted-foreground">Harga katalog PUPR</div>
         </div>
         <div className="card-accent card-accent-amber p-4">
           <div className="metric-label">Total RAP (Rencana Pelaksanaan)</div>
-          <div className="mt-1 text-2xl font-bold text-amber-700">
-            {formatCurrency(totalRap)}
-          </div>
+          <div className="mt-1 text-2xl font-bold text-amber-700">{formatCurrency(totalRap)}</div>
           <div className="mt-1 text-xs text-muted-foreground">
             {varRapRab >= 0 ? '+' : ''}{varRapRab.toFixed(2)}% vs RAB
           </div>
         </div>
         <div className="card-accent card-accent-emerald p-4">
           <div className="metric-label">Total Cost Lap (Realisasi)</div>
-          <div className="mt-1 text-2xl font-bold text-emerald-700">
-            {formatCurrency(totalLap)}
-          </div>
+          <div className="mt-1 text-2xl font-bold text-emerald-700">{formatCurrency(totalLap)}</div>
           <div className="mt-1 text-xs text-muted-foreground">
             {varLapRap >= 0 ? '+' : ''}{varLapRap.toFixed(2)}% vs RAP
           </div>
@@ -235,17 +194,15 @@ export function DashboardClient() {
       <div>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xl font-semibold">Semua Proyek</h2>
-          <span className="text-sm text-muted-foreground">{projects.length} proyek</span>
+          <span className="text-sm text-muted-foreground">{projects?.length || 0} proyek</span>
         </div>
         <ProjectGrid
-          projects={projects}
-          viewerRole={role}
+          projects={projects || []}
+          viewerRole={role || 'member'}
           currentUserId={user?.id ?? ''}
-          stats={stats}
+          stats={stats || { projects: [], tasks: [], health: [], status: [], priority: [] }} 
         />
       </div>
     </div>
   );
 }
-
-
