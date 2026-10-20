@@ -1,18 +1,15 @@
-﻿export const revalidate = 60;
+export const revalidate = 60;
+
 import { notFound } from 'next/navigation';
-import { RabProjectSync } from '@/components/reports/RabProjectSync';
 import Link from 'next/link';
 import { ChevronLeft, FileText, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { buildRabData } from '@/lib/rab/generate-rab';
 import { RabPreviewClient, RabPreviewActions } from '@/components/reports/RabPreviewClient';
 import { PageHeader } from '@/components/shared/page-header';
-
-// dynamic force-dynamic removed for ISR
+import { RabProjectSync } from '@/components/reports/RabProjectSync';
 
 export default async function RabReportPage({ params }: { params: Promise<{ projectId: string }> }) {
   const { projectId } = await params;
-
-  
   const data = await buildRabData(projectId);
   if (!data) notFound();
 
@@ -25,7 +22,9 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
 
   return (
     <div className="container mx-auto py-6 px-4 max-w-7xl space-y-6">
+      {/* Auto-redirect saat project switcher diganti */}
       <RabProjectSync currentProjectId={projectId} />
+
       <div>
         <Link href={`/settings/projects/${projectId}`} className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 mb-2">
           <ChevronLeft className="h-3 w-3" /> Kembali ke Proyek
@@ -37,8 +36,6 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
         />
       </div>
 
-
-      {/* Summary cards: Plan + Actual + Variance */}
       <div className="grid gap-4 md:grid-cols-3">
         <StatCard label="Total RAB (Plan AHSP)" value={fmt(data.total_rab)} />
         <StatCard label="Total RAP (Actual Lapangan)" value={fmt(data.total_actual)} />
@@ -52,7 +49,6 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
         />
       </div>
 
-      {/* Overhead + Grand Total comparison */}
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-lg border p-4">
           <div className="text-xs text-muted-foreground uppercase font-semibold mb-2">RAB — Rencana Anggaran Biaya</div>
@@ -72,7 +68,6 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
         </div>
       </div>
 
-      {/* AHSP Recap */}
       {data.ahsp_summary.length > 0 && (
         <div className="border rounded-lg overflow-hidden bg-white">
           <div className="bg-gray-50 px-4 py-2 border-b">
@@ -95,7 +90,6 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
                 {data.ahsp_summary.map((a, idx) => {
                   const pct = data.total_rab > 0 ? (a.total_cost / data.total_rab) * 100 : 0;
                   return (
-      <RabProjectSync currentProjectId={projectId} />
                     <tr key={`ahsp-${a.ahsp_code || 'unknown'}-${idx}`} className="border-b last:border-0 hover:bg-blue-50/40">
                       <td className="px-3 py-2 font-mono text-[10px] text-blue-700 font-semibold">{a.ahsp_code}</td>
                       <td className="px-3 py-2 truncate max-w-md" title={a.ahsp_description || ''}>{a.ahsp_description || '-'}</td>
@@ -119,32 +113,12 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
         </div>
       )}
 
-      {/* Resources — RAB vs RAP per kategori */}
       <div className="grid gap-4 md:grid-cols-3">
-        <CategoryCard
-          label="Upah"
-          itemCount={data.resources.upah.length}
-          rab={data.resources.total_upah}
-          rap={data.resources.total_upah_actual || 0}
-          fmt={fmt}
-        />
-        <CategoryCard
-          label="Bahan"
-          itemCount={data.resources.bahan.length}
-          rab={data.resources.total_bahan}
-          rap={data.resources.total_bahan_actual || 0}
-          fmt={fmt}
-        />
-        <CategoryCard
-          label="Alat"
-          itemCount={data.resources.alat.length}
-          rab={data.resources.total_alat}
-          rap={data.resources.total_alat_actual || 0}
-          fmt={fmt}
-        />
+        <CategoryCard label="Upah" itemCount={data.resources.upah.length} rab={data.resources.total_upah} rap={data.resources.total_upah_actual || 0} fmt={fmt} />
+        <CategoryCard label="Bahan" itemCount={data.resources.bahan.length} rab={data.resources.total_bahan} rap={data.resources.total_bahan_actual || 0} fmt={fmt} />
+        <CategoryCard label="Alat" itemCount={data.resources.alat.length} rab={data.resources.total_alat} rap={data.resources.total_alat_actual || 0} fmt={fmt} />
       </div>
 
-      {/* Grand total per kategori */}
       <div className="rounded-lg border bg-muted/30 p-4">
         <div className="grid grid-cols-3 gap-4 text-xs">
           <div className="text-center">
@@ -177,7 +151,6 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
 function StatCard({ label, value, subtitle, highlight, icon, valueColor }: any) {
   return (
     <div className={`rounded-lg border p-4 ${highlight || 'bg-card'}`}>
-      <RabProjectSync currentProjectId={projectId} />
       <div className="flex items-center gap-1.5">
         {icon}
         <p className="text-xs text-muted-foreground">{label}</p>
@@ -194,7 +167,6 @@ function CategoryCard({ label, itemCount, rab, rap, fmt }: { label: string; item
   const diffPct = rab > 0 ? (diff / rab) * 100 : 0;
   return (
     <div className="rounded-lg border p-3 bg-card">
-      <RabProjectSync currentProjectId={projectId} />
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-semibold uppercase text-muted-foreground">{label}</span>
         <span className="text-[10px] text-muted-foreground">{itemCount} item</span>
@@ -220,6 +192,3 @@ function CategoryCard({ label, itemCount, rab, rap, fmt }: { label: string; item
     </div>
   );
 }
-
-
-
