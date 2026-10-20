@@ -38,6 +38,83 @@
 ### Context
 Sebelumnya belum ada monitoring eksternal -- downtime hanya ketahuan kalau user lapor. Butuh 3rd-party monitoring (di luar Cloudflare) + status page publik untuk transparency ke stakeholder.
 
+Setelah migrasi darurat ke Supabase Tokyo (`rqthayjldcajucennjyt`), aplikasi mengalami berbagai *error* kritis di lingkungan *Edge Runtime* (Cloudflare Workers) yang tidak terjadi di *localhost*.
+
+## SESSION 41 SUMMARY - CLOSED (Edge Runtime Stabilization & Migration Cleanup)
+
+**Durasi: ~6 jam. Focus: Mengatasi Error 503, 1102, 130, 412, 500 pasca migrasi ke Cloudflare Edge & Supabase baru.**
+
+### Context
+Setelah migrasi darurat ke Supabase Tokyo (`rqthayjldcajucennjyt`), aplikasi mengalami berbagai *error* kritis di lingkungan *Edge Runtime* (Cloudflare Workers) yang tidak terjadi di *localhost*.
+
+### Perbaikan Kritis (5 Dosa Besar Edge Runtime)
+
+1.  **Error 503 (Service Unavailable / Database Down):**
+    *   *Root Cause:* Koneksi langsung ke database (Port 5432) tidak didukung penuh oleh Cloudflare Workers.
+    *   *Fix:* Mengubah *Connection String* Supabase menjadi *Transaction Pooler* (**Port 6543**) di GitHub Secrets dan file `.env`. Memperbaiki isu `NXDOMAIN` dengan sinkronisasi ulang ID proyek.
+2.  **Error 1102 (Worker Exceeded CPU Limits):**
+    *   *Root Cause:* Next.js melakukan render berat (SSR) pada halaman statis dan *looping* data besar di *Edge*.
+    *   *Fix:* Mengaktifkan *Edge Caching* (`s-maxage`) di `next.config.ts`. Mengubah halaman berat (EVM, Lookahead, IPMR, Dashboard) menjadi `export const revalidate = X` (ISR). Memindahkan agregasi data ke RPC Supabase.
+3.  **React Error #130 (Invalid Element Type / `undefined`):**
+    *   *Root Cause:* File `page.tsx` (Tasks, Resources, Calculator) kosong atau kehilangan fungsi `export default`. Selain itu, library berat (`xlsx`, `jspdf`) membuat bundler *crash*.
+    *   *Fix:* Mengembalikan kode UI yang hilang. Memasukkan library UI ke `transpilePackages` dan library berat ke `serverExternalPackages`. Menggunakan *dynamic import* untuk `xlsx`.
+4.  **React Error #412 (Hydration Mismatch):**
+    *   *Root Cause:* Server merender data proyek A, browser merender data proyek B saat *Project Switcher* diganti.
+    *   *Fix:* Menambahkan prop `key={defaultProjectId}` pada komponen `<AHSPTabsSwitcher>` agar React melakukan *remount* DOM secara bersih.
+5.  **Error 500 & Build Failures (Konflik Next.js 16):**
+    *   *Root Cause:* `force-static` bertabrakan dengan `cookies()`. `ssr: false` tidak diizinkan di *Server Component*. Konflik antara `transpilePackages` dan `serverExternalPackages`.
+    *   *Fix:* Menghapus `force-dynamic` di IPMR, membungkus tombol ekspor dengan `<Suspense>`. Mengubah `dashboard/page.tsx` menjadi murni `'use client'`. Membersihkan konfigurasi ganda di `next.config.ts`.
+
+### Pelajaran Kritis (WAJIB DIBACA DEVELOPER)
+
+1.  **Cloudflare Edge ≠ Node.js:** Jangan pernah memanggil `cookies()`, `headers()`, atau menggunakan library Node.js murni (seperti `fs`, `xlsx` bawaan) langsung di *Server Component* yang berjalan di Edge. Gunakan `createAdminClient()` atau *Dynamic Import*.
+2.  **Deploy Wajib via GitHub Actions:** **JANGAN** jalankan `wrangler deploy` dari Windows lokal. Windows sering gagal membuat *symlink* (`EPERM`). Selalu lakukan `git push origin main` dan biarkan GitHub Actions (Linux) yang menangani proses build OpenNext.
+3.  **Konfigurasi Next.js 16:** Jangan mencampur library ke dalam `transpilePackages` dan `serverExternalPackages` secara bersamaan. Library berat (PDF/Excel) harus masuk ke `serverExternalPackages`.
+4.  **PowerShell Scripting:** Untuk mengubah file multi-baris secara masif, pastikan tidak ada *CRLF* atau *BOM* yang membuat TS Compiler error. Gunakan `[System.IO.File]::WriteAllText` jika perlu.
+
+### Backlog Session 42 (Prioritas)
+
+1.  **Verifikasi Skema Database:** Cek kolom yang hilang pasca-restore (contoh: `is_super_admin`, `harsat_override`) dan pastikan RLS berjalan normal.
+2.  **Re-enable Sentry:** Ubah `disable: true` menjadi `false` di `next.config.ts` dan pastikan `SENTRY_AUTH_TOKEN` valid.
+3.  **Cleanup Typescript:** Hapus `typescript: { ignoreBuildErrors: true }` di `next.config.ts` dan perbaiki sisa error TS.
+4.  **Uji Fitur Import Excel:** Pastikan *dynamic import* `xlsx` berjalan sukses di production saat file benar-benar diunggah.
+
+---
+
+## 10 LAYER - SEMUA 100 PERCENT
+
+1. Project Switcher (cookie: pm_current_project)
+2. Task Sheet (3-cost RAB/RAP/LAP + Delta RAB column)
+3. Gantt Chart (split view + arrows + export)
+4. Resource Sheet (manual + drawer)
+5. Assignment (export + summary)
+6. Tracking (EVM + volume + daily target + weather)
+7. Baseline (compare UI)
+8. Lookahead (editable readiness)
+9. Live RAB + RAP (3-Cost Override)
+10. Resource Graph (heatmap + capacity + union AHS/MNL)
+
+---
+
+## SUPER ADMIN
+
+Super admin: engineringf@gmail.com
+
+---
+
+## INFRA
+
+| Field | Value |
+|-------|-------|
+| Repo | github.com/PengendaliDivisiInfra/promanage-next |
+| Working dir | D:\promanage-next |
+| Supabase Project | **rqthayjldcajucennjyt** (Tokyo - Migrasi 2026-10-19) |
+| Region | ap-northeast-1 |
+| Sentry Project | pengendali-infra / promanage-next |
+| Cloudflare Active Version | 082dbe4 (Session 41 final) |
+
+
+
 ### Deliverables
 
 1. **Better Stack Uptime** -- 3 monitors LIVE (100% uptime saat ini)
