@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       'chart.js',              // Untuk grafik di halaman Tasks/Resources
       'react-chartjs-2',
       'date-fns'
+      'xlsx',       // 👈 Tambahkan ini
+      'exceljs',    // 👈 Tambahkan ini
+      'jspdf',      // 👈 Tambahkan ini
+      'jspdf-autotable' // 👈 Tambahkan ini
     ],
 
 

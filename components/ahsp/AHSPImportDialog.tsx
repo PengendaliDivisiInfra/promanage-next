@@ -2,7 +2,6 @@
 
 import { useCallback, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import * as XLSX from "xlsx"
 import { toast } from "sonner"
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter,
@@ -149,6 +148,9 @@ export function AHSPImportDialog({ mode = 'master', projectId }: Props) {
       // Coba PUPR format dulu
       const isPUPR = await handlePUPRParse(buf)
       if (isPUPR) return
+
+      // 👇 TAMBAHKAN IMPORT DINAMIS DI SINI 👇
+      const XLSX = await import("xlsx");
 
       // Fallback: long format (CSV/XLSX dengan kolom ahsp_code, dll)
       const wb = XLSX.read(buf, { type: "array" })
