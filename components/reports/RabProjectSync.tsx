@@ -1,10 +1,7 @@
 'use client';
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 
 export function RabProjectSync({ currentProjectId }: { currentProjectId: string }) {
-  const router = useRouter();
-
   useEffect(() => {
     const checkCookie = () => {
       const cookieValue = document.cookie
@@ -12,16 +9,17 @@ export function RabProjectSync({ currentProjectId }: { currentProjectId: string 
         .find((row) => row.startsWith('pm_current_project='))
         ?.split('=')[1];
 
+      // Jika cookie beda dengan URL, paksa reload halaman secara total (bypass cache)
       if (cookieValue && cookieValue !== currentProjectId) {
-        router.replace(`/reports/rab/${cookieValue}`);
+        window.location.href = `/reports/rab/${cookieValue}`;
       }
     };
 
-    // Cek segera, lalu ulangi setiap 1 detik
+    // Cek segera, lalu ulangi setiap 1 detik (sebagai cadangan)
     checkCookie();
     const interval = setInterval(checkCookie, 1000);
     return () => clearInterval(interval);
-  }, [currentProjectId, router]);
+  }, [currentProjectId]);
 
   return null;
 }
