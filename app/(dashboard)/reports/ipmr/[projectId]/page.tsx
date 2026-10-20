@@ -1,7 +1,8 @@
-﻿export const dynamic = 'force-static';
-export const revalidate = 300;
+﻿export const revalidate = 300;
 // dynamic force-dynamic removed for ISR
 
+import { Suspense } from 'react';
+import { notFound } from 'next/navigation'; 
 import Link from 'next/link';
 import { ChevronLeft, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { getCurrentProject } from '@/lib/supabase/project';
@@ -62,6 +63,8 @@ export default async function IpmrProjectPage({
             description={data.project.name + ' - [' + data.project.code + '] - Periode ' + data.meta.period_label}
           />
           <div className="shrink-0">
+            {/* BUNGKUS DENGAN SUSPENSE SEPERTI INI */}
+            <Suspense fallback={<div className="h-8 w-24 bg-gray-200 animate-pulse rounded" />}></Suspense>
             <IpmrExportButtons data={data} />
           </div>
         </div>
