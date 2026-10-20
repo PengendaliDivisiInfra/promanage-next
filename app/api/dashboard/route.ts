@@ -8,9 +8,9 @@ export async function GET(request: Request) {
   try {
     const admin = createAdminClient();
     
-    // Gunakan admin client secara mutlak untuk bypass RLS pasca-migrasi
+    // Hapus progress_pct dari projects
     const { data: projList, error: projErr } = await (admin.from('projects') as any)
-      .select('id, name, code, status, start_date, progress_pct')
+      .select('id, name, code, status, start_date')
       .order('created_at', { ascending: false });
 
     if (projErr) throw projErr;
@@ -19,8 +19,9 @@ export async function GET(request: Request) {
 
     let tasks: any[] = [];
     if (projectIds.length > 0) {
+      // Hapus rab_total jika tidak ada, gunakan cost sebagai fallback
       const { data: tasksData } = await (admin.from('tasks') as any)
-        .select('id, project_id, name, progress_pct, cost, rab_total, actual_cost')
+        .select('id, project_id, name, progress_pct, cost, actual_cost')
         .in('project_id', projectIds);
       tasks = tasksData || [];
     }
