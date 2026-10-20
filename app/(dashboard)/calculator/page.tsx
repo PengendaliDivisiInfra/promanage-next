@@ -3,16 +3,15 @@
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { redirect } from 'next/navigation';
-import dynamic from 'next/dynamic';
 import { listMasterAHSP, listWorkingAHSP } from '@/app/actions/ahsp';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { getKategoriSdaList } from '@/app/actions/kategori-sda';
 
-// Paksa komponen UI hanya berjalan di browser (ssr: false)
-const AHSPTabsSwitcher = dynamic(() => import('@/components/ahsp/AHSPTabsSwitcher').then(mod => mod.AHSPTabsSwitcher), { ssr: false });
-const AHSPImportDialog = dynamic(() => import('@/components/ahsp/AHSPImportDialog').then(mod => mod.AHSPImportDialog), { ssr: false });
-const BulkAddAHSPDialog = dynamic(() => import('@/components/ahsp/BulkAddAHSPDialog').then(mod => mod.BulkAddAHSPDialog), { ssr: false });
-const AHSPFormDialog = dynamic(() => import('@/components/ahsp/AHSPFormDialog').then(mod => mod.AHSPFormDialog), { ssr: false });
+// Gunakan import standar (karena xlsx sudah di-exclude dari server bundle di next.config.ts)
+import { AHSPTabsSwitcher } from '@/components/ahsp/AHSPTabsSwitcher';
+import { AHSPImportDialog } from '@/components/ahsp/AHSPImportDialog';
+import { BulkAddAHSPDialog } from '@/components/ahsp/BulkAddAHSPDialog';
+import { AHSPFormDialog } from '@/components/ahsp/AHSPFormDialog';
 
 export default async function CalculatorPage() {
   const supabase = await createClient();
