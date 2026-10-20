@@ -1,5 +1,6 @@
 ﻿export const revalidate = 60;
 import { notFound } from 'next/navigation';
+import { RabProjectSync } from '@/components/reports/RabProjectSync';
 import Link from 'next/link';
 import { ChevronLeft, FileText, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { buildRabData } from '@/lib/rab/generate-rab';
@@ -23,6 +24,7 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
   const VarianceIcon = data.variance > 0 ? TrendingDown : data.variance < 0 ? TrendingUp : Minus;
 
   return (
+      <RabProjectSync currentProjectId={projectId} />
     <div className="container mx-auto py-6 px-4 max-w-7xl space-y-6">
       <div>
         <Link href={`/settings/projects/${projectId}`} className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 mb-2">
@@ -93,6 +95,7 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
                 {data.ahsp_summary.map((a, idx) => {
                   const pct = data.total_rab > 0 ? (a.total_cost / data.total_rab) * 100 : 0;
                   return (
+      <RabProjectSync currentProjectId={projectId} />
                     <tr key={`ahsp-${a.ahsp_code || 'unknown'}-${idx}`} className="border-b last:border-0 hover:bg-blue-50/40">
                       <td className="px-3 py-2 font-mono text-[10px] text-blue-700 font-semibold">{a.ahsp_code}</td>
                       <td className="px-3 py-2 truncate max-w-md" title={a.ahsp_description || ''}>{a.ahsp_description || '-'}</td>
@@ -173,6 +176,7 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
 
 function StatCard({ label, value, subtitle, highlight, icon, valueColor }: any) {
   return (
+      <RabProjectSync currentProjectId={projectId} />
     <div className={`rounded-lg border p-4 ${highlight || 'bg-card'}`}>
       <div className="flex items-center gap-1.5">
         {icon}
@@ -189,6 +193,7 @@ function CategoryCard({ label, itemCount, rab, rap, fmt }: { label: string; item
   const diffColor = diff >= 0 ? 'text-emerald-600' : 'text-red-600';
   const diffPct = rab > 0 ? (diff / rab) * 100 : 0;
   return (
+      <RabProjectSync currentProjectId={projectId} />
     <div className="rounded-lg border p-3 bg-card">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-semibold uppercase text-muted-foreground">{label}</span>
@@ -215,4 +220,5 @@ function CategoryCard({ label, itemCount, rab, rap, fmt }: { label: string; item
     </div>
   );
 }
+
 
