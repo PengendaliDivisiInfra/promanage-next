@@ -1,6 +1,5 @@
 ﻿export const revalidate = 60;
-import { notFound, redirect } from 'next/navigation';
-import { getCurrentProject } from '@/lib/supabase/project';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft, FileText, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { buildRabData } from '@/lib/rab/generate-rab';
@@ -12,11 +11,7 @@ import { PageHeader } from '@/components/shared/page-header';
 export default async function RabReportPage({ params }: { params: Promise<{ projectId: string }> }) {
   const { projectId } = await params;
 
-  // Guard: kalau cookie beda dengan URL param, redirect ke current project
-  const currentProject = await getCurrentProject();
-  if (currentProject && currentProject.id !== projectId) {
-    redirect('/reports/rab/' + currentProject.id);
-  }
+  
   const data = await buildRabData(projectId);
   if (!data) notFound();
 
@@ -220,3 +215,4 @@ function CategoryCard({ label, itemCount, rab, rap, fmt }: { label: string; item
     </div>
   );
 }
+
