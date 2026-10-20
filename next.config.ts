@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
       '@tanstack/react-table', // Untuk TaskSheet & ResourceSheet
       'chart.js',              // Untuk grafik di halaman Tasks/Resources
       'react-chartjs-2',
-      'date-fns'
+      'date-fns',
       'xlsx',       // 👈 Tambahkan ini
       'exceljs',    // 👈 Tambahkan ini
       'jspdf',      // 👈 Tambahkan ini
