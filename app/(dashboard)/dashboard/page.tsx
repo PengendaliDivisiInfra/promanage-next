@@ -1,5 +1,6 @@
 ﻿export const revalidate = 60;
 
+
 'use client';
 import dynamic from 'next/dynamic';
 import { Loader2 } from 'lucide-react';
@@ -19,3 +20,4 @@ const DashboardClient = dynamic(
 export default function DashboardPage() {
   return <DashboardClient />;
 }
+

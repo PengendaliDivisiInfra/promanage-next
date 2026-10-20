@@ -7,7 +7,6 @@ import { listMasterAHSP, listWorkingAHSP } from '@/app/actions/ahsp';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { getKategoriSdaList } from '@/app/actions/kategori-sda';
 
-// Gunakan import standar (karena xlsx sudah di-exclude dari server bundle di next.config.ts)
 import { AHSPTabsSwitcher } from '@/components/ahsp/AHSPTabsSwitcher';
 import { AHSPImportDialog } from '@/components/ahsp/AHSPImportDialog';
 import { BulkAddAHSPDialog } from '@/components/ahsp/BulkAddAHSPDialog';
@@ -68,7 +67,9 @@ export default async function CalculatorPage() {
         </div>
       </div>
 
-      <AHSPTabsSwitcher key={defaultProjectId || 'default'}
+      {/* Key ditambahkan di sini untuk mencegah Error #412 */}
+      <AHSPTabsSwitcher
+        key={defaultProjectId || 'default'}
         masterList={masterList}
         workingList={workingList}
         hsdList={hsdList}
@@ -78,4 +79,3 @@ export default async function CalculatorPage() {
     </div>
   );
 }
-
