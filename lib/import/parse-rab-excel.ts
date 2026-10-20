@@ -3,7 +3,6 @@
 // Fase 8.f â€” auto-detect sheet utama + deteksi hierarki via dots
 // ============================================================================
 
-import * as XLSX from 'xlsx';
 import type { ParsedRABRow, ParsedRABResult } from './types';
 
 
@@ -119,10 +118,11 @@ function findMainSheet(wb: XLSX.WorkBook): { name: string; rows: any[][] } | nul
 /**
  * Parse Excel RAB -> ParsedRABResult
  */
-export function parseRABExcel(buffer: ArrayBuffer): ParsedRABResult {
+export async function parseRABExcel(buffer: ArrayBuffer): ParsedRABResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
+  const XLSX = await import('xlsx');
   let wb: XLSX.WorkBook;
   try {
     wb = XLSX.read(buffer, { type: 'array' });
@@ -268,3 +268,4 @@ export function parseRABExcel(buffer: ArrayBuffer): ParsedRABResult {
     warnings,
   };
 }
+

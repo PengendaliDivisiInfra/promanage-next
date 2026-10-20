@@ -8,7 +8,7 @@ import { listMasterAHSP, listWorkingAHSP } from '@/app/actions/ahsp';
 import { getCurrentProject } from '@/lib/supabase/project';
 import { getKategoriSdaList } from '@/app/actions/kategori-sda';
 
-// Dynamic Import (ssr: false) untuk mencegah crash di Edge Runtime (Cloudflare)
+// Paksa komponen UI hanya berjalan di browser (ssr: false)
 const AHSPTabsSwitcher = dynamic(() => import('@/components/ahsp/AHSPTabsSwitcher').then(mod => mod.AHSPTabsSwitcher), { ssr: false });
 const AHSPImportDialog = dynamic(() => import('@/components/ahsp/AHSPImportDialog').then(mod => mod.AHSPImportDialog), { ssr: false });
 const BulkAddAHSPDialog = dynamic(() => import('@/components/ahsp/BulkAddAHSPDialog').then(mod => mod.BulkAddAHSPDialog), { ssr: false });

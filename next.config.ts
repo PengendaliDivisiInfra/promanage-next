@@ -7,19 +7,20 @@ const nextConfig: NextConfig = {
 
   typescript: { ignoreBuildErrors: true },
   
-  transpilePackages: [
+    transpilePackages: [
       'lucide-react', 
       '@base-ui/react', 
       '@base-ui-components/react',
-      '@tanstack/react-table', // Untuk TaskSheet & ResourceSheet
-      'chart.js',              // Untuk grafik di halaman Tasks/Resources
+      '@tanstack/react-table',
+      'chart.js',              
       'react-chartjs-2',
       'date-fns',
-      'xlsx',       // 👈 Tambahkan ini
-      'exceljs',    // 👈 Tambahkan ini
-      'jspdf',      // 👈 Tambahkan ini
-      'jspdf-autotable' // 👈 Tambahkan ini
-    ],
+      'xlsx',
+      'exceljs',
+      'jspdf',
+      'jspdf-autotable'
+  ],
+  serverExternalPackages: ['xlsx', 'exceljs', 'jspdf', 'jspdf-autotable'],
 
 
   // Disable Next.js Router Cache (RSC client cache) -- penting untuk app realtime
@@ -63,6 +64,7 @@ export default withSentryConfig(nextConfig, {
     deleteSourcemapsAfterUpload: true,
   },
 });
+
 
 
 
