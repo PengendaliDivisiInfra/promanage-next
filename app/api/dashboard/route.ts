@@ -24,48 +24,41 @@ export async function GET(request: Request) {
       tasks = tasksData || [];
     }
 
-    // --- Hitung agregasi untuk UI ---
+    // --- Hitung agregasi ---
     const totalProjects = projList?.length || 0;
     const totalTasks = tasks.length || 0;
     const totalCost = tasks.reduce((sum, t) => sum + (Number(t.cost) || 0), 0);
     const totalActual = tasks.reduce((sum, t) => sum + (Number(t.actual_cost) || 0), 0);
 
-    // Sediakan struktur data yang diharapkan UI (mencegah error 'reading not_started')
-    const health_distribution = {
-      not_started: 0,
-      on_track: 0,
-      behind: 0,
-      critical: 0
-    };
+    // --- MOCK DATA UNTUK MENCEGAH UI CRASH ---
+    const health_distribution = { not_started: 0, on_track: 0, behind: 0, critical: 0 };
+    const status_distribution = { not_started: 0, in_progress: 0, completed: 0 };
 
-    const status_distribution = {
-      not_started: 0,
-      in_progress: 0,
-      completed: 0
-    };
-
-    // Hitung distribusi sederhana sebagai contoh
-    tasks.forEach((t: any) => {
-      if (!t.progress_pct || t.progress_pct === 0) health_distribution.not_started++;
-      else if (t.progress_pct >= 100) health_distribution.on_track++;
-      else health_distribution.on_track++; // Fallback sementara
-    });
+    // Pastikan setiap project punya 'health' dan 'progress' agar map() UI tidak crash
+    const safeProjects = (projList || []).map((p: any) => ({
+      ...p,
+      health: 'not_started',
+      status: p.status || 'not_started',
+      progress: { not_started: 0, on_track: 0, behind: 0, critical: 0 },
+      progress_pct: 0
+    }));
 
     return NextResponse.json({
-      projects: projList || [],
+      projects: safeProjects,
       tasks: tasks || [],
       metrics: {
         totalProjects,
         totalTasks,
         totalCost,
         totalActual,
-        health_distribution,
-        status_distribution,
-        // Mock data untuk mencegah crash jika UI mengharapkan ini
         spi: 1.0,
         cpi: 1.0,
-        evm_trend: []
-      }
+        health_distribution,
+        status_distribution
+      },
+      // Taruh di root juga agar aman jika UI membacanya dari luar 'metrics'
+      health_distribution,
+      status_distribution
     });
   } catch (error: any) {
     console.error('API Dashboard Error:', error.message);
