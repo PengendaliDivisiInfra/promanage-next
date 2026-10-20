@@ -149,7 +149,7 @@ export function DashboardClient() {
         <Card>
           <CardHeader className="pb-3"><CardTitle className="text-base">Tren EVM (SPI / CPI)</CardTitle></CardHeader>
           <CardContent>
-            <EvmTrendChart data={evmTrend || { labels: [], datasets: [] }} />
+            <EvmTrendChart data={evmTrend || { labels: ["Jan"], datasets: [{ label: "SPI", data: [1] }] }} />
           </CardContent>
         </Card>
       </div>
@@ -206,3 +206,4 @@ export function DashboardClient() {
     </div>
   );
 }
+

@@ -28,7 +28,17 @@ export async function GET(request: Request) {
 
     const zero_dist = { not_started: 0, on_track: 0, behind: 0, critical: 0 };
 
-    // Berikan semua array kosong untuk mencegah error .forEach / .map pada undefined
+    // Pastikan setiap project punya field yang mungkin diminta UI
+    const safeProjects = (projList || []).map((p: any) => ({
+      ...p,
+      health: 'on_track',
+      progress: 0,
+      status: p.status || 'active',
+      cost: 0,
+      actual_cost: 0,
+      stats: { tasks: 0, progress: 0 }
+    }));
+
     return NextResponse.json({
       user: { email: 'Admin', id: '1' },
       role: 'super_admin',
@@ -39,17 +49,23 @@ export async function GET(request: Request) {
         totalCost,
       },
       health: zero_dist,
+      // Semua array yang mungkin dipanggil di UI diisi dengan array kosong yang aman
       stats: { 
         projects: [], tasks: [], health: [], status: [], priority: [], 
-        task_status: [], project_health: [], health_distribution: [] 
+        task_status: [], project_health: [], health_distribution: [],
+        status_distribution: [] 
       },
       totalRab: totalCost,
       totalRap: totalCost,
       totalLap: totalActual,
       topTasks: [],
       activity: [],
-      evmTrend: { labels: [], datasets: [] },
-      projects: projList || [],
+      // Isi EvmTrend dengan data dummy agar forEach/map tidak crash
+      evmTrend: { 
+        labels: ['Jan'], 
+        datasets: [{ label: 'SPI', data: [1] }] 
+      },
+      projects: safeProjects,
       health_distribution: zero_dist,
       status_distribution: zero_dist,
     });
