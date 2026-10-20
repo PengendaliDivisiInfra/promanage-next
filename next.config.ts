@@ -7,19 +7,16 @@ const nextConfig: NextConfig = {
 
   typescript: { ignoreBuildErrors: true },
   
-    transpilePackages: [
+      transpilePackages: [
       'lucide-react', 
       '@base-ui/react', 
       '@base-ui-components/react',
       '@tanstack/react-table',
       'chart.js',              
       'react-chartjs-2',
-      'date-fns',
-      'xlsx',
-      'exceljs',
-      'jspdf',
-      'jspdf-autotable'
+      'date-fns'
   ],
+  serverExternalPackages: ['xlsx', 'exceljs', 'jspdf', 'jspdf-autotable'],
   serverExternalPackages: ['xlsx', 'exceljs', 'jspdf', 'jspdf-autotable'],
 
 
@@ -64,6 +61,7 @@ export default withSentryConfig(nextConfig, {
     deleteSourcemapsAfterUpload: true,
   },
 });
+
 
 
 
