@@ -64,8 +64,9 @@ export default async function IpmrProjectPage({
           />
           <div className="shrink-0">
             {/* BUNGKUS DENGAN SUSPENSE SEPERTI INI */}
-            <Suspense fallback={<div className="h-8 w-24 bg-gray-200 animate-pulse rounded" />}></Suspense>
+            <Suspense fallback={<div className="h-8 w-24 bg-gray-200 animate-pulse rounded" />}>
             <IpmrExportButtons data={data} />
+            </Suspense>
           </div>
         </div>
       </div>
