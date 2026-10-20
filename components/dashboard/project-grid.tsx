@@ -95,9 +95,9 @@ export function ProjectGrid({
                       </span>
                     )}
                   </div>
-                  {stats[p.id].members.length > 0 && (
+                  {(stats[p.id]?.members || []).length > 0 && (
                     <div className="flex -space-x-1.5">
-                      {stats[p.id].members.slice(0, 3).map((m: any, i: number) => (
+                      {(stats[p.id]?.members || []).slice(0, 3).map((m: any, i: number) => (
                         <div
                           key={i}
                           className="h-6 w-6 rounded-full bg-primary/15 text-primary border-2 border-card flex items-center justify-center text-[9px] font-semibold"
@@ -106,9 +106,9 @@ export function ProjectGrid({
                           {m}
                         </div>
                       ))}
-                      {stats[p.id].members.length > 3 && (
+                      {(stats[p.id]?.members || []).length > 3 && (
                         <div className="h-6 w-6 rounded-full bg-muted text-muted-foreground border-2 border-card flex items-center justify-center text-[9px] font-medium">
-                          +{stats[p.id].members.length - 3}
+                          +{(stats[p.id]?.members || []).length - 3}
                         </div>
                       )}
                     </div>
@@ -133,3 +133,4 @@ export function ProjectGrid({
     </div>
   );
 }
+

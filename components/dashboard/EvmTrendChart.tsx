@@ -65,15 +65,15 @@ const lastValueLabelPlugin = {
 };
 
 export function EvmTrendChart({ data }: EvmTrendChartProps) {
-  const showSpi = data.spi_valid;
-  const showCpi = data.cpi_valid;
+  const showSpi = data?.spi_valid || false;
+  const showCpi = data?.cpi_valid || false;
 
   const datasets: any[] = [];
 
   if (showSpi) {
     datasets.push({
       label: 'SPI',
-      data: data.spi,
+      data: data?.spi || [],
       borderColor: 'rgb(59, 130, 246)',
       backgroundColor: 'rgba(59, 130, 246, 0.1)',
       borderWidth: 2,
@@ -88,7 +88,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
   if (showCpi) {
     datasets.push({
       label: 'CPI',
-      data: data.cpi,
+      data: data?.cpi || [],
       borderColor: 'rgb(245, 158, 11)',
       backgroundColor: 'rgba(245, 158, 11, 0.1)',
       borderWidth: 2,
@@ -114,7 +114,7 @@ export function EvmTrendChart({ data }: EvmTrendChartProps) {
     });
   }
 
-  const yRange = computeTightRange([data.spi, data.cpi]);
+  const yRange = computeTightRange([data?.spi || [], data?.cpi || []]);
 
   const chartData: ChartData<'line'> = {
     labels: data.labels,
