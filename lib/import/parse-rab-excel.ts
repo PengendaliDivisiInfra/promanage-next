@@ -1,10 +1,11 @@
-// ============================================================================
+﻿// ============================================================================
 // PARSER RAB EXCEL -> ParsedRABRow[]
-// Fase 8.f — auto-detect sheet utama + deteksi hierarki via dots
+// Fase 8.f â€” auto-detect sheet utama + deteksi hierarki via dots
 // ============================================================================
 
 import * as XLSX from 'xlsx';
 import type { ParsedRABRow, ParsedRABResult } from './types';
+
 
 /**
  * Parse angka dengan format Indonesia (1.234.567,89)
@@ -206,7 +207,7 @@ export function parseRABExcel(buffer: ArrayBuffer): ParsedRABResult {
     // Harga satuan H (idx 7)
     const harga_satuan = parseNumber(r[7]);
 
-    // Pajak % I (idx 8) — biasanya 11
+    // Pajak % I (idx 8) â€” biasanya 11
     const pajak_pct = parseNumber(r[8]);
 
     // Harga + Pajak J (idx 9)
