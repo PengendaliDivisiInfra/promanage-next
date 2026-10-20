@@ -24,8 +24,8 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
   const VarianceIcon = data.variance > 0 ? TrendingDown : data.variance < 0 ? TrendingUp : Minus;
 
   return (
-      <RabProjectSync currentProjectId={projectId} />
     <div className="container mx-auto py-6 px-4 max-w-7xl space-y-6">
+      <RabProjectSync currentProjectId={projectId} />
       <div>
         <Link href={`/settings/projects/${projectId}`} className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 mb-2">
           <ChevronLeft className="h-3 w-3" /> Kembali ke Proyek
@@ -176,8 +176,8 @@ export default async function RabReportPage({ params }: { params: Promise<{ proj
 
 function StatCard({ label, value, subtitle, highlight, icon, valueColor }: any) {
   return (
-      <RabProjectSync currentProjectId={projectId} />
     <div className={`rounded-lg border p-4 ${highlight || 'bg-card'}`}>
+      <RabProjectSync currentProjectId={projectId} />
       <div className="flex items-center gap-1.5">
         {icon}
         <p className="text-xs text-muted-foreground">{label}</p>
@@ -193,8 +193,8 @@ function CategoryCard({ label, itemCount, rab, rap, fmt }: { label: string; item
   const diffColor = diff >= 0 ? 'text-emerald-600' : 'text-red-600';
   const diffPct = rab > 0 ? (diff / rab) * 100 : 0;
   return (
-      <RabProjectSync currentProjectId={projectId} />
     <div className="rounded-lg border p-3 bg-card">
+      <RabProjectSync currentProjectId={projectId} />
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-semibold uppercase text-muted-foreground">{label}</span>
         <span className="text-[10px] text-muted-foreground">{itemCount} item</span>
@@ -220,5 +220,6 @@ function CategoryCard({ label, itemCount, rab, rap, fmt }: { label: string; item
     </div>
   );
 }
+
 
 
