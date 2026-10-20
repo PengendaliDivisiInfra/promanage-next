@@ -114,7 +114,7 @@ export function DashboardClient() {
             <FolderKanban className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{metrics.totalProjects}</div>
+            <div className="text-2xl font-bold">{metrics?.totalProjects || 0}</div>
             <p className="text-xs text-muted-foreground">Proyek aktif</p>
           </CardContent>
         </Card>
@@ -124,7 +124,7 @@ export function DashboardClient() {
             <CheckSquare className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{metrics.totalTasks}</div>
+            <div className="text-2xl font-bold">{metrics?.totalTasks || 0}</div>
             <p className="text-xs text-muted-foreground">Task terdaftar</p>
           </CardContent>
         </Card>
@@ -134,7 +134,7 @@ export function DashboardClient() {
             <AlertTriangle className="h-4 w-4 text-red-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{metrics.criticalTasks}</div>
+            <div className="text-2xl font-bold">{metrics?.criticalTasks || 0}</div>
             <p className="text-xs text-muted-foreground">Memerlukan perhatian</p>
           </CardContent>
         </Card>
@@ -157,10 +157,10 @@ export function DashboardClient() {
           </CardHeader>
           <CardContent>
             <HealthDonut
-              notStarted={health.not_started}
-              onTrack={health.on_track}
-              behind={health.behind}
-              critical={health.critical}
+              notStarted={health?.not_started || 0}
+              onTrack={health?.on_track || 0}
+              behind={health?.behind || 0}
+              critical={health?.critical || 0}
             />
           </CardContent>
         </Card>
@@ -247,3 +247,4 @@ export function DashboardClient() {
     </div>
   );
 }
+

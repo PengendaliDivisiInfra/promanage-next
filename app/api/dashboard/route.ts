@@ -26,29 +26,31 @@ export async function GET(request: Request) {
     const totalCost = tasks.reduce((sum, t) => sum + (Number(t.cost) || 0), 0);
     const totalActual = tasks.reduce((sum, t) => sum + (Number(t.actual_cost) || 0), 0);
 
-    // --- MOCK DATA ULTIMATE ---
-    const zero_dist = { not_started: 0, on_track: 0, behind: 0, critical: 0, in_progress: 0, completed: 0 };
-    
-    // Pastikan UI tidak crash apapun yang dipanggilnya
-    const safePayload = {
-      projects: (projList || []).map((p: any) => ({ ...p, health: 'not_started', progress_pct: 0 })),
-      tasks: tasks || [],
+    const zero_dist = { not_started: 0, on_track: 0, behind: 0, critical: 0 };
+
+    // Payload disesuaikan PERSIS dengan destructuring di DashboardClient.tsx
+    return NextResponse.json({
+      user: { email: 'Admin', id: '1' },
+      role: 'super_admin',
       metrics: {
-        totalProjects, totalTasks, totalCost, totalActual,
-        spi: 1.0, cpi: 1.0,
-        project_health: zero_dist,
-        health_distribution: zero_dist,
-        status_distribution: zero_dist,
-        task_status: zero_dist
+        totalProjects,
+        totalTasks,
+        criticalTasks: 0,
+        totalCost,
       },
-      project_health: zero_dist,
+      health: zero_dist,
+      stats: {},
+      totalRab: totalCost,
+      totalRap: totalCost,
+      totalLap: totalActual,
+      topTasks: [],
+      activity: [],
+      evmTrend: [],
+      projects: projList || [],
+      // Cadangan
       health_distribution: zero_dist,
       status_distribution: zero_dist,
-      task_status: zero_dist,
-      stats: zero_dist
-    };
-
-    return NextResponse.json(safePayload);
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
