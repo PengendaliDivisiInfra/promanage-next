@@ -28,7 +28,6 @@ export async function GET(request: Request) {
 
     const zero_dist = { not_started: 0, on_track: 0, behind: 0, critical: 0 };
 
-    // Payload disesuaikan PERSIS dengan destructuring di DashboardClient.tsx
     return NextResponse.json({
       user: { email: 'Admin', id: '1' },
       role: 'super_admin',
@@ -39,15 +38,14 @@ export async function GET(request: Request) {
         totalCost,
       },
       health: zero_dist,
-      stats: {},
+      stats: { projects: [] }, // Safe object
       totalRab: totalCost,
       totalRap: totalCost,
       totalLap: totalActual,
-      topTasks: [],
-      activity: [],
-      evmTrend: [],
-      projects: projList || [],
-      // Cadangan
+      topTasks: [], // Safe array
+      activity: [], // Safe array
+      evmTrend: { labels: [], datasets: [] }, // Safe object for Chart.js
+      projects: projList || [], // Safe array
       health_distribution: zero_dist,
       status_distribution: zero_dist,
     });

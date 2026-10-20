@@ -170,7 +170,7 @@ export function DashboardClient() {
             <CardTitle className="text-base">Pencapaian Anggaran</CardTitle>
           </CardHeader>
           <CardContent>
-            <AchievementBar rab={totalRab} rap={totalRap} lap={totalLap} />
+            <AchievementBar rab={totalRab || 0} rap={totalRap || 0} lap={totalLap || 0} />
           </CardContent>
         </Card>
 
@@ -179,7 +179,7 @@ export function DashboardClient() {
             <CardTitle className="text-base">Tren EVM (SPI / CPI)</CardTitle>
           </CardHeader>
           <CardContent>
-            <EvmTrendChart data={evmTrend} />
+            <EvmTrendChart data={evmTrend || { labels: [], datasets: [] }} />
           </CardContent>
         </Card>
       </div>
@@ -190,7 +190,7 @@ export function DashboardClient() {
             <CardTitle className="text-base">Timeline Proyek (8 Task Teratas)</CardTitle>
           </CardHeader>
           <CardContent>
-            <CompactGantt tasks={topTasks} />
+            <CompactGantt tasks={topTasks || []} />
           </CardContent>
         </Card>
 
@@ -199,7 +199,7 @@ export function DashboardClient() {
             <CardTitle className="text-base">Aktivitas Terbaru</CardTitle>
           </CardHeader>
           <CardContent>
-            <ActivityFeed items={activity} />
+            <ActivityFeed items={activity || []} />
           </CardContent>
         </Card>
       </div>
@@ -247,4 +247,5 @@ export function DashboardClient() {
     </div>
   );
 }
+
 
